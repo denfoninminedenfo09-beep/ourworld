@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#F5EFE4">
+<title>OUR WORLD</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F5EFE4;--cream:#FFF9EF;--pink:#E9A8B5;--pink-l:#F3D5D9;--yellow:#F4D77B;--brown:#382B29;--sand:#D7BDA9;--muted:#8a7a74}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--bg);color:var(--brown);font-family:Inter,system-ui,sans-serif;-webkit-text-size-adjust:100%}
+body{padding-top:env(safe-area-inset-top);padding-bottom:calc(84px + env(safe-area-inset-bottom));min-height:100vh}
+.wrap{max-width:640px;margin:0 auto;padding:0 16px}
+header{display:flex;align-items:center;justify-content:space-between;padding:16px 0;border-bottom:1px solid var(--sand);margin-bottom:20px}
+.logo{font-family:'Playfair Display',serif;letter-spacing:.18em;font-size:20px;font-weight:600}
+.link{background:none;border:0;color:var(--brown);font:inherit;font-size:14px;cursor:pointer;padding:8px}
+.hero{background:linear-gradient(135deg,var(--pink-l),var(--yellow));border-radius:28px;padding:24px;box-shadow:0 12px 30px rgba(56,43,41,.10);margin-bottom:18px}
+.tag{font-size:11px;letter-spacing:.2em;font-weight:600;text-transform:uppercase;margin-bottom:10px}
+h1,h2{font-family:'Playfair Display',serif;font-weight:500}
+h1{font-size:30px;line-height:1.15;margin-bottom:16px}
+h2{font-size:22px;margin-bottom:14px}
+.row{display:flex;gap:14px;flex-wrap:wrap}
+.fr{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:13px;max-width:70px;text-align:center}
+.av{border-radius:50%;background:var(--pink);display:flex;align-items:center;justify-content:center;font-weight:600;object-fit:cover;flex:none;border:3px solid var(--cream)}
+.card{background:var(--cream);border-radius:24px;padding:18px;box-shadow:0 8px 24px rgba(56,43,41,.08);margin-bottom:16px}
+textarea,input[type=text],input[type=email],input[type=password]{width:100%;border:1px solid var(--sand);background:#fff;border-radius:14px;padding:12px 14px;font:inherit;font-size:16px;color:var(--brown);outline:none}
+textarea{border:0;background:transparent;resize:none;min-height:70px;padding:6px}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:10px;border-top:1px solid var(--sand);padding-top:12px;margin-top:8px}
+.btn{background:var(--brown);color:var(--cream);border:0;border-radius:999px;padding:12px 22px;font:inherit;font-weight:500;cursor:pointer}
+.btn:disabled{opacity:.4}
+.btn.ghost{background:transparent;color:var(--brown);border:1px solid var(--sand)}
+.file{font-size:14px;cursor:pointer;padding:8px 4px}
+.muted{color:var(--muted);font-size:14px}
+.post-h{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+.post-h b{display:block;font-size:15px}
+.post-h small{color:var(--muted);font-size:12px}
+.post p{white-space:pre-wrap;word-break:break-word;margin:6px 0 10px;line-height:1.45}
+.media{display:grid;gap:6px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.media img,.media video{width:100%;border-radius:16px;display:block;max-height:420px;object-fit:cover;background:var(--pink-l)}
+.media.one{grid-template-columns:1fr}
+nav{position:fixed;left:0;right:0;bottom:0;background:rgba(255,249,239,.94);backdrop-filter:blur(10px);border-top:1px solid var(--sand);padding:8px 8px calc(8px + env(safe-area-inset-bottom));display:flex;justify-content:center;gap:6px}
+nav button{flex:1;max-width:160px;background:none;border:0;font:inherit;font-size:13px;color:var(--muted);padding:10px 4px;border-radius:16px;cursor:pointer}
+nav button.on{background:var(--pink-l);color:var(--brown);font-weight:600}
+.auth{max-width:420px;margin:0 auto;padding:60px 16px}
+.auth .logo{text-align:center;font-size:26px;margin-bottom:6px}
+.auth .sub{text-align:center;font-size:12px;letter-spacing:.15em;text-transform:uppercase;margin-bottom:28px}
+.auth input{margin-bottom:10px}
+.msg{font-size:14px;margin:8px 0;color:#9a3b4d}
+.msg.ok{color:#3d7a4f}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.fcard{text-align:center;background:var(--cream);border-radius:22px;padding:20px 10px;box-shadow:0 8px 24px rgba(56,43,41,.08)}
+.fcard .av{margin:0 auto 10px}
+.acts{display:flex;align-items:center;gap:14px;margin:12px 0 6px}
+.act{background:var(--bg);border:0;border-radius:999px;padding:8px 14px;font:inherit;font-size:15px;color:var(--brown);cursor:pointer}
+.act.on{background:var(--pink-l);color:#b4435c}
+.cms{border-top:1px solid var(--sand);margin-top:8px;padding-top:10px}
+.cm{font-size:14px;line-height:1.4;margin-bottom:8px;word-break:break-word}
+.cm b{font-weight:600}
+.tiny{font-size:16px;padding:0 6px;color:var(--muted)}
+.cmf{display:flex;gap:8px;margin-top:6px}
+.cmf input{padding:10px 14px;font-size:15px}
+.btn.sm{padding:10px 16px}
+</style>
+</head>
+<body>
+<div id="app"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script>
+const SUPABASE_URL = 'https://ipsjqltiioszdqbtelcw.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_y_fifckKopytDf7y3WMmTg_nMXzCpAn';
+const sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let me = null, profiles = {}, urls = {}, tab = 'feed', pending = [];
+
+/* ---------- helpers ---------- */
+async function sign(paths) {
+  const need = [...new Set(paths.filter(p => p && !urls[p]))];
+  if (!need.length) return;
+  const { data } = await sb.storage.from('media').createSignedUrls(need, 3600);
+  (data || []).forEach(d => { if (d.signedUrl) urls[d.path] = d.signedUrl; });
+}
+function avatar(p, size = 44) {
+  const name = p?.display_name || '?';
+  const u = p?.avatar_url && urls[p.avatar_url];
+  const st = `width:${size}px;height:${size}px`;
+  return u ? `<img class="av" style="${st}" src="${esc(u)}" alt="">`
+           : `<div class="av" style="${st};font-size:${Math.round(size*.42)}px">${esc(name[0].toUpperCase())}</div>`;
+}
+const isVideo = p => /\.(mp4|mov|m4v|webm)$/i.test(p);
+const safeName = n => n.replace(/[^a-zA-Z0-9.]/g, '_').slice(-40);
+function resizeImage(file) {
+  return new Promise(res => {
+    if (!file.type.startsWith('image/') || file.type === 'image/gif') return res(file);
+    const img = new Image(), u = URL.createObjectURL(file);
+    img.onload = () => {
+      const m = 1600, k = Math.min(1, m / Math.max(img.width, img.height));
+      const c = document.createElement('canvas');
+      c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
+      c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+      c.toBlob(b => { URL.revokeObjectURL(u); res(b || file); }, 'image/jpeg', .85);
+    };
+    img.onerror = () => { URL.revokeObjectURL(u); res(file); };
+    img.src = u;
+  });
+}
+async function uploadFile(file, prefix) {
+  const isImg = file.type.startsWith('image/') && file.type !== 'image/gif';
+  const blob = await resizeImage(file);
+  if (blob.size > 50 * 1024 * 1024) throw new Error('Файл больше 50 МБ: ' + file.name);
+  const ext = isImg ? '.jpg' : '';
+  const path = `${me.id}/${prefix}${Date.now()}-${Math.random().toString(36).slice(2,6)}-${safeName(file.name)}${ext}`;
+  const { error } = await sb.storage.from('media').upload(path, blob, { contentType: isImg ? 'image/jpeg' : file.type });
+  if (error) throw error;
+  return path;
+}
+async function loadProfiles() {
+  const { data, error } = await sb.from('profiles').select('*').order('created_at');
+  if (error) throw error;
+  profiles = {}; (data || []).forEach(p => profiles[p.id] = p);
+  await sign(Object.values(profiles).map(p => p.avatar_url));
+}
+
+/* ---------- auth screen ---------- */
+function showAuth() {
+  $('#app').innerHTML = `
+  <div class="auth">
+    <div class="logo">OUR WORLD</div>
+    <div class="sub">Your people. Your memories. Your world.</div>
+    <div class="card">
+      <input type="text" id="name" placeholder="Имя (только при регистрации)" autocomplete="nickname">
+      <input type="email" id="email" placeholder="Почта" autocomplete="email">
+      <input type="password" id="pass" placeholder="Пароль (минимум 6 символов)" autocomplete="current-password">
+      <div id="amsg" class="msg"></div>
+      <div class="row" style="gap:10px">
+        <button class="btn" id="login">Войти</button>
+        <button class="btn ghost" id="signup">Регистрация</button>
+      </div>
+    </div>
+  </div>`;
+  const say = (t, ok) => { const m = $('#amsg'); m.textContent = t; m.className = 'msg' + (ok ? ' ok' : ''); };
+  $('#login').onclick = async () => {
+    const { error } = await sb.auth.signInWithPassword({ email: $('#email').value.trim(), password: $('#pass').value });
+    if (error) return say(error.message === 'Invalid login credentials' ? 'Неверная почта или пароль' : error.message);
+    location.reload();
+  };
+  $('#signup').onclick = async () => {
+    const name = $('#name').value.trim();
+    if (!name) return say('Введите имя');
+    const { data, error } = await sb.auth.signUp({
+      email: $('#email').value.trim(), password: $('#pass').value,
+      options: { data: { display_name: name } }
+    });
+    if (error) return say(error.message);
+    if (data.session) location.reload();
+    else say('Проверьте почту и подтвердите адрес, затем войдите.', true);
+  };
+}
+
+/* ---------- shell ---------- */
+function shell() {
+  $('#app').innerHTML = `
+  <div class="wrap">
+    <header><div class="logo">OUR WORLD</div><button class="link" id="out">Выйти</button></header>
+    <main id="view"></main>
+  </div>
+  <nav>
+    <button data-t="feed">Лента</button>
+    <button data-t="friends">Друзья</button>
+    <button data-t="profile">Профиль</button>
+  </nav>`;
+  $('#out').onclick = async () => { await sb.auth.signOut(); location.reload(); };
+  document.querySelectorAll('nav button').forEach(b => b.onclick = () => { tab = b.dataset.t; render(); });
+  render();
+}
+function render() {
+  document.querySelectorAll('nav button').forEach(b => b.classList.toggle('on', b.dataset.t === tab));
+  window.scrollTo(0, 0);
+  ({ feed: renderFeed, friends: renderFriends, profile: renderProfile })[tab]();
+}
+
+/* ---------- feed ---------- */
+function greeting() {
+  const h = new Date().getHours();
+  return h < 5 ? 'Доброй ночи' : h < 12 ? 'Доброе утро' : h < 18 ? 'Добрый день' : 'Добрый вечер';
+}
+async function renderFeed() {
+  const my = profiles[me.id];
+  pending = [];
+  $('#view').innerHTML = `
+  <section class="hero">
+    <div class="tag">Your people. Your memories. Your world.</div>
+    <h1>${greeting()}, ${esc(my?.display_name || '')}</h1>
+    <div class="row">${Object.values(profiles).map(p => `<div class="fr">${avatar(p, 52)}<span>${esc(p.display_name)}</span></div>`).join('')}</div>
+  </section>
+  <div class="card">
+    <div class="row" style="flex-wrap:nowrap;gap:12px">${avatar(my, 44)}<textarea id="body" placeholder="Что нового в нашем мире?"></textarea></div>
+    <div id="sel" class="muted"></div>
+    <div class="bar">
+      <label class="file">📷 Фото и видео<input type="file" id="files" accept="image/*,video/*" multiple hidden></label>
+      <button class="btn" id="pub" disabled>Опубликовать</button>
+    </div>
+    <div id="pmsg" class="msg"></div>
+  </div>
+  <div id="posts"><p class="muted">Загрузка…</p></div>`;
+  const upd = () => {
+    $('#pub').disabled = !($('#body').value.trim() || pending.length);
+    $('#sel').textContent = pending.length ? `Выбрано файлов: ${pending.length}` : '';
+  };
+  $('#body').oninput = upd;
+  $('#files').onchange = e => { pending = [...e.target.files]; upd(); };
+  $('#pub').onclick = async () => {
+    const btn = $('#pub'), msg = $('#pmsg');
+    btn.disabled = true; msg.textContent = ''; btn.textContent = 'Загрузка…';
+    try {
+      const paths = [];
+      for (const f of pending) paths.push(await uploadFile(f, 'post-'));
+      const { error } = await sb.from('posts').insert({ author_id: me.id, body: $('#body').value.trim() || null, media_paths: paths });
+      if (error) throw error;
+      renderFeed();
+    } catch (e) {
+      msg.textContent = 'Не получилось опубликовать: ' + (e.message || e);
+      btn.textContent = 'Опубликовать'; btn.disabled = false;
+    }
+  };
+  loadPosts();
+}
+async function loadPosts() {
+  const box = $('#posts');
+  const { data, error } = await sb.from('posts').select('*').order('created_at', { ascending: false }).limit(50);
+  if (error) { box.innerHTML = `<div class="card muted">Лента не загрузилась: ${esc(error.message)}</div>`; return; }
+  if (!data.length) { box.innerHTML = `<div class="card muted">Пока нет публикаций. Напишите первую!</div>`; return; }
+  await sign(data.flatMap(p => p.media_paths || []));
+  const ids = data.map(p => p.id);
+  const [lk, cm] = await Promise.all([
+    sb.from('likes').select('post_id,user_id').in('post_id', ids),
+    sb.from('comments').select('*').in('post_id', ids).order('created_at')
+  ]);
+  const likes = lk.data || [], comments = cm.data || [];
+  box.innerHTML = data.map(p => {
+    const a = profiles[p.author_id], m = (p.media_paths || []).filter(x => urls[x]);
+    const pl = likes.filter(l => l.post_id === p.id), liked = pl.some(l => l.user_id === me.id);
+    const pc = comments.filter(c => c.post_id === p.id);
+    const media = m.length ? `<div class="media ${m.length === 1 ? 'one' : ''}">${m.map(x => isVideo(x)
+      ? `<video src="${esc(urls[x])}" controls playsinline preload="metadata"></video>`
+      : `<img src="${esc(urls[x])}" loading="lazy" alt="">`).join('')}</div>` : '';
+    return `<article class="card post">
+      <div class="post-h">${avatar(a, 40)}<div><b>${esc(a?.display_name || 'Участник')}</b><small>${new Date(p.created_at).toLocaleString('ru-RU', { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' })}</small></div>
+      ${p.author_id === me.id ? `<button class="link" style="margin-left:auto" data-del="${p.id}">Удалить</button>` : ''}</div>
+      ${p.body ? `<p>${esc(p.body)}</p>` : ''}${media}
+      <div class="acts"><button class="act ${liked ? 'on' : ''}" data-like="${p.id}" data-liked="${liked ? 1 : 0}">${liked ? '♥' : '♡'} ${pl.length || ''}</button><span class="muted">💬 ${pc.length || ''}</span></div>
+      <div class="cms">
+        ${pc.map(c => `<div class="cm"><b>${esc(profiles[c.author_id]?.display_name || 'Участник')}</b> ${esc(c.body)}${c.author_id === me.id ? ` <button class="link tiny" data-delc="${c.id}">×</button>` : ''}</div>`).join('')}
+        <div class="cmf"><input type="text" placeholder="Комментарий…" data-ci="${p.id}"><button class="btn sm" data-cs="${p.id}">→</button></div>
+      </div></article>`;
+  }).join('');
+  box.querySelectorAll('[data-del]').forEach(b => b.onclick = async () => {
+    if (!confirm('Удалить публикацию?')) return;
+    const post = data.find(x => x.id === b.dataset.del);
+    if (post.media_paths?.length) await sb.storage.from('media').remove(post.media_paths);
+    const { error } = await sb.from('posts').delete().eq('id', post.id);
+    if (error) alert('Не удалось удалить: ' + error.message); else loadPosts();
+  });
+  box.querySelectorAll('[data-like]').forEach(b => b.onclick = async () => {
+    b.disabled = true;
+    const id = b.dataset.like;
+    const { error } = b.dataset.liked === '1'
+      ? await sb.from('likes').delete().eq('post_id', id).eq('user_id', me.id)
+      : await sb.from('likes').insert({ post_id: id, user_id: me.id });
+    if (error) { alert('Не получилось: ' + error.message); b.disabled = false; } else loadPosts();
+  });
+  const sendComment = async id => {
+    const inp = box.querySelector(`[data-ci="${id}"]`), text = inp.value.trim();
+    if (!text) return;
+    inp.disabled = true;
+    const { error } = await sb.from('comments').insert({ post_id: id, author_id: me.id, body: text });
+    if (error) { alert('Не получилось: ' + error.message); inp.disabled = false; } else loadPosts();
+  };
+  box.querySelectorAll('[data-cs]').forEach(b => b.onclick = () => sendComment(b.dataset.cs));
+  box.querySelectorAll('[data-ci]').forEach(i => i.onkeydown = e => { if (e.key === 'Enter') sendComment(i.dataset.ci); });
+  box.querySelectorAll('[data-delc]').forEach(b => b.onclick = async () => {
+    const { error } = await sb.from('comments').delete().eq('id', b.dataset.delc);
+    if (error) alert('Не получилось: ' + error.message); else loadPosts();
+  });
+}
+
+/* ---------- friends ---------- */
+function renderFriends() {
+  $('#view').innerHTML = `<h2>Участники</h2><div class="grid">${Object.values(profiles).map(p => `
+    <div class="fcard">${avatar(p, 72)}<b>${esc(p.display_name)}</b>
+    <div class="muted">${p.role === 'admin' ? 'Администратор' : 'Участник'}</div></div>`).join('')}</div>`;
+}
+
+/* ---------- profile ---------- */
+function renderProfile() {
+  const my = profiles[me.id];
+  $('#view').innerHTML = `
+  <h2>Мой профиль</h2>
+  <div class="card" style="text-align:center">
+    ${avatar(my, 96)}
+    <div style="margin:12px 0"><label class="file">Сменить фото<input type="file" id="avf" accept="image/*" hidden></label></div>
+    <input type="text" id="dn" value="${esc(my?.display_name || '')}" placeholder="Имя">
+    <div id="prm" class="msg"></div>
+    <button class="btn" id="save" style="margin-top:8px">Сохранить</button>
+  </div>
+  <p class="muted" style="text-align:center">${esc(me.email)}</p>`;
+  const say = (t, ok) => { const m = $('#prm'); m.textContent = t; m.className = 'msg' + (ok ? ' ok' : ''); };
+  $('#save').onclick = async () => {
+    const name = $('#dn').value.trim(); if (!name) return say('Введите имя');
+    const { error } = await sb.from('profiles').update({ display_name: name }).eq('id', me.id);
+    if (error) return say(error.message);
+    await loadProfiles(); say('Сохранено', true);
+  };
+  $('#avf').onchange = async e => {
+    const f = e.target.files[0]; if (!f) return;
+    say('Загрузка…', true);
+    try {
+      const path = await uploadFile(f, 'avatar-');
+      const { error } = await sb.from('profiles').update({ avatar_url: path }).eq('id', me.id);
+      if (error) throw error;
+      await loadProfiles(); renderProfile();
+    } catch (err) { say('Не получилось: ' + (err.message || err)); }
+  };
+}
+
+/* ---------- start ---------- */
+(async function init() {
+  const { data: { session } } = await sb.auth.getSession();
+  if (!session) return showAuth();
+  me = session.user;
+  try {
+    await loadProfiles();
+    if (!profiles[me.id]) {
+      await sb.from('profiles').insert({ id: me.id, display_name: me.user_metadata?.display_name || me.email.split('@')[0] });
+      await loadProfiles();
+    }
+    shell();
+  } catch (e) {
+    $('#app').innerHTML = `<div class="auth"><div class="card">Ошибка загрузки: ${esc(e.message || e)}<br><br>Скорее всего, не выполнен SQL-код в Supabase.<br><br><button class="btn" onclick="location.reload()">Обновить</button></div></div>`;
+  }
+})();
+</script>
+</body>
+</html>
