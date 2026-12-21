@@ -64,6 +64,20 @@ nav button.on{background:var(--pink-l);color:var(--brown);font-weight:600}
 .cmf{display:flex;gap:8px;margin-top:6px}
 .cmf input{padding:10px 14px;font-size:15px}
 .btn.sm{padding:10px 16px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.chip{border:1px solid var(--sand);background:var(--cream);border-radius:999px;padding:8px 14px;font:inherit;font-size:14px;color:var(--brown);cursor:pointer}
+.chip.on{background:var(--pink-l);border-color:var(--pink);font-weight:600}
+.msgs{display:flex;flex-direction:column;gap:8px;padding-bottom:8px}
+.m{max-width:82%;align-self:flex-start;background:var(--cream);border-radius:18px 18px 18px 6px;padding:10px 12px;box-shadow:0 4px 14px rgba(56,43,41,.06)}
+.m.mine{align-self:flex-end;background:var(--pink-l);border-radius:18px 18px 6px 18px}
+.m img,.m video{max-width:100%;border-radius:12px;display:block;margin-bottom:6px;max-height:300px}
+.mb{white-space:pre-wrap;word-break:break-word;line-height:1.4}
+.who{display:block;font-weight:600;font-size:12px;margin-bottom:2px}
+.t{display:block;color:var(--muted);font-size:11px;margin-top:4px}
+.quote{border-left:3px solid var(--pink);padding-left:8px;font-size:12px;color:var(--muted);margin-bottom:6px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.reply{font-size:13px;background:var(--cream);border-radius:12px;padding:6px 10px;margin-bottom:6px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.reply[hidden]{display:none}
+.composer{position:sticky;bottom:calc(64px + env(safe-area-inset-bottom));background:var(--bg);padding:8px 0}
 </style>
 </head>
 <body>
@@ -172,17 +186,19 @@ function shell() {
   </div>
   <nav>
     <button data-t="feed">Лента</button>
+    <button data-t="chat">Чат</button>
     <button data-t="friends">Друзья</button>
     <button data-t="profile">Профиль</button>
   </nav>`;
   $('#out').onclick = async () => { await sb.auth.signOut(); location.reload(); };
   document.querySelectorAll('nav button').forEach(b => b.onclick = () => { tab = b.dataset.t; render(); });
   render();
+  startRealtime();
 }
 function render() {
   document.querySelectorAll('nav button').forEach(b => b.classList.toggle('on', b.dataset.t === tab));
   window.scrollTo(0, 0);
-  ({ feed: renderFeed, friends: renderFriends, profile: renderProfile })[tab]();
+  ({ feed: renderFeed, chat: renderChat, friends: renderFriends, profile: renderProfile })[tab]();
 }
 
 /* ---------- feed ---------- */
@@ -295,6 +311,120 @@ function renderFriends() {
   $('#view').innerHTML = `<h2>Участники</h2><div class="grid">${Object.values(profiles).map(p => `
     <div class="fcard">${avatar(p, 72)}<b>${esc(p.display_name)}</b>
     <div class="muted">${p.role === 'admin' ? 'Администратор' : 'Участник'}</div></div>`).join('')}</div>`;
+}
+
+/* ---------- chat ---------- */
+let chatWith = null, chatMsgs = [], replyTo = null, unread = 0, chan = null;
+const fmtT = d => {
+  d = new Date(d);
+  const t = d.toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' });
+  return d.toDateString() === new Date().toDateString() ? t : d.toLocaleDateString('ru-RU', { day: 'numeric', month: 'short' }) + ', ' + t;
+};
+function setBadge() {
+  const b = document.querySelector('nav [data-t="chat"]');
+  if (b) b.textContent = unread ? `Чат (${unread})` : 'Чат';
+}
+function inOpenChat(m) {
+  if (tab !== 'chat') return false;
+  if (chatWith === null) return m.recipient_id === null;
+  return (m.sender_id === me.id && m.recipient_id === chatWith) || (m.sender_id === chatWith && m.recipient_id === me.id);
+}
+function startRealtime() {
+  chan = sb.channel('messages-live')
+    .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'messages' }, async p => {
+      const m = p.new;
+      if (inOpenChat(m)) {
+        if (!chatMsgs.some(x => x.id === m.id)) { chatMsgs.push(m); await sign([m.media_path]); drawMsgs(true); }
+      } else if (m.sender_id !== me.id) { unread++; setBadge(); }
+    })
+    .on('postgres_changes', { event: 'DELETE', schema: 'public', table: 'messages' }, p => {
+      const i = chatMsgs.findIndex(x => x.id === p.old.id);
+      if (i >= 0) { chatMsgs.splice(i, 1); if (tab === 'chat') drawMsgs(false); }
+    })
+    .subscribe();
+}
+function showReply() {
+  const r = $('#rep'); if (!r) return;
+  if (!replyTo) { r.hidden = true; return; }
+  r.hidden = false;
+  r.innerHTML = `<span class="quote" style="border:0;margin:0;padding:0">↩ ${esc((profiles[replyTo.sender_id]?.display_name || '') + ': ' + (replyTo.body || '📷'))}</span><button class="link tiny" id="rx">✕</button>`;
+  $('#rx').onclick = () => { replyTo = null; showReply(); };
+}
+function drawMsgs(scroll) {
+  const box = $('#msgs'); if (!box) return;
+  if (!chatMsgs.length) { box.innerHTML = '<p class="muted" style="text-align:center">Пока пусто. Напишите первым!</p>'; return; }
+  box.innerHTML = chatMsgs.map(m => {
+    const mine = m.sender_id === me.id, who = profiles[m.sender_id];
+    const r = m.reply_to && chatMsgs.find(x => x.id === m.reply_to);
+    const u = m.media_path && urls[m.media_path];
+    const media = u ? (isVideo(m.media_path) ? `<video src="${esc(u)}" controls playsinline preload="metadata"></video>` : `<img src="${esc(u)}" loading="lazy" alt="">`) : '';
+    return `<div class="m ${mine ? 'mine' : ''}">
+      ${!mine && chatWith === null ? `<small class="who">${esc(who?.display_name || 'Участник')}</small>` : ''}
+      ${r ? `<div class="quote">${esc((profiles[r.sender_id]?.display_name || '') + ': ' + (r.body || '📷'))}</div>` : ''}
+      ${media}${m.body ? `<div class="mb">${esc(m.body)}</div>` : ''}
+      <small class="t">${fmtT(m.created_at)} <button class="link tiny" data-rp="${m.id}">↩</button>${mine ? `<button class="link tiny" data-dm="${m.id}">×</button>` : ''}</small></div>`;
+  }).join('');
+  box.querySelectorAll('[data-rp]').forEach(b => b.onclick = () => {
+    replyTo = chatMsgs.find(x => x.id === b.dataset.rp); showReply(); $('#ct').focus();
+  });
+  box.querySelectorAll('[data-dm]').forEach(b => b.onclick = async () => {
+    if (!confirm('Удалить сообщение?')) return;
+    const m = chatMsgs.find(x => x.id === b.dataset.dm);
+    const { error } = await sb.from('messages').delete().eq('id', m.id);
+    if (error) return alert('Не получилось: ' + error.message);
+    if (m.media_path) sb.storage.from('media').remove([m.media_path]);
+    chatMsgs = chatMsgs.filter(x => x.id !== m.id); drawMsgs(false);
+  });
+  if (scroll) window.scrollTo(0, document.body.scrollHeight);
+}
+async function sendMsg() {
+  const t = $('#ct').value.trim(), f = $('#cf').files[0];
+  if (!t && !f) return;
+  const btn = $('#cs'), msg = $('#cmsg');
+  btn.disabled = true; msg.textContent = '';
+  try {
+    let path = null;
+    if (f) path = await uploadFile(f, 'chat-');
+    const { data, error } = await sb.from('messages')
+      .insert({ sender_id: me.id, recipient_id: chatWith, body: t || null, media_path: path, reply_to: replyTo?.id || null })
+      .select().single();
+    if (error) throw error;
+    $('#ct').value = ''; $('#cf').value = ''; replyTo = null; showReply();
+    if (!chatMsgs.some(x => x.id === data.id)) { chatMsgs.push(data); await sign([data.media_path]); drawMsgs(true); }
+  } catch (e) { msg.className = 'msg'; msg.textContent = 'Не отправилось: ' + (e.message || e); }
+  btn.disabled = false;
+}
+async function renderChat() {
+  unread = 0; setBadge(); replyTo = null;
+  const others = Object.values(profiles).filter(p => p.id !== me.id);
+  $('#view').innerHTML = `
+  <h2>Чат</h2>
+  <div class="chips">
+    <button class="chip ${chatWith === null ? 'on' : ''}" data-c="">Общий</button>
+    ${others.map(p => `<button class="chip ${chatWith === p.id ? 'on' : ''}" data-c="${p.id}">${esc(p.display_name)}</button>`).join('')}
+  </div>
+  <div id="msgs" class="msgs"><p class="muted">Загрузка…</p></div>
+  <div class="composer">
+    <div id="rep" class="reply" hidden></div>
+    <div class="cmf">
+      <label class="file" style="padding:8px">📎<input type="file" id="cf" accept="image/*,video/*" hidden></label>
+      <input type="text" id="ct" placeholder="Сообщение…" enterkeyhint="send">
+      <button class="btn sm" id="cs">→</button>
+    </div>
+    <div id="cmsg" class="msg ok"></div>
+  </div>`;
+  document.querySelectorAll('.chip').forEach(b => b.onclick = () => { chatWith = b.dataset.c || null; renderChat(); });
+  $('#cs').onclick = sendMsg;
+  $('#ct').onkeydown = e => { if (e.key === 'Enter') sendMsg(); };
+  $('#cf').onchange = e => { const f = e.target.files[0]; $('#cmsg').className = 'msg ok'; $('#cmsg').textContent = f ? 'Прикреплён файл: ' + f.name : ''; };
+  let q = sb.from('messages').select('*').order('created_at', { ascending: false }).limit(100);
+  q = chatWith === null ? q.is('recipient_id', null)
+    : q.or(`and(sender_id.eq.${me.id},recipient_id.eq.${chatWith}),and(sender_id.eq.${chatWith},recipient_id.eq.${me.id})`);
+  const { data, error } = await q;
+  if (error) { const b = $('#msgs'); if (b) b.innerHTML = `<p class="msg">Чат не загрузился: ${esc(error.message)}</p>`; return; }
+  chatMsgs = data.reverse();
+  await sign(chatMsgs.map(m => m.media_path));
+  drawMsgs(true);
 }
 
 /* ---------- profile ---------- */
