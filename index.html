@@ -82,6 +82,22 @@ nav button.on{background:var(--pink-l);color:var(--brown);font-weight:600}
 .quote{border-left:3px solid var(--pink);padding-left:8px;font-size:12px;color:var(--muted);margin-bottom:6px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .reply{font-size:13px;background:var(--cream);border-radius:12px;padding:6px 10px;margin-bottom:6px;display:flex;justify-content:space-between;align-items:center;gap:8px}
 .reply[hidden]{display:none}
+.vw{position:fixed;inset:0;z-index:50;background:rgba(30,22,21,.96);display:flex;flex-direction:column}
+.vc{flex:1;display:flex;align-items:center;justify-content:center;overflow:auto;min-height:0;touch-action:pinch-zoom pan-x pan-y}
+.vc img,.vc video{max-width:100%;max-height:100%;object-fit:contain}
+.vx{position:absolute;top:calc(12px + env(safe-area-inset-top));right:14px;z-index:2;background:rgba(255,255,255,.2);color:#fff;border:0;border-radius:50%;width:40px;height:40px;font-size:18px}
+.vb{display:flex;justify-content:center;align-items:center;gap:8px;padding:12px 12px calc(12px + env(safe-area-inset-bottom));color:#fff;flex-wrap:wrap}
+.vb button{background:rgba(255,255,255,.18);color:#fff;border:0;border-radius:999px;padding:10px 16px;font:inherit;font-size:15px}
+.mgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
+.mi{position:relative;aspect-ratio:1;overflow:hidden;border-radius:10px;background:var(--pink-l);cursor:pointer}
+.mi img,.mi video{width:100%;height:100%;object-fit:cover;display:block}
+.mi i{position:absolute;right:6px;top:4px;color:#fff;font-style:normal;text-shadow:0 1px 4px rgba(0,0,0,.5)}
+.mon{font-family:'Playfair Display',serif;font-size:18px;margin:18px 0 8px;text-transform:capitalize}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.mctl{background:var(--cream);padding:12px 14px calc(12px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:8px}
+.meme .vc{padding:10px}
+.media img,.m img{cursor:zoom-in}
+html[data-theme="ny"]{--bg:#DDEBE6;--cream:#FBFFFD;--pink:#C73A4C;--pink-l:#F4C9CF;--yellow:#F1C45A;--brown:#17352A;--sand:#B9CFC5;--muted:#5F7A6E}
 .composer{position:sticky;bottom:calc(64px + env(safe-area-inset-bottom));background:var(--bg);padding:8px 0}
 </style>
 </head>
@@ -192,6 +208,7 @@ function shell() {
   <nav>
     <button data-t="feed">Лента</button>
     <button data-t="chat">Чат</button>
+    <button data-t="memories">Память</button>
     <button data-t="friends">Друзья</button>
     <button data-t="profile">Профиль</button>
   </nav>`;
@@ -203,7 +220,7 @@ function shell() {
 function render() {
   document.querySelectorAll('nav button').forEach(b => b.classList.toggle('on', b.dataset.t === tab));
   window.scrollTo(0, 0);
-  ({ feed: renderFeed, chat: renderChat, friends: renderFriends, profile: renderProfile })[tab]();
+  ({ feed: renderFeed, chat: renderChat, memories: renderMemories, friends: renderFriends, profile: renderProfile })[tab]();
 }
 
 /* ---------- feed ---------- */
@@ -432,6 +449,200 @@ async function renderChat() {
   drawMsgs(true);
 }
 
+/* ---------- theme ---------- */
+function applyTheme(t) {
+  document.documentElement.dataset.theme = t;
+  document.querySelector('meta[name=theme-color]')?.setAttribute('content', t === 'ny' ? '#DDEBE6' : '#F5EFE4');
+  snow(t === 'ny');
+}
+function setTheme(t) { try { localStorage.setItem('ow-theme', t); } catch (e) {} applyTheme(t); if (tab === 'profile') renderProfile(); }
+let snowOn = false;
+function snow(on) {
+  let c = document.getElementById('snow');
+  if (!on) { snowOn = false; if (c) c.remove(); return; }
+  if (c || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  c = document.createElement('canvas'); c.id = 'snow';
+  c.style.cssText = 'position:fixed;inset:0;pointer-events:none;z-index:5;width:100%;height:100%';
+  document.body.appendChild(c); const x = c.getContext('2d'); snowOn = true;
+  let W, H; const fl = [];
+  const rs = () => { W = c.width = innerWidth; H = c.height = innerHeight; }; rs(); addEventListener('resize', rs);
+  for (let i = 0; i < 70; i++) fl.push({ x: Math.random() * innerWidth, y: Math.random() * innerHeight, r: 1 + Math.random() * 3, v: .4 + Math.random() * 1.2, d: Math.random() * 6 });
+  (function f() {
+    if (!snowOn) return;
+    x.clearRect(0, 0, W, H); x.fillStyle = '#fff'; x.shadowColor = 'rgba(23,53,42,.3)'; x.shadowBlur = 3;
+    fl.forEach(p => { p.y += p.v; p.d += .02; p.x += Math.sin(p.d) * .5; if (p.y > H) { p.y = -5; p.x = Math.random() * W; } x.beginPath(); x.arc(p.x, p.y, p.r, 0, 7); x.fill(); });
+    requestAnimationFrame(f);
+  })();
+}
+{ let t = 'ny'; try { t = localStorage.getItem('ow-theme') || 'ny'; } catch (e) {} applyTheme(t); }
+
+/* ---------- viewer ---------- */
+let vw = null;
+function closeViewer() { if (vw) { clearInterval(vw._t); vw.remove(); vw = null; document.body.style.overflow = ''; } }
+document.addEventListener('click', e => {
+  const im = e.target.closest('.media img,.m img');
+  if (im) openViewer([{ src: im.src }], 0);
+});
+function openViewer(items, i = 0, auto = false) {
+  closeViewer();
+  let idx = i, changed = false;
+  vw = document.createElement('div'); vw.className = 'vw';
+  vw.innerHTML = `<button class="vx" id="vx">✕</button><div class="vc" id="vc"></div>
+  <div class="vb"><button id="vp">‹</button><span id="vn"></span><button id="vnx">›</button>${items.length > 1 ? '<button id="vs">▶</button>' : ''}<button id="vm">🎭 Мем</button><button id="vf"></button><button id="vd">🗑</button></div>`;
+  document.body.appendChild(vw); document.body.style.overflow = 'hidden';
+  const q = s => vw.querySelector(s);
+  const show = () => {
+    const it = items[idx], v = isVideo(it.path || '');
+    q('#vc').innerHTML = v ? `<video src="${esc(it.src)}" controls autoplay playsinline></video>` : `<img src="${esc(it.src)}" alt="">`;
+    q('#vn').textContent = `${idx + 1} / ${items.length}`;
+    q('#vf').style.display = it.mem ? '' : 'none'; q('#vf').textContent = it.mem?.fav ? '♥' : '♡';
+    q('#vd').style.display = it.mem && it.mem.owner_id === me.id ? '' : 'none';
+    q('#vm').style.display = v ? 'none' : '';
+  };
+  const go = d => { idx = (idx + d + items.length) % items.length; show(); };
+  q('#vx').onclick = () => { const ch = changed; closeViewer(); if (ch && tab === 'memories') renderMemories(); };
+  q('#vp').onclick = () => go(-1); q('#vnx').onclick = () => go(1);
+  q('#vm').onclick = () => { const s = items[idx].src; closeViewer(); openMeme(s); };
+  q('#vf').onclick = async () => {
+    const m = items[idx].mem;
+    const { error } = await sb.from('memories').update({ fav: !m.fav }).eq('id', m.id);
+    if (!error) { m.fav = !m.fav; changed = true; show(); }
+  };
+  q('#vd').onclick = async () => {
+    if (!confirm('Удалить из воспоминаний?')) return;
+    const m = items[idx].mem;
+    const { error } = await sb.from('memories').delete().eq('id', m.id);
+    if (error) return alert(error.message);
+    sb.storage.from('media').remove([m.media_path]); closeViewer(); renderMemories();
+  };
+  const sl = q('#vs');
+  if (sl) sl.onclick = () => {
+    if (vw._t) { clearInterval(vw._t); vw._t = null; sl.textContent = '▶'; }
+    else { vw._t = setInterval(() => go(1), 3000); sl.textContent = '⏸'; }
+  };
+  let x0 = null;
+  vw.ontouchstart = e => { x0 = e.touches[0].clientX; };
+  vw.ontouchend = e => { if (x0 !== null && items.length > 1) { const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 60) go(dx < 0 ? 1 : -1); } x0 = null; };
+  show(); if (auto && sl) sl.click();
+}
+
+/* ---------- meme studio ---------- */
+const MEMES = ['КОГДА ВСЕ ГОВОРЯТ «5 МИНУТ»', 'ПЛАН БЫЛ ХОРОШИЙ', 'ЭТО ТОЧНО БЫЛО ПО ПЛАНУ', 'НИКТО: ... МЫ:', 'ЛЕГЕНДЫ СКАЖУТ, ЧТО БЫЛО ВЕСЕЛО', 'Я В 3 НОЧИ ПРИНИМАЮ РЕШЕНИЯ', 'МЫ ПРОСТО ПОГОВОРИМ ЧУТЬ-ЧУТЬ', 'ЭТО БЫЛО ДАВНО, НО Я ПОМНЮ ВСЁ', 'ЛУЧШАЯ КОМПАНИЯ, ХУДШИЙ ПЛАН'];
+function wrapText(x, text, maxW) {
+  const lines = []; let cur = '';
+  for (const w of text.split(' ')) { const t = cur ? cur + ' ' + w : w; if (x.measureText(t).width > maxW && cur) { lines.push(cur); cur = w; } else cur = t; }
+  if (cur) lines.push(cur); return lines;
+}
+async function openMeme(src) {
+  const o = document.createElement('div'); o.className = 'vw meme';
+  o.innerHTML = `<button class="vx" id="mx">✕</button><div class="vc"><canvas id="mc"></canvas></div>
+  <div class="mctl"><input type="text" id="mt" placeholder="Верхний текст"><input type="text" id="mb2" placeholder="Нижний текст">
+  <div class="row" style="gap:8px"><button class="btn sm ghost" id="mr">🎲 Фраза</button><button class="btn sm ghost" id="ms">Сохранить</button><button class="btn sm" id="mp">В ленту</button></div><div id="mmsg" class="msg"></div></div>`;
+  document.body.appendChild(o); document.body.style.overflow = 'hidden';
+  const close = () => { o.remove(); document.body.style.overflow = ''; };
+  o.querySelector('#mx').onclick = close;
+  const img = new Image(), say = t => { o.querySelector('#mmsg').textContent = t; };
+  try { const b = await (await fetch(src)).blob(); img.src = URL.createObjectURL(b); await img.decode(); } catch (e) { say('Не удалось загрузить фото'); return; }
+  const c = o.querySelector('#mc'), W = 900, H = Math.round(W * img.height / img.width); c.width = W; c.height = H;
+  const draw = () => {
+    const x = c.getContext('2d'); x.drawImage(img, 0, 0, W, H);
+    const fs = Math.round(W * .085);
+    x.font = `900 ${fs}px Impact,'Arial Black',sans-serif`; x.textAlign = 'center'; x.lineJoin = 'round'; x.lineWidth = fs / 6; x.strokeStyle = '#000'; x.fillStyle = '#fff';
+    const put = (t, top) => {
+      if (!t) return; const ls = wrapText(x, t.toUpperCase(), W - 40);
+      ls.forEach((l, i) => { const y = top ? fs + 16 + i * fs * 1.05 : H - 16 - (ls.length - 1 - i) * fs * 1.05; x.strokeText(l, W / 2, y); x.fillText(l, W / 2, y); });
+    };
+    put(o.querySelector('#mt').value, true); put(o.querySelector('#mb2').value, false);
+  };
+  o.querySelector('#mt').oninput = draw; o.querySelector('#mb2').oninput = draw;
+  o.querySelector('#mr').onclick = () => { o.querySelector('#mb2').value = MEMES[Math.floor(Math.random() * MEMES.length)]; draw(); };
+  const blob = () => new Promise(r => c.toBlob(r, 'image/jpeg', .9));
+  o.querySelector('#ms').onclick = async () => {
+    const f = new File([await blob()], 'meme.jpg', { type: 'image/jpeg' });
+    if (navigator.canShare?.({ files: [f] })) navigator.share({ files: [f] }).catch(() => {});
+    else { const a = document.createElement('a'); a.href = URL.createObjectURL(f); a.download = 'meme.jpg'; a.click(); }
+  };
+  o.querySelector('#mp').onclick = async () => {
+    say('Публикую…');
+    try {
+      const path = await uploadFile(new File([await blob()], 'meme.jpg', { type: 'image/jpeg' }), 'meme-');
+      const { error } = await sb.from('posts').insert({ author_id: me.id, body: '🎭 Мем', media_paths: [path] });
+      if (error) throw error; close(); alert('Мем опубликован в ленте');
+    } catch (e) { say('Не получилось: ' + (e.message || e)); }
+  };
+  draw();
+}
+
+/* ---------- memories ---------- */
+const ICLOUD_URL = '';
+let mem = [], memFilter = 'all';
+const thumb = m => isVideo(m.media_path) ? `<video src="${esc(urls[m.media_path])}#t=0.1" preload="metadata" muted playsinline></video>` : `<img src="${esc(urls[m.media_path])}" loading="lazy" alt="">`;
+const memItem = m => ({ src: urls[m.media_path], path: m.media_path, mem: m });
+const memList = () => mem.filter(m => urls[m.media_path] && (memFilter === 'all' || (memFilter === 'fav' ? m.fav : m.album === memFilter)));
+async function photoDate(f) {
+  try {
+    const t = new TextDecoder('latin1').decode(await f.slice(0, 65536).arrayBuffer());
+    const m = t.match(/(\d{4}):(\d{2}):(\d{2}) (\d{2}):(\d{2}):(\d{2})/);
+    if (m) { const d = new Date(+m[1], m[2] - 1, +m[3], +m[4], +m[5], +m[6]); if (d.getFullYear() > 1990 && d <= new Date()) return d; }
+  } catch (e) {}
+  return new Date(f.lastModified || Date.now());
+}
+function drawMem() {
+  const albums = [...new Set(mem.map(m => m.album).filter(Boolean))];
+  $('#als').innerHTML = albums.map(a => `<option value="${esc(a)}">`).join('');
+  $('#mchips').innerHTML = [['all', 'Все'], ['fav', '♥ Избранное'], ...albums.map(a => [a, a])].map(([k, l]) => `<button class="chip ${memFilter === k ? 'on' : ''}" data-f="${esc(k)}">${esc(l)}</button>`).join('');
+  document.querySelectorAll('#mchips .chip').forEach(b => b.onclick = () => { memFilter = b.dataset.f; drawMem(); });
+  const now = new Date();
+  const t = mem.filter(m => { const d = new Date(m.taken_at); return d.getMonth() === now.getMonth() && d.getDate() === now.getDate() && d.getFullYear() < now.getFullYear() && urls[m.media_path]; });
+  $('#otd').innerHTML = `<b>В этот день</b>` + (t.length ? `<div class="mgrid" style="margin-top:10px">${t.map(m => `<div class="mi" data-id="${m.id}">${thumb(m)}</div>`).join('')}</div>` : `<p class="muted">Пока нет воспоминаний на сегодняшнюю дату. Они появятся здесь в свой день.</p>`);
+  const groups = {};
+  memList().forEach(m => { const d = new Date(m.taken_at), k = d.getFullYear() * 100 + d.getMonth(); (groups[k] = groups[k] || []).push(m); });
+  const keys = Object.keys(groups).sort((a, b) => b - a);
+  $('#tl').innerHTML = keys.length ? keys.map(k => `<div class="mon">${new Date(groups[k][0].taken_at).toLocaleDateString('ru-RU', { month: 'long', year: 'numeric' })}</div><div class="mgrid">${groups[k].map(m => `<div class="mi" data-id="${m.id}">${thumb(m)}${m.fav ? '<i>♥</i>' : ''}</div>`).join('')}</div>`).join('') : '<p class="muted">Здесь пока пусто. Загрузите первые фото.</p>';
+  const flat = keys.flatMap(k => groups[k]);
+  document.querySelectorAll('#tl .mi,#otd .mi').forEach(c => c.onclick = () => {
+    const i = flat.findIndex(m => m.id === c.dataset.id);
+    if (i >= 0) openViewer(flat.map(memItem), i); else openViewer([memItem(mem.find(x => x.id === c.dataset.id))], 0);
+  });
+}
+async function renderMemories() {
+  $('#view').innerHTML = `<h2>Воспоминания</h2>
+  <div class="tools">
+    <button class="btn sm ghost" id="rnd">🎲 Случайное</button>
+    <button class="btn sm ghost" id="sl">▶ Слайдшоу</button>
+    <label class="btn sm ghost" style="cursor:pointer">🎭 Мем-студия<input type="file" id="mmf" accept="image/*" hidden></label>
+    ${ICLOUD_URL ? `<a class="btn sm ghost" style="text-decoration:none" href="${ICLOUD_URL}" target="_blank" rel="noopener">☁️ Полный архив</a>` : ''}
+  </div>
+  <div class="card" id="otd"></div>
+  <div class="chips" id="mchips"></div>
+  <div class="card">
+    <input type="text" id="mal" list="als" placeholder="Альбом (необязательно)"><datalist id="als"></datalist>
+    <div class="bar"><label class="file">📷 Фото и видео<input type="file" id="mf" accept="image/*,video/*" multiple hidden></label><button class="btn" id="mup" disabled>Загрузить</button></div>
+    <div id="umsg" class="msg ok"></div>
+  </div>
+  <div id="tl"><p class="muted">Загрузка…</p></div>`;
+  const photos = () => memList().filter(m => !isVideo(m.media_path));
+  $('#rnd').onclick = () => { const l = photos().sort(() => Math.random() - .5); l.length ? openViewer(l.map(memItem), 0) : alert('Пока нет фото'); };
+  $('#sl').onclick = () => { const l = photos(); l.length ? openViewer(l.map(memItem), 0, true) : alert('Пока нет фото'); };
+  $('#mmf').onchange = e => { const f = e.target.files[0]; if (f) openMeme(URL.createObjectURL(f)); };
+  $('#mf').onchange = e => { const n = e.target.files.length; $('#mup').disabled = !n; $('#umsg').textContent = n ? `Выбрано: ${n}` : ''; };
+  $('#mup').onclick = async () => {
+    const files = [...$('#mf').files], album = $('#mal').value.trim() || null, msg = $('#umsg'), rows = [], errs = [];
+    $('#mup').disabled = true; msg.className = 'msg ok';
+    for (let i = 0; i < files.length; i++) {
+      msg.textContent = `Загрузка ${i + 1} из ${files.length}…`;
+      try { const when = await photoDate(files[i]); rows.push({ owner_id: me.id, media_path: await uploadFile(files[i], 'mem-'), taken_at: when.toISOString(), album }); }
+      catch (e) { errs.push((files[i].name || 'файл') + ': ' + (e.message || e)); }
+    }
+    if (rows.length) { const { error } = await sb.from('memories').insert(rows); if (error) errs.push(error.message); }
+    if (errs.length) { msg.className = 'msg'; msg.textContent = 'Не всё загрузилось: ' + errs.join('; '); if (rows.length) setTimeout(renderMemories, 3000); }
+    else renderMemories();
+  };
+  const { data, error } = await sb.from('memories').select('*').order('taken_at', { ascending: false }).limit(500);
+  if (error) { $('#tl').innerHTML = `<div class="card msg">Не загрузилось: ${esc(error.message)}</div>`; return; }
+  mem = data; await sign(mem.map(m => m.media_path)); drawMem();
+}
+
 /* ---------- profile ---------- */
 function renderProfile() {
   const my = profiles[me.id];
@@ -444,6 +655,7 @@ function renderProfile() {
     <div id="prm" class="msg"></div>
     <button class="btn" id="save" style="margin-top:8px">Сохранить</button>
   </div>
+  <div class="card"><b>Оформление</b><div class="chips" style="margin:10px 0 0"><button class="chip ${document.documentElement.dataset.theme !== 'ny' ? 'on' : ''}" onclick="setTheme('classic')">Обычная</button><button class="chip ${document.documentElement.dataset.theme === 'ny' ? 'on' : ''}" onclick="setTheme('ny')">🎄 Новогодняя</button></div></div>
   <p class="muted" style="text-align:center">${esc(me.email)}</p>`;
   const say = (t, ok) => { const m = $('#prm'); m.textContent = t; m.className = 'msg' + (ok ? ' ok' : ''); };
   $('#save').onclick = async () => {
