@@ -120,6 +120,15 @@ select{width:100%;border:1px solid var(--sand);background:#fff;border-radius:14p
 .room .garland i:nth-child(3n){background:#f1c45a}.room .garland i:nth-child(3n+1){background:#3fae6a}
 .room .garland.on i{opacity:1;animation:tw .9s infinite alternate}.room .garland.on i:nth-child(even){animation-delay:.45s}
 .wa{position:absolute;transform:translate(-50%,-80%);text-align:center;font-size:11px;font-weight:600;color:#382B29;cursor:pointer;transition:left .8s,top .8s,opacity .4s}
+.w3{position:relative;width:100%;height:calc(100vh - 250px);min-height:360px;border-radius:28px;overflow:hidden;background:#2a1d1a;touch-action:none;box-shadow:0 12px 30px rgba(56,43,41,.2)}
+.w3 canvas{width:100%;height:100%;display:block}
+.w3i{position:absolute;top:10px;left:12px;color:#fff;font-size:13px;background:rgba(0,0,0,.4);padding:4px 10px;border-radius:999px;z-index:2}
+.joy{position:absolute;left:16px;bottom:16px;width:110px;height:110px;border-radius:50%;background:rgba(255,255,255,.2);border:2px solid rgba(255,255,255,.45);z-index:2;touch-action:none}
+.joy i{position:absolute;left:50%;top:50%;width:44px;height:44px;margin:-22px;border-radius:50%;background:rgba(255,255,255,.75)}
+.lookgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;font-size:12px;text-align:left}
+.lookgrid input{width:100%;height:42px;padding:2px;border-radius:10px;border:1px solid var(--sand);background:#fff}
+#nb:not(:empty){background:#c73a4c;color:#fff;border-radius:999px;font-size:11px;padding:1px 6px;margin-left:2px}
+.toast{position:fixed;left:50%;transform:translateX(-50%);top:calc(14px + env(safe-area-inset-top));background:var(--brown);color:var(--cream);padding:10px 16px;border-radius:999px;font-size:14px;z-index:80;max-width:90%;box-shadow:0 8px 24px rgba(0,0,0,.25)}
 .dot{position:absolute;top:38px;right:6px;width:13px;height:13px;border-radius:50%;background:#3fae6a;border:2px solid var(--cream)}
 input[type=date]{width:100%;border:1px solid var(--sand);background:#fff;border-radius:14px;padding:12px 14px;font:inherit;font-size:16px;color:var(--brown)}
 html[data-theme="ny"]{--bg:#DDEBE6;--cream:#FBFFFD;--pink:#C73A4C;--pink-l:#F4C9CF;--yellow:#F1C45A;--brown:#17352A;--sand:#B9CFC5;--muted:#5F7A6E}
@@ -130,6 +139,7 @@ html[data-theme="ny"]{--bg:#DDEBE6;--cream:#FBFFFD;--pink:#C73A4C;--pink-l:#F4C9
 <div id="app"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 const SUPABASE_URL = 'https://ipsjqltiioszdqbtelcw.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_y_fifckKopytDf7y3WMmTg_nMXzCpAn';
@@ -227,7 +237,7 @@ function showAuth() {
 function shell() {
   $('#app').innerHTML = `
   <div class="wrap">
-    <header><div class="logo">OUR WORLD</div><button class="link" id="out">Выйти</button></header>
+    <header><div class="logo">OUR WORLD</div><div><button class="link" id="bell">🔔<span id="nb"></span></button><button class="link" id="out">Выйти</button></div></header>
     <main id="view"></main>
   </div>
   <nav>
@@ -243,12 +253,13 @@ function shell() {
   render();
   startRealtime();
   startPresence();
+  startNotifs();
   showNews();
 }
 function render() {
   document.querySelectorAll('nav button').forEach(b => b.classList.toggle('on', b.dataset.t === tab));
-  window.scrollTo(0, 0);
-  ({ world: renderWorld, home: renderHome, user: renderUser, calendar: renderCalendar, ideas: renderIdeas, feed: renderFeed, chat: renderChat, memories: renderMemories, friends: renderFriends, profile: renderProfile })[tab]();
+  stopWorld(); window.scrollTo(0, 0);
+  ({ notifs: renderNotifs, world: renderWorld, home: renderHome, user: renderUser, calendar: renderCalendar, ideas: renderIdeas, feed: renderFeed, chat: renderChat, memories: renderMemories, friends: renderFriends, profile: renderProfile })[tab]();
 }
 
 /* ---------- feed ---------- */
@@ -678,8 +689,8 @@ async function renderMemories() {
 }
 
 /* ---------- v3: home, users, calendar, ideas, news ---------- */
-const VERSION = '2026-12-22a';
-const NEWS = ['🏠 Новая вкладка «Мир»: уютная гостиная с ёлкой и камином, друзья ходят по комнате в реальном времени', '⭕ В чате: кружки (видео) и голосовые сообщения', '👥 Можно создавать свои групповые чаты; личные чаты с каждым уже есть', '⚙️ В профиле: цвет обложки, акцентный цвет, снег вкл/выкл'];
+const VERSION = '2026-12-22b';
+const NEWS = ['🌍 «Мир» теперь настоящий 3D: комната с ёлкой, камином и гирляндой, друзья ходят в реальном времени (в профиле есть лёгкий режим)', '🧍 Редактор персонажа в профиле: цвет кожи, волос, одежды, шапка', '🔔 Уведомления: колокольчик вверху', '🔄 В кружках можно переключать камеру', '🎵 В профиле: настроение и любимая песня'];
 const PHRASES = ['Друзья — это семья, которую выбираешь сам.', 'Лучшие воспоминания начинаются со слов «а давайте…».', 'Хороший день — это день, когда вы вместе.', 'Смех с друзьями лечит почти всё.', 'Самые важные планы всегда начинаются в чате.', 'Сегодня отличный день, чтобы написать другу.'];
 const TASKS = ['Отправь другу своё любимое фото из архива.', 'Напиши в общий чат что-нибудь хорошее.', 'Поставь лайк трём публикациям.', 'Загрузи одно воспоминание в «Память».', 'Сделай мем из старого фото.', 'Предложи идею для встречи.'];
 const QUESTIONS = ['Какое наше лучшее общее воспоминание?', 'Куда бы вы поехали всей компанией?', 'Какой фильм посмотрим вместе?', 'Что вас больше всего рассмешило за неделю?', 'Какая песня — саундтрек нашей компании?', 'Что бы вы хотели сделать вместе в этом году?'];
@@ -755,7 +766,7 @@ function openUser(id) { viewUser = id; go('user'); }
 function renderUser() {
   const p = profiles[viewUser]; if (!p) return go('home');
   const on = p.id === me.id || online.has(p.id);
-  $('#view').innerHTML = `<div class="card" style="text-align:center;background:${COVERS[p.cover] || 'var(--cream)'}">${avatar(p, 96)}<h2 style="margin:12px 0 2px">${esc(p.display_name)}</h2>
+  $('#view').innerHTML = `<div class="card" style="text-align:center;background:${COVERS[p.cover] || 'var(--cream)'}">${avatar(p, 96)}<h2 style="margin:12px 0 2px">${esc(p.display_name)} ${esc(p.mood || '')}</h2>${p.song ? `<div class="muted">🎵 ${esc(p.song)}</div>` : ''}
     ${p.nickname ? `<div class="muted">@${esc(p.nickname)}</div>` : ''}${p.role === 'admin' ? '<div class="tag" style="margin-top:6px">Администратор</div>' : ''}
     ${p.status ? `<p style="margin:10px 0">${esc(p.status)}</p>` : ''}
     <div class="muted">${on ? '🟢 онлайн' : (!p.hide_seen && p.last_seen ? 'был(а) ' + ago(p.last_seen) : '')}</div>
@@ -838,14 +849,19 @@ function newChatDialog() {
 }
 async function recordMsg(kind) {
   if (!navigator.mediaDevices?.getUserMedia || !window.MediaRecorder) return alert('Запись не поддерживается в этом браузере');
-  let st;
-  try { st = await navigator.mediaDevices.getUserMedia(kind === 'circle' ? { video: { facingMode: 'user', width: 480, height: 480 }, audio: true } : { audio: true }); }
+  let st, face = 'user';
+  const getS = f => navigator.mediaDevices.getUserMedia(kind === 'circle' ? { video: { facingMode: f, width: 480, height: 480 }, audio: true } : { audio: true });
+  try { st = await getS(face); }
   catch (e) { return alert('Нет доступа к камере или микрофону. Разрешите его в настройках браузера.'); }
   const o = document.createElement('div'); o.className = 'vw'; o.style.cssText = 'align-items:center;justify-content:center;gap:18px';
   o.innerHTML = `${kind === 'circle' ? '<video id="rv" class="circle big" muted playsinline autoplay></video>' : '<div style="font-size:64px">🎤</div>'}<div id="rt" style="color:#fff;font-size:22px">0:00</div>
-    <div class="row" style="gap:10px"><button class="btn ghost" id="rc" style="color:#fff;border-color:#fff">Отмена</button><button class="btn" id="rs">⏺ Запись</button></div>`;
+    <div class="row" style="gap:10px"><button class="btn ghost" id="rc" style="color:#fff;border-color:#fff">Отмена</button><button class="btn ghost" id="rf" style="color:#fff;border-color:#fff;${kind === 'circle' ? '' : 'display:none'}">🔄</button><button class="btn" id="rs">⏺ Запись</button></div>`;
   document.body.appendChild(o);
   if (kind === 'circle') o.querySelector('#rv').srcObject = st;
+  o.querySelector('#rf').onclick = async () => {
+    if (mr) return; const nf = face === 'user' ? 'environment' : 'user';
+    try { const n = await getS(nf); st.getTracks().forEach(t => t.stop()); st = n; face = nf; const v = o.querySelector('#rv'); v.srcObject = n; v.style.transform = nf === 'user' ? 'scaleX(-1)' : 'none'; } catch (e) {}
+  };
   let mr, chunks = [], tmr, sec = 0, cancel = false;
   const stopAll = () => { clearInterval(tmr); st.getTracks().forEach(t => t.stop()); o.remove(); };
   o.querySelector('#rc').onclick = () => { cancel = true; if (mr && mr.state === 'recording') mr.stop(); else stopAll(); };
@@ -873,7 +889,7 @@ function drawAvatars() {
     return `<div class="wa" data-u="${p.id}" style="left:${q.x}%;top:${q.y}%;opacity:${on ? 1 : .45}">${avatar(p, 46)}<div>${esc(p.display_name)}</div></div>`;
   }).join('');
 }
-function renderWorld() {
+function renderWorld2D() {
   $('#view').innerHTML = `<h2>Наш мир</h2><div class="room" id="room">
     <div class="garland ${lights ? 'on' : ''}" id="gar">${'<i></i>'.repeat(14)}</div>
     <div class="win"></div><div class="fp" id="fp"><div class="fire" id="fire">${fire ? '🔥' : '🪵'}</div></div>
@@ -899,6 +915,149 @@ function renderWorld() {
   };
 }
 
+/* ---------- v5: 3D world, notifications, look editor ---------- */
+const DEFLOOK = { skin: '#f0c8a0', hair: '#3b2a20', shirt: '#c73a4c', pants: '#2b3a55', hat: 'santa' };
+const getLook = () => ({ skin: $('#lk-skin').value, hair: $('#lk-hair').value, shirt: $('#lk-shirt').value, pants: $('#lk-pants').value, hat: $('#lk-hat').value });
+function setLight(b) { try { localStorage.setItem('ow-light', b ? '1' : '0'); } catch (e) {} }
+function hasGL() { try { const c = document.createElement('canvas'); return !!(c.getContext('webgl') || c.getContext('experimental-webgl')); } catch (e) { return false; } }
+let W3 = null;
+function stopWorld() {
+  if (!W3) return;
+  cancelAnimationFrame(W3.raf); try { W3.cleanup(); sb.removeChannel(W3.ch); W3.r.dispose(); W3.r.domElement.remove(); } catch (e) {}
+  W3 = null;
+}
+function labelSprite(text) {
+  const c = document.createElement('canvas'); c.width = 256; c.height = 64; const x = c.getContext('2d');
+  x.fillStyle = 'rgba(0,0,0,.5)'; x.fillRect(0, 8, 256, 48); x.fillStyle = '#fff'; x.font = 'bold 30px sans-serif'; x.textAlign = 'center'; x.fillText(String(text).slice(0, 14), 128, 44);
+  const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(c), depthTest: false })); sp.scale.set(1.6, .4, 1); return sp;
+}
+function buildChar(look, name) {
+  const L = Object.assign({}, DEFLOOK, look || {}), g = new THREE.Group(), M = c => new THREE.MeshLambertMaterial({ color: c });
+  const box = (w, h, d, c, x, y, z) => { const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), M(c)); m.position.set(x, y, z); m.castShadow = true; g.add(m); return m; };
+  const legL = box(.17, .5, .2, L.pants, -.12, .25, 0), legR = box(.17, .5, .2, L.pants, .12, .25, 0);
+  box(.5, .55, .28, L.shirt, 0, .78, 0);
+  const armL = box(.13, .5, .13, L.shirt, -.33, .78, 0), armR = box(.13, .5, .13, L.shirt, .33, .78, 0);
+  const head = new THREE.Mesh(new THREE.SphereGeometry(.24, 18, 14), M(L.skin)); head.position.y = 1.28; head.castShadow = true; g.add(head);
+  const hair = new THREE.Mesh(new THREE.SphereGeometry(.26, 18, 12, 0, Math.PI * 2, 0, Math.PI / 2.1), M(L.hair)); hair.position.set(0, 1.31, -.03); g.add(hair);
+  [-.09, .09].forEach(x => { const e = new THREE.Mesh(new THREE.SphereGeometry(.03, 8, 8), M('#222')); e.position.set(x, 1.29, .23); g.add(e); });
+  if (L.hat === 'santa') {
+    const c = new THREE.Mesh(new THREE.ConeGeometry(.25, .42, 16), M('#c73a4c')); c.position.set(0, 1.66, -.03); c.rotation.x = -.15; g.add(c);
+    const r = new THREE.Mesh(new THREE.TorusGeometry(.25, .05, 8, 16), M('#fff')); r.position.y = 1.5; r.rotation.x = Math.PI / 2; g.add(r);
+    const p = new THREE.Mesh(new THREE.SphereGeometry(.07, 8, 8), M('#fff')); p.position.set(0, 1.86, -.1); g.add(p);
+  } else if (L.hat === 'beanie') { const b = new THREE.Mesh(new THREE.SphereGeometry(.27, 16, 10, 0, Math.PI * 2, 0, Math.PI / 2), M('#e9a8b5')); b.position.y = 1.36; g.add(b); }
+  const sp = labelSprite(name); sp.position.y = 2.1; g.add(sp);
+  g.userData = { legL, legR, armL, armR }; return g;
+}
+function buildRoom(sc) {
+  const M = (c) => new THREE.MeshLambertMaterial({ color: c }), B = c => new THREE.MeshBasicMaterial({ color: c, transparent: true });
+  const add = (geo, mat, x, y, z) => { const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z); m.castShadow = true; m.receiveShadow = true; sc.add(m); return m; };
+  const fl = new THREE.Mesh(new THREE.PlaneGeometry(14, 12), M('#b9804f')); fl.rotation.x = -Math.PI / 2; fl.receiveShadow = true; fl.name = 'floor'; sc.add(fl);
+  const wm = M('#efd9bd');
+  add(new THREE.BoxGeometry(14.4, 5, .2), wm, 0, 2.5, -6.1); add(new THREE.BoxGeometry(.2, 5, 12), wm, -7.1, 2.5, 0); add(new THREE.BoxGeometry(.2, 5, 12), wm, 7.1, 2.5, 0);
+  add(new THREE.BoxGeometry(3.2, 2.2, .12), M('#8a5a35'), -2.6, 2.6, -5.98); add(new THREE.PlaneGeometry(2.8, 1.8), B('#17345c'), -2.6, 2.6, -5.9);
+  const sg = new THREE.BufferGeometry(), sa = new Float32Array(90 * 3);
+  for (let i = 0; i < 90; i++) { sa[i * 3] = -3.9 + Math.random() * 2.6; sa[i * 3 + 1] = 1.8 + Math.random() * 1.6; sa[i * 3 + 2] = -5.86; }
+  sg.setAttribute('position', new THREE.BufferAttribute(sa, 3)); sc.add(new THREE.Points(sg, new THREE.PointsMaterial({ color: '#fff', size: .07 })));
+  add(new THREE.BoxGeometry(3.2, 2.6, .9), M('#8a4636'), 3.4, 1.3, -5.55); add(new THREE.BoxGeometry(1.7, 1.3, .3), new THREE.MeshBasicMaterial({ color: '#1b0d0a' }), 3.4, .85, -5.08); add(new THREE.BoxGeometry(3.7, .18, 1.1), M('#6b3a2e'), 3.4, 2.7, -5.5);
+  const fireG = new THREE.Group(); fireG.position.set(3.4, .35, -5.0);
+  [[0, .4, '#ff7a1a'], [-.35, .28, '#ffb02e'], [.35, .3, '#ff5a14']].forEach(([x, h, c]) => { const f = new THREE.Mesh(new THREE.ConeGeometry(.2, h * 2, 8), B(c)); f.position.set(x, h, 0); fireG.add(f); }); sc.add(fireG);
+  const fireL = new THREE.PointLight(0xff8c3a, 1.6, 10); fireL.position.set(3.4, 1, -4.3); sc.add(fireL);
+  const fh = new THREE.Mesh(new THREE.BoxGeometry(3.4, 2.7, 1.2), new THREE.MeshBasicMaterial({ visible: false })); fh.position.set(3.4, 1.35, -5.3); fh.userData.act = 'fire'; sc.add(fh);
+  const tree = new THREE.Group(); tree.position.set(-5, 0, -3.5);
+  const tr = new THREE.Mesh(new THREE.CylinderGeometry(.18, .22, .5, 10), M('#5a3a22')); tr.position.y = .25; tree.add(tr);
+  [[1.35, 1.4, .9], [1.05, 1.3, 1.75], [.75, 1.2, 2.55]].forEach(([r, h, y]) => { const c = new THREE.Mesh(new THREE.ConeGeometry(r, h, 16), M('#1f6b3a')); c.position.y = y; c.castShadow = true; tree.add(c); });
+  const star = new THREE.Mesh(new THREE.OctahedronGeometry(.22), B('#ffd54a')); star.position.y = 3.3; tree.add(star);
+  const bulbs = []; for (let i = 0; i < 34; i++) { const a = Math.random() * 6.28, t = Math.random(), y = .8 + t * 2.1, r = (1.25 - t * 1.05) * .9; const b = new THREE.Mesh(new THREE.SphereGeometry(.07, 8, 8), B(['#ff4d4d', '#ffd54a', '#5ec8ff', '#9cff7a'][i % 4])); b.position.set(Math.cos(a) * r, y, Math.sin(a) * r); tree.add(b); bulbs.push(b); }
+  const th = new THREE.Mesh(new THREE.CylinderGeometry(1.4, 1.4, 3.6, 8), new THREE.MeshBasicMaterial({ visible: false })); th.position.y = 1.8; th.userData.act = 'tree'; tree.add(th); sc.add(tree);
+  [['#c73a4c', -3.5, -2.7], ['#f1c45a', -3.9, -3.3], ['#3fae6a', -3.2, -3.4]].forEach(([c, x, z], i) => add(new THREE.BoxGeometry(.5 + i * .1, .4 + i * .1, .5), M(c), x, .22, z));
+  const sm = M('#8a5a7a'); add(new THREE.BoxGeometry(3.2, .55, 1.1), sm, .8, .3, -4.4); add(new THREE.BoxGeometry(3.2, .9, .3), sm, .8, .85, -4.85); add(new THREE.BoxGeometry(.3, .75, 1.1), sm, -.65, .55, -4.4); add(new THREE.BoxGeometry(.3, .75, 1.1), sm, 2.25, .55, -4.4);
+  add(new THREE.BoxGeometry(1.5, .3, .8), M('#7a5230'), .8, .2, -2.9);
+  add(new THREE.CylinderGeometry(2.3, 2.3, .02, 32), M('#c73a4c'), .8, .015, -2.2); add(new THREE.CylinderGeometry(1.5, 1.5, .03, 32), M('#f1c45a'), .8, .02, -2.2);
+  const gar = []; for (let i = 0; i < 24; i++) { const b = new THREE.Mesh(new THREE.SphereGeometry(.08, 8, 8), B(['#ff4d4d', '#ffd54a', '#5ec8ff', '#9cff7a'][i % 4])); b.position.set(-6.7 + i * .58, 4.5 + Math.sin(i * .9) * .14, -5.9); sc.add(b); gar.push(b); }
+  add(new THREE.CylinderGeometry(.04, .06, 1.8, 8), M('#444'), 6, .9, -1.5); const lamp = add(new THREE.CylinderGeometry(.3, .45, .4, 12), B('#ffe6a8'), 6, 1.9, -1.5);
+  const ll = new THREE.PointLight(0xffd9a0, .6, 8); ll.position.set(6, 1.9, -1.5); sc.add(ll);
+  sc.add(new THREE.AmbientLight(0xfff1dd, .6)); const dl = new THREE.DirectionalLight(0xffffff, .55); dl.position.set(4, 9, 6); dl.castShadow = true; dl.shadow.mapSize.set(1024, 1024);
+  Object.assign(dl.shadow.camera, { left: -10, right: 10, top: 10, bottom: -10 }); dl.shadow.camera.updateProjectionMatrix(); sc.add(dl);
+  return { sg, fireG, fireL, bulbs, gar, star };
+}
+function renderWorld() {
+  if (typeof THREE === 'undefined' || !hasGL() || lsGet('ow-light') === '1') return renderWorld2D();
+  $('#view').innerHTML = `<h2>Наш мир</h2><div class="w3" id="w3"><div class="w3i" id="w3n">В комнате: 1</div><div class="joy" id="joy"><i id="knob"></i></div></div>
+  <p class="muted" style="text-align:center;margin-top:8px">Двигайтесь джойстиком или нажатием на пол. Нажмите на камин или ёлку, чтобы зажечь, на друга — открыть профиль.</p>`;
+  const box = $('#w3'), r = new THREE.WebGLRenderer({ antialias: true }); r.setPixelRatio(Math.min(devicePixelRatio, 2)); r.shadowMap.enabled = true; box.prepend(r.domElement);
+  const sc = new THREE.Scene(); sc.background = new THREE.Color('#2a1d1a'); const cam = new THREE.PerspectiveCamera(50, 1, .1, 60), R = buildRoom(sc);
+  const rs = () => { const w = box.clientWidth, h = box.clientHeight; r.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); }; rs(); addEventListener('resize', rs);
+  const my = profiles[me.id], meG = buildChar(my?.look, my?.display_name || ''); meG.position.set(0, 0, 2); cam.position.set(0, 5, 9.5); sc.add(meG);
+  const others = {}, ch = sb.channel('world3d', { config: { presence: { key: me.id } } });
+  ch.on('presence', { event: 'sync' }, () => {
+    const s = ch.presenceState(), ids = Object.keys(s).filter(k => k !== me.id);
+    Object.keys(others).forEach(k => { if (!ids.includes(k)) { sc.remove(others[k].g); delete others[k]; } });
+    ids.forEach(k => {
+      const m = s[k][s[k].length - 1]; if (!m || m.px == null) return; let o = others[k];
+      if (!o) { const p = profiles[k], g = buildChar(p?.look, p?.display_name || '?'); g.position.set(m.px, 0, m.pz); g.userData.uid = k; sc.add(g); o = others[k] = { g }; }
+      o.tx = m.px; o.tz = m.pz;
+    });
+    const n = $('#w3n'); if (n) n.textContent = 'В комнате: ' + (Object.keys(others).length + 1);
+  }).subscribe(async st => { if (st === 'SUBSCRIBED' && !profiles[me.id]?.hide_seen) await ch.track({ px: meG.position.x, pz: meG.position.z }); });
+  const keys = {}, kd = e => { keys[e.key.toLowerCase()] = e.type === 'keydown'; };
+  addEventListener('keydown', kd); addEventListener('keyup', kd);
+  let tgt = null, jx = 0, jz = 0, t = 0, last = 0, fireOn = true, lightsOn = true, down = null;
+  const joy = $('#joy'), knob = $('#knob');
+  const jm = e => { const p = e.touches[0], b = joy.getBoundingClientRect(); let x = (p.clientX - b.left - b.width / 2) / (b.width / 2), y = (p.clientY - b.top - b.height / 2) / (b.height / 2); const l = Math.hypot(x, y); if (l > 1) { x /= l; y /= l; } jx = x; jz = y; knob.style.transform = `translate(${x * 30}px,${y * 30}px)`; e.preventDefault(); };
+  joy.addEventListener('touchstart', jm, { passive: false }); joy.addEventListener('touchmove', jm, { passive: false }); joy.addEventListener('touchend', () => { jx = jz = 0; knob.style.transform = ''; });
+  const cv = r.domElement;
+  cv.addEventListener('pointerdown', e => { down = { x: e.clientX, y: e.clientY, t: Date.now() }; });
+  cv.addEventListener('pointerup', e => {
+    if (!down || Math.hypot(e.clientX - down.x, e.clientY - down.y) > 8 || Date.now() - down.t > 500) return;
+    const b = cv.getBoundingClientRect(), rc = new THREE.Raycaster(); rc.setFromCamera(new THREE.Vector2((e.clientX - b.left) / b.width * 2 - 1, -((e.clientY - b.top) / b.height) * 2 + 1), cam);
+    for (const h of rc.intersectObjects(sc.children, true)) {
+      let o = h.object; while (o && !o.userData.act && !o.userData.uid) o = o.parent;
+      if (o && o.userData.act === 'fire') { fireOn = !fireOn; return; }
+      if (o && o.userData.act === 'tree') { lightsOn = !lightsOn; return; }
+      if (o && o.userData.uid) { openUser(o.userData.uid); return; }
+      if (h.object.name === 'floor') { tgt = h.point; return; }
+    }
+  });
+  const clock = new THREE.Clock(), cl = (v, a, b) => Math.min(b, Math.max(a, v));
+  const swing = (g, on) => { const u = g.userData, s = on ? Math.sin(t * 9) * .6 : 0; u.legL.rotation.x = s; u.legR.rotation.x = -s; u.armL.rotation.x = -s; u.armR.rotation.x = s; };
+  const loop = () => {
+    W3.raf = requestAnimationFrame(loop); const dt = Math.min(clock.getDelta(), .05); t += dt;
+    let dx = (keys.arrowright || keys.d ? 1 : 0) - (keys.arrowleft || keys.a ? 1 : 0) + jx, dz = (keys.arrowdown || keys.s ? 1 : 0) - (keys.arrowup || keys.w ? 1 : 0) + jz;
+    if (dx || dz) tgt = null; else if (tgt) { dx = tgt.x - meG.position.x; dz = tgt.z - meG.position.z; if (Math.hypot(dx, dz) < .1) { tgt = null; dx = dz = 0; } }
+    const len = Math.hypot(dx, dz), moving = len > .05;
+    if (moving) { const k = 3.4 * dt / Math.max(1, len); meG.position.x = cl(meG.position.x + dx * k, -6.3, 6.3); meG.position.z = cl(meG.position.z + dz * k, -5.2, 6.2); meG.rotation.y = Math.atan2(dx, dz); }
+    swing(meG, moving);
+    Object.values(others).forEach(o => { if (o.tx == null) return; const ddx = o.tx - o.g.position.x, ddz = o.tz - o.g.position.z, d = Math.hypot(ddx, ddz); if (d > .03) { o.g.position.x += ddx * Math.min(1, dt * 6); o.g.position.z += ddz * Math.min(1, dt * 6); o.g.rotation.y = Math.atan2(ddx, ddz); } swing(o.g, d > .05); });
+    if (moving && Date.now() - last > 150 && !profiles[me.id]?.hide_seen) { last = Date.now(); ch.track({ px: meG.position.x, pz: meG.position.z }); }
+    cam.position.lerp(new THREE.Vector3(meG.position.x, 5, meG.position.z + 7.5), 1 - Math.pow(.001, dt)); cam.lookAt(meG.position.x, 1, meG.position.z);
+    R.fireG.visible = fireOn; R.fireL.intensity = fireOn ? 1.4 + Math.random() * .5 : 0; R.fireG.children.forEach((f, i) => { f.scale.y = .85 + .3 * Math.sin(t * 12 + i * 2); });
+    R.bulbs.forEach((b, i) => { b.material.opacity = lightsOn ? .55 + .45 * Math.sin(t * 3 + i) : 0; }); R.gar.forEach((b, i) => { b.material.opacity = lightsOn ? .6 + .4 * Math.sin(t * 4 + i) : .15; }); R.star.rotation.y = t;
+    const pa = R.sg.attributes.position; for (let i = 0; i < pa.count; i++) { let y = pa.getY(i) - dt * .5; if (y < 1.8) y = 3.4; pa.setY(i, y); } pa.needsUpdate = true;
+    r.render(sc, cam);
+  };
+  W3 = { r, ch, raf: 0, cleanup: () => { removeEventListener('resize', rs); removeEventListener('keydown', kd); removeEventListener('keyup', kd); } }; loop();
+}
+
+let nUnread = 0;
+const NICON = { comment: '💬', like: '♥', message: '✉️', post: '📰', event: '📅' };
+function setNB() { const b = $('#nb'); if (b) b.textContent = nUnread || ''; }
+function toast(t) { const d = document.createElement('div'); d.className = 'toast'; d.textContent = t; document.body.appendChild(d); setTimeout(() => d.remove(), 3500); }
+async function startNotifs() {
+  $('#bell').onclick = () => go('notifs');
+  const { count } = await sb.from('notifications').select('*', { count: 'exact', head: true }).eq('user_id', me.id).eq('read', false);
+  nUnread = count || 0; setNB();
+  sb.channel('notifs-live').on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'notifications' }, p => {
+    if (p.new.user_id !== me.id) return; nUnread++; setNB(); toast('🔔 ' + p.new.body); if (tab === 'notifs') renderNotifs();
+  }).subscribe();
+}
+async function renderNotifs() {
+  $('#view').innerHTML = `<h2>Уведомления</h2><button class="btn sm ghost" id="nr" style="margin-bottom:12px">Прочитать все</button><div id="nl"><p class="muted">Загрузка…</p></div>`;
+  const { data, error } = await sb.from('notifications').select('*').eq('user_id', me.id).order('created_at', { ascending: false }).limit(50);
+  if (error) { $('#nl').innerHTML = `<div class="card msg">${esc(error.message)}</div>`; return; }
+  $('#nl').innerHTML = data.length ? data.map(n => `<div class="card" style="${n.read ? 'opacity:.6' : ''}">${NICON[n.kind] || '🔔'} ${esc(n.body)}<div class="muted" style="font-size:12px;margin-top:4px">${ago(n.created_at)}</div></div>`).join('') : '<p class="muted">Пока ничего нового.</p>';
+  $('#nr').onclick = async () => { await sb.from('notifications').update({ read: true }).eq('user_id', me.id).eq('read', false); nUnread = 0; setNB(); renderNotifs(); };
+}
+
 /* ---------- profile ---------- */
 function renderProfile() {
   const my = profiles[me.id];
@@ -912,6 +1071,11 @@ function renderProfile() {
     <input type="text" id="stt" value="${esc(my?.status || '')}" placeholder="Статус" style="margin-top:8px">
     <textarea id="bio" placeholder="О себе" style="margin-top:8px;border:1px solid var(--sand);background:#fff;border-radius:14px;padding:12px 14px">${esc(my?.bio || '')}</textarea>
     <input type="date" id="bd" value="${my?.birthday || ''}" style="margin-top:8px">
+    <input type="text" id="mood" value="${esc(my?.mood || '')}" placeholder="Настроение (эмодзи, например 😎)" style="margin-top:8px">
+    <input type="text" id="song" value="${esc(my?.song || '')}" placeholder="Любимая песня" style="margin-top:8px">
+    <div class="tag" style="margin:14px 0 6px;text-align:left">Мой персонаж в «Мире»</div>
+    <div class="lookgrid">${[['skin', 'Кожа'], ['hair', 'Волосы'], ['shirt', 'Одежда'], ['pants', 'Штаны']].map(([k, l]) => `<label>${l}<input type="color" id="lk-${k}" value="${(my?.look || {})[k] || DEFLOOK[k]}"></label>`).join('')}</div>
+    <select id="lk-hat" style="margin-top:8px">${[['santa', 'Шапка Деда Мороза'], ['beanie', 'Шапочка'], ['none', 'Без шапки']].map(([k, l]) => `<option value="${k}" ${((my?.look || {}).hat || DEFLOOK.hat) === k ? 'selected' : ''}>${l}</option>`).join('')}</select>
     <select id="cvr" style="margin-top:8px"><option value="">Цвет обложки профиля</option>${[['pink', 'Розово-жёлтая'], ['mint', 'Мятная'], ['sky', 'Голубая'], ['lilac', 'Сиреневая']].map(([k, l]) => `<option value="${k}" ${my?.cover === k ? 'selected' : ''}>${l}</option>`).join('')}</select>
     <label class="muted" style="display:block;margin-top:8px;text-align:left"><input type="checkbox" id="hs" ${my?.hide_seen ? 'checked' : ''}> Скрыть «онлайн» и время визита</label>
     <div id="prm" class="msg"></div>
@@ -919,14 +1083,15 @@ function renderProfile() {
   </div>
   <div class="card"><b>Оформление</b><div class="chips" style="margin:10px 0 0"><button class="chip ${document.documentElement.dataset.theme !== 'ny' ? 'on' : ''}" onclick="setTheme('classic')">Обычная</button><button class="chip ${document.documentElement.dataset.theme === 'ny' ? 'on' : ''}" onclick="setTheme('ny')">🎄 Новогодняя</button></div>
   <select onchange="setAccent(this.value)" style="margin-top:12px">${[['', 'Акцент: розовый'], ['mint', 'Акцент: мятный'], ['sky', 'Акцент: голубой'], ['lilac', 'Акцент: сиреневый']].map(([k, l]) => `<option value="${k}" ${(lsGet('ow-accent') || '') === k ? 'selected' : ''}>${l}</option>`).join('')}</select>
-  <label class="muted" style="display:block;margin-top:10px"><input type="checkbox" ${lsGet('ow-snow') !== '0' ? 'checked' : ''} onchange="setSnow(this.checked)"> Снег в новогодней теме</label></div>
+  <label class="muted" style="display:block;margin-top:10px"><input type="checkbox" ${lsGet('ow-snow') !== '0' ? 'checked' : ''} onchange="setSnow(this.checked)"> Снег в новогодней теме</label>
+  <label class="muted" style="display:block;margin-top:10px"><input type="checkbox" ${lsGet('ow-light') === '1' ? 'checked' : ''} onchange="setLight(this.checked)"> Лёгкий режим «Мира» (без 3D)</label></div>
   <div class="card"><b>Безопасность</b><input type="password" id="np" placeholder="Новый пароль (от 6 символов)" style="margin:10px 0" autocomplete="new-password"><button class="btn sm" onclick="changePass()">Сменить пароль</button><div id="pwm" class="msg"></div></div>
   <div id="stats"></div>
   <p class="muted" style="text-align:center">${esc(me.email)}</p>`;
   const say = (t, ok) => { const m = $('#prm'); m.textContent = t; m.className = 'msg' + (ok ? ' ok' : ''); };
   $('#save').onclick = async () => {
     const name = $('#dn').value.trim(); if (!name) return say('Введите имя');
-    const { error } = await sb.from('profiles').update({ display_name: name, nickname: $('#nn').value.trim() || null, status: $('#stt').value.trim() || null, bio: $('#bio').value.trim() || null, birthday: $('#bd').value || null, hide_seen: $('#hs').checked, cover: $('#cvr').value || null }).eq('id', me.id);
+    const { error } = await sb.from('profiles').update({ display_name: name, nickname: $('#nn').value.trim() || null, status: $('#stt').value.trim() || null, bio: $('#bio').value.trim() || null, birthday: $('#bd').value || null, hide_seen: $('#hs').checked, cover: $('#cvr').value || null, mood: $('#mood').value.trim() || null, song: $('#song').value.trim() || null, look: getLook() }).eq('id', me.id);
     if (error) return say(error.message);
     await loadProfiles(); say('Сохранено', true);
   };
