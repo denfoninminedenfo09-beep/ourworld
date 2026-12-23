@@ -394,132 +394,134 @@ html[data-style="v3"] .story-item,html[data-style="v3"] #moment-body>.card{borde
 @media(max-width:380px){.ow-countdown{padding:16px}.ow-ny-unit b{font-size:22px}.ow-countdown-top b{font-size:20px}}
 
 
-/* OUR WORLD — complete violet / white interface refresh.
-   Home dashboard (.dash / .hero3 / .ow-countdown) is intentionally excluded. */
-:root{
- --ow-ui-ink:#28204f;
- --ow-ui-muted:#817b9b;
- --ow-ui-violet:#7052d9;
- --ow-ui-violet-dark:#573cc0;
- --ow-ui-lilac:#f2efff;
- --ow-ui-line:#e2dcf4;
- --ow-ui-mint:#8fc7b4;
+/* OUR WORLD — approved violet/mint design system.
+   The home tab is deliberately excluded from the broad component refresh. */
+html[data-style="v3"]{
+  --ow-ink:#241b50;
+  --ow-violet:#7050df;
+  --ow-violet-dark:#5639c4;
+  --ow-line:#dcd5f5;
+  --ow-mint:#8fc9b7;
 }
-body{color:var(--ow-ui-ink)}
-#view>h2,#view h2:not(.hero3 h2){color:var(--ow-ui-ink);letter-spacing:-.025em}
-#view>.card,#view .card:not(.hero3 .card),
-#view .story-item,#view .moment-hero,#view .post,
-#view .profile-card{
- background:#fff;border:1px solid var(--ow-ui-line);
- border-radius:22px;box-shadow:0 7px 22px rgba(57,43,127,.065);
+html[data-style="v3"] body[data-active-tab]:not([data-active-tab="home"]) #view{
+  color:var(--ow-ink);
 }
-#view .card{padding:18px}
-#view .tag{color:#7db6a4;font-weight:800;letter-spacing:.14em}
-#view .muted{color:var(--ow-ui-muted)}
-#view .btn,#view button.btn{
- min-height:42px;padding:10px 16px;border:1px solid rgba(255,255,255,.55);
- border-radius:15px;background:linear-gradient(135deg,#7959e8,#5d40c6);
- color:#fff;font-weight:800;box-shadow:0 5px 13px rgba(92,64,194,.14);
- transition:transform .16s ease,box-shadow .16s ease,filter .16s ease;
+html[data-style="v3"] body[data-active-tab]:not([data-active-tab="home"]) #view h1,
+html[data-style="v3"] body[data-active-tab]:not([data-active-tab="home"]) #view h2,
+html[data-style="v3"] body[data-active-tab]:not([data-active-tab="home"]) #view h3{
+  color:var(--ow-ink);letter-spacing:-.025em;
 }
-#view .btn:hover{filter:brightness(1.035);box-shadow:0 7px 17px rgba(92,64,194,.2)}
-#view .btn:active{transform:scale(.985)}
-#view .btn.ghost,#view button.btn.ghost{
- color:#6550b2;background:#fff;border:1px solid #dcd5f3;box-shadow:none;
+html[data-style="v3"] body[data-active-tab]:not([data-active-tab="home"]) #view .card,
+html[data-style="v3"] body[data-active-tab]:not([data-active-tab="home"]) #view .fcard,
+html[data-style="v3"] body[data-active-tab]:not([data-active-tab="home"]) #view .post,
+html[data-style="v3"] body[data-active-tab]:not([data-active-tab="home"]) #view .idea,
+html[data-style="v3"] body[data-active-tab]:not([data-active-tab="home"]) #view .story-item{
+  background:rgba(255,255,255,.97);
+  border:1px solid var(--ow-line);
+  border-radius:22px;
+  box-shadow:0 7px 22px rgba(67,49,145,.065);
 }
-#view .btn:disabled{opacity:.48;box-shadow:none}
-#view input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]),
-#view textarea,#view select{
- width:100%;border:1px solid #ded8f2;background:#fff;color:#2d2553;
- border-radius:14px;padding:12px 14px;box-shadow:inset 0 1px 2px rgba(52,36,120,.025);
+html[data-style="v3"] body[data-active-tab]:not([data-active-tab="home"]) #view .btn,
+html[data-style="v3"] body[data-active-tab]:not([data-active-tab="home"]) #view button.btn{
+  min-height:42px;border:1px solid rgba(255,255,255,.5);
+  border-radius:15px;background:linear-gradient(135deg,#7959ec,#5b3cc8);
+  color:#fff;box-shadow:0 5px 13px rgba(92,64,194,.14);
+  font-weight:800;transition:transform .16s ease,box-shadow .16s ease;
 }
-#view input:focus,#view textarea:focus,#view select:focus{
- outline:3px solid rgba(121,89,236,.13);border-color:#907be4;
+html[data-style="v3"] body[data-active-tab]:not([data-active-tab="home"]) #view .btn.ghost,
+html[data-style="v3"] body[data-active-tab]:not([data-active-tab="home"]) #view button.btn.ghost{
+  color:#6651b3;background:#fff;border:1px solid #d8d0f4;box-shadow:none;
 }
-#view textarea{min-height:84px}
-#view .chip,#view .act,#view .moment-tab{
- border:1px solid #ded8f2;background:#faf9ff;color:#5d4b9d;border-radius:14px;
+html[data-style="v3"] body[data-active-tab]:not([data-active-tab="home"]) #view .btn:disabled{
+  opacity:.48;box-shadow:none;
 }
-#view .chip.on,#view .act.on,#view .moment-tab.on{
- background:#eee9ff;border-color:#a99ae8;color:#5139b0;
+html[data-style="v3"] body[data-active-tab]:not([data-active-tab="home"]) #view input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]),
+html[data-style="v3"] body[data-active-tab]:not([data-active-tab="home"]) #view textarea,
+html[data-style="v3"] body[data-active-tab]:not([data-active-tab="home"]) #view select{
+  border:1px solid #dcd5f5;background:#fff;border-radius:14px;color:#292052;
+  box-shadow:inset 0 1px 2px rgba(52,36,120,.025);
 }
-#view .bar,#view .post-h{border-color:#ece8f7}
-#view .file{
- display:inline-flex;align-items:center;gap:8px;padding:10px 14px;
- border:1px solid #ded8f2;border-radius:14px;background:#faf9ff;color:#5d4b9d;
+html[data-style="v3"] body[data-active-tab]:not([data-active-tab="home"]) #view input:focus,
+html[data-style="v3"] body[data-active-tab]:not([data-active-tab="home"]) #view textarea:focus,
+html[data-style="v3"] body[data-active-tab]:not([data-active-tab="home"]) #view select:focus{
+  outline:3px solid rgba(121,89,236,.13);border-color:#8c75e8;
 }
-#view .bar2{height:9px;border-radius:99px;background:#eeeafb;overflow:hidden}
-#view .bar2>i{background:linear-gradient(90deg,#8fc7b4,#7052d9);border-radius:99px}
-#view .m,.mgrid .mi{border-radius:16px;overflow:hidden}
-#view .moment-hero{
- padding:22px;background:linear-gradient(135deg,#f1edff,#f1faf6);
- border:1px solid #ded8f2;
+html[data-style="v3"] body[data-active-tab]:not([data-active-tab="home"]) #view .tag{
+  color:#82b8a8;letter-spacing:.13em;font-weight:800;
 }
-#view .moment-tabs{gap:9px}
-#view .moment-tab{min-height:68px;padding:12px 14px;display:flex;align-items:center;gap:9px}
-#view .moment-tab svg{width:20px;height:20px}
-#view .moment-tab.on{background:linear-gradient(135deg,#7959e8,#5d40c6);color:#fff;border-color:transparent}
-#view .moments-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
-#view .moments-head>svg{color:#8fc7b4}
-#view .post-h small{color:#8982a4}
-#view .cm,#view .msg{border-radius:14px}
-#view .msg{color:#685a9f}
-#view .toast{border:1px solid #ded8f2;border-radius:16px;box-shadow:0 8px 26px rgba(45,34,103,.16)}
-/* Side menu */
-.drawer{
- width:min(88vw,390px);max-width:390px;
- background:linear-gradient(180deg,#fff 0%,#fbfaff 100%);
- color:#28204f;border-left:1px solid #ded8f4;
- box-shadow:-18px 0 55px rgba(32,23,83,.18);
- padding:calc(24px + env(safe-area-inset-top)) 22px calc(28px + env(safe-area-inset-bottom));
+html[data-style="v3"] body[data-active-tab]:not([data-active-tab="home"]) #view .chip,
+html[data-style="v3"] body[data-active-tab]:not([data-active-tab="home"]) #view .act,
+html[data-style="v3"] body[data-active-tab]:not([data-active-tab="home"]) #view .tab{
+  background:#f7f5ff;border:1px solid #ded8f4;border-radius:999px;color:#57478f;
 }
-.drawer .logo{
- color:#302267;font-family:Inter,system-ui,sans-serif;font-weight:900;
- letter-spacing:.09em;font-size:23px;padding:4px 0 18px;
- border-bottom:1px solid #e5e0f6;
+html[data-style="v3"] body[data-active-tab]:not([data-active-tab="home"]) #view .chip.on,
+html[data-style="v3"] body[data-active-tab]:not([data-active-tab="home"]) #view .act.on,
+html[data-style="v3"] body[data-active-tab]:not([data-active-tab="home"]) #view .tab.on{
+  background:#eae4ff;border-color:#927be8;color:#5138b2;
 }
-.drawer .mi2{
- width:100%;display:flex;align-items:center;gap:14px;min-height:58px;
- padding:10px 8px;border:0;border-bottom:1px solid #eeeaf8;
- background:transparent;color:#282052;text-align:left;
- font:650 15px Inter,system-ui,sans-serif;border-radius:0;
+html[data-style="v3"] body[data-active-tab]:not([data-active-tab="home"]) #view .bar,
+html[data-style="v3"] body[data-active-tab]:not([data-active-tab="home"]) #view .post-h,
+html[data-style="v3"] body[data-active-tab]:not([data-active-tab="home"]) #view .cms{
+  border-color:#e7e2f7;
 }
-.drawer .mi2>span{
- width:38px;height:38px;flex:0 0 38px;display:flex;
- align-items:center;justify-content:center;color:#78b49f;
- background:#f0f8f5;border:1px solid #e0f0ea;border-radius:12px;
+html[data-style="v3"] body[data-active-tab]:not([data-active-tab="home"]) #view svg.lucide{
+  stroke-width:1.9;
 }
-.drawer .mi2>span svg{width:21px;height:21px;stroke-width:1.9}
-.drawer .tag{color:#80b8a5!important;font-weight:850;letter-spacing:.16em}
-.drawer .dv{
- display:flex;align-items:center;gap:12px;color:#81799f;
- font-size:13px;padding:11px 5px;border-bottom:1px solid #f0edfa;
+html[data-style="v3"] body[data-active-tab]:not([data-active-tab="home"]) #view button:active{
+  transform:scale(.985);
 }
-.drawer .dv svg{width:19px;height:19px;color:#8b7acb;flex:none}
-.drawer .mi2[data-f="__out"]{margin-top:16px;border-top:1px solid #e8e3f7}
-.vw{backdrop-filter:blur(7px)}
-.vw>.card,.vw .card{border:1px solid #ded8f2;border-radius:24px;box-shadow:0 14px 40px rgba(35,25,90,.2)}
-/* Desktop and mobile navigation share the same visual language. */
-nav{
- background:rgba(255,255,255,.96);border-top:1px solid #e3def3;
- box-shadow:0 -7px 28px rgba(53,39,130,.07);backdrop-filter:blur(18px);
+
+/* Side menu: consistent outlined icon tiles, dividers and typography. */
+html[data-style="v3"] .drawer{
+  width:min(88vw,390px);
+  background:linear-gradient(180deg,#fff 0%,#fbfaff 100%);
+  color:#241b50;border-left:1px solid #ded8f4;
+  box-shadow:-18px 0 55px rgba(32,23,83,.18);
+  padding:calc(24px + env(safe-area-inset-top)) 22px calc(28px + env(safe-area-inset-bottom));
 }
-nav button{color:#827b9e;border-radius:16px;transition:background .15s,color .15s}
-nav button.on{background:#eee9ff;color:#6045c6}
-nav .sbh .brand{background:#f0edff;color:#6b51cb;border:1px solid #ded8f4;border-radius:13px}
-.ow-notif-icon{
- display:inline-flex;align-items:center;justify-content:center;flex:0 0 40px;
- width:40px;height:40px;border-radius:13px;background:#f0edff;color:#7052d9;
- border:1px solid #e2dcf4;
+html[data-style="v3"] .drawer .logo{
+  color:#302267;font-family:Inter,system-ui,sans-serif;font-weight:900;
+  letter-spacing:.08em;font-size:23px;padding:4px 0 18px;
+  border-bottom:1px solid #e5e0f6;
 }
-.ow-notif-icon svg{width:20px;height:20px}
-.ow-notif-copy{display:flex;flex-direction:column;gap:5px;min-width:0}
-.ow-notif-copy small{font-size:12px;color:#8a83a4}
-#nl>.card{display:flex;align-items:center;gap:13px}
+html[data-style="v3"] .drawer .mi2{
+  width:100%;display:flex;align-items:center;gap:14px;min-height:60px;
+  padding:10px 8px;border:0;border-bottom:1px solid #e8e3f7;
+  background:transparent;color:#282052;text-align:left;
+  font:600 16px Inter,system-ui,sans-serif;border-radius:0;
+}
+html[data-style="v3"] .drawer .mi2>span{
+  width:38px;height:38px;flex:0 0 38px;display:flex;
+  align-items:center;justify-content:center;color:#83bda9;
+  background:#f0f8f5;border:1px solid #e0f0ea;border-radius:12px;
+}
+html[data-style="v3"] .drawer .mi2>span svg{
+  width:22px;height:22px;stroke-width:1.9;
+}
+html[data-style="v3"] .drawer .tag{
+  color:#83bda9!important;font-weight:800;letter-spacing:.16em;
+}
+html[data-style="v3"] .drawer .dv{
+  display:flex;align-items:center;gap:12px;color:#776fa1;
+  font-size:14px;padding:11px 5px;border-bottom:1px solid #f0edfa;
+}
+html[data-style="v3"] .drawer .dv svg{
+  width:19px;height:19px;color:#8170c1;flex:none;
+}
+html[data-style="v3"] .drawer .mi2[data-f="__out"]{
+  margin-top:16px;border-top:1px solid #e8e3f7;
+}
+
+/* Shared overlays and navigation. */
+html[data-style="v3"] .vw{
+  background:rgba(24,18,55,.52);backdrop-filter:blur(7px);
+}
+html[data-style="v3"] .sheet{
+  background:#fff;border:1px solid #ded8f4;border-radius:24px 24px 0 0;
+  box-shadow:0 -8px 34px rgba(36,27,80,.14);
+}
 @media(max-width:600px){
- #view>.card,#view .card{border-radius:19px}
- #view .moment-tab{min-height:62px;padding:10px}
- .drawer{width:min(88vw,390px)}
+  html[data-style="v3"] .drawer{width:min(88vw,390px);max-width:390px}
 }
 
 </style>
@@ -653,7 +655,6 @@ function shell() {
   showNews();
 }
 function render() {
-  if (tab !== 'home' && homeTimer) { clearInterval(homeTimer); homeTimer = 0; }
   document.body.dataset.activeTab = tab;
   document.querySelectorAll('nav button').forEach(b => b.classList.toggle('on', b.dataset.t === tab));
   stopWorld(); document.body.classList.remove('inchat'); window.scrollTo(0, 0);
@@ -1457,7 +1458,9 @@ function renderWorld2D() {
     <div class="garland ${lights ? 'on' : ''}" id="gar">${'<i></i>'.repeat(14)}</div>
     <div class="win"></div><div class="fp" id="fp"><div class="fire" id="fire">${fire ? '🔥' : '🪵'}</div></div>
     <div class="tree" id="tree">🎄<b class="${lights ? 'on' : ''}" id="tl2"></b></div><div class="sofa">🛋️</div><div class="rug"></div><div id="wav"></div></div>
-    <p class="muted" style="text-align:center;margin-top:8px">Нажмите на пол, чтобы пройти. На камин и ёлку — зажечь огонь и гирлянду. На друга — открыть профиль.</p>`;
+    <p class="muted" style="text-align:center;margin-top:8px">Нажмите на пол, чтобы пройти. На камин и ёлку — зажечь огонь и гирлянду. На друга — открыть профиль.</p><div style="display:flex;justify-content:center;margin:12px 0"><button class="btn" id="ow-open-outdoor-2d">❄️ Выйти на новогоднюю улицу</button></div>`;
+  const outdoorButton = $('#ow-open-outdoor-2d');
+  if (outdoorButton) outdoorButton.onclick = () => renderOutdoorWorld();
   if (!wch) {
     wch = sb.channel('world-room', { config: { presence: { key: me.id } } });
     wch.on('presence', { event: 'sync' }, () => {
@@ -1570,9 +1573,372 @@ function buildRoom(sc) {
   add(new THREE.BoxGeometry(.1, .34, .22), M('#f5f0e6'), -6.95, 1.5, 3); const swh = new THREE.Mesh(new THREE.BoxGeometry(.6, .8, .8), new THREE.MeshBasicMaterial({ visible: false })); swh.position.set(-6.8, 1.5, 3); swh.userData.act = 'switch'; sc.add(swh);
   return { candles, tvMat, frames, amb, dl, ll, treeL, garL, sg, fireG, fireL, bulbs, gar, star, obs: { boxes: [[-3.1, 2.3, -6, -3.25], [-1.5, .7, -2.65, -1.15], [1.45, 5.35, -6, -4.75], [1.45, 3.15, -1.25, .45], [3.25, 4.95, -1.25, .45], [5.55, 7.1, 2.3, 4.9], [5.3, 7.1, -6, -4.95], [-7.1, -5.9, -2.1, .5]], circles: [[-5, -3.5, 1.65], [-3.5, -3.1, 1.25], [6, -1.5, .7], [-5.9, 5, 1.1]] } };
 }
+/*
+ * OUR WORLD — Christmas Open World v1
+ * Вставить этот код внутрь основного <script> index.html ПЕРЕД function renderWorld().
+ * Затем добавить кнопку и обработчик из файла в инструкции ниже.
+ * Использует существующие THREE, buildChar, profiles, me, sb, W3, stopWorld, renderWorld, toast.
+ */
+
+function renderOutdoorWorld() {
+  if (typeof THREE === 'undefined' || !hasGL()) {
+    $('#view').innerHTML = `
+      <div style="min-height:75vh;border-radius:22px;padding:24px;color:#fff;text-align:center;
+        background:linear-gradient(#142b49,#547da0 55%,#e8f4ff 56%,#dcebf7)">
+        <h2>❄️ Новогодний городок</h2>
+        <p>Для прогулки включи 3D-графику в настройках устройства или браузера.</p>
+        <button class="btn" id="ow-back-room">Вернуться в комнату</button>
+      </div>`;
+    $('#ow-back-room').onclick = () => renderWorld();
+    return;
+  }
+
+  $('#view').innerHTML = `
+    <div class="w3 full" id="ow-outdoor" style="overflow:hidden;background:#a9c8df">
+      <div class="w3top" style="z-index:5">
+        <button class="w3b" id="ow-back">← Домой</button>
+        <span class="w3i" id="ow-online">Зимний городок</span>
+        <span style="flex:1"></span>
+        <button class="w3b" id="ow-map-help">?</button>
+      </div>
+      <div class="joy" id="ow-joy"><i id="ow-knob"></i></div>
+      <div class="w3act" style="z-index:5">
+        <button class="w3b" id="ow-wave" title="Помахать">👋</button>
+        <button class="w3b" id="ow-dance" title="Танцевать">💃</button>
+        <button class="w3b" id="ow-snow" title="Снегопад">❄️</button>
+      </div>
+      <div id="ow-hint" style="position:absolute;z-index:4;left:50%;bottom:105px;transform:translateX(-50%);
+        max-width:80%;padding:8px 13px;border-radius:14px;background:#10243dcc;color:white;
+        font:12px system-ui;text-align:center;pointer-events:none">Двигайся джойстиком или нажимай на землю</div>
+    </div>`;
+
+  const box = $('#ow-outdoor');
+  const quality = lsGet('ow-q') || 'high';
+  const renderer = new THREE.WebGLRenderer({ antialias: quality !== 'low', powerPreference: 'high-performance' });
+  renderer.setPixelRatio(quality === 'low' ? .8 : quality === 'mid' ? 1 : Math.min(devicePixelRatio || 1, 1.7));
+  renderer.shadowMap.enabled = quality !== 'low';
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.outputEncoding = THREE.sRGBEncoding;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.12;
+  box.prepend(renderer.domElement);
+  document.body.style.overflow = 'hidden';
+
+  const scene = new THREE.Scene();
+  scene.background = new THREE.Color('#a9c9e2');
+  scene.fog = new THREE.FogExp2('#c8dced', .012);
+  const camera = new THREE.PerspectiveCamera(54, 1, .1, 180);
+  const clock = new THREE.Clock();
+  const mats = {};
+  const mat = (color, roughness=.9) => {
+    const key = color + ':' + roughness;
+    if (!mats[key]) mats[key] = new THREE.MeshStandardMaterial({ color, roughness });
+    return mats[key];
+  };
+  const add = (geo, material, x, y, z, parent=scene) => {
+    const mesh = new THREE.Mesh(geo, material);
+    mesh.position.set(x,y,z);
+    mesh.castShadow = true;
+    mesh.receiveShadow = true;
+    parent.add(mesh);
+    return mesh;
+  };
+
+  // Зимнее освещение
+  scene.add(new THREE.HemisphereLight(0xe8f5ff, 0x71849a, 1.65));
+  const sun = new THREE.DirectionalLight(0xfff1d8, 2.25);
+  sun.position.set(-18, 30, 12);
+  sun.castShadow = quality !== 'low';
+  sun.shadow.mapSize.set(quality === 'low' ? 1024 : 2048, quality === 'low' ? 1024 : 2048);
+  sun.shadow.camera.left = -32; sun.shadow.camera.right = 32;
+  sun.shadow.camera.top = 32; sun.shadow.camera.bottom = -32;
+  scene.add(sun);
+
+  // Земля и дороги
+  add(new THREE.PlaneGeometry(100,100), mat('#e8f2f8'), 0,-.12,0).rotation.x = -Math.PI/2;
+  add(new THREE.BoxGeometry(9,.08,58), mat('#647b8d'), 0,-.045,0);
+  add(new THREE.BoxGeometry(8.4,.035,57), mat('#71899a'), 0,.005,0);
+  // Снежные обочины и тротуары
+  [-5.2,5.2].forEach(x => add(new THREE.BoxGeometry(1.3,.16,58),mat('#f8fcff'),x,-.01,0));
+  // Плитка площади
+  add(new THREE.BoxGeometry(22,.08,16),mat('#d7e7f1'),0,-.02,-4);
+  for(let x=-10;x<=10;x+=2) for(let z=-11;z<=3;z+=2) {
+    const tile=add(new THREE.BoxGeometry(1.92,.025,1.92),mat((Math.abs(x/2+z/2)%2)?'#e5f0f7':'#dceaf3'),x,.035,z);
+  }
+
+  // Декоративные сугробы
+  for(let i=0;i<42;i++){
+    const x=(Math.sin(i*12.7)*.5+.5)*54-27, z=(Math.cos(i*7.3)*.5+.5)*54-27;
+    if(Math.abs(x)<6 && Math.abs(z)<27) continue;
+    const s=.6+(i%5)*.24;
+    const mound=add(new THREE.SphereGeometry(1,12,8),mat('#f5fbff'),x,-.02,z);
+    mound.scale.set(s*.95,.18+s*.08,s*1.3);
+  }
+
+  // Дома, гостиница и магазин
+  function building(x,z,w,d,height,wall,roof,title,kind='house'){
+    const g=new THREE.Group(); scene.add(g); g.position.set(x,0,z);
+    add(new THREE.BoxGeometry(w,height,d),mat(wall),0,height/2,0,g);
+    const roofMesh=add(new THREE.ConeGeometry(Math.max(w,d)*.78,height*.48,4),mat(roof),0,height+height*.19,0,g);
+    roofMesh.rotation.y=Math.PI/4;
+    add(new THREE.BoxGeometry(w+.18,.16,d+.18),mat('#f8fcff'),0,height+.06,0,g);
+    // Фасад, дверь, окна
+    add(new THREE.BoxGeometry(w*.22,height*.48,.12),mat('#553b35'),0,height*.24,d/2+.065,g);
+    add(new THREE.BoxGeometry(w*.17,height*.38,.08),mat('#f3c878'),-w*.28,height*.62,d/2+.075,g);
+    add(new THREE.BoxGeometry(w*.17,height*.38,.08),mat('#f3c878'),w*.28,height*.62,d/2+.075,g);
+    [-w*.28,w*.28].forEach(wx=>{
+      add(new THREE.BoxGeometry(.07,height*.43,.1),mat('#fff0c8'),wx,height*.62,d/2+.13,g);
+      add(new THREE.BoxGeometry(w*.2,.07,.1),mat('#fff0c8'),wx,height*.62,d/2+.13,g);
+    });
+    const sign=add(new THREE.BoxGeometry(Math.min(w*.8,4),.48,.13),mat(kind==='hotel'?'#9c3441':'#315c78'),0,height*.83,d/2+.16,g);
+    sign.userData.action=kind;
+    const label=labelSprite(title); label.position.set(0,height*.84,d/2+.28); label.scale.set(Math.min(w*.9,4.2),.65,1); g.add(label);
+    // Декоративные гирлянды по карнизу
+    for(let i=0;i<9;i++){
+      const bulb=add(new THREE.SphereGeometry(.075,8,8),mat(['#ffdf73','#e95d68','#75d7ed','#8be0a0'][i%4]),-w*.43+i*w*.107,height+.18,d/2+.2,g);
+      bulb.userData.blink=Math.random()*6;
+    }
+    return g;
+  }
+  building(-10,-13,7,6,5.2,'#d7a77e','#8d4543','МАГАЗИН','shop');
+  building(10,-12,8,7,7,'#e7d2b7','#6c4148','ОТЕЛЬ «СНЕЖНЫЙ»','hotel');
+  building(-11,8,7,6,4.8,'#a9c4d2','#4d687f','КАФЕ','cafe');
+  building(11,9,7,6,5,'#c7b1d6','#69517f','ДОМИК','house');
+
+  // Елки и гирлянды
+  const animated=[];
+  function tree(x,z,size=1){
+    const g=new THREE.Group();scene.add(g);g.position.set(x,0,z);
+    add(new THREE.CylinderGeometry(.13*size,.2*size,.75*size,8),mat('#76503a'),0,.36*size,0,g);
+    for(let i=0;i<4;i++){
+      const cone=add(new THREE.ConeGeometry((1.05-i*.17)*size,1.55*size,9),mat(i%2?'#176447':'#0e573d'),0,(.9+i*.65)*size,0,g);
+      cone.rotation.y=i*.4;
+    }
+    const star=add(new THREE.OctahedronGeometry(.28*size),mat('#ffd66e',.35),0,3.55*size,0,g);
+    const glow=new THREE.PointLight(0xffd77a,1.1,5*size);glow.position.set(0,2.4*size,0);g.add(glow);
+    for(let i=0;i<22;i++){
+      const a=i*2.399, y=(.65+(i%8)*.35)*size, radius=(.85-(y/4.5)) * size;
+      const bulb=add(new THREE.SphereGeometry(.065*size,8,8),mat(['#ffdf72','#e95e69','#6fd7ef','#f7f4e9'][i%4],.35),
+        Math.cos(a)*radius,y,Math.sin(a)*radius,g);
+      animated.push({mesh:bulb,phase:i*.7});
+    }
+    return g;
+  }
+  tree(0,-3,1.35); tree(-7,-17,.9); tree(7,-17,.9); tree(-8,4,.85); tree(8,4,.85);
+  // Фонари
+  const lamps=[];
+  [-5.8,5.8].forEach(x=>[-19,-10,0,10,19].forEach(z=>{
+    const g=new THREE.Group();scene.add(g);g.position.set(x,0,z);
+    add(new THREE.CylinderGeometry(.07,.11,3.2,8),mat('#35485b'),0,1.6,0,g);
+    add(new THREE.BoxGeometry(.65,.16,.5),mat('#35485b'),0,3.15,0,g);
+    const light= new THREE.PointLight(0xffdca0,1.25,8);light.position.set(0,2.95,0);g.add(light);
+    add(new THREE.SphereGeometry(.19,10,8),new THREE.MeshBasicMaterial({color:'#ffe5ae'}),0,2.95,0,g);
+    lamps.push(light);
+  }));
+
+  // Скамейки
+  function bench(x,z){
+    const g=new THREE.Group();scene.add(g);g.position.set(x,0,z);
+    add(new THREE.BoxGeometry(2,.16,.55),mat('#8b5a3c'),0,.55,0,g);
+    add(new THREE.BoxGeometry(2,.65,.13),mat('#9a6748'),0,.95,-.22,g);
+    [-.72,.72].forEach(a=>add(new THREE.BoxGeometry(.12,.55,.12),mat('#465565'),a,.28,0,g));
+    const hit=add(new THREE.BoxGeometry(2.2,1.1,.9),new THREE.MeshBasicMaterial({visible:false}),0,.65,0,g);
+    hit.userData.action='bench';
+  }
+  bench(-4,5);bench(4,5);bench(-13,-1);bench(13,-1);
+
+  // Милые животные — лисёнок и оленёнок
+  const animals=[];
+  function animal(x,z,type){
+    const g=new THREE.Group();scene.add(g);g.position.set(x,0,z);
+    const fur=mat(type==='fox'?'#c86d38':'#9b7955'), dark=mat('#49372e'), cream=mat('#f3dfc5');
+    add(new THREE.SphereGeometry(.42,14,10),fur,0,.52,0,g).scale.set(1.35,.8,.8);
+    add(new THREE.SphereGeometry(.27,12,10),fur,0,.78,.36,g);
+    add(new THREE.SphereGeometry(.19,12,10),cream,0,.72,.56,g);
+    [-.12,.12].forEach(a=>add(new THREE.SphereGeometry(.045,8,8),dark,a,.83,.72,g));
+    [-.22,.22].forEach(a=>add(new THREE.ConeGeometry(.1,.27,8),fur,a,1.05,.34,g));
+    for(let i=0;i<4;i++)add(new THREE.CylinderGeometry(.055,.07,.38,7),dark,(i<2?-.25:.25),.2,i%2?-.2:.2,g);
+    if(type==='deer'){
+      [-.17,.17].forEach(a=>{
+        const antler=add(new THREE.CylinderGeometry(.025,.045,.48,6),mat('#ead9b9'),a,.98,.28,g);
+        antler.rotation.z=a<0?-.3:.3;
+      });
+    }else{
+      const tail=add(new THREE.ConeGeometry(.18,.55,8),fur,0,.65,-.48,g);tail.rotation.x=-1.1;
+    }
+    const tag=labelSprite(type==='fox'?'Лисёнок':'Оленёнок');tag.position.y=1.55;tag.scale.set(1.4,.35,1);g.add(tag);
+    g.userData.action='animal';
+    animals.push({g,baseX:x,baseZ:z,phase:Math.random()*6,dir:Math.random()*6});
+  }
+  animal(-3,9,'fox');animal(3,-17,'deer');
+
+  // Снежинки: отдельная динамическая геометрия
+  const snowCount=quality==='low'?450:900;
+  const snowGeo=new THREE.BufferGeometry(), snowPos=new Float32Array(snowCount*3), snowVel=[];
+  for(let i=0;i<snowCount;i++){
+    snowPos[i*3]=(Math.random()-.5)*48;
+    snowPos[i*3+1]=Math.random()*18+.5;
+    snowPos[i*3+2]=(Math.random()-.5)*52;
+    snowVel.push(.25+Math.random()*.55);
+  }
+  snowGeo.setAttribute('position',new THREE.BufferAttribute(snowPos,3));
+  const snow=new THREE.Points(snowGeo,new THREE.PointsMaterial({color:'#ffffff',size:.085,transparent:true,opacity:.9,sizeAttenuation:true}));
+  scene.add(snow);
+
+  // Игрок и другие участники
+  const mine=buildChar(Object.assign({},profiles[me.id]?.look,{crown:me.id===leaderId}),profiles[me.id]?.display_name||'Ты');
+  mine.position.set(0,0,14);scene.add(mine);
+  const others={}, channel=sb.channel('world-outdoor',{config:{presence:{key:me.id}}});
+  const removeOther=id=>{if(others[id]){scene.remove(others[id].g);delete others[id];}};
+  channel.on('presence',{event:'sync'},()=>{
+    const state=channel.presenceState(), ids=Object.keys(state).filter(id=>id!==me.id);
+    Object.keys(others).forEach(id=>{if(!ids.includes(id))removeOther(id);});
+    ids.forEach(id=>{
+      const m=state[id][state[id].length-1];if(!m||m.x==null)return;
+      if(!others[id]){
+        const p=profiles[id],g=buildChar(Object.assign({},p?.look,{crown:id===leaderId}),p?.display_name||'Друг');
+        scene.add(g);others[id]={g,x:m.x,z:m.z};
+      }
+      others[id].x=m.x;others[id].z=m.z;
+    });
+    const counter=$('#ow-online');if(counter)counter.textContent='На улице: '+(Object.keys(others).length+1);
+  }).subscribe(async status=>{
+    if(status==='SUBSCRIBED'&&!profiles[me.id]?.hide_seen)await channel.track({x:mine.position.x,z:mine.position.z});
+  });
+
+  // Управление: джойстик, клавиатура, касание земли
+  const joy=$('#ow-joy'),knob=$('#ow-knob');
+  let jx=0,jz=0,target=null,keys={},lastSend=0,t=0,emote=null,emoteEnd=0,snowOn=true;
+  const joyMove=e=>{
+    const p=e.touches[0],b=joy.getBoundingClientRect();
+    let x=(p.clientX-b.left-b.width/2)/(b.width/2),y=(p.clientY-b.top-b.height/2)/(b.height/2);
+    const len=Math.hypot(x,y);if(len>1){x/=len;y/=len;}
+    jx=x;jz=y;knob.style.transform=`translate(${x*30}px,${y*30}px)`;e.preventDefault();
+  };
+  joy.addEventListener('touchstart',joyMove,{passive:false});
+  joy.addEventListener('touchmove',joyMove,{passive:false});
+  const joyEnd=()=>{jx=jz=0;knob.style.transform='';};
+  joy.addEventListener('touchend',joyEnd);
+  joy.addEventListener('touchcancel',joyEnd);
+  const keyDown=e=>{keys[e.key.toLowerCase()]=true;};
+  const keyUp=e=>{keys[e.key.toLowerCase()]=false;};
+  addEventListener('keydown',keyDown);addEventListener('keyup',keyUp);
+
+  const raycaster=new THREE.Raycaster(),pointer=new THREE.Vector2();
+  const groundHit=add(new THREE.PlaneGeometry(100,100),new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:0,depthWrite:false,side:THREE.DoubleSide}),0,-.105,0);
+  groundHit.rotation.x=-Math.PI/2;
+  const interactables=[];
+  scene.traverse(o=>{if(o.userData?.action)interactables.push(o);});
+  let down=null;
+  renderer.domElement.addEventListener('pointerdown',e=>{down={x:e.clientX,y:e.clientY};});
+  renderer.domElement.addEventListener('pointerup',e=>{
+    if(!down||Math.hypot(e.clientX-down.x,e.clientY-down.y)>9)return;
+    const rect=renderer.domElement.getBoundingClientRect();
+    pointer.set((e.clientX-rect.left)/rect.width*2-1,-((e.clientY-rect.top)/rect.height)*2+1);
+    raycaster.setFromCamera(pointer,camera);
+    const hits=raycaster.intersectObjects(interactables,true);
+    if(hits.length){
+      let obj=hits[0].object;while(obj&&!obj.userData.action)obj=obj.parent;
+      if(obj?.userData.action){
+        const action=obj.userData.action;
+        const messages={hotel:'🏨 Отель «Снежный». Здесь скоро можно будет заселиться!',shop:'🛍️ Магазин скоро откроется!',cafe:'☕ Кафе. Самое время согреться!',house:'🏠 Уютный зимний домик.',bench:'🪑 Здесь можно будет присесть в следующем обновлении.',animal:'🐾 Какой милый зверёк! Он живёт в нашем зимнем городке!'};
+        $('#ow-hint').textContent=messages[action]||'Красивое место!';
+        return;
+      }
+    }
+    raycaster.intersectObject(groundHit,false).forEach(h=>{target=new THREE.Vector3(h.point.x,0,h.point.z);});
+  });
+
+  $('#ow-back').onclick=()=>{stopWorld();renderWorld();};
+  $('#ow-map-help').onclick=()=>toast('Двигайся джойстиком. Нажми на здание или животное, чтобы узнать о нём.');
+  $('#ow-wave').onclick=()=>{emote='wave';emoteEnd=t+2.6;};
+  $('#ow-dance').onclick=()=>{emote='dance';emoteEnd=t+4;};
+  $('#ow-snow').onclick=()=>{snowOn=!snowOn;snow.visible=snowOn;};
+  const resize=()=>{
+    const w=box.clientWidth,h=box.clientHeight;
+    renderer.setSize(w,h,false);camera.aspect=w/h;camera.fov=w/h<1?64:52;camera.updateProjectionMatrix();
+  };
+  resize();addEventListener('resize',resize);
+
+  const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+  const animate=()=>{
+    if(!W3)return;
+    W3.raf=requestAnimationFrame(animate);
+    const dt=Math.min(clock.getDelta(),.045);t+=dt;
+    let dx=(keys.d||keys.arrowright?1:0)-(keys.a||keys.arrowleft?1:0)+jx;
+    let dz=(keys.s||keys.arrowdown?1:0)-(keys.w||keys.arrowup?1:0)+jz;
+    if(dx||dz)target=null;
+    if(!dx&&!dz&&target){
+      dx=target.x-mine.position.x;dz=target.z-mine.position.z;
+      if(Math.hypot(dx,dz)<.18){target=null;dx=dz=0;}
+    }
+    const len=Math.hypot(dx,dz),moving=len>.05;
+    if(moving){
+      mine.position.x=clamp(mine.position.x+dx/len*4.1*dt,-19,19);
+      mine.position.z=clamp(mine.position.z+dz/len*4.1*dt,-25,25);
+      mine.rotation.y=Math.atan2(dx,dz);
+      const u=mine.userData,s=Math.sin(t*9)*.55;
+      u.legL.rotation.x=s;u.legR.rotation.x=-s;u.armL.rotation.x=-s;u.armR.rotation.x=s;
+    }else if(emote&&t<emoteEnd){
+      const u=mine.userData;
+      if(emote==='wave'){u.armR.rotation.z=2.55+Math.sin(t*10)*.35;u.armL.rotation.z=0;}
+      else{u.armL.rotation.z=-1.8;u.armR.rotation.z=1.8;mine.position.y=Math.abs(Math.sin(t*8))*.08;}
+    }else{
+      mine.position.y=0;mine.userData.armL.rotation.z=mine.userData.armR.rotation.z=0;
+      mine.userData.legL.rotation.x=mine.userData.legR.rotation.x=0;
+    }
+    if(t>emoteEnd){emote=null;mine.position.y=0;mine.userData.armL.rotation.z=mine.userData.armR.rotation.z=0;}
+    if(moving&&Date.now()-lastSend>180&&!profiles[me.id]?.hide_seen){lastSend=Date.now();channel.track({x:mine.position.x,z:mine.position.z});}
+    Object.values(others).forEach(o=>{
+      o.g.position.x+=(o.x-o.g.position.x)*Math.min(1,dt*6);
+      o.g.position.z+=(o.z-o.g.position.z)*Math.min(1,dt*6);
+    });
+    // Небольшие естественные движения животных
+    animals.forEach(a=>{
+      a.g.position.x=a.baseX+Math.sin(t*.32+a.phase)*.65;
+      a.g.position.z=a.baseZ+Math.cos(t*.25+a.phase)*.45;
+      a.g.rotation.y=Math.sin(t*.32+a.phase)*.35;
+      a.g.position.y=.025+Math.abs(Math.sin(t*2+a.phase))*.035;
+    });
+    // Мерцание ёлочных огней
+    animated.forEach((b,i)=>{b.mesh.material.emissive=new THREE.Color(['#493300','#401018','#063847','#183d20'][i%4]);b.mesh.material.emissiveIntensity=.25+.45*Math.sin(t*3+b.phase);});
+    lamps.forEach((l,i)=>{l.intensity=1.1+.18*Math.sin(t*2+i);});
+    // Падающий снег
+    const pos=snowGeo.attributes.position;
+    for(let i=0;i<snowCount;i++){
+      let y=pos.getY(i)-snowVel[i]*dt*1.8;
+      if(y<0)y=18+Math.random()*3;
+      pos.setY(i,y);
+      pos.setX(i,pos.getX(i)+Math.sin(t*.7+i)*dt*.12);
+    }
+    pos.needsUpdate=true;
+    // Камера следует за игроком с плавным приближением
+    const desired=new THREE.Vector3(mine.position.x,7.8,mine.position.z+10.5);
+    camera.position.lerp(desired,1-Math.pow(.001,dt));
+    camera.lookAt(mine.position.x,.9,mine.position.z-1.6);
+    renderer.render(scene,camera);
+  };
+  W3={
+    r:renderer,ch:channel,raf:0,
+    cleanup:()=>{
+      removeEventListener('resize',resize);
+      removeEventListener('keydown',keyDown);removeEventListener('keyup',keyUp);
+      joy.removeEventListener('touchend',joyEnd);joy.removeEventListener('touchcancel',joyEnd);
+      joy.removeEventListener('touchstart',joyMove);joy.removeEventListener('touchmove',joyMove);
+      renderer.domElement.remove();
+      scene.traverse(o=>{
+        if(o.geometry)o.geometry.dispose();
+        if(o.material){if(Array.isArray(o.material))o.material.forEach(m=>m.dispose());else o.material.dispose();}
+      });
+      snowGeo.dispose();
+    }
+  };
+  animate();
+}
+
 function renderWorld() {
   if (typeof THREE === 'undefined' || !hasGL() || lsGet('ow-light') === '1') return renderWorld2D();
-  $('#view').innerHTML = `<div class="w3 full" id="w3"><div class="w3top"><button class="w3b" id="w3x">✕</button><span class="w3i" id="w3n">В комнате: 1</span><span style="flex:1"></span><button class="w3b" id="w3q"></button></div><div class="joy" id="joy"><i id="knob"></i></div><div class="w3act"><button class="w3b" id="a-sit">🪑</button><button class="w3b" id="a-light">💡</button><button class="w3b" id="a-dance">💃</button><button class="w3b" id="a-wave">👋</button></div></div>`;
+  $('#view').innerHTML = `<div class="w3 full" id="w3"><div class="w3top"><button class="w3b" id="w3-out">❄️ Улица</button><button class="w3b" id="w3x">✕</button><span class="w3i" id="w3n">В комнате: 1</span><span style="flex:1"></span><button class="w3b" id="w3q"></button></div><div class="joy" id="joy"><i id="knob"></i></div><div class="w3act"><button class="w3b" id="a-sit">🪑</button><button class="w3b" id="a-light">💡</button><button class="w3b" id="a-dance">💃</button><button class="w3b" id="a-wave">👋</button></div></div>`;
   const Q = lsGet('ow-q') || 'high', box = $('#w3'), r = new THREE.WebGLRenderer({ antialias: Q !== 'low' }); document.body.style.overflow = 'hidden'; r.setPixelRatio(Q === 'low' ? .75 : Q === 'mid' ? 1 : Math.min(devicePixelRatio, 2)); r.shadowMap.enabled = Q !== 'low'; box.prepend(r.domElement);
   const sc = new THREE.Scene(); sc.background = new THREE.Color('#2a1d1a'); const cam = new THREE.PerspectiveCamera(50, 1, .1, 60), R = buildRoom(sc); loadFrames(R);
   const rs = () => { const w = box.clientWidth, h = box.clientHeight; r.setSize(w, h, false); cam.aspect = w / h; cam.fov = w / h < 1 ? 60 : 46; cam.updateProjectionMatrix(); }; rs(); addEventListener('resize', rs);
@@ -1597,6 +1963,7 @@ function renderWorld() {
   const joy = $('#joy'), knob = $('#knob');
   const jm = e => { const p = e.touches[0], b = joy.getBoundingClientRect(); let x = (p.clientX - b.left - b.width / 2) / (b.width / 2), y = (p.clientY - b.top - b.height / 2) / (b.height / 2); const l = Math.hypot(x, y); if (l > 1) { x /= l; y /= l; } jx = x; jz = y; knob.style.transform = `translate(${x * 30}px,${y * 30}px)`; e.preventDefault(); };
   joy.addEventListener('touchstart', jm, { passive: false }); joy.addEventListener('touchmove', jm, { passive: false }); joy.addEventListener('touchend', () => { jx = jz = 0; knob.style.transform = ''; });
+  $('#w3-out').onclick = () => { stopWorld(); renderOutdoorWorld(); };
   $('#w3x').onclick = () => go('home');
   $('#w3q').textContent = '⚙ ' + ({ low: 'Низкое', mid: 'Среднее', high: 'Высокое' })[Q];
   $('#w3q').onclick = () => { const od = ['low', 'mid', 'high']; try { localStorage.setItem('ow-q', od[(od.indexOf(Q) + 1) % 3]); } catch (e) {} stopWorld(); renderWorld(); };
@@ -1688,7 +2055,7 @@ function renderWorld() {
 }
 
 let nUnread = 0;
-const NICON = { comment: '<i data-lucide="message-circle"></i>', like: '<i data-lucide="heart"></i>', message: '<i data-lucide="mail"></i>', post: '<i data-lucide="file-text"></i>', event: '<i data-lucide="calendar-days"></i>' };
+const NICON = { comment: '💬', like: '♥', message: '✉️', post: '📰', event: '📅' };
 function setNB() { const b = $('#nb'); if (b) b.textContent = nUnread || ''; }
 function toast(t) { const d = document.createElement('div'); d.className = 'toast'; d.textContent = t; document.body.appendChild(d); setTimeout(() => d.remove(), 3500); }
 async function startNotifs() {
@@ -1703,8 +2070,7 @@ async function renderNotifs() {
   $('#view').innerHTML = `<h2>Уведомления</h2><button class="btn sm ghost" id="nr" style="margin-bottom:12px">Прочитать все</button><div id="nl"><p class="muted">Загрузка…</p></div>`;
   const { data, error } = await sb.from('notifications').select('*').eq('user_id', me.id).order('created_at', { ascending: false }).limit(50);
   if (error) { $('#nl').innerHTML = `<div class="card msg">${esc(error.message)}</div>`; return; }
-  $('#nl').innerHTML = data.length ? data.map(n => `<div class="card" style="${n.read ? 'opacity:.6' : ''}"><span class="ow-notif-icon">${NICON[n.kind] || '<i data-lucide="bell"></i>'}</span><span class="ow-notif-copy">${esc(n.body)}<small>${ago(n.created_at)}</small></span></div>`).join('') : '<p class="muted">Пока ничего нового.</p>';
-  if(window.lucide)lucide.createIcons();
+  $('#nl').innerHTML = data.length ? data.map(n => `<div class="card" style="${n.read ? 'opacity:.6' : ''}">${NICON[n.kind] || '🔔'} ${esc(n.body)}<div class="muted" style="font-size:12px;margin-top:4px">${ago(n.created_at)}</div></div>`).join('') : '<p class="muted">Пока ничего нового.</p>';
   $('#nr').onclick = async () => { await sb.from('notifications').update({ read: true }).eq('user_id', me.id).eq('read', false); nUnread = 0; setNB(); renderNotifs(); };
 }
 
@@ -2393,10 +2759,18 @@ function homeV3() {
     const el=$('#ow-ny-countdown');
     if(!el || !el.isConnected){clearInterval(homeTimer);homeTimer=0;return;}
     const now=new Date();
+    // Локальное начало ближайшего 1 января: корректно для часового пояса устройства.
     const target=new Date(now.getFullYear()+1,0,1,0,0,0,0);
-    const ms=Math.max(0,target.getTime()-now.getTime());
-    const vals=[['дн',Math.floor(ms/86400000)],['ч',Math.floor(ms/3600000)%24],['мин',Math.floor(ms/60000)%60],['сек',Math.floor(ms/1000)%60]];
-    el.innerHTML=vals.map(([label,value])=>`<div class="ow-ny-unit"><b>${String(value).padStart(2,'0')}</b><small>${label}</small></div>`).join('');
+    const remaining=Math.max(0,target.getTime()-now.getTime());
+    const values=[
+      ['дн',Math.floor(remaining/86400000)],
+      ['ч',Math.floor(remaining/3600000)%24],
+      ['мин',Math.floor(remaining/60000)%60],
+      ['сек',Math.floor(remaining/1000)%60]
+    ];
+    el.innerHTML=values.map(([label,value])=>
+      `<div class="ow-ny-unit"><b>${String(value).padStart(2,'0')}</b><small>${label}</small></div>`
+    ).join('');
   };
   clearInterval(homeTimer);updateV3Countdown();homeTimer=setInterval(updateV3Countdown,1000);
   if(window.lucide)lucide.createIcons();
