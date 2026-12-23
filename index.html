@@ -335,6 +335,64 @@ html[data-theme="ny"]{--bg:#DDEBE6;--cream:#FBFFFD;--pink:#C73A4C;--pink-l:#F4C9
 .ny-caption{font-size:12px;color:#78645c;margin-top:12px}
 @media(max-width:390px){.moment-tabs{gap:5px}.moment-tab{padding:9px 2px;font-size:10px}.ny-card .ny{gap:4px}.ny-card .nyb{min-width:48px;padding:8px 4px}.ny-card .nyb b{font-size:21px}}
 
+
+/* OUR WORLD 3.0 — consistent purple visual language */
+html[data-style="v3"]{--bg:#eeedff;--cream:#fff;--pink:#7454e8;--pink-l:#e8e2ff;--yellow:#c9b9ff;--brown:#241b50;--sand:#ded9f4;--muted:#77719b}
+html[data-style="v3"] body{background:var(--bg)}
+html[data-style="v3"] .card{background:#fff;border:1px solid rgba(112,91,190,.08);border-radius:26px;box-shadow:0 8px 26px rgba(57,42,128,.06)}
+html[data-style="v3"] .hero3,html[data-style="v3"] .greet3{box-shadow:0 12px 28px rgba(68,45,165,.13)}
+html[data-style="v3"] .tile .ti{width:88px;height:88px;right:12px;top:12px;border-radius:25px;background:rgba(255,255,255,.16);display:flex;align-items:center;justify-content:center;filter:none}
+html[data-style="v3"] .tile .ti svg{width:54px;height:54px;stroke-width:1.8}
+html[data-style="v3"] .tile .ta{width:40px;height:40px}
+html[data-style="v3"] .g4 .gm span{width:62px;height:62px;border-radius:18px;background:rgba(255,255,255,.15);display:flex;align-items:center;justify-content:center}
+html[data-style="v3"] .g4 .gm span svg{width:34px;height:34px;stroke-width:1.8}
+html[data-style="v3"] .nimg{font-size:0}
+html[data-style="v3"] .nimg svg{width:52px;height:52px;stroke-width:1.8}
+html[data-style="v3"] .gift3 .gi{font-size:0}
+html[data-style="v3"] .gift3 .gi svg{width:76px;height:76px;stroke-width:1.5}
+html[data-style="v3"] .moment-hero{background:linear-gradient(135deg,#6042d1,#805cff);color:#fff;box-shadow:0 10px 24px rgba(79,54,190,.18)}
+html[data-style="v3"] .moment-hero .muted{color:rgba(255,255,255,.86)}
+html[data-style="v3"] .moment-tab{background:#fff;border:1px solid #ded9f4;color:#51438d;border-radius:18px;min-height:76px;font-weight:600}
+html[data-style="v3"] .moment-tab i{width:25px;height:25px;stroke-width:1.8}
+html[data-style="v3"] .moment-tab.on{background:linear-gradient(145deg,#7654ec,#6040d0);border-color:transparent;color:#fff;box-shadow:0 7px 16px rgba(91,63,207,.2)}
+html[data-style="v3"] .moments-head .tag{color:#7a66c5}
+html[data-style="v3"] .story-item,html[data-style="v3"] #moment-body>.card{border-radius:24px}
+.ow-countdown{position:relative;overflow:hidden;padding:20px;background:linear-gradient(135deg,#33217f,#5d43d0 58%,#8668f5);color:#fff;border:0!important;box-shadow:0 12px 28px rgba(69,48,167,.18)!important}
+.ow-countdown-top{display:flex;align-items:center;gap:12px;position:relative;z-index:1}
+.ow-countdown-top .tag{margin:0 0 4px;color:#ded6ff;font-size:10px}
+.ow-countdown-top b{font:600 22px 'Playfair Display',serif}
+.ow-countdown-top p{font-size:12px;color:rgba(255,255,255,.78);margin-top:4px}
+.ow-tree-icon,.ow-citrus{width:54px;height:54px;flex:none;border-radius:18px;background:rgba(255,255,255,.15);display:flex;align-items:center;justify-content:center}
+.ow-tree-icon svg{width:34px;height:34px;stroke-width:1.7}
+.ow-citrus{margin-left:auto;background:rgba(255,255,255,.12)}
+.ow-citrus svg{width:30px;height:30px;stroke:#ffd58b;stroke-width:1.8}
+.ow-countdown-values{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:18px 0 14px;position:relative;z-index:1}
+.ow-ny-unit{border-radius:16px;background:rgba(255,255,255,.14);padding:11px 4px;text-align:center;border:1px solid rgba(255,255,255,.14)}
+.ow-ny-unit b{display:block;font:700 26px 'Inter',sans-serif;letter-spacing:-.04em}
+.ow-ny-unit small{display:block;color:#e2dcff;font-size:11px;margin-top:3px}
+.ow-garland{display:flex;align-items:center;justify-content:space-around;color:#ffe4a3;opacity:.85}
+.ow-garland span{height:2px;flex:1;background:linear-gradient(90deg,transparent,#ffe4a3,transparent)}
+.ow-garland svg{width:13px;height:13px;stroke-width:2}
+.ow-player{z-index:10000;align-items:center;justify-content:center;padding:18px;background:rgba(25,18,60,.55);backdrop-filter:blur(8px)}
+.ow-player-card{width:100%;max-width:440px;margin:0;padding:20px;border-radius:28px!important}
+.ow-player-head{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:14px}
+.ow-player-head h2{margin:0 0 4px;color:#261c55}
+.ow-player-head .tag{color:#8068d3}
+.ow-track-list{display:grid;gap:8px}
+.ow-track{width:100%;display:flex;align-items:center;gap:12px;text-align:left;border:1px solid #e6e1f7;background:#faf9ff;border-radius:17px;padding:10px;color:#2d245b;font:inherit;cursor:pointer}
+.ow-track.playing{background:#eee9ff;border-color:#8668ed}
+.ow-track-icon{width:42px;height:42px;border-radius:13px;background:linear-gradient(145deg,#7654ec,#4e35b4);color:#fff;display:flex;align-items:center;justify-content:center;flex:none}
+.ow-track-icon svg{width:22px;height:22px}
+.ow-track>span:nth-child(2){display:flex;flex-direction:column;gap:3px;flex:1}
+.ow-track small{font-size:11px;color:#837ba7}
+.ow-track-state{width:19px;height:19px;color:#7051dc}
+.ow-volume{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:16px 0;color:#51477f;font-size:13px}
+.ow-volume input{flex:1;accent-color:#7454e8}
+.ow-stop{width:100%;display:flex;align-items:center;justify-content:center;gap:8px;background:linear-gradient(135deg,#7654ec,#5638c5)!important;color:#fff!important}
+.ow-player-note{font-size:11px;color:#8881a7;text-align:center;margin-top:10px}
+@media(min-width:700px){html[data-style="v3"] .dash{grid-template-columns:1fr 1fr}html[data-style="v3"] .hero3,html[data-style="v3"] .tiles,html[data-style="v3"] .ow-countdown,html[data-style="v3"] .online3,html[data-style="v3"] .bot3,html[data-style="v3"] .gift3{grid-column:1/-1}html[data-style="v3"] .bot3{grid-template-columns:1fr 1fr}}
+@media(max-width:380px){.ow-countdown{padding:16px}.ow-ny-unit b{font-size:22px}.ow-countdown-top b{font-size:20px}}
+
 </style>
 </head>
 <body>
@@ -440,7 +498,7 @@ function showAuth() {
 function shell() {
   $('#app').innerHTML = `
   <div class="wrap">
-    <header><div class="logo">OUR WORLD</div><div class="spill" id="spill"><i data-lucide="search"></i> <span>Поиск по OUR WORLD…</span></div><div class="hr"><button class="link" id="bell"><i data-lucide="bell"></i><span id="nb"></span></button><button class="link" id="music-toggle" title="Музыка"><i data-lucide="volume-2"></i></button><button class="upill" id="upill"></button><button class="link" id="menu"><i data-lucide="menu"></i></button></div></header>
+    <header><div class="logo">OUR WORLD</div><div class="spill" id="spill"><i data-lucide="search"></i> <span>Поиск по OUR WORLD…</span></div><div class="hr"><button class="link" id="bell"><i data-lucide="bell"></i><span id="nb"></span></button><button class="link" id="music-toggle" title="Музыка"><i data-lucide="volume-x"></i></button><button class="upill" id="upill"></button><button class="link" id="menu"><i data-lucide="menu"></i></button></div></header>
     <main id="view"></main>
   </div>
   <nav>
@@ -1109,48 +1167,77 @@ async function renderWishlist() {
   load();
 }
 
-/* ---------- OUR WORLD: original ambient music ---------- */
-let owAudio=null,owMusicGain=null,owMusicTimer=0,owMusicMode='',owMusicIndex=0;
+/* ---------- OUR WORLD: original instrumental music player ---------- */
+let owAudio=null,owMusicGain=null,owMusicTimer=0,owMusicMode='',owMusicIndex=0,owSelectedTrack=lsGet('ow-music-track')||'snow';
+function owScene(){return tab==='world'?'snow':tab==='home'?'fire':tab==='games'?'party':'snow';}
 const OW_TUNES={
-  snow:{notes:[523.25,659.25,783.99,659.25,587.33,698.46,880,698.46],beat:720,wave:'sine'},
-  fire:{notes:[392,493.88,587.33,493.88,349.23,440,523.25,440],beat:1050,wave:'sine'},
-  party:{notes:[659.25,783.99,987.77,783.99,698.46,880,1046.5,880],beat:360,wave:'triangle'},
-  walk:{notes:[440,523.25,659.25,587.33,493.88,587.33,698.46,587.33],beat:650,wave:'sine'},
-  quiet:{notes:[349.23,440,523.25,440,392,493.88,587.33,493.88],beat:1250,wave:'sine'},
-  stars:{notes:[587.33,698.46,880,1046.5,880,783.99,659.25,783.99],beat:900,wave:'sine'}
+  snow:{name:'Снежный вечер',notes:[659.25,783.99,880,783.99,659.25,587.33,659.25,523.25,587.33,659.25,783.99,659.25,587.33,523.25,587.33,493.88],bass:[220,196,174.61,196],beat:430,wave:'sine'},
+  fire:{name:'У камина',notes:[392,493.88,587.33,493.88,440,523.25,659.25,523.25,392,493.88,587.33,659.25,587.33,493.88,440,392],bass:[130.81,164.81,146.83,174.61],beat:560,wave:'triangle'},
+  party:{name:'Новогодний праздник',notes:[659.25,659.25,783.99,880,783.99,659.25,587.33,659.25,783.99,783.99,880,987.77,880,783.99,659.25,587.33],bass:[164.81,196,220,196],beat:300,wave:'triangle'},
+  walk:{name:'Зимняя прогулка',notes:[523.25,587.33,659.25,783.99,659.25,587.33,523.25,440,493.88,587.33,659.25,587.33,523.25,493.88,440,392],bass:[174.61,146.83,164.81,130.81],beat:470,wave:'sine'},
+  quiet:{name:'Тихий снегопад',notes:[349.23,440,523.25,440,392,493.88,587.33,493.88,349.23,392,440,523.25,493.88,440,392,349.23],bass:[130.81,146.83,116.54,130.81],beat:680,wave:'sine'},
+  stars:{name:'Звёздная ночь',notes:[587.33,698.46,880,1046.5,880,783.99,698.46,587.33,659.25,783.99,987.77,880,783.99,698.46,659.25,587.33],bass:[146.83,174.61,196,164.81],beat:520,wave:'sine'}
 };
-function owScene(){return tab==='world'?'snow':tab==='home'?'fire':tab==='games'?'party':null;}
-function setOWMusicVolume(v){if(owMusicGain&&owAudio){const g=Math.max(0,Math.min(1,v))*0.16;owMusicGain.gain.setTargetAtTime(g,owAudio.currentTime,.25);}}
+function setOWMusicVolume(v){
+  if(owMusicGain&&owAudio)owMusicGain.gain.setTargetAtTime(Math.max(0,Math.min(1,+v||0))*.65,owAudio.currentTime,.12);
+  try{const stored=Math.round(Math.max(0,Math.min(1,+v||0))*100);localStorage.setItem('ow-music-volume',String(stored));}catch(e){}
+}
+function owTone(freq,when,duration,volume,wave){
+  const osc=owAudio.createOscillator(),gain=owAudio.createGain();
+  osc.type=wave||'sine';osc.frequency.setValueAtTime(freq,when);
+  gain.gain.setValueAtTime(.0001,when);
+  gain.gain.exponentialRampToValueAtTime(Math.max(.001,volume),when+.025);
+  gain.gain.exponentialRampToValueAtTime(.0001,when+duration);
+  osc.connect(gain);gain.connect(owMusicGain);osc.start(when);osc.stop(when+duration+.03);
+}
 async function playOWMusic(mode,force){
-  if(!force&&lsGet('ow-music-enabled')==='0')return;
-  if(!OW_TUNES[mode])return;
+  if(!OW_TUNES[mode])mode='snow';
+  if(!force&&lsGet('ow-music-enabled')!=='1')return;
   try{
     const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
     if(!owAudio){owAudio=new AC();owMusicGain=owAudio.createGain();owMusicGain.gain.value=0;owMusicGain.connect(owAudio.destination);}
     await owAudio.resume();
-    if(owMusicMode!==mode){clearTimeout(owMusicTimer);owMusicMode=mode;owMusicIndex=0;}
-    setOWMusicVolume(+(lsGet('ow-music-volume')||22)/100);
-    const tune=OW_TUNES[mode];
-    const tick=()=>{
+    if(owMusicMode===mode&&owMusicTimer)return;
+    clearTimeout(owMusicTimer);owMusicMode=mode;owMusicIndex=0;
+    try{localStorage.setItem('ow-music-enabled','1');localStorage.setItem('ow-music-track',mode);}catch(e){}
+    setOWMusicVolume((+(lsGet('ow-music-volume')||35))/100);
+    const tune=OW_TUNES[mode],step=()=>{
       if(!owAudio||owAudio.state!=='running'||owMusicMode!==mode)return;
-      const now=owAudio.currentTime, freq=tune.notes[owMusicIndex%tune.notes.length], osc=owAudio.createOscillator(), gain=owAudio.createGain();
-      osc.type=tune.wave;osc.frequency.value=freq;gain.gain.setValueAtTime(.0001,now);gain.gain.exponentialRampToValueAtTime(.48,now+.06);gain.gain.exponentialRampToValueAtTime(.0001,now+tune.beat/1000*.82);
-      osc.connect(gain);gain.connect(owMusicGain);osc.start(now);osc.stop(now+tune.beat/1000*.9);
-      owMusicIndex++;owMusicTimer=setTimeout(tick,tune.beat);
+      const i=owMusicIndex%tune.notes.length,now=owAudio.currentTime+.035;
+      owTone(tune.notes[i],now,.30,.13,tune.wave);
+      if(i%2===0)owTone(tune.notes[i]*2,now+.015,.18,.035,'sine');
+      if(i%4===0){const chord=tune.bass[Math.floor(i/4)%tune.bass.length];owTone(chord,now,.62,.11,'sine');owTone(chord*1.5,now+.02,.48,.035,'sine');}
+      owMusicIndex++;owMusicTimer=setTimeout(step,tune.beat);
     };
-    tick();
-  }catch(e){/* Audio starts after the next user tap if autoplay is blocked. */}
+    step();
+  }catch(e){/* iOS requires the player button to be tapped to start audio. */}
 }
 function stopOWMusic(){
   clearTimeout(owMusicTimer);owMusicTimer=0;owMusicMode='';
-  if(owMusicGain&&owAudio){try{owMusicGain.gain.setTargetAtTime(0,owAudio.currentTime,.18);}catch(e){}}
+  if(owMusicGain&&owAudio){try{owMusicGain.gain.setTargetAtTime(0,owAudio.currentTime,.12);}catch(e){}}
 }
 function updateOWMusic(userGesture){
-  const btn=$('#music-toggle');if(btn){const on=lsGet('ow-music-enabled')!=='0';btn.innerHTML=`<i data-lucide="${on?'volume-2':'volume-x'}"></i>`;}
-  if(lsGet('ow-music-enabled')==='0'){stopOWMusic();return;}
-  const mode=owScene();if(!mode){stopOWMusic();return;}
-  if(owMusicMode===mode&&owMusicTimer)return;
-  playOWMusic(mode,!!userGesture);
+  const btn=$('#music-toggle'),on=lsGet('ow-music-enabled')==='1';
+  if(btn){btn.innerHTML=`<i data-lucide="${on?'volume-2':'volume-x'}"></i>`;if(window.lucide)lucide.createIcons();}
+  if(!on){stopOWMusic();return;}
+  const mode=owSelectedTrack||owScene()||'snow';
+  if(owMusicMode!==mode)playOWMusic(mode,!!userGesture);
+}
+function openOWMusicPlayer(){
+  const o=document.createElement('div');o.className='vw ow-player';o.onclick=e=>{if(e.target===o)o.remove();};
+  const active=lsGet('ow-music-enabled')==='1',volume=Math.round((+(lsGet('ow-music-volume')||35)));
+  o.innerHTML=`<section class="card ow-player-card" role="dialog" aria-modal="true" aria-label="Музыка OUR WORLD">
+    <div class="ow-player-head"><div><div class="tag">OUR WORLD · AUDIO</div><h2>Музыка</h2><p class="muted">Оригинальные мелодии для твоего мира</p></div><button class="link" id="ow-player-close" aria-label="Закрыть"><i data-lucide="x"></i></button></div>
+    <div class="ow-track-list">${Object.entries(OW_TUNES).map(([id,t])=>`<button class="ow-track ${owSelectedTrack===id&&active?'playing':''}" data-track="${id}"><span class="ow-track-icon"><i data-lucide="${id==='fire'?'flame':id==='party'?'party-popper':id==='walk'?'footprints':id==='quiet'?'cloud-snow':id==='stars'?'stars':'snowflake'}"></i></span><span><b>${t.name}</b><small>Инструментальная мелодия</small></span><i class="ow-track-state" data-lucide="${owSelectedTrack===id&&active?'volume-2':'play'}"></i></button>`).join('')}</div>
+    <div class="ow-volume"><label for="ow-vol">Громкость</label><input id="ow-vol" type="range" min="0" max="100" value="${volume}"></div>
+    <button class="btn ow-stop" id="ow-stop"><i data-lucide="${active?'pause':'play'}"></i> ${active?'Остановить музыку':'Включить музыку'}</button>
+    <p class="ow-player-note">Музыка запускается после нажатия — это ограничение браузера на телефоне.</p>
+  </section>`;
+  document.body.appendChild(o);if(window.lucide)lucide.createIcons();
+  o.querySelector('#ow-player-close').onclick=()=>o.remove();
+  o.querySelectorAll('[data-track]').forEach(b=>b.onclick=async()=>{owSelectedTrack=b.dataset.track;await playOWMusic(owSelectedTrack,true);o.remove();openOWMusicPlayer();});
+  o.querySelector('#ow-vol').oninput=e=>setOWMusicVolume(+e.target.value/100);
+  o.querySelector('#ow-stop').onclick=()=>{if(lsGet('ow-music-enabled')==='1'){try{localStorage.setItem('ow-music-enabled','0');}catch(e){}stopOWMusic();o.remove();openOWMusicPlayer();}else{playOWMusic(owSelectedTrack,true);o.remove();openOWMusicPlayer();}};
 }
 
 async function changePass() {
@@ -2119,7 +2206,7 @@ function setStyleK(k) { try { localStorage.setItem('ow-style', k); } catch (e) {
 function setBadge() { const b = document.querySelector('nav [data-t="chat"] span'); if (b) b.textContent = unread ? 'Чат (' + unread + ')' : 'Чат'; }
 const MONTHS = ['января', 'февраля', 'марта', 'апреля', 'мая', 'июня', 'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря'];
 function initChrome() {
-  const mt = $('#music-toggle'); if (mt) mt.onclick = () => { const on = lsGet('ow-music-enabled') !== '0'; try { localStorage.setItem('ow-music-enabled', on ? '0' : '1'); } catch(e) {} if (on) stopOWMusic(); else updateOWMusic(true); mt.innerHTML = `<i data-lucide="${on ? 'volume-x' : 'volume-2'}"></i>`; if (window.lucide) lucide.createIcons(); };
+  const mt = $('#music-toggle'); if (mt) mt.onclick = openOWMusicPlayer;
   const my = profiles[me.id], up = $('#upill'); if (up) { up.innerHTML = avatar(my, 30) + `<span>${esc(my?.display_name || '')}</span>`; up.onclick = () => go('profile'); }
   const sp = $('#spill'); if (sp) sp.onclick = openSearch;
   const sf = $('#sbf'); if (sf) sf.innerHTML = `<div class="sbcard"><b><i data-lucide="tree-pine"></i> До Нового года</b><div class="sbd">${nyParts()[0]} дн.</div><button class="btn sm" onclick="showNews(true)"><i data-lucide="sparkles"></i> Что нового</button></div>`;
@@ -2164,11 +2251,15 @@ function homeV3() {
   <section class="hero3"><div class="snowd"></div><div class="h3t"><div class="crown"><i data-lucide="crown"></i></div><div class="h3n">OUR WORLD</div><p>Твой виртуальный мир<br>для общения, игр и приключений!</p><div class="h3b"><button class="btn" onclick="go('world')"><i data-lucide="play"></i> Начать играть</button><button class="btn ghost round" onclick="go('games')"><i data-lucide="arrow-right"></i></button></div></div>${full ? `<img class="h3i" src="${full}" alt="">` : ''}<span class="deco"><i data-lucide="tree-pine"></i></span><span class="deco d2"><i data-lucide="house"></i></span><span class="deco d3"><i data-lucide="gift"></i></span></section>
   <aside class="greet3"><div><b class="g1">Привет, ${esc(my?.display_name || '')}!</b><p>Рады видеть тебя снова!</p></div>${head ? `<img class="g3i" src="${head}" alt="">` : ''}<button class="btn" onclick="go('profile')">Мой профиль <i data-lucide="arrow-right"></i></button></aside>
   <div class="tiles">${tile('t1', 'house', 'Мир', 'Гостиная с ёлкой и камином', 'world')}${tile('t2', 'camera', 'Воспоминания', 'Фото и видео вашей компании', 'memories')}${tile('t3', 'gamepad-2', 'Игры', 'Играй с друзьями и побеждай', 'games')}${tile('t4', 'message-circle', 'Общение', 'Чаты, стикеры и эмоции', 'chat')}</div>
+  <section class="ow-countdown card"><div class="ow-countdown-top"><span class="ow-tree-icon"><i data-lucide="tree-pine"></i></span><div><div class="tag">НОВОГОДНЕЕ НАСТРОЕНИЕ</div><b>До Нового года</b><p>Считаем дни до новых впечатлений вместе</p></div><span class="ow-citrus"><i data-lucide="citrus"></i></span></div><div class="ow-countdown-values" id="ow-ny-countdown"></div><div class="ow-garland"><i data-lucide="sparkles"></i><span></span><i data-lucide="sparkles"></i><span></span><i data-lucide="sparkles"></i><span></span><i data-lucide="sparkles"></i></div></section>
   <aside class="card online3"><div class="oh"><b>Друзья онлайн</b><span class="cnt" id="on3c"></span></div><div id="on3"></div><button class="btn sm ghost" style="width:100%;margin-top:8px" onclick="go('friends')">Все друзья <i data-lucide="arrow-right"></i></button></aside>
   <div class="bot3"><div class="card"><div class="nh"><b><i data-lucide="star"></i> Последние обновления</b><a class="lnk" onclick="go('updates')">Все новости <i data-lucide="arrow-right"></i></a></div><div class="nbx"><div class="nimg"><i data-lucide="tree-pine"></i></div><div><span class="badge">Обновление</span><b class="nt">${esc(clean(last.items[0]))}</b><p class="muted" style="margin:6px 0">${esc(last.items.slice(1, 3).map(clean).join(' · '))}</p><small class="muted"><i data-lucide="calendar"></i> ${+dt[2]} ${MONTHS[+dt[1] - 1]} ${dt[0]}</small></div></div></div>
    <div class="card"><div class="nh"><b><i data-lucide="gamepad-2"></i> Популярное</b><a class="lnk" onclick="go('games')">Все игры <i data-lucide="arrow-right"></i></a></div><div class="g4">${[['disc-3', 'Колесо фортуны', 'games', 'g-a'], ['brain', 'Викторина', 'games', 'g-b'], ['target', 'Задания', 'quests', 'g-c'], ['trophy', 'Рейтинг', 'games', 'g-d']].map(([i, t, g, c]) => `<button class="gm ${c}" onclick="go('${g}')"><span><i data-lucide="${i}"></i></span><small>${t}</small></button>`).join('')}</div></div></div>
   <aside class="gift3"><div><b>Подарки и бонусы!</b><p>Получай награды и открывай новые возможности!</p></div><span class="gi"><i data-lucide="gift"></i></span><button class="btn" onclick="go('games')">Получить подарок</button></aside></div>`);
   drawOnline();
+  const updateV3Countdown=()=>{const el=$('#ow-ny-countdown');if(!el)return;const now=new Date(),target=new Date(now.getFullYear()+1,0,1),ms=Math.max(0,target-now),vals=[['дн',Math.floor(ms/86400000)],['ч',Math.floor(ms/3600000)%24],['мин',Math.floor(ms/60000)%60],['сек',Math.floor(ms/1000)%60]];el.innerHTML=vals.map(([label,value])=>`<div class="ow-ny-unit"><b>${String(value).padStart(2,'0')}</b><small>${label}</small></div>`).join('');};
+  clearInterval(homeTimer);updateV3Countdown();homeTimer=setInterval(updateV3Countdown,1000);
+  if(window.lucide)lucide.createIcons();
 }
 { const _r2 = renderHome; renderHome = function () { _r2(); if (document.documentElement.dataset.style === 'v3') homeV3(); }; }
 RELEASES.push({ v: '2026-12-23a', items: ['🎨 Дизайн 3.0: новая фиолетовая палитра, кнопки, карточки и поля', '🧭 Боковое меню на широких экранах и новая нижняя панель с иконками на телефоне', '🔍 Поиск по разделам и друзьям', '🏠 Новая главная по макету: баннер, плитки, друзья онлайн, обновления, игры, подарки', '🖼 Настоящие иконки (Lucide) вместо смайликов'] });
