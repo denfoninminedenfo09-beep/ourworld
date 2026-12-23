@@ -1798,10 +1798,9 @@ function openHairCatalog() {
 }
 
 /* realistic snow */
-let snowRaf = 0;
 function snow(on) {
   let c = document.getElementById('snow');
-  if (!on) { cancelAnimationFrame(snowRaf); snowRaf = 0; if (c) c.remove(); return; }
+  if (!on) { cancelAnimationFrame(window.__sr); window.__sr = 0; if (c) c.remove(); return; }
   if (c || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   c = document.createElement('canvas'); c.id = 'snow'; c.style.cssText = 'position:fixed;inset:0;pointer-events:none;z-index:5;width:100%;height:100%'; document.body.appendChild(c);
   const x = c.getContext('2d'), dpr = Math.min(devicePixelRatio, 2); let W, H;
@@ -1809,7 +1808,7 @@ function snow(on) {
   const fl = Array.from({ length: innerWidth < 600 ? 90 : 160 }, () => ({ x: Math.random() * W, y: Math.random() * H, z: Math.random(), d: Math.random() * 6 }));
   const spr = document.createElement('canvas'); spr.width = spr.height = 32; { const s = spr.getContext('2d'), g = s.createRadialGradient(16, 16, 0, 16, 16, 16); g.addColorStop(0, 'rgba(255,255,255,1)'); g.addColorStop(.4, 'rgba(255,255,255,.7)'); g.addColorStop(1, 'rgba(255,255,255,0)'); s.fillStyle = g; s.fillRect(0, 0, 32, 32); }
   (function f(t) {
-    snowRaf = requestAnimationFrame(f); if (!document.getElementById('snow')) return;
+    if (!document.getElementById('snow')) return; window.__sr = requestAnimationFrame(f);
     const wind = Math.sin(t / 4000) * .6 + Math.sin(t / 1300) * .2; x.clearRect(0, 0, W, H);
     fl.forEach(p => { const sz = 3 + p.z * 9; p.y += .4 + p.z * 1.6; p.d += .015 + p.z * .01; p.x += Math.sin(p.d) * .4 * (.4 + p.z) + wind * (.3 + p.z); if (p.y > H + 10) { p.y = -10; p.x = Math.random() * W; } if (p.x > W + 10) p.x = -10; if (p.x < -10) p.x = W + 10; x.globalAlpha = .35 + p.z * .6; x.drawImage(spr, p.x - sz, p.y - sz, sz * 2, sz * 2); });
     x.globalAlpha = 1;
