@@ -305,6 +305,36 @@ header .spill svg.lucide{width:22px;height:22px}
 input[type=date]{width:100%;border:1px solid var(--sand);background:#fff;border-radius:14px;padding:12px 14px;font:inherit;font-size:16px;color:var(--brown)}
 html[data-theme="ny"]{--bg:#DDEBE6;--cream:#FBFFFD;--pink:#C73A4C;--pink-l:#F4C9CF;--yellow:#F1C45A;--brown:#17352A;--sand:#B9CFC5;--muted:#5F7A6E}
 .composer{position:sticky;bottom:calc(64px + env(safe-area-inset-bottom));background:var(--bg);padding:8px 0}
+
+/* OUR WORLD — Moments, New Year timer and music */
+.moments-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.moments-head .tag{margin:0}
+.moment-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:12px 0 16px}
+.moment-tab{min-width:0;border:1px solid var(--sand);border-radius:18px;background:var(--cream);color:var(--brown);padding:11px 5px;display:flex;flex-direction:column;align-items:center;gap:5px;font:inherit;font-size:11px;cursor:pointer}
+.moment-tab i{width:20px;height:20px}
+.moment-tab.on{background:var(--pink-l);border-color:var(--pink);font-weight:700}
+.moment-tab span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.moment-hero{background:linear-gradient(135deg,var(--pink-l),var(--yellow));border-radius:24px;padding:18px;margin-bottom:14px}
+.moment-hero h2{margin:0 0 5px}
+.story-item{overflow:hidden}
+.story-media{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:6px;margin-top:10px}
+.story-media img,.story-media video{width:100%;max-height:300px;object-fit:cover;border-radius:15px}
+.wish-done{opacity:.62}
+.wish-done .wish-title{text-decoration:line-through}
+.ny-card{position:relative;overflow:hidden;background:linear-gradient(145deg,#fff8eb,#f5dce0 55%,#e0eee6)}
+.ny-card .tag{position:relative;z-index:1;margin-top:14px}
+.ny-garland{display:flex;justify-content:space-around;align-items:center;margin:-18px -18px 4px;padding:8px 8px 12px;border-bottom:2px solid rgba(93,117,86,.35);color:#b84b58}
+.ny-garland span:nth-child(2n){color:#d39b35}.ny-garland span:nth-child(3n){color:#3f9168}
+.ny-decor{position:absolute;inset:30px 12px auto;display:flex;justify-content:space-between;align-items:center;pointer-events:none}
+.ny-tree{font-size:30px;filter:drop-shadow(0 3px 3px #0002)}
+.ny-tangerine{font-size:26px;transform:rotate(-18deg)}.ny-tangerine.second{transform:rotate(15deg);font-size:21px}
+.ny-card .ny{display:flex;justify-content:center;align-items:center;gap:7px;position:relative;z-index:1}
+.ny-card .nyb{display:flex;flex-direction:column;min-width:54px;padding:10px 6px;border-radius:15px;background:rgba(255,255,255,.72);box-shadow:0 4px 12px rgba(56,43,41,.08)}
+.ny-card .nyb b{font-size:24px;font-weight:800;font-variant-numeric:tabular-nums}
+.ny-card .nyb small{font-size:10px;color:var(--muted)}
+.ny-caption{font-size:12px;color:#78645c;margin-top:12px}
+@media(max-width:390px){.moment-tabs{gap:5px}.moment-tab{padding:9px 2px;font-size:10px}.ny-card .ny{gap:4px}.ny-card .nyb{min-width:48px;padding:8px 4px}.ny-card .nyb b{font-size:21px}}
+
 </style>
 </head>
 <body>
@@ -410,7 +440,7 @@ function showAuth() {
 function shell() {
   $('#app').innerHTML = `
   <div class="wrap">
-    <header><div class="logo">OUR WORLD</div><div class="spill" id="spill"><i data-lucide="search"></i> <span>Поиск по OUR WORLD…</span></div><div class="hr"><button class="link" id="bell"><i data-lucide="bell"></i><span id="nb"></span></button><button class="upill" id="upill"></button><button class="link" id="menu"><i data-lucide="menu"></i></button></div></header>
+    <header><div class="logo">OUR WORLD</div><div class="spill" id="spill"><i data-lucide="search"></i> <span>Поиск по OUR WORLD…</span></div><div class="hr"><button class="link" id="bell"><i data-lucide="bell"></i><span id="nb"></span></button><button class="link" id="music-toggle" title="Музыка"><i data-lucide="volume-2"></i></button><button class="upill" id="upill"></button><button class="link" id="menu"><i data-lucide="menu"></i></button></div></header>
     <main id="view"></main>
   </div>
   <nav>
@@ -418,7 +448,7 @@ function shell() {
     <button data-t="home"><i data-lucide="house"></i><span>Главная</span></button>
     <button data-t="world"><i data-lucide="globe"></i><span>Мир</span></button>
     <button data-t="chat"><i data-lucide="message-circle"></i><span>Чат</span></button>
-    <button data-t="moments"><i data-lucide="images"></i><span>Моменты</span></button>
+    <button data-t="moments"><i data-lucide="camera"></i><span>Моменты</span></button>
     <button data-t="profile"><i data-lucide="user"></i><span>Профиль</span></button>
     <button class="sbo" data-t="games"><i data-lucide="gamepad-2"></i><span>Игры</span></button>
     <button class="sbo" data-t="quests"><i data-lucide="target"></i><span>Задания</span></button>
@@ -426,7 +456,7 @@ function shell() {
     <div class="sbf" id="sbf"></div>
   </nav>`;
   $('#menu').onclick = openMenu; initChrome();
-  document.querySelectorAll('nav button').forEach(b => b.onclick = () => { tab = b.dataset.t; if (tab === 'chat') chatOpen = false; render(); });
+  document.querySelectorAll('nav button').forEach(b => b.onclick = () => { tab = b.dataset.t; if (tab === 'chat') chatOpen = false; render(); updateOWMusic(true); });
   render();
   startRealtime();
   startPresence();
@@ -438,7 +468,8 @@ function shell() {
 function render() {
   document.querySelectorAll('nav button').forEach(b => b.classList.toggle('on', b.dataset.t === tab));
   stopWorld(); document.body.classList.remove('inchat'); window.scrollTo(0, 0);
-  ({ quests: renderQuests, updates: renderUpdates, games: renderGames, notifs: renderNotifs, world: renderWorld, home: renderHome, user: renderUser, calendar: renderCalendar, ideas: renderIdeas, feed: renderFeed, chat: renderChat, memories: renderMemories, moments: renderMoments, important: renderImportant, notes: renderNotes, friends: renderFriends, profile: renderProfile })[tab]();
+  ({ quests: renderQuests, updates: renderUpdates, games: renderGames, notifs: renderNotifs, world: renderWorld, home: renderHome, user: renderUser, calendar: renderCalendar, ideas: () => renderMoments('ideas'), feed: renderFeed, chat: renderChat, moments: renderMoments, memories: () => renderMoments('memories'), friends: renderFriends, profile: renderProfile })[tab]();
+  updateOWMusic();
 }
 
 /* ---------- feed ---------- */
@@ -491,15 +522,16 @@ async function loadPosts() {
   const box = $('#posts');
   const { data, error } = await sb.from('posts').select('*').order('created_at', { ascending: false }).limit(50);
   if (error) { box.innerHTML = `<div class="card muted">Лента не загрузилась: ${esc(error.message)}</div>`; return; }
-  if (!data.length) { box.innerHTML = `<div class="card muted">Пока нет публикаций. Напишите первую!</div>`; return; }
-  await sign(data.flatMap(p => p.media_paths || []));
-  const ids = data.map(p => p.id);
+  const feedData = (data || []).filter(p => !String(p.body || '').startsWith('[[OW_STORY]] '));
+  if (!feedData.length) { box.innerHTML = `<div class="card muted">Пока нет публикаций. Напишите первую!</div>`; return; }
+  await sign(feedData.flatMap(p => p.media_paths || []));
+  const ids = feedData.map(p => p.id);
   const [lk, cm] = await Promise.all([
     sb.from('likes').select('post_id,user_id').in('post_id', ids),
     sb.from('comments').select('*').in('post_id', ids).order('created_at')
   ]);
   const likes = lk.data || [], comments = cm.data || [];
-  box.innerHTML = data.map(p => {
+  box.innerHTML = feedData.map(p => {
     const a = profiles[p.author_id], m = (p.media_paths || []).filter(x => urls[x]);
     const pl = likes.filter(l => l.post_id === p.id), liked = pl.some(l => l.user_id === me.id);
     const pc = comments.filter(c => c.post_id === p.id);
@@ -726,7 +758,7 @@ function openViewer(items, i = 0, auto = false) {
     q('#vm').style.display = v ? 'none' : '';
   };
   const go = d => { idx = (idx + d + items.length) % items.length; show(); };
-  q('#vx').onclick = () => { const ch = changed; closeViewer(); if (ch && tab === 'memories') renderMemories(); };
+  q('#vx').onclick = () => { const ch = changed; closeViewer(); if (ch && (tab === 'memories' || (tab === 'moments' && momentsTab === 'memories'))) renderMemories(); };
   q('#vp').onclick = () => go(-1); q('#vnx').onclick = () => go(1); q('#vdl').onclick = () => dlFile(items[idx].src, 'ourworld-' + ((items[idx].path || 'file').split('/').pop()));
   q('#vm').onclick = () => { const s = items[idx].src; closeViewer(); openMeme(s); };
   q('#vf').onclick = async () => {
@@ -832,7 +864,8 @@ function drawMem() {
   });
 }
 async function renderMemories() {
-  $('#view').innerHTML = `<button class="btn sm ghost" id="momBack" style="margin-bottom:12px">← Моменты</button><h2>Воспоминания</h2>
+  const host = $('#moment-body') || $('#view');
+  host.innerHTML = `<h2>Воспоминания</h2>
   <div class="tools">
     <button class="btn sm ghost" id="rnd">🎲 Случайное</button>
     <button class="btn sm ghost" id="sl">▶ Слайдшоу</button>
@@ -847,7 +880,6 @@ async function renderMemories() {
     <div id="umsg" class="msg ok"></div>
   </div>
   <div id="tl"><p class="muted">Загрузка…</p></div>`;
-  $('#momBack').onclick = () => go('moments');
   const photos = () => memList().filter(m => !isVideo(m.media_path));
   $('#rnd').onclick = () => { const l = photos().sort(() => Math.random() - .5); l.length ? openViewer(l.map(memItem), 0) : alert('Пока нет фото'); };
   $('#sl').onclick = () => { const l = photos(); l.length ? openViewer(l.map(memItem), 0, true) : alert('Пока нет фото'); };
@@ -878,7 +910,7 @@ const TASKS = ['Отправь другу своё любимое фото из 
 const QUESTIONS = ['Какое наше лучшее общее воспоминание?', 'Куда бы вы поехали всей компанией?', 'Какой фильм посмотрим вместе?', 'Что вас больше всего рассмешило за неделю?', 'Какая песня — саундтрек нашей компании?', 'Что бы вы хотели сделать вместе в этом году?'];
 const today = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
 const ago = t => { if (!t) return ''; const m = Math.round((Date.now() - new Date(t)) / 6e4); return m < 2 ? 'только что' : m < 60 ? m + ' мин назад' : m < 1440 ? Math.round(m / 60) + ' ч назад' : Math.round(m / 1440) + ' дн назад'; };
-const go = t => { tab = t; render(); };
+const go = t => { tab = t; render(); updateOWMusic(true); };
 let online = new Set(), viewUser = null;
 
 function showNews() {
@@ -908,7 +940,7 @@ async function renderHome() {
   $('#view').innerHTML = `
   <section class="hero"><div class="tag">${new Date().toLocaleDateString('ru-RU', { weekday: 'long', day: 'numeric', month: 'long' })}</div>
     <h1>${greeting()}, ${esc(my?.display_name || '')}</h1><div class="row" id="hm"></div></section>
-  <div class="tools"><button class="btn sm ghost" onclick="go('calendar')">📅 Календарь</button><button class="btn sm ghost" onclick="go('ideas')">💡 Идеи</button><button class="btn sm ghost" onclick="go('friends')">👥 Участники</button><button class="btn sm ghost" onclick="go('games')">🎮 Игры</button>${Date.now() < +lsGet('ow-news-until') ? '<button class="btn sm" onclick="showNews(true)">✨ Что нового</button>' : ''}</div>
+  <div class="tools"><button class="btn sm ghost" onclick="go('calendar')">📅 Календарь</button><button class="btn sm ghost" onclick="go('moments')"><i data-lucide="images"></i> Моменты</button><button class="btn sm ghost" onclick="go('friends')">👥 Участники</button><button class="btn sm ghost" onclick="go('games')">🎮 Игры</button>${Date.now() < +lsGet('ow-news-until') ? '<button class="btn sm" onclick="showNews(true)">✨ Что нового</button>' : ''}</div>
   <div id="bd"></div><div id="cd"></div>
   <div class="card"><div class="tag">Фраза дня</div><p>${esc(dayPhrase())}</p></div>
   <div class="card"><div class="tag">Задание дня</div><p>${esc(dayTask())}</p></div>
@@ -980,12 +1012,12 @@ async function renderCalendar() {
 }
 
 async function renderIdeas() {
-  $('#view').innerHTML = `<button class="btn sm ghost" id="momBack" style="margin-bottom:12px">← Моменты</button><h2>Идеи</h2><div class="card"><div class="cmf"><input type="text" id="it" placeholder="Предложите идею: прогулка, фильм, игра…"><button class="btn sm" id="ia">+</button></div></div><div id="il"><p class="muted">Загрузка…</p></div>`;
-  $('#momBack').onclick = () => go('moments');
+  const host = $('#moment-body') || $('#view');
+  host.innerHTML = `<h2>Доска идей</h2><div class="card"><div class="cmf"><input type="text" id="it" placeholder="Предложите идею: прогулка, фильм, игра…"><button class="btn sm" id="ia">+</button></div></div><div id="il"><p class="muted">Загрузка…</p></div>`;
   const load = async () => {
     const [a, b] = await Promise.all([sb.from('ideas').select('*'), sb.from('idea_votes').select('*')]);
     if (a.error) { $('#il').innerHTML = `<div class="card msg">${esc(a.error.message)}</div>`; return; }
-    const v = b.data || [], L = (a.data || []).filter(i => !i.title.startsWith('🎁[' + me.id + ']')).map(i => ({ ...i, n: v.filter(x => x.idea_id === i.id).length, my: v.some(x => x.idea_id === i.id && x.user_id === me.id) })).sort((x, y) => y.n - x.n);
+    const v = b.data || [], L = (a.data || []).filter(i => !i.title.startsWith('🎁[' + me.id + ']') && !i.title.startsWith('[OW_WISH|')).map(i => ({ ...i, n: v.filter(x => x.idea_id === i.id).length, my: v.some(x => x.idea_id === i.id && x.user_id === me.id) })).sort((x, y) => y.n - x.n);
     $('#il').innerHTML = L.length ? L.map(i => `<div class="card"><b>${esc(i.title.replace(/^🎁\[([0-9a-f-]+)\]\s*/, (m, u) => '🎁 Для ' + (profiles[u]?.display_name || '?') + ': '))}</b><div class="muted" style="font-size:12px">${esc(profiles[i.owner_id]?.display_name || '')}</div><div class="acts"><button class="act ${i.my ? 'on' : ''}" data-v="${i.id}" data-m="${i.my ? 1 : 0}">👍 ${i.n}</button>${i.owner_id === me.id ? `<button class="link tiny" data-d="${i.id}">Удалить</button>` : ''}</div></div>`).join('') : '<p class="muted">Идей пока нет. Предложите первую!</p>';
     document.querySelectorAll('[data-v]').forEach(b => b.onclick = async () => { b.disabled = true; const id = b.dataset.v; b.dataset.m === '1' ? await sb.from('idea_votes').delete().eq('idea_id', id).eq('user_id', me.id) : await sb.from('idea_votes').insert({ idea_id: id, user_id: me.id }); load(); });
     document.querySelectorAll('[data-d]').forEach(b => b.onclick = async () => { await sb.from('ideas').delete().eq('id', b.dataset.d); load(); });
@@ -994,78 +1026,131 @@ async function renderIdeas() {
   load();
 }
 
-/* ---------- Block 5: Moments ---------- */
-let momentsSection = 'overview';
-const momentsBack = () => `<button class="btn sm ghost" id="momBack" style="margin-bottom:12px">← Моменты</button>`;
-function momentsBindBack() { const b = $('#momBack'); if (b) b.onclick = () => go('moments'); }
-async function renderMoments() {
-  $('#view').innerHTML = `<div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap"><div><div class="tag">ВАШЕ ОБЩЕЕ ПРОСТРАНСТВО</div><h2 style="margin:4px 0 14px">Моменты ✨</h2></div></div>
-  <p class="muted" style="margin-top:-6px">Идеи, воспоминания и всё, что хочется сохранить.</p>
-  <div id="momStats" class="grid" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px">
-    <button class="card" data-mom="ideas" style="text-align:left"><div style="font-size:25px">💡</div><b>Идеи</b><div class="muted" id="momIdeasCount">…</div></button>
-    <button class="card" data-mom="memories" style="text-align:left"><div style="font-size:25px">📸</div><b>Воспоминания</b><div class="muted" id="momMemCount">…</div></button>
-    <button class="card" data-mom="important" style="text-align:left"><div style="font-size:25px">⭐</div><b>Важное</b><div class="muted" id="momImportantCount">…</div></button>
-    <button class="card" data-mom="notes" style="text-align:left"><div style="font-size:25px">📝</div><b>Заметки</b><div class="muted" id="momNotesCount">…</div></button>
-  </div>
-  <div class="card" style="margin-top:14px"><b>✨ Ваше пространство</b><p class="muted" style="margin:6px 0 0">Сохраняйте планы, важные мысли и моменты, к которым хочется возвращаться.</p></div>`;
-  document.querySelectorAll('[data-mom]').forEach(b => b.onclick = () => go(b.dataset.mom));
-  const [ideas, memories, important, notes] = await Promise.all([
-    sb.from('ideas').select('id', { count:'exact', head:true }),
-    sb.from('memories').select('id', { count:'exact', head:true }),
-    sb.from('ow_important').select('id', { count:'exact', head:true }),
-    sb.from('ow_notes').select('id', { count:'exact', head:true })
-  ]);
-  if ($('#momIdeasCount')) $('#momIdeasCount').textContent = (ideas.count ?? '—') + ' записей';
-  if ($('#momMemCount')) $('#momMemCount').textContent = (memories.count ?? '—') + ' воспоминаний';
-  if ($('#momImportantCount')) $('#momImportantCount').textContent = (important.count ?? '—') + ' записей';
-  if ($('#momNotesCount')) $('#momNotesCount').textContent = (notes.count ?? '—') + ' заметок';
+/* ---------- OUR WORLD: Moments hub ---------- */
+let momentsTab = 'ideas';
+const MOMENT_SECTIONS = [
+  ['ideas','lightbulb','Идеи'],
+  ['memories','camera','Воспоминания'],
+  ['stories','book-open','Наши истории'],
+  ['wishlist','star','Список желаний']
+];
+function renderMoments(section) {
+  momentsTab = section || momentsTab || 'ideas';
+  const host = $('#view');
+  host.innerHTML = `
+    <div class="moments-head"><div><div class="tag">OUR WORLD · ВМЕСТЕ</div><h2 style="margin:0">Моменты</h2></div><i data-lucide="sparkles" style="width:28px;height:28px"></i></div>
+    <div class="moment-hero"><h2>То, что делает вас ближе</h2><p class="muted">Идеи, воспоминания и истории вашей компании — в одном месте.</p></div>
+    <div class="moment-tabs">${MOMENT_SECTIONS.map(([k,ic,n])=>`<button class="moment-tab ${momentsTab===k?'on':''}" data-moment="${k}"><i data-lucide="${ic}"></i><span>${n}</span></button>`).join('')}</div>
+    <div id="moment-body"></div>`;
+  document.querySelectorAll('[data-moment]').forEach(b=>b.onclick=()=>openMomentTab(b.dataset.moment));
+  openMomentTab(momentsTab);
 }
-async function renderImportant() {
-  $('#view').innerHTML = `${momentsBack()}<h2>Важное ⭐</h2><p class="muted">То, что хочется всегда держать под рукой.</p>
-  <div class="card"><input id="impTitle" maxlength="120" placeholder="Заголовок"><textarea id="impBody" rows="3" placeholder="Добавьте подробности (необязательно)" style="width:100%;margin-top:8px"></textarea><button class="btn" id="impAdd" style="margin-top:8px">＋ Сохранить</button><div id="impMsg" class="msg"></div></div><div id="impList"><p class="muted">Загрузка…</p></div>`;
-  momentsBindBack();
-  const load = async () => {
-    const { data, error } = await sb.from('ow_important').select('*').order('created_at',{ascending:false});
-    if (error) { $('#impList').innerHTML = `<div class="card msg">${esc(error.message)}</div>`; return; }
-    $('#impList').innerHTML = data.length ? data.map(x => `<div class="card"><b>${esc(x.title)}</b>${x.body ? `<p style="white-space:pre-wrap;margin:8px 0">${esc(x.body)}</p>` : ''}<div class="muted" style="font-size:12px">${new Date(x.created_at).toLocaleString('ru-RU')}</div><button class="link tiny" data-impdel="${x.id}" style="margin-top:8px">Удалить</button></div>`).join('') : '<p class="muted">Пока ничего важного не добавлено.</p>';
-    document.querySelectorAll('[data-impdel]').forEach(b => b.onclick = async () => { if (!confirm('Удалить эту запись?')) return; const {error:e}=await sb.from('ow_important').delete().eq('id',b.dataset.impdel); if(e) alert(e.message); else load(); });
+function openMomentTab(key) {
+  momentsTab=key;
+  document.querySelectorAll('[data-moment]').forEach(b=>b.classList.toggle('on',b.dataset.moment===key));
+  if(key==='ideas') renderIdeas();
+  else if(key==='memories') renderMemories();
+  else if(key==='stories') renderStories();
+  else renderWishlist();
+}
+async function renderStories() {
+  const host=$('#moment-body')||$('#view');
+  host.innerHTML=`
+    <div class="card"><div class="tag"><i data-lucide="book-open"></i> Истории вашей компании</div>
+      <textarea id="story-text" placeholder="Расскажите, что сегодня запомнилось…"></textarea>
+      <div class="bar"><label class="file"><i data-lucide="image-plus"></i> Фото или видео<input type="file" id="story-files" accept="image/*,video/*" multiple hidden></label><button class="btn sm" id="story-add">Опубликовать</button></div><div class="msg" id="story-msg"></div>
+    </div><div id="story-list"><p class="muted">Загружаем истории…</p></div>`;
+  $('#story-add').onclick=async()=>{
+    const btn=$('#story-add'), msg=$('#story-msg'), body=$('#story-text').value.trim(), files=[...($('#story-files').files||[])];
+    if(!body&&!files.length){msg.textContent='Добавь текст или фото.';return;}
+    btn.disabled=true;btn.textContent='Публикуем…';msg.textContent='';
+    try{
+      const paths=[];for(const f of files)paths.push(await uploadFile(f,'story-'));
+      const {error}=await sb.from('posts').insert({author_id:me.id,body:'[[OW_STORY]] '+body,media_paths:paths});
+      if(error)throw error;
+      renderStories();
+    }catch(e){msg.textContent='Не удалось опубликовать: '+(e.message||e);btn.disabled=false;btn.textContent='Опубликовать';}
   };
-  $('#impAdd').onclick = async () => {
-    const title=$('#impTitle').value.trim(), body=$('#impBody').value.trim();
-    if(!title) { $('#impMsg').textContent='Введите заголовок.'; return; }
-    const {error}=await sb.from('ow_important').insert({owner_id:me.id,title,body});
-    if(error) $('#impMsg').textContent=error.message; else { $('#impTitle').value=''; $('#impBody').value=''; $('#impMsg').textContent=''; load(); }
+  const {data,error}=await sb.from('posts').select('*').order('created_at',{ascending:false}).limit(150);
+  const list=$('#story-list');if(!list)return;
+  if(error){list.innerHTML=`<div class="card msg">${esc(error.message)}</div>`;return;}
+  const stories=(data||[]).filter(p=>String(p.body||'').startsWith('[[OW_STORY]] '));
+  if(!stories.length){list.innerHTML='<div class="card muted">Пока нет историй. Сохраните здесь первый общий момент!</div>';return;}
+  await sign(stories.flatMap(p=>p.media_paths||[]));
+  if(!$('#story-list'))return;
+  list.innerHTML=stories.map(p=>{
+    const author=profiles[p.author_id], text=String(p.body||'').slice('[[OW_STORY]] '.length), media=(p.media_paths||[]).filter(x=>urls[x]);
+    return `<article class="card story-item"><div class="post-h">${avatar(author,40)}<div><b>${esc(author?.display_name||'Участник')}</b><small>${new Date(p.created_at).toLocaleString('ru-RU',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'})}</small></div>${p.author_id===me.id?`<button class="link" style="margin-left:auto" data-story-delete="${p.id}"><i data-lucide="trash-2"></i></button>`:''}</div>${text?`<p>${esc(text)}</p>`:''}${media.length?`<div class="story-media">${media.map(x=>isVideo(x)?`<video src="${esc(urls[x])}" controls playsinline></video>`:`<img src="${esc(urls[x])}" loading="lazy" alt="">`).join('')}</div>`:''}</article>`;
+  }).join('');
+  list.querySelectorAll('[data-story-delete]').forEach(b=>b.onclick=async()=>{if(!confirm('Удалить эту историю?'))return;const row=stories.find(x=>x.id===b.dataset.storyDelete);if(row?.media_paths?.length)await sb.storage.from('media').remove(row.media_paths);const {error}=await sb.from('posts').delete().eq('id',b.dataset.storyDelete).eq('author_id',me.id);if(error)toast(error.message);else renderStories();});
+}
+async function renderWishlist() {
+  const host=$('#moment-body')||$('#view');
+  host.innerHTML=`
+    <div class="card"><div class="tag"><i data-lucide="star"></i> Наш список желаний</div><p class="muted" style="margin-bottom:10px">Места, занятия и мечты, которые хочется осуществить вместе.</p><div class="cmf"><input type="text" id="wish-input" placeholder="Например: съездить к морю…"><button class="btn sm" id="wish-add"><i data-lucide="plus"></i></button></div><div class="msg" id="wish-msg"></div></div>
+    <div id="wish-list"><p class="muted">Загружаем желания…</p></div>`;
+  const load=async()=>{
+    const [a,b]=await Promise.all([sb.from('ideas').select('*'),sb.from('idea_votes').select('*')]);
+    const box=$('#wish-list');if(!box)return;
+    if(a.error){box.innerHTML=`<div class="card msg">${esc(a.error.message)}</div>`;return;}
+    const rows=(a.data||[]).filter(i=>String(i.title||'').startsWith('[OW_WISH|')).map(i=>{
+      const done=i.title.startsWith('[OW_WISH|DONE] '), title=i.title.replace(/^\[OW_WISH\|(OPEN|DONE)\]\s*/,'');
+      const votes=(b.data||[]).filter(v=>v.idea_id===i.id), mine=votes.some(v=>v.user_id===me.id);
+      return {...i,done,title,votes:votes.length,mine};
+    }).sort((x,y)=>Number(x.done)-Number(y.done)||String(y.created_at||'').localeCompare(String(x.created_at||'')));
+    if(!rows.length){box.innerHTML='<div class="card muted">Список пока пуст. Добавьте первую общую мечту!</div>';return;}
+    box.innerHTML=rows.map(i=>`<div class="card ${i.done?'wish-done':''}"><div class="row" style="justify-content:space-between;align-items:flex-start"><div style="flex:1"><div class="tag">${i.done?'✓ Уже осуществили':'☆ Мечта компании'}</div><b class="wish-title">${esc(i.title)}</b><div class="muted" style="font-size:12px;margin-top:5px">${esc(profiles[i.owner_id]?.display_name||'Участник')}</div></div>${i.owner_id===me.id?`<button class="link" data-wish-delete="${i.id}"><i data-lucide="trash-2"></i></button>`:''}</div><div class="acts"><button class="act ${i.mine?'on':''}" data-wish-vote="${i.id}"><i data-lucide="heart"></i> ${i.votes}</button>${i.owner_id===me.id?`<button class="btn sm ghost" data-wish-done="${i.id}" data-done="${i.done?'1':'0'}">${i.done?'Вернуть в планы':'Отметить выполненным'}</button>`:''}</div></div>`).join('');
+    box.querySelectorAll('[data-wish-vote]').forEach(btn=>btn.onclick=async()=>{btn.disabled=true;const id=btn.dataset.wishVote, old=rows.find(x=>x.id===id);const r=old.mine?await sb.from('idea_votes').delete().eq('idea_id',id).eq('user_id',me.id):await sb.from('idea_votes').insert({idea_id:id,user_id:me.id});if(r.error)toast(r.error.message);load();});
+    box.querySelectorAll('[data-wish-done]').forEach(btn=>btn.onclick=async()=>{const it=rows.find(x=>x.id===btn.dataset.wishDone),next=btn.dataset.done==='1'?'OPEN':'DONE';const {error}=await sb.from('ideas').update({title:`[OW_WISH|${next}] ${it.title}`}).eq('id',it.id);if(error)toast(error.message);else load();});
+    box.querySelectorAll('[data-wish-delete]').forEach(btn=>btn.onclick=async()=>{if(!confirm('Удалить желание?'))return;const {error}=await sb.from('ideas').delete().eq('id',btn.dataset.wishDelete);if(error)toast(error.message);else load();});
   };
+  $('#wish-add').onclick=async()=>{const t=$('#wish-input').value.trim();if(!t)return;const {error}=await sb.from('ideas').insert({owner_id:me.id,title:'[OW_WISH|OPEN] '+t});if(error){$('#wish-msg').textContent=error.message;return;}$('#wish-input').value='';load();};
+  $('#wish-input').onkeydown=e=>{if(e.key==='Enter')$('#wish-add').click();};
   load();
 }
-async function renderNotes() {
-  $('#view').innerHTML = `${momentsBack()}<h2>Заметки 📝</h2><p class="muted">Личные записи и мысли.</p>
-  <div class="card"><input id="noteSearch" placeholder="Поиск по заметкам…"><div style="height:10px"></div><input id="noteTitle" maxlength="160" placeholder="Название заметки"><textarea id="noteBody" rows="4" placeholder="Текст заметки" style="width:100%;margin-top:8px"></textarea><button class="btn" id="noteSave" style="margin-top:8px">＋ Создать заметку</button><button class="btn ghost sm" id="noteCancel" style="margin:8px 0 0 8px;display:none">Отмена</button><div id="noteMsg" class="msg"></div></div><div id="noteList"><p class="muted">Загрузка…</p></div>`;
-  momentsBindBack();
-  let all=[], editing=null;
-  const load = async () => {
-    const {data,error}=await sb.from('ow_notes').select('*').order('updated_at',{ascending:false});
-    if(error){$('#noteList').innerHTML=`<div class="card msg">${esc(error.message)}</div>`;return;}
-    all=data||[]; draw();
-  };
-  const draw = () => {
-    const q=$('#noteSearch').value.trim().toLowerCase();
-    const rows=all.filter(x => (x.title+' '+x.body).toLowerCase().includes(q));
-    $('#noteList').innerHTML=rows.length?rows.map(x=>`<div class="card"><b>${esc(x.title||'Без названия')}</b><p style="white-space:pre-wrap;margin:8px 0">${esc(x.body||'')}</p><div class="muted" style="font-size:12px">Изменено: ${new Date(x.updated_at||x.created_at).toLocaleString('ru-RU')}</div><div class="acts"><button class="act" data-noteedit="${x.id}">Изменить</button><button class="link tiny" data-notedel="${x.id}">Удалить</button></div></div>`).join(''):'<p class="muted">Заметок не найдено.</p>';
-    document.querySelectorAll('[data-noteedit]').forEach(b=>b.onclick=()=>{const x=all.find(n=>n.id===b.dataset.noteedit);if(!x)return;editing=x.id;$('#noteTitle').value=x.title;$('#noteBody').value=x.body;$('#noteSave').textContent='Сохранить изменения';$('#noteCancel').style.display='inline-flex';window.scrollTo(0,0);});
-    document.querySelectorAll('[data-notedel]').forEach(b=>b.onclick=async()=>{if(!confirm('Удалить заметку?'))return;const {error}=await sb.from('ow_notes').delete().eq('id',b.dataset.notedel);if(error)alert(error.message);else load();});
-  };
-  $('#noteSearch').oninput=draw;
-  $('#noteCancel').onclick=()=>{editing=null;$('#noteTitle').value='';$('#noteBody').value='';$('#noteSave').textContent='＋ Создать заметку';$('#noteCancel').style.display='none';$('#noteMsg').textContent='';};
-  $('#noteSave').onclick=async()=>{
-    const title=$('#noteTitle').value.trim(),body=$('#noteBody').value.trim();
-    if(!title&&!body){$('#noteMsg').textContent='Добавьте название или текст заметки.';return;}
-    const payload={title,body,updated_at:new Date().toISOString()};
-    const result=editing?await sb.from('ow_notes').update(payload).eq('id',editing):await sb.from('ow_notes').insert({...payload,owner_id:me.id});
-    if(result.error){$('#noteMsg').textContent=result.error.message;return;}
-    editing=null;$('#noteTitle').value='';$('#noteBody').value='';$('#noteSave').textContent='＋ Создать заметку';$('#noteCancel').style.display='none';$('#noteMsg').textContent='';load();
-  };
-  load();
+
+/* ---------- OUR WORLD: original ambient music ---------- */
+let owAudio=null,owMusicGain=null,owMusicTimer=0,owMusicMode='',owMusicIndex=0;
+const OW_TUNES={
+  snow:{notes:[523.25,659.25,783.99,659.25,587.33,698.46,880,698.46],beat:720,wave:'sine'},
+  fire:{notes:[392,493.88,587.33,493.88,349.23,440,523.25,440],beat:1050,wave:'sine'},
+  party:{notes:[659.25,783.99,987.77,783.99,698.46,880,1046.5,880],beat:360,wave:'triangle'},
+  walk:{notes:[440,523.25,659.25,587.33,493.88,587.33,698.46,587.33],beat:650,wave:'sine'},
+  quiet:{notes:[349.23,440,523.25,440,392,493.88,587.33,493.88],beat:1250,wave:'sine'},
+  stars:{notes:[587.33,698.46,880,1046.5,880,783.99,659.25,783.99],beat:900,wave:'sine'}
+};
+function owScene(){return tab==='world'?'snow':tab==='home'?'fire':tab==='games'?'party':null;}
+function setOWMusicVolume(v){if(owMusicGain&&owAudio){const g=Math.max(0,Math.min(1,v))*0.16;owMusicGain.gain.setTargetAtTime(g,owAudio.currentTime,.25);}}
+async function playOWMusic(mode,force){
+  if(!force&&lsGet('ow-music-enabled')==='0')return;
+  if(!OW_TUNES[mode])return;
+  try{
+    const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
+    if(!owAudio){owAudio=new AC();owMusicGain=owAudio.createGain();owMusicGain.gain.value=0;owMusicGain.connect(owAudio.destination);}
+    await owAudio.resume();
+    if(owMusicMode!==mode){clearTimeout(owMusicTimer);owMusicMode=mode;owMusicIndex=0;}
+    setOWMusicVolume(+(lsGet('ow-music-volume')||22)/100);
+    const tune=OW_TUNES[mode];
+    const tick=()=>{
+      if(!owAudio||owAudio.state!=='running'||owMusicMode!==mode)return;
+      const now=owAudio.currentTime, freq=tune.notes[owMusicIndex%tune.notes.length], osc=owAudio.createOscillator(), gain=owAudio.createGain();
+      osc.type=tune.wave;osc.frequency.value=freq;gain.gain.setValueAtTime(.0001,now);gain.gain.exponentialRampToValueAtTime(.48,now+.06);gain.gain.exponentialRampToValueAtTime(.0001,now+tune.beat/1000*.82);
+      osc.connect(gain);gain.connect(owMusicGain);osc.start(now);osc.stop(now+tune.beat/1000*.9);
+      owMusicIndex++;owMusicTimer=setTimeout(tick,tune.beat);
+    };
+    tick();
+  }catch(e){/* Audio starts after the next user tap if autoplay is blocked. */}
+}
+function stopOWMusic(){
+  clearTimeout(owMusicTimer);owMusicTimer=0;owMusicMode='';
+  if(owMusicGain&&owAudio){try{owMusicGain.gain.setTargetAtTime(0,owAudio.currentTime,.18);}catch(e){}}
+}
+function updateOWMusic(userGesture){
+  const btn=$('#music-toggle');if(btn){const on=lsGet('ow-music-enabled')!=='0';btn.innerHTML=`<i data-lucide="${on?'volume-2':'volume-x'}"></i>`;}
+  if(lsGet('ow-music-enabled')==='0'){stopOWMusic();return;}
+  const mode=owScene();if(!mode){stopOWMusic();return;}
+  if(owMusicMode===mode&&owMusicTimer)return;
+  playOWMusic(mode,!!userGesture);
 }
 
 async function changePass() {
@@ -1895,7 +1980,12 @@ function homeV2() {
   hero.insertAdjacentHTML('afterend', `<div class="ticker"><div>${TICK.repeat(6)}</div></div>
   <div class="card statcard"><div class="tag">Твой прогресс</div><div class="big" id="sc-l">— LVL</div><div class="muted" id="sc-p">Загрузка…</div><div class="bar2"><i id="sc-b" style="width:0"></i></div></div>
   <div class="sq"><div class="sqi" onclick="go('quests')"><span>🎯</span><b id="sq1">—</b><small>Задания дня</small></div><div class="sqi" onclick="go('games')"><span>🎡</span><b id="sq2">—</b><small>Колесо фортуны</small></div><div class="sqi" onclick="go('games')"><span>🏆</span><b id="sq3">—</b><small>Рейтинг</small></div><div class="sqi" onclick="go('calendar')"><span>🎂</span><b id="sq4">—</b><small>Ближайшая дата</small></div></div>
-  <div class="card" style="text-align:center"><div class="tag">🎄 До Нового года</div><div class="ny" id="ny"></div></div>
+  <div class="card ny-card" style="text-align:center">
+    <div class="ny-garland"><span>✦</span><span>●</span><span>✧</span><span>●</span><span>✦</span><span>●</span><span>✧</span></div>
+    <div class="ny-decor"><span class="ny-tree">🎄</span><span class="ny-tangerine">🍊</span><span class="ny-tangerine second">🍊</span></div>
+    <div class="tag"><i data-lucide="snowflake"></i> До Нового года</div>
+    <div class="ny" id="ny"></div><div class="ny-caption">Пусть впереди будет больше тёплых моментов вместе</div>
+  </div>
   <div class="card"><div class="tag">✨ Обновления</div><p class="muted" style="margin:0 0 8px;line-height:1.4">${RELEASES[RELEASES.length - 1].items.slice(0, 3).join(' · ')}</p><button class="btn sm ghost" onclick="go('updates')">Все обновления</button><div class="muted" style="font-size:12px;margin-top:8px">▶ Видео-разбор приложения — в разработке</div></div>`);
   const tk = () => { const e = $('#ny'); if (!e) { clearInterval(homeTimer); return; } const [d, h, m, s] = nyParts(); e.innerHTML = [[d, 'дн'], [h, 'ч'], [m, 'мин'], [s, 'сек']].map(([v, l]) => `<span class="nyb"><b>${v}</b><small>${l}</small></span>`).join(':'); };
   clearInterval(homeTimer); tk(); homeTimer = setInterval(tk, 1000); loadHomeStats();
@@ -2029,13 +2119,14 @@ function setStyleK(k) { try { localStorage.setItem('ow-style', k); } catch (e) {
 function setBadge() { const b = document.querySelector('nav [data-t="chat"] span'); if (b) b.textContent = unread ? 'Чат (' + unread + ')' : 'Чат'; }
 const MONTHS = ['января', 'февраля', 'марта', 'апреля', 'мая', 'июня', 'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря'];
 function initChrome() {
+  const mt = $('#music-toggle'); if (mt) mt.onclick = () => { const on = lsGet('ow-music-enabled') !== '0'; try { localStorage.setItem('ow-music-enabled', on ? '0' : '1'); } catch(e) {} if (on) stopOWMusic(); else updateOWMusic(true); mt.innerHTML = `<i data-lucide="${on ? 'volume-x' : 'volume-2'}"></i>`; if (window.lucide) lucide.createIcons(); };
   const my = profiles[me.id], up = $('#upill'); if (up) { up.innerHTML = avatar(my, 30) + `<span>${esc(my?.display_name || '')}</span>`; up.onclick = () => go('profile'); }
   const sp = $('#spill'); if (sp) sp.onclick = openSearch;
   const sf = $('#sbf'); if (sf) sf.innerHTML = `<div class="sbcard"><b><i data-lucide="tree-pine"></i> До Нового года</b><div class="sbd">${nyParts()[0]} дн.</div><button class="btn sm" onclick="showNews(true)"><i data-lucide="sparkles"></i> Что нового</button></div>`;
 }
 function openSearch() {
   const o = document.createElement('div'); o.className = 'vw'; o.style.cssText = 'align-items:center;justify-content:flex-start;padding:calc(60px + env(safe-area-inset-top)) 16px 16px'; o.onclick = e => { if (e.target === o) o.remove(); };
-  const PG = [['house', 'Главная', 'home'], ['globe', 'Мир', 'world'], ['message-circle', 'Чаты', 'chat'], ['images', 'Моменты', 'moments'], ['gamepad-2', 'Игры и колесо', 'games'], ['target', 'Задания', 'quests'], ['users', 'Участники', 'friends'], ['calendar', 'Календарь', 'calendar'], ['lightbulb', 'Идеи', 'ideas'], ['newspaper', 'Лента', 'feed'], ['bell', 'Уведомления', 'notifs'], ['sparkles', 'Обновления', 'updates'], ['user', 'Профиль и настройки', 'profile']];
+  const PG = [['house', 'Главная', 'home'], ['globe', 'Мир', 'world'], ['message-circle', 'Чаты', 'chat'], ['camera', 'Моменты', 'moments'], ['gamepad-2', 'Игры и колесо', 'games'], ['target', 'Задания', 'quests'], ['users', 'Участники', 'friends'], ['calendar', 'Календарь', 'calendar'], ['newspaper', 'Лента', 'feed'], ['bell', 'Уведомления', 'notifs'], ['sparkles', 'Обновления', 'updates'], ['user', 'Профиль и настройки', 'profile']];
   o.innerHTML = `<div class="card" style="width:100%;max-width:560px;margin:0"><input type="text" id="sq" placeholder="Поиск по OUR WORLD…"><div id="sr" style="margin-top:10px;max-height:60vh;overflow:auto"></div></div>`;
   document.body.appendChild(o);
   const draw = () => {
@@ -2098,7 +2189,12 @@ function renderProfile() {
     <input type="text" id="stt" value="${esc(my?.status || '')}" placeholder="Статус" style="margin-top:8px">
     <textarea id="bio" placeholder="О себе" style="margin-top:8px;border:1px solid var(--sand);background:#fff;border-radius:14px;padding:12px 14px">${esc(my?.bio || '')}</textarea>
     ${bdSel(my?.birthday)}
-    <input type="text" id="song" value="${esc(my?.song || '')}" placeholder="Любимая песня" style="margin-top:8px">
+    <label class="muted" style="display:block;text-align:left;margin-top:8px">Любимая песня</label>
+    <select id="song" style="margin-top:5px">
+      ${['Снежный вечер','У камина','Новогоднее настроение','Зимняя прогулка','Тихий снегопад','Звёздная ночь'].map(x => `<option value="${x}" ${my?.song === x ? 'selected' : ''}>${x}</option>`).join('')}
+      ${my?.song && !['Снежный вечер','У камина','Новогоднее настроение','Зимняя прогулка','Тихий снегопад','Звёздная ночь'].includes(my.song) ? `<option value="${esc(my.song)}" selected>${esc(my.song)} · своя</option>` : ''}
+    </select>
+    <div class="muted" style="text-align:left;font-size:12px;margin-top:5px">Выбери композицию из каталога OUR WORLD.</div>
     <div class="tag" style="margin:14px 0 6px;text-align:left">Мой персонаж в «Мире»</div>
     <div class="chips" style="margin:0 0 8px">${[['m', '♂ Мужской'], ['f', '♀ Женский']].map(([k, l]) => `<button type="button" class="chip ${((my?.look || {}).gender || 'm') === k ? 'on' : ''}" data-g="${k}" onclick="pickGender('${k}')">${l}</button>`).join('')}</div>
     <input type="hidden" id="lk-gender" value="${(my?.look || {}).gender || 'm'}">
@@ -2126,10 +2222,26 @@ function renderProfile() {
   <label class="muted" style="display:block;margin-top:10px"><input type="checkbox" ${lsGet('ow-light') === '1' ? 'checked' : ''} onchange="setLight(this.checked)"> Лёгкий режим «Мира» (без 3D)</label>
   <select onchange="setStyleK(this.value)" style="margin-top:10px">${[['v3', 'Дизайн 3.0 (новый)'], ['v2', 'Дизайн 2.0'], ['classic', 'Классический']].map(([k, l]) => `<option value="${k}" ${(lsGet('ow-style') || 'v3') === k ? 'selected' : ''}>${l}</option>`).join('')}</select>
   <button class="btn sm ghost" style="margin-top:12px" onclick="checkUpdate(true)">🔄 Проверить обновления</button></div>
+  <div class="card" id="music-settings">
+    <div class="row" style="justify-content:space-between;align-items:center"><b><i data-lucide="music-2"></i> Музыка и звуки</b><button class="btn sm ghost" id="music-test"><i data-lucide="play"></i> Проверить</button></div>
+    <label class="muted" style="display:flex;align-items:center;gap:8px;margin-top:12px"><input type="checkbox" id="music-enabled" ${lsGet('ow-music-enabled') !== '0' ? 'checked' : ''}> Фоновая музыка</label>
+    <label class="muted" style="display:block;margin-top:10px">Громкость музыки <span id="music-vol-label"></span></label>
+    <input type="range" id="music-volume" min="0" max="100" value="${lsGet('ow-music-volume') || '22'}" style="width:100%">
+    <label class="muted" style="display:block;margin-top:10px">Громкость звуковых эффектов <span id="sfx-vol-label"></span></label>
+    <input type="range" id="sfx-volume" min="0" max="100" value="${lsGet('ow-sfx-volume') || '55'}" style="width:100%">
+    <p class="muted" style="font-size:12px;margin-top:8px">В «Мире» звучит зимняя мелодия, дома — спокойная, в играх — более ритмичная. В чатах музыка отключается.</p>
+  </div>
   <div class="card"><b>Безопасность</b><input type="password" id="np" placeholder="Новый пароль (от 6 символов)" style="margin:10px 0" autocomplete="new-password"><button class="btn sm" onclick="changePass()">Сменить пароль</button><div id="pwm" class="msg"></div></div>
   <div id="stats"></div>
   <p class="muted" style="text-align:center">${esc(me.email)}</p>`;
   const say = (t, ok) => { const m = $('#prm'); m.textContent = t; m.className = 'msg' + (ok ? ' ok' : ''); };
+  const musicEnabled = $('#music-enabled'), musicVolume = $('#music-volume'), sfxVolume = $('#sfx-volume');
+  const updMusicLabels = () => { $('#music-vol-label').textContent = musicVolume.value + '%'; $('#sfx-vol-label').textContent = sfxVolume.value + '%'; };
+  updMusicLabels();
+  musicEnabled.onchange = () => { try { localStorage.setItem('ow-music-enabled', musicEnabled.checked ? '1' : '0'); } catch(e) {} if (!musicEnabled.checked) stopOWMusic(); else updateOWMusic(); };
+  musicVolume.oninput = () => { try { localStorage.setItem('ow-music-volume', musicVolume.value); } catch(e) {} updMusicLabels(); setOWMusicVolume(+musicVolume.value / 100); };
+  sfxVolume.oninput = () => { try { localStorage.setItem('ow-sfx-volume', sfxVolume.value); } catch(e) {} updMusicLabels(); };
+  $('#music-test').onclick = () => { musicEnabled.checked = true; try { localStorage.setItem('ow-music-enabled', '1'); } catch(e) {} const pick = $('#song').value, key = ({'Снежный вечер':'snow','У камина':'fire','Новогоднее настроение':'party','Зимняя прогулка':'walk','Тихий снегопад':'quiet','Звёздная ночь':'stars'})[pick] || 'fire'; playOWMusic(key, true); };
   $('#save').onclick = async () => {
     const name = $('#dn').value.trim(); if (!name) return say('Введите имя');
     const { error } = await sb.from('profiles').update({ display_name: name, nickname: $('#nn').value.trim() || null, status: $('#stt').value.trim() || null, bio: $('#bio').value.trim() || null, birthday: getBd(), hide_seen: $('#hs').checked, cover: $('#cvr').value || null, song: $('#song').value.trim() || null, look: getLook() }).eq('id', me.id);
