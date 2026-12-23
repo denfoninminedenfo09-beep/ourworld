@@ -418,7 +418,7 @@ function shell() {
     <button data-t="home"><i data-lucide="house"></i><span>Главная</span></button>
     <button data-t="world"><i data-lucide="globe"></i><span>Мир</span></button>
     <button data-t="chat"><i data-lucide="message-circle"></i><span>Чат</span></button>
-    <button data-t="memories"><i data-lucide="camera"></i><span>Память</span></button>
+    <button data-t="moments"><i data-lucide="images"></i><span>Моменты</span></button>
     <button data-t="profile"><i data-lucide="user"></i><span>Профиль</span></button>
     <button class="sbo" data-t="games"><i data-lucide="gamepad-2"></i><span>Игры</span></button>
     <button class="sbo" data-t="quests"><i data-lucide="target"></i><span>Задания</span></button>
@@ -438,7 +438,7 @@ function shell() {
 function render() {
   document.querySelectorAll('nav button').forEach(b => b.classList.toggle('on', b.dataset.t === tab));
   stopWorld(); document.body.classList.remove('inchat'); window.scrollTo(0, 0);
-  ({ quests: renderQuests, updates: renderUpdates, games: renderGames, notifs: renderNotifs, world: renderWorld, home: renderHome, user: renderUser, calendar: renderCalendar, ideas: renderIdeas, feed: renderFeed, chat: renderChat, memories: renderMemories, friends: renderFriends, profile: renderProfile })[tab]();
+  ({ quests: renderQuests, updates: renderUpdates, games: renderGames, notifs: renderNotifs, world: renderWorld, home: renderHome, user: renderUser, calendar: renderCalendar, ideas: renderIdeas, feed: renderFeed, chat: renderChat, memories: renderMemories, moments: renderMoments, important: renderImportant, notes: renderNotes, friends: renderFriends, profile: renderProfile })[tab]();
 }
 
 /* ---------- feed ---------- */
@@ -832,7 +832,7 @@ function drawMem() {
   });
 }
 async function renderMemories() {
-  $('#view').innerHTML = `<h2>Воспоминания</h2>
+  $('#view').innerHTML = `<button class="btn sm ghost" id="momBack" style="margin-bottom:12px">← Моменты</button><h2>Воспоминания</h2>
   <div class="tools">
     <button class="btn sm ghost" id="rnd">🎲 Случайное</button>
     <button class="btn sm ghost" id="sl">▶ Слайдшоу</button>
@@ -847,6 +847,7 @@ async function renderMemories() {
     <div id="umsg" class="msg ok"></div>
   </div>
   <div id="tl"><p class="muted">Загрузка…</p></div>`;
+  $('#momBack').onclick = () => go('moments');
   const photos = () => memList().filter(m => !isVideo(m.media_path));
   $('#rnd').onclick = () => { const l = photos().sort(() => Math.random() - .5); l.length ? openViewer(l.map(memItem), 0) : alert('Пока нет фото'); };
   $('#sl').onclick = () => { const l = photos(); l.length ? openViewer(l.map(memItem), 0, true) : alert('Пока нет фото'); };
@@ -979,7 +980,8 @@ async function renderCalendar() {
 }
 
 async function renderIdeas() {
-  $('#view').innerHTML = `<h2>Доска идей</h2><div class="card"><div class="cmf"><input type="text" id="it" placeholder="Предложите идею: прогулка, фильм, игра…"><button class="btn sm" id="ia">+</button></div></div><div id="il"><p class="muted">Загрузка…</p></div>`;
+  $('#view').innerHTML = `<button class="btn sm ghost" id="momBack" style="margin-bottom:12px">← Моменты</button><h2>Идеи</h2><div class="card"><div class="cmf"><input type="text" id="it" placeholder="Предложите идею: прогулка, фильм, игра…"><button class="btn sm" id="ia">+</button></div></div><div id="il"><p class="muted">Загрузка…</p></div>`;
+  $('#momBack').onclick = () => go('moments');
   const load = async () => {
     const [a, b] = await Promise.all([sb.from('ideas').select('*'), sb.from('idea_votes').select('*')]);
     if (a.error) { $('#il').innerHTML = `<div class="card msg">${esc(a.error.message)}</div>`; return; }
@@ -991,6 +993,81 @@ async function renderIdeas() {
   $('#ia').onclick = async () => { const t = $('#it').value.trim(); if (!t) return; const { error } = await sb.from('ideas').insert({ owner_id: me.id, title: t }); if (error) alert(error.message); else { $('#it').value = ''; load(); } };
   load();
 }
+
+/* ---------- Block 5: Moments ---------- */
+let momentsSection = 'overview';
+const momentsBack = () => `<button class="btn sm ghost" id="momBack" style="margin-bottom:12px">← Моменты</button>`;
+function momentsBindBack() { const b = $('#momBack'); if (b) b.onclick = () => go('moments'); }
+async function renderMoments() {
+  $('#view').innerHTML = `<div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap"><div><div class="tag">ВАШЕ ОБЩЕЕ ПРОСТРАНСТВО</div><h2 style="margin:4px 0 14px">Моменты ✨</h2></div></div>
+  <p class="muted" style="margin-top:-6px">Идеи, воспоминания и всё, что хочется сохранить.</p>
+  <div id="momStats" class="grid" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px">
+    <button class="card" data-mom="ideas" style="text-align:left"><div style="font-size:25px">💡</div><b>Идеи</b><div class="muted" id="momIdeasCount">…</div></button>
+    <button class="card" data-mom="memories" style="text-align:left"><div style="font-size:25px">📸</div><b>Воспоминания</b><div class="muted" id="momMemCount">…</div></button>
+    <button class="card" data-mom="important" style="text-align:left"><div style="font-size:25px">⭐</div><b>Важное</b><div class="muted" id="momImportantCount">…</div></button>
+    <button class="card" data-mom="notes" style="text-align:left"><div style="font-size:25px">📝</div><b>Заметки</b><div class="muted" id="momNotesCount">…</div></button>
+  </div>
+  <div class="card" style="margin-top:14px"><b>✨ Ваше пространство</b><p class="muted" style="margin:6px 0 0">Сохраняйте планы, важные мысли и моменты, к которым хочется возвращаться.</p></div>`;
+  document.querySelectorAll('[data-mom]').forEach(b => b.onclick = () => go(b.dataset.mom));
+  const [ideas, memories, important, notes] = await Promise.all([
+    sb.from('ideas').select('id', { count:'exact', head:true }),
+    sb.from('memories').select('id', { count:'exact', head:true }),
+    sb.from('ow_important').select('id', { count:'exact', head:true }),
+    sb.from('ow_notes').select('id', { count:'exact', head:true })
+  ]);
+  if ($('#momIdeasCount')) $('#momIdeasCount').textContent = (ideas.count ?? '—') + ' записей';
+  if ($('#momMemCount')) $('#momMemCount').textContent = (memories.count ?? '—') + ' воспоминаний';
+  if ($('#momImportantCount')) $('#momImportantCount').textContent = (important.count ?? '—') + ' записей';
+  if ($('#momNotesCount')) $('#momNotesCount').textContent = (notes.count ?? '—') + ' заметок';
+}
+async function renderImportant() {
+  $('#view').innerHTML = `${momentsBack()}<h2>Важное ⭐</h2><p class="muted">То, что хочется всегда держать под рукой.</p>
+  <div class="card"><input id="impTitle" maxlength="120" placeholder="Заголовок"><textarea id="impBody" rows="3" placeholder="Добавьте подробности (необязательно)" style="width:100%;margin-top:8px"></textarea><button class="btn" id="impAdd" style="margin-top:8px">＋ Сохранить</button><div id="impMsg" class="msg"></div></div><div id="impList"><p class="muted">Загрузка…</p></div>`;
+  momentsBindBack();
+  const load = async () => {
+    const { data, error } = await sb.from('ow_important').select('*').order('created_at',{ascending:false});
+    if (error) { $('#impList').innerHTML = `<div class="card msg">${esc(error.message)}</div>`; return; }
+    $('#impList').innerHTML = data.length ? data.map(x => `<div class="card"><b>${esc(x.title)}</b>${x.body ? `<p style="white-space:pre-wrap;margin:8px 0">${esc(x.body)}</p>` : ''}<div class="muted" style="font-size:12px">${new Date(x.created_at).toLocaleString('ru-RU')}</div><button class="link tiny" data-impdel="${x.id}" style="margin-top:8px">Удалить</button></div>`).join('') : '<p class="muted">Пока ничего важного не добавлено.</p>';
+    document.querySelectorAll('[data-impdel]').forEach(b => b.onclick = async () => { if (!confirm('Удалить эту запись?')) return; const {error:e}=await sb.from('ow_important').delete().eq('id',b.dataset.impdel); if(e) alert(e.message); else load(); });
+  };
+  $('#impAdd').onclick = async () => {
+    const title=$('#impTitle').value.trim(), body=$('#impBody').value.trim();
+    if(!title) { $('#impMsg').textContent='Введите заголовок.'; return; }
+    const {error}=await sb.from('ow_important').insert({owner_id:me.id,title,body});
+    if(error) $('#impMsg').textContent=error.message; else { $('#impTitle').value=''; $('#impBody').value=''; $('#impMsg').textContent=''; load(); }
+  };
+  load();
+}
+async function renderNotes() {
+  $('#view').innerHTML = `${momentsBack()}<h2>Заметки 📝</h2><p class="muted">Личные записи и мысли.</p>
+  <div class="card"><input id="noteSearch" placeholder="Поиск по заметкам…"><div style="height:10px"></div><input id="noteTitle" maxlength="160" placeholder="Название заметки"><textarea id="noteBody" rows="4" placeholder="Текст заметки" style="width:100%;margin-top:8px"></textarea><button class="btn" id="noteSave" style="margin-top:8px">＋ Создать заметку</button><button class="btn ghost sm" id="noteCancel" style="margin:8px 0 0 8px;display:none">Отмена</button><div id="noteMsg" class="msg"></div></div><div id="noteList"><p class="muted">Загрузка…</p></div>`;
+  momentsBindBack();
+  let all=[], editing=null;
+  const load = async () => {
+    const {data,error}=await sb.from('ow_notes').select('*').order('updated_at',{ascending:false});
+    if(error){$('#noteList').innerHTML=`<div class="card msg">${esc(error.message)}</div>`;return;}
+    all=data||[]; draw();
+  };
+  const draw = () => {
+    const q=$('#noteSearch').value.trim().toLowerCase();
+    const rows=all.filter(x => (x.title+' '+x.body).toLowerCase().includes(q));
+    $('#noteList').innerHTML=rows.length?rows.map(x=>`<div class="card"><b>${esc(x.title||'Без названия')}</b><p style="white-space:pre-wrap;margin:8px 0">${esc(x.body||'')}</p><div class="muted" style="font-size:12px">Изменено: ${new Date(x.updated_at||x.created_at).toLocaleString('ru-RU')}</div><div class="acts"><button class="act" data-noteedit="${x.id}">Изменить</button><button class="link tiny" data-notedel="${x.id}">Удалить</button></div></div>`).join(''):'<p class="muted">Заметок не найдено.</p>';
+    document.querySelectorAll('[data-noteedit]').forEach(b=>b.onclick=()=>{const x=all.find(n=>n.id===b.dataset.noteedit);if(!x)return;editing=x.id;$('#noteTitle').value=x.title;$('#noteBody').value=x.body;$('#noteSave').textContent='Сохранить изменения';$('#noteCancel').style.display='inline-flex';window.scrollTo(0,0);});
+    document.querySelectorAll('[data-notedel]').forEach(b=>b.onclick=async()=>{if(!confirm('Удалить заметку?'))return;const {error}=await sb.from('ow_notes').delete().eq('id',b.dataset.notedel);if(error)alert(error.message);else load();});
+  };
+  $('#noteSearch').oninput=draw;
+  $('#noteCancel').onclick=()=>{editing=null;$('#noteTitle').value='';$('#noteBody').value='';$('#noteSave').textContent='＋ Создать заметку';$('#noteCancel').style.display='none';$('#noteMsg').textContent='';};
+  $('#noteSave').onclick=async()=>{
+    const title=$('#noteTitle').value.trim(),body=$('#noteBody').value.trim();
+    if(!title&&!body){$('#noteMsg').textContent='Добавьте название или текст заметки.';return;}
+    const payload={title,body,updated_at:new Date().toISOString()};
+    const result=editing?await sb.from('ow_notes').update(payload).eq('id',editing):await sb.from('ow_notes').insert({...payload,owner_id:me.id});
+    if(result.error){$('#noteMsg').textContent=result.error.message;return;}
+    editing=null;$('#noteTitle').value='';$('#noteBody').value='';$('#noteSave').textContent='＋ Создать заметку';$('#noteCancel').style.display='none';$('#noteMsg').textContent='';load();
+  };
+  load();
+}
+
 async function changePass() {
   const { error } = await sb.auth.updateUser({ password: $('#np').value });
   $('#pwm').className = error ? 'msg' : 'msg ok'; $('#pwm').textContent = error ? error.message : 'Пароль изменён';
@@ -1958,7 +2035,7 @@ function initChrome() {
 }
 function openSearch() {
   const o = document.createElement('div'); o.className = 'vw'; o.style.cssText = 'align-items:center;justify-content:flex-start;padding:calc(60px + env(safe-area-inset-top)) 16px 16px'; o.onclick = e => { if (e.target === o) o.remove(); };
-  const PG = [['house', 'Главная', 'home'], ['globe', 'Мир', 'world'], ['message-circle', 'Чаты', 'chat'], ['camera', 'Память', 'memories'], ['gamepad-2', 'Игры и колесо', 'games'], ['target', 'Задания', 'quests'], ['users', 'Участники', 'friends'], ['calendar', 'Календарь', 'calendar'], ['lightbulb', 'Доска идей', 'ideas'], ['newspaper', 'Лента', 'feed'], ['bell', 'Уведомления', 'notifs'], ['sparkles', 'Обновления', 'updates'], ['user', 'Профиль и настройки', 'profile']];
+  const PG = [['house', 'Главная', 'home'], ['globe', 'Мир', 'world'], ['message-circle', 'Чаты', 'chat'], ['images', 'Моменты', 'moments'], ['gamepad-2', 'Игры и колесо', 'games'], ['target', 'Задания', 'quests'], ['users', 'Участники', 'friends'], ['calendar', 'Календарь', 'calendar'], ['lightbulb', 'Идеи', 'ideas'], ['newspaper', 'Лента', 'feed'], ['bell', 'Уведомления', 'notifs'], ['sparkles', 'Обновления', 'updates'], ['user', 'Профиль и настройки', 'profile']];
   o.innerHTML = `<div class="card" style="width:100%;max-width:560px;margin:0"><input type="text" id="sq" placeholder="Поиск по OUR WORLD…"><div id="sr" style="margin-top:10px;max-height:60vh;overflow:auto"></div></div>`;
   document.body.appendChild(o);
   const draw = () => {
