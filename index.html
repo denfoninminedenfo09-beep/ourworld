@@ -393,6 +393,213 @@ html[data-style="v3"] .story-item,html[data-style="v3"] #moment-body>.card{borde
 @media(min-width:700px){html[data-style="v3"] .dash{grid-template-columns:1fr 1fr}html[data-style="v3"] .hero3,html[data-style="v3"] .tiles,html[data-style="v3"] .ow-countdown,html[data-style="v3"] .online3,html[data-style="v3"] .bot3,html[data-style="v3"] .gift3{grid-column:1/-1}html[data-style="v3"] .bot3{grid-template-columns:1fr 1fr}}
 @media(max-width:380px){.ow-countdown{padding:16px}.ow-ny-unit b{font-size:22px}.ow-countdown-top b{font-size:20px}}
 
+
+/* OUR WORLD — approved visual system for every screen except the existing home layout */
+html[data-style="v3"]{
+  --ow-ink:#241b50;
+  --ow-violet:#7050df;
+  --ow-violet-dark:#5639c4;
+  --ow-lilac:#eeeaff;
+  --ow-line:#dcd5f5;
+  --ow-mint:#8fc9b7;
+}
+html[data-style="v3"] body[data-active-tab]:not([data-active-tab="home"]) #view{
+  color:var(--ow-ink);
+}
+html[data-style="v3"] body[data-active-tab]:not([data-active-tab="home"]) #view h1,
+html[data-style="v3"] body[data-active-tab]:not([data-active-tab="home"]) #view h2,
+html[data-style="v3"] body[data-active-tab]:not([data-active-tab="home"]) #view h3{
+  color:var(--ow-ink);
+  letter-spacing:-.025em;
+}
+html[data-style="v3"] body[data-active-tab]:not([data-active-tab="home"]) #view .card,
+html[data-style="v3"] body[data-active-tab]:not([data-active-tab="home"]) #view .fcard,
+html[data-style="v3"] body[data-active-tab]:not([data-active-tab="home"]) #view .post,
+html[data-style="v3"] body[data-active-tab]:not([data-active-tab="home"]) #view .idea,
+html[data-style="v3"] body[data-active-tab]:not([data-active-tab="home"]) #view .moment-card{
+  background:rgba(255,255,255,.97);
+  border:1px solid var(--ow-line);
+  border-radius:22px;
+  box-shadow:0 7px 22px rgba(67,49,145,.065);
+}
+html[data-style="v3"] body[data-active-tab]:not([data-active-tab="home"]) #view .btn,
+html[data-style="v3"] body[data-active-tab]:not([data-active-tab="home"]) #view button.btn{
+  min-height:42px;
+  border:1px solid rgba(255,255,255,.5);
+  border-radius:15px;
+  background:linear-gradient(135deg,#7959ec,#5b3cc8);
+  color:#fff;
+  box-shadow:0 5px 13px rgba(92,64,194,.14);
+  font-weight:800;
+  transition:transform .16s ease,box-shadow .16s ease;
+}
+html[data-style="v3"] body[data-active-tab]:not([data-active-tab="home"]) #view .btn.ghost,
+html[data-style="v3"] body[data-active-tab]:not([data-active-tab="home"]) #view button.btn.ghost{
+  color:#6651b3;
+  background:#fff;
+  border:1px solid #d8d0f4;
+  box-shadow:none;
+}
+html[data-style="v3"] body[data-active-tab]:not([data-active-tab="home"]) #view .btn:disabled{
+  opacity:.48;
+  box-shadow:none;
+}
+html[data-style="v3"] body[data-active-tab]:not([data-active-tab="home"]) #view input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+html[data-style="v3"] body[data-active-tab]:not([data-active-tab="home"]) #view textarea,
+html[data-style="v3"] body[data-active-tab]:not([data-active-tab="home"]) #view select{
+  border:1px solid #dcd5f5;
+  background:#fff;
+  border-radius:14px;
+  color:#292052;
+  box-shadow:inset 0 1px 2px rgba(52,36,120,.025);
+}
+html[data-style="v3"] body[data-active-tab]:not([data-active-tab="home"]) #view input:focus,
+html[data-style="v3"] body[data-active-tab]:not([data-active-tab="home"]) #view textarea:focus,
+html[data-style="v3"] body[data-active-tab]:not([data-active-tab="home"]) #view select:focus{
+  outline:3px solid rgba(121,89,236,.13);
+  border-color:#8c75e8;
+}
+html[data-style="v3"] body[data-active-tab]:not([data-active-tab="home"]) #view .tag{
+  color:#82b8a8;
+  letter-spacing:.13em;
+  font-weight:800;
+}
+html[data-style="v3"] body[data-active-tab]:not([data-active-tab="home"]) #view .chip,
+html[data-style="v3"] body[data-active-tab]:not([data-active-tab="home"]) #view .act,
+html[data-style="v3"] body[data-active-tab]:not([data-active-tab="home"]) #view .tab{
+  background:#f7f5ff;
+  border:1px solid #ded8f4;
+  border-radius:999px;
+  color:#57478f;
+}
+html[data-style="v3"] body[data-active-tab]:not([data-active-tab="home"]) #view .chip.on,
+html[data-style="v3"] body[data-active-tab]:not([data-active-tab="home"]) #view .act.on,
+html[data-style="v3"] body[data-active-tab]:not([data-active-tab="home"]) #view .tab.on{
+  background:#eae4ff;
+  border-color:#927be8;
+  color:#5138b2;
+}
+html[data-style="v3"] body[data-active-tab]:not([data-active-tab="home"]) #view .bar,
+html[data-style="v3"] body[data-active-tab]:not([data-active-tab="home"]) #view .post-h,
+html[data-style="v3"] body[data-active-tab]:not([data-active-tab="home"]) #view .cms{
+  border-color:#e7e2f7;
+}
+html[data-style="v3"] body[data-active-tab]:not([data-active-tab="home"]) #view button:active{
+  transform:scale(.985);
+}
+html[data-style="v3"] body[data-active-tab]:not([data-active-tab="home"]) #view svg.lucide{
+  stroke-width:1.9;
+}
+
+/* Shared slide-out menu */
+html[data-style="v3"] .drawer{
+  width:min(88vw,390px);
+  background:linear-gradient(180deg,#fff 0%,#fbfaff 100%);
+  color:#241b50;
+  border-left:1px solid #ded8f4;
+  box-shadow:-18px 0 55px rgba(32,23,83,.18);
+  padding:calc(24px + env(safe-area-inset-top)) 22px calc(28px + env(safe-area-inset-bottom));
+}
+html[data-style="v3"] .drawer .logo{
+  color:#302267;
+  font-family:Inter,system-ui,sans-serif;
+  font-weight:900;
+  letter-spacing:.08em;
+  font-size:23px;
+  padding:4px 0 18px;
+  border-bottom:1px solid #e5e0f6;
+}
+html[data-style="v3"] .drawer .mi2{
+  width:100%;
+  display:flex;
+  align-items:center;
+  gap:14px;
+  min-height:60px;
+  padding:10px 8px;
+  border:0;
+  border-bottom:1px solid #e8e3f7;
+  background:transparent;
+  color:#282052;
+  text-align:left;
+  font:600 16px Inter,system-ui,sans-serif;
+  border-radius:0;
+}
+html[data-style="v3"] .drawer .mi2>span{
+  width:38px;
+  height:38px;
+  flex:0 0 38px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:#83bda9;
+  background:#f0f8f5;
+  border:1px solid #e0f0ea;
+  border-radius:12px;
+}
+html[data-style="v3"] .drawer .mi2>span svg{
+  width:22px;
+  height:22px;
+  stroke-width:1.9;
+}
+html[data-style="v3"] .drawer .tag{
+  color:#83bda9!important;
+  font-weight:800;
+  letter-spacing:.16em;
+}
+html[data-style="v3"] .drawer .dv{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  color:#776fa1;
+  font-size:14px;
+  padding:11px 5px;
+  border-bottom:1px solid #f0edfa;
+}
+html[data-style="v3"] .drawer .dv svg{
+  width:19px;
+  height:19px;
+  color:#8170c1;
+  flex:none;
+}
+html[data-style="v3"] .drawer .mi2[data-f="__out"]{
+  margin-top:16px;
+  border-top:1px solid #e8e3f7;
+}
+
+/* Shared mobile bottom navigation and desktop side navigation */
+html[data-style="v3"] nav{
+  background:rgba(255,255,255,.95);
+  border:1px solid #e2dcf5;
+  box-shadow:0 -8px 30px rgba(53,39,130,.08);
+  backdrop-filter:blur(18px);
+}
+html[data-style="v3"] nav button{
+  color:#77719b;
+  border-radius:18px;
+  font-weight:700;
+}
+html[data-style="v3"] nav button.on{
+  background:linear-gradient(145deg,#7959ec,#5d3ec9);
+  color:#fff;
+  box-shadow:0 6px 16px rgba(91,62,200,.22);
+}
+html[data-style="v3"] .vw{
+  background:rgba(24,18,55,.52);
+  backdrop-filter:blur(7px);
+}
+html[data-style="v3"] .vw>.card,
+html[data-style="v3"] .sheet{
+  border:1px solid #ded8f4;
+  border-radius:24px 24px 0 0;
+  box-shadow:0 -8px 34px rgba(36,27,80,.14);
+}
+html[data-style="v3"] .sheet{
+  background:#fff;
+}
+@media(max-width:600px){
+  html[data-style="v3"] .drawer{width:min(88vw,390px);max-width:390px}
+}
+
 </style>
 </head>
 <body>
@@ -524,6 +731,7 @@ function shell() {
   showNews();
 }
 function render() {
+  document.body.dataset.activeTab = tab;
   document.querySelectorAll('nav button').forEach(b => b.classList.toggle('on', b.dataset.t === tab));
   stopWorld(); document.body.classList.remove('inchat'); window.scrollTo(0, 0);
   ({ quests: renderQuests, updates: renderUpdates, games: renderGames, notifs: renderNotifs, world: renderWorld, home: renderHome, user: renderUser, calendar: renderCalendar, ideas: () => renderMoments('ideas'), feed: renderFeed, chat: renderChat, moments: renderMoments, memories: () => renderMoments('memories'), friends: renderFriends, profile: renderProfile })[tab]();
@@ -998,7 +1206,7 @@ async function renderHome() {
   $('#view').innerHTML = `
   <section class="hero"><div class="tag">${new Date().toLocaleDateString('ru-RU', { weekday: 'long', day: 'numeric', month: 'long' })}</div>
     <h1>${greeting()}, ${esc(my?.display_name || '')}</h1><div class="row" id="hm"></div></section>
-  <div class="tools"><button class="btn sm ghost" onclick="go('calendar')">📅 Календарь</button><button class="btn sm ghost" onclick="go('moments')"><i data-lucide="images"></i> Моменты</button><button class="btn sm ghost" onclick="go('friends')">👥 Участники</button><button class="btn sm ghost" onclick="go('games')">🎮 Игры</button>${Date.now() < +lsGet('ow-news-until') ? '<button class="btn sm" onclick="showNews(true)">✨ Что нового</button>' : ''}</div>
+  <div class="tools"><button class="btn sm ghost" onclick="go('calendar')"><i data-lucide="calendar-days"></i> Календарь</button><button class="btn sm ghost" onclick="go('moments')"><i data-lucide="images"></i> Моменты</button><button class="btn sm ghost" onclick="go('friends')"><i data-lucide="users"></i> Участники</button><button class="btn sm ghost" onclick="go('games')"><i data-lucide="gamepad-2"></i> Игры</button>${Date.now() < +lsGet('ow-news-until') ? '<button class="btn sm" onclick="showNews(true)"><i data-lucide="sparkles"></i> Что нового</button>' : ''}</div>
   <div id="bd"></div><div id="cd"></div>
   <div class="card"><div class="tag">Фраза дня</div><p>${esc(dayPhrase())}</p></div>
   <div class="card"><div class="tag">Задание дня</div><p>${esc(dayTask())}</p></div>
@@ -1557,7 +1765,7 @@ function renderWorld() {
 }
 
 let nUnread = 0;
-const NICON = { comment: '💬', like: '♥', message: '✉️', post: '📰', event: '📅' };
+const NICON = { comment: '<i data-lucide="message-circle"></i>', like: '<i data-lucide="heart"></i>', message: '<i data-lucide="mail"></i>', post: '<i data-lucide="newspaper"></i>', event: '<i data-lucide="calendar-days"></i>' };
 function setNB() { const b = $('#nb'); if (b) b.textContent = nUnread || ''; }
 function toast(t) { const d = document.createElement('div'); d.className = 'toast'; d.textContent = t; document.body.appendChild(d); setTimeout(() => d.remove(), 3500); }
 async function startNotifs() {
@@ -1572,7 +1780,7 @@ async function renderNotifs() {
   $('#view').innerHTML = `<h2>Уведомления</h2><button class="btn sm ghost" id="nr" style="margin-bottom:12px">Прочитать все</button><div id="nl"><p class="muted">Загрузка…</p></div>`;
   const { data, error } = await sb.from('notifications').select('*').eq('user_id', me.id).order('created_at', { ascending: false }).limit(50);
   if (error) { $('#nl').innerHTML = `<div class="card msg">${esc(error.message)}</div>`; return; }
-  $('#nl').innerHTML = data.length ? data.map(n => `<div class="card" style="${n.read ? 'opacity:.6' : ''}">${NICON[n.kind] || '🔔'} ${esc(n.body)}<div class="muted" style="font-size:12px;margin-top:4px">${ago(n.created_at)}</div></div>`).join('') : '<p class="muted">Пока ничего нового.</p>';
+  $('#nl').innerHTML = data.length ? data.map(n => `<div class="card" style="${n.read ? 'opacity:.6' : ''}">${NICON[n.kind] || '<i data-lucide="bell"></i>'} ${esc(n.body)}<div class="muted" style="font-size:12px;margin-top:4px">${ago(n.created_at)}</div></div>`).join('') : '<p class="muted">Пока ничего нового.</p>';
   $('#nr').onclick = async () => { await sb.from('notifications').update({ read: true }).eq('user_id', me.id).eq('read', false); nUnread = 0; setNB(); renderNotifs(); };
 }
 
@@ -1853,7 +2061,7 @@ function drawWheel(c) {
 }
 async function wheelHint() {
   const { data } = await sb.from('wheel_spins').select('prize').eq('user_id', me.id).eq('day', today()), b = $('#cd');
-  if (b && !(data && data.length)) b.insertAdjacentHTML('afterbegin', `<div class="card" style="text-align:center"><div class="tag">🎡 Колесо фортуны</div><p>Сегодняшняя попытка ещё ждёт вас!</p><button class="btn sm" onclick="go('games')">Крутить</button></div>`);
+  if (b && !(data && data.length)) b.insertAdjacentHTML('afterbegin', `<div class="card" style="text-align:center"><div class="tag"><i data-lucide="disc-3"></i> Колесо фортуны</div><p>Сегодняшняя попытка ещё ждёт вас!</p><button class="btn sm" onclick="go('games')">Крутить</button></div>`);
 }
 const shuf = a => a.slice().sort(() => Math.random() - .5);
 const mc = (html, right, pool) => ({ html: `<p><b>${html}</b></p>`, opts: shuf([right, ...shuf([...new Set(pool)].filter(x => x !== right)).slice(0, 3)]).map(t => ({ t, ok: t === right })) });
@@ -1892,8 +2100,8 @@ async function loadLb() {
 async function renderGames() {
   $('#view').innerHTML = `<h2>Игры</h2>
   <div class="card" style="text-align:center"><div class="tag">🎡 Колесо фортуны</div><div class="wheelbox"><div class="pointer">▼</div><canvas id="wh" width="300" height="300"></canvas></div><div id="wm" class="muted" style="margin:8px 0"></div><button class="btn" id="spin">Крутить</button></div>
-  <div class="tools"><button class="btn ghost" id="g1">🧠 Как хорошо ты знаешь друзей</button></div>
-  <div id="gp"></div><div class="card"><div class="tag">🏆 Таблица лидеров</div><div id="lb"><p class="muted">Загрузка…</p></div></div>`;
+  <div class="tools"><button class="btn ghost" id="g1"><i data-lucide="brain"></i> Как хорошо ты знаешь друзей</button></div>
+  <div id="gp"></div><div class="card"><div class="tag"><i data-lucide="trophy"></i> Таблица лидеров</div><div id="lb"><p class="muted">Загрузка…</p></div></div>`;
   drawWheel($('#wh')); loadLb();
   const { data: sp } = await sb.from('wheel_spins').select('prize').eq('user_id', me.id).eq('day', today());
   if (sp && sp.length) { $('#wm').textContent = `Сегодня выпало +${WHEEL[sp[0].prize - 1]}. Новая попытка в 00:00.`; $('#spin').disabled = true; } else $('#wm').textContent = 'Одна попытка в день, обновление в 00:00';
@@ -2251,13 +2459,28 @@ function homeV3() {
   <section class="hero3"><div class="snowd"></div><div class="h3t"><div class="crown"><i data-lucide="crown"></i></div><div class="h3n">OUR WORLD</div><p>Твой виртуальный мир<br>для общения, игр и приключений!</p><div class="h3b"><button class="btn" onclick="go('world')"><i data-lucide="play"></i> Начать играть</button><button class="btn ghost round" onclick="go('games')"><i data-lucide="arrow-right"></i></button></div></div>${full ? `<img class="h3i" src="${full}" alt="">` : ''}<span class="deco"><i data-lucide="tree-pine"></i></span><span class="deco d2"><i data-lucide="house"></i></span><span class="deco d3"><i data-lucide="gift"></i></span></section>
   <aside class="greet3"><div><b class="g1">Привет, ${esc(my?.display_name || '')}!</b><p>Рады видеть тебя снова!</p></div>${head ? `<img class="g3i" src="${head}" alt="">` : ''}<button class="btn" onclick="go('profile')">Мой профиль <i data-lucide="arrow-right"></i></button></aside>
   <div class="tiles">${tile('t1', 'house', 'Мир', 'Гостиная с ёлкой и камином', 'world')}${tile('t2', 'camera', 'Воспоминания', 'Фото и видео вашей компании', 'memories')}${tile('t3', 'gamepad-2', 'Игры', 'Играй с друзьями и побеждай', 'games')}${tile('t4', 'message-circle', 'Общение', 'Чаты, стикеры и эмоции', 'chat')}</div>
-  <section class="ow-countdown card"><div class="ow-countdown-top"><span class="ow-tree-icon"><i data-lucide="tree-pine"></i></span><div><div class="tag">НОВОГОДНЕЕ НАСТРОЕНИЕ</div><b>До Нового года</b><p>Считаем дни до новых впечатлений вместе</p></div><span class="ow-citrus"><i data-lucide="citrus"></i></span></div><div class="ow-countdown-values" id="ow-ny-countdown"></div><div class="ow-garland"><i data-lucide="sparkles"></i><span></span><i data-lucide="sparkles"></i><span></span><i data-lucide="sparkles"></i><span></span><i data-lucide="sparkles"></i></div></section>
+  <section class="ow-countdown card"><div class="ow-countdown-top"><span class="ow-tree-icon"><i data-lucide="tree-pine"></i></span><div><div class="tag">ДО НОВОГО ГОДА</div><b>До Нового года</b><p>До встречи нового года осталось</p></div></div><div class="ow-countdown-values" id="ow-ny-countdown" aria-live="off"></div></section>
   <aside class="card online3"><div class="oh"><b>Друзья онлайн</b><span class="cnt" id="on3c"></span></div><div id="on3"></div><button class="btn sm ghost" style="width:100%;margin-top:8px" onclick="go('friends')">Все друзья <i data-lucide="arrow-right"></i></button></aside>
   <div class="bot3"><div class="card"><div class="nh"><b><i data-lucide="star"></i> Последние обновления</b><a class="lnk" onclick="go('updates')">Все новости <i data-lucide="arrow-right"></i></a></div><div class="nbx"><div class="nimg"><i data-lucide="tree-pine"></i></div><div><span class="badge">Обновление</span><b class="nt">${esc(clean(last.items[0]))}</b><p class="muted" style="margin:6px 0">${esc(last.items.slice(1, 3).map(clean).join(' · '))}</p><small class="muted"><i data-lucide="calendar"></i> ${+dt[2]} ${MONTHS[+dt[1] - 1]} ${dt[0]}</small></div></div></div>
    <div class="card"><div class="nh"><b><i data-lucide="gamepad-2"></i> Популярное</b><a class="lnk" onclick="go('games')">Все игры <i data-lucide="arrow-right"></i></a></div><div class="g4">${[['disc-3', 'Колесо фортуны', 'games', 'g-a'], ['brain', 'Викторина', 'games', 'g-b'], ['target', 'Задания', 'quests', 'g-c'], ['trophy', 'Рейтинг', 'games', 'g-d']].map(([i, t, g, c]) => `<button class="gm ${c}" onclick="go('${g}')"><span><i data-lucide="${i}"></i></span><small>${t}</small></button>`).join('')}</div></div></div>
   <aside class="gift3"><div><b>Подарки и бонусы!</b><p>Получай награды и открывай новые возможности!</p></div><span class="gi"><i data-lucide="gift"></i></span><button class="btn" onclick="go('games')">Получить подарок</button></aside></div>`);
   drawOnline();
-  const updateV3Countdown=()=>{const el=$('#ow-ny-countdown');if(!el)return;const now=new Date(),target=new Date(now.getFullYear()+1,0,1),ms=Math.max(0,target-now),vals=[['дн',Math.floor(ms/86400000)],['ч',Math.floor(ms/3600000)%24],['мин',Math.floor(ms/60000)%60],['сек',Math.floor(ms/1000)%60]];el.innerHTML=vals.map(([label,value])=>`<div class="ow-ny-unit"><b>${String(value).padStart(2,'0')}</b><small>${label}</small></div>`).join('');};
+  const updateV3Countdown=()=>{
+     const el=$('#ow-ny-countdown');
+     if(!el||!el.isConnected){clearInterval(homeTimer);homeTimer=0;return;}
+     const now=new Date();
+     const target=new Date(now.getFullYear()+1,0,1,0,0,0,0);
+     const remaining=Math.max(0,target.getTime()-now.getTime());
+     const values=[
+       ['дн',Math.floor(remaining/86400000)],
+       ['ч',Math.floor(remaining/3600000)%24],
+       ['мин',Math.floor(remaining/60000)%60],
+       ['сек',Math.floor(remaining/1000)%60]
+     ];
+     el.innerHTML=values.map(([label,value])=>
+       `<div class="ow-ny-unit"><b>${String(value).padStart(2,'0')}</b><small>${label}</small></div>`
+     ).join('');
+   };
   clearInterval(homeTimer);updateV3Countdown();homeTimer=setInterval(updateV3Countdown,1000);
   if(window.lucide)lucide.createIcons();
 }
@@ -2290,7 +2513,7 @@ function renderProfile() {
     <div class="chips" style="margin:0 0 8px">${[['m', '♂ Мужской'], ['f', '♀ Женский']].map(([k, l]) => `<button type="button" class="chip ${((my?.look || {}).gender || 'm') === k ? 'on' : ''}" data-g="${k}" onclick="pickGender('${k}')">${l}</button>`).join('')}</div>
     <input type="hidden" id="lk-gender" value="${(my?.look || {}).gender || 'm'}">
     <input type="hidden" id="lk-hs" value="${(my?.look || {}).hairStyle || (((my?.look || {}).gender === 'f') ? 'long' : 'short')}">
-    <button type="button" class="btn ghost" style="width:100%" onclick="openHairCatalog()">💇 Причёска: <span id="hsn">${(HAIR_M.concat(HAIR_F).find(x => x[0] === ((my?.look || {}).hairStyle || (((my?.look || {}).gender === 'f') ? 'long' : 'short'))) || [0, 'Короткие'])[1]}</span></button>
+    <button type="button" class="btn ghost" style="width:100%" onclick="openHairCatalog()"><i data-lucide="scissors"></i> Причёска: <span id="hsn">${(HAIR_M.concat(HAIR_F).find(x => x[0] === ((my?.look || {}).hairStyle || (((my?.look || {}).gender === 'f') ? 'long' : 'short'))) || [0, 'Короткие'])[1]}</span></button>
     <select id="lk-top" style="margin-top:8px">${[['tshirt', 'Верх: футболка'], ['hoodie', 'Верх: худи'], ['sweater', 'Верх: свитер'], ['jacket', 'Верх: куртка']].map(([k, l]) => `<option value="${k}" ${((my?.look || {}).top || 'tshirt') === k ? 'selected' : ''}>${l}</option>`).join('')}</select>
     <select id="lk-bot" style="margin-top:8px">${[['pants', 'Низ: брюки'], ['shorts', 'Низ: шорты'], ['skirt', 'Низ: юбка'], ['dress', 'Низ: платье']].map(([k, l]) => `<option value="${k}" ${((my?.look || {}).bottom || (((my?.look || {}).gender === 'f') ? 'skirt' : 'pants')) === k ? 'selected' : ''}>${l}</option>`).join('')}</select>
     <select id="lk-acc" style="margin-top:8px">${[['none', 'Аксессуар: нет'], ['scarf', 'Аксессуар: шарф'], ['glasses', 'Аксессуар: очки']].map(([k, l]) => `<option value="${k}" ${((my?.look || {}).acc || 'none') === k ? 'selected' : ''}>${l}</option>`).join('')}</select>
@@ -2306,13 +2529,13 @@ function renderProfile() {
     <div id="prm" class="msg"></div>
     <button class="btn" id="save" style="margin-top:8px">Сохранить</button>
   </div>
-  <div class="card"><b>Оформление</b><div class="chips" style="margin:10px 0 0"><button class="chip ${!['ny', 'dark', 'nydark'].includes(document.documentElement.dataset.theme) ? 'on' : ''}" onclick="setTheme('classic')">Обычная</button><button class="chip ${document.documentElement.dataset.theme === 'ny' ? 'on' : ''}" onclick="setTheme('ny')">🎄 Новогодняя</button><button class="chip ${document.documentElement.dataset.theme === 'dark' ? 'on' : ''}" onclick="setTheme('dark')">🌙 Тёмная</button><button class="chip ${document.documentElement.dataset.theme === 'nydark' ? 'on' : ''}" onclick="setTheme('nydark')">🌲 Тёмная новогодняя</button></div>
+  <div class="card"><b>Оформление</b><div class="chips" style="margin:10px 0 0"><button class="chip ${!['ny', 'dark', 'nydark'].includes(document.documentElement.dataset.theme) ? 'on' : ''}" onclick="setTheme('classic')">Обычная</button><button class="chip ${document.documentElement.dataset.theme === 'ny' ? 'on' : ''}" onclick="setTheme('ny')"><i data-lucide="snowflake"></i> Новогодняя</button><button class="chip ${document.documentElement.dataset.theme === 'dark' ? 'on' : ''}" onclick="setTheme('dark')"><i data-lucide="moon"></i> Тёмная</button><button class="chip ${document.documentElement.dataset.theme === 'nydark' ? 'on' : ''}" onclick="setTheme('nydark')">🌲 Тёмная новогодняя</button></div>
   <select onchange="setFont(this.value)" style="margin-top:12px">${[['', 'Шрифт: Inter (по умолчанию)'], ['Nunito', 'Шрифт: Nunito (округлый)'], ['Lora', 'Шрифт: Lora (книжный)'], ['Playfair', 'Шрифт: Playfair (журнальный)'], ['mono', 'Шрифт: моноширинный']].map(([k, l]) => `<option value="${k}" ${(lsGet('ow-font') || '') === k ? 'selected' : ''}>${l}</option>`).join('')}</select>
   <select onchange="setAccent(this.value)" style="margin-top:12px">${[['', 'Акцент: розовый'], ['mint', 'Акцент: мятный'], ['sky', 'Акцент: голубой'], ['lilac', 'Акцент: сиреневый']].map(([k, l]) => `<option value="${k}" ${(lsGet('ow-accent') || '') === k ? 'selected' : ''}>${l}</option>`).join('')}</select>
   <label class="muted" style="display:block;margin-top:10px"><input type="checkbox" ${lsGet('ow-snow') !== '0' ? 'checked' : ''} onchange="setSnow(this.checked)"> Снег в новогодней теме</label>
   <label class="muted" style="display:block;margin-top:10px"><input type="checkbox" ${lsGet('ow-light') === '1' ? 'checked' : ''} onchange="setLight(this.checked)"> Лёгкий режим «Мира» (без 3D)</label>
   <select onchange="setStyleK(this.value)" style="margin-top:10px">${[['v3', 'Дизайн 3.0 (новый)'], ['v2', 'Дизайн 2.0'], ['classic', 'Классический']].map(([k, l]) => `<option value="${k}" ${(lsGet('ow-style') || 'v3') === k ? 'selected' : ''}>${l}</option>`).join('')}</select>
-  <button class="btn sm ghost" style="margin-top:12px" onclick="checkUpdate(true)">🔄 Проверить обновления</button></div>
+  <button class="btn sm ghost" style="margin-top:12px" onclick="checkUpdate(true)"><i data-lucide="refresh-cw"></i> Проверить обновления</button></div>
   <div class="card" id="music-settings">
     <div class="row" style="justify-content:space-between;align-items:center"><b><i data-lucide="music-2"></i> Музыка и звуки</b><button class="btn sm ghost" id="music-test"><i data-lucide="play"></i> Проверить</button></div>
     <label class="muted" style="display:flex;align-items:center;gap:8px;margin-top:12px"><input type="checkbox" id="music-enabled" ${lsGet('ow-music-enabled') !== '0' ? 'checked' : ''}> Фоновая музыка</label>
