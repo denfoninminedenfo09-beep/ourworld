@@ -13,7 +13,7 @@
 <title>OUR WORLD</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@500;600&family=Nunito:wght@400;600&family=Lora:wght@400;600&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@500;600&family=Nunito:wght@400;600;800;900&family=Lora:wght@400;600&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#F5EFE4;--cream:#FFF9EF;--pink:#E9A8B5;--pink-l:#F3D5D9;--yellow:#F4D77B;--brown:#382B29;--sand:#D7BDA9;--muted:#8a7a74}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -199,6 +199,108 @@ html[data-style="v2"] nav button.on{background:var(--brown);color:var(--cream)}
 html[data-style="v2"] body{padding-bottom:calc(104px + env(safe-area-inset-bottom))}
 html[data-style="v2"] body.inchat{padding-bottom:0}
 html[data-style="v2"] header{position:sticky;top:0;z-index:7;background:var(--bg);margin-top:0}
+nav .sbh,nav .sbf,nav .sbo{display:none}
+nav button i{font-style:normal;font-size:20px;display:block}
+nav button span{display:block}
+header .hr{display:flex;align-items:center;gap:4px}
+header .spill{display:inline-flex;cursor:pointer;font-size:20px;padding:6px;margin-left:auto}
+header .spill span,header .upill{display:none}
+.dash{display:grid;grid-template-columns:1fr;gap:16px;margin-bottom:20px}
+.hero3{position:relative;overflow:hidden;min-height:250px;border-radius:28px;background:linear-gradient(120deg,#2a1b6e 0%,#4b2fc0 50%,#7c5cff 100%);color:#fff;padding:26px;display:flex;align-items:center}
+.hero3 .snowd{position:absolute;inset:0;background:radial-gradient(circle,rgba(255,255,255,.8) 1.5px,transparent 2px) 0 0/48px 48px,radial-gradient(circle,rgba(255,255,255,.5) 1px,transparent 1.5px) 20px 24px/64px 64px;opacity:.5;animation:sn2 18s linear infinite}
+@keyframes sn2{to{background-position:0 480px,20px 504px}}
+.h3t{position:relative;z-index:2;max-width:62%}
+.crown{font-size:34px;margin-bottom:-8px}
+.h3n{font-size:clamp(34px,9vw,64px);font-weight:900;font-style:italic;line-height:1}
+.h3t p{margin:10px 0 16px;font-weight:700;opacity:.95}
+.h3b{display:flex;gap:10px;align-items:center}
+.h3i{position:absolute;right:0;bottom:0;height:108%;max-height:340px;z-index:1}
+.deco{position:absolute;font-size:46px;right:14%;top:12%;opacity:.9}
+.deco.d2{right:6%;top:auto;bottom:12%;font-size:56px}.deco.d3{right:26%;top:auto;bottom:8%;font-size:34px}
+.greet3{border-radius:28px;background:linear-gradient(160deg,#5b3fd1,#7c5cff);color:#fff;padding:20px;display:flex;flex-direction:column;gap:12px;justify-content:space-between}
+.greet3 .g1{font-size:24px;font-weight:900;font-style:italic}.greet3 p{margin:4px 0 0;opacity:.9}
+.g3i{width:110px;height:110px;border-radius:24px;object-fit:cover;background:rgba(255,255,255,.15);align-self:flex-start}
+.greet3 .btn{background:rgba(255,255,255,.22);box-shadow:none}
+.tiles{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.tile{position:relative;overflow:hidden;border:0;border-radius:24px;padding:16px;min-height:170px;color:#fff;text-align:left;display:flex;flex-direction:column;justify-content:flex-end;cursor:pointer;font:inherit}
+.tile .ti{position:absolute;right:12px;top:8px;font-size:68px;filter:drop-shadow(0 6px 10px rgba(0,0,0,.3))}
+.tile b{font-size:20px;font-weight:900}.tile small{opacity:.9;font-weight:600;max-width:75%}
+.tile .ta{position:absolute;right:12px;bottom:12px;width:36px;height:36px;border-radius:50%;background:#fff;color:#1f1b4d;display:flex;align-items:center;justify-content:center;font-style:normal;font-weight:900}
+.tile.t1{background:linear-gradient(150deg,#c0652b,#6b3a1e)}.tile.t2{background:linear-gradient(150deg,#2a3a8c,#a2459a)}.tile.t3{background:linear-gradient(150deg,#7c5cff,#3a1f9e)}.tile.t4{background:linear-gradient(150deg,#3b82f6,#6d4df2)}
+.online3 .oh{display:flex;justify-content:space-between;margin-bottom:8px}.cnt{color:#22b35e;font-weight:800}
+.orow{display:flex;gap:10px;align-items:center;padding:6px 0;cursor:pointer}.orow small{display:block;color:var(--muted)}
+.bot3{display:grid;grid-template-columns:1fr;gap:16px}
+.nh{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.lnk{color:var(--pink);font-weight:800;cursor:pointer;font-size:14px}
+.nbx{display:flex;gap:14px}.nimg{flex:none;width:96px;height:96px;border-radius:18px;background:linear-gradient(150deg,#2a3a8c,#7c5cff);display:flex;align-items:center;justify-content:center;font-size:48px}
+.badge{display:inline-block;background:var(--pink);color:#fff;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:800;margin-bottom:6px}.nt{display:block}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.gm{border:0;border-radius:16px;padding:10px 4px;color:#fff;font:inherit;font-weight:800;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px}.gm span{font-size:34px}.gm small{font-size:11px}
+.gm.g-a{background:linear-gradient(150deg,#f59e0b,#ef4444)}.gm.g-b{background:linear-gradient(150deg,#8b5cf6,#6366f1)}.gm.g-c{background:linear-gradient(150deg,#10b981,#0ea5e9)}.gm.g-d{background:linear-gradient(150deg,#f472b6,#c026d3)}
+.gift3{border-radius:28px;background:linear-gradient(150deg,#3b2a9c,#7c5cff);color:#fff;padding:20px;display:flex;flex-direction:column;gap:10px;position:relative;overflow:hidden;min-height:170px}
+.gift3 b{font-size:22px;font-weight:900;font-style:italic}.gift3 p{margin:6px 0 0;opacity:.9;max-width:60%}.gi{position:absolute;right:14px;top:10px;font-size:84px}
+.gift3 .btn{background:#fff;color:#5b3fd1;box-shadow:none;margin-top:auto}
+.sbcard{background:linear-gradient(150deg,#5b3fd1,#8b6cff);color:#fff;border-radius:22px;padding:16px;display:flex;flex-direction:column;gap:8px}.sbd{font-size:30px;font-weight:900}
+html[data-style="v3"][data-theme="classic"],html[data-style="v3"][data-theme="ny"]{--bg:#eceeff;--cream:#fff;--pink:#7c5cff;--pink-l:#e9e4ff;--yellow:#ffc94d;--brown:#1f1b4d;--sand:#dcd8f7;--muted:#7773a8}
+html[data-style="v3"][data-theme="dark"],html[data-style="v3"][data-theme="nydark"]{--bg:#14112b;--cream:#1f1b40;--pink:#8b6cff;--pink-l:#2c2656;--yellow:#ffc94d;--brown:#f1efff;--sand:#332d63;--muted:#9a96c8}
+html[data-style="v3"]{--font:'Nunito',system-ui,sans-serif}
+html[data-style="v3"] body{background:radial-gradient(1200px 600px at 10% -10%,rgba(124,92,255,.18),transparent),var(--bg)}
+html[data-style="v3"] h1,html[data-style="v3"] h2,html[data-style="v3"] .logo{font-family:'Nunito',sans-serif;font-weight:900;font-style:italic;text-transform:none;letter-spacing:0}
+html[data-style="v3"] h2{font-size:28px}
+html[data-style="v3"] .tag{font-family:'Nunito',sans-serif;font-weight:800;color:var(--pink);letter-spacing:.12em}
+html[data-style="v3"] .card{background:var(--cream);border:0;border-radius:22px;box-shadow:0 8px 28px rgba(91,63,209,.10)}
+html[data-style="v3"] .btn{background:linear-gradient(135deg,#8b6cff,#5b3fd1);color:#fff;font-weight:800;box-shadow:0 6px 16px rgba(91,63,209,.35)}
+html[data-style="v3"] .btn.ghost{background:transparent;color:var(--pink);border:2px solid var(--pink);box-shadow:none}
+html[data-style="v3"] .btn.round{border-radius:50%;width:46px;height:46px;padding:0;color:#fff;border-color:#fff}
+html[data-style="v3"] .chip{border-radius:999px;border:2px solid var(--sand);font-weight:700;background:var(--cream)}
+html[data-style="v3"] .chip.on{background:linear-gradient(135deg,#8b6cff,#5b3fd1);color:#fff;border-color:transparent}
+html[data-style="v3"] input:not([type=checkbox]):not([type=color]):not([type=file]),html[data-style="v3"] textarea,html[data-style="v3"] select{border:2px solid var(--sand);border-radius:16px}
+html[data-style="v3"] input:focus,html[data-style="v3"] textarea:focus,html[data-style="v3"] select:focus{border-color:var(--pink)}
+html[data-style="v3"] .av{background:linear-gradient(135deg,#a78bfa,#6d4df2);color:#fff;border:3px solid var(--cream)}
+html[data-style="v3"] .m{background:var(--cream)}
+html[data-style="v3"] .m.mine{background:var(--mine,linear-gradient(135deg,#8b6cff,#5b3fd1));color:var(--minet,#fff)}
+html[data-style="v3"] .hero,html[data-style="v3"] .ticker{display:none}
+html[data-style="v3"] header{border-bottom:0;margin-bottom:12px}
+html[data-style="v3"] nav{left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));border-radius:26px;border:0;background:var(--cream);box-shadow:0 12px 32px rgba(91,63,209,.25)}
+html[data-style="v3"] nav button{color:var(--muted);font-weight:700;font-size:11px;padding:8px 2px}
+html[data-style="v3"] nav button.on{background:linear-gradient(135deg,#8b6cff,#5b3fd1);color:#fff;border-radius:18px}
+html[data-style="v3"] body{padding-bottom:calc(110px + env(safe-area-inset-bottom))}
+html[data-style="v3"] body.inchat{padding-bottom:0}
+@media(min-width:900px){
+.dash{grid-template-columns:1fr 300px}.tiles{grid-template-columns:repeat(4,1fr)}.bot3{grid-template-columns:1fr 1fr}
+html[data-style="v3"] body{padding-left:260px;padding-bottom:30px}
+html[data-style="v3"] nav{left:0;top:0;bottom:0;right:auto;width:240px;flex-direction:column;justify-content:flex-start;gap:6px;padding:18px 14px;border-radius:0 28px 28px 0;overflow:auto}
+html[data-style="v3"] nav .sbh{display:flex;align-items:center;gap:10px;font-weight:900;font-style:italic;font-size:22px;line-height:1;margin:4px 6px 16px;color:var(--brown)}
+html[data-style="v3"] nav button{flex:none;max-width:none;display:flex;align-items:center;gap:12px;text-align:left;font-size:16px;padding:12px 14px;border-radius:16px}
+html[data-style="v3"] nav button i{display:inline;font-size:20px}
+html[data-style="v3"] nav .sbo{display:flex}
+html[data-style="v3"] nav .sbf{display:block;margin-top:auto}
+html[data-style="v3"] .wrap{max-width:1180px}
+html[data-style="v3"] header .logo{display:none}
+html[data-style="v3"] header .spill{display:flex;flex:1;max-width:460px;align-items:center;gap:8px;background:var(--cream);border-radius:999px;padding:12px 18px;color:var(--muted);cursor:pointer;margin:0 16px;font-size:16px}
+html[data-style="v3"] header .spill span{display:inline}
+html[data-style="v3"] header .upill{display:inline-flex;align-items:center;gap:8px;background:var(--cream);border:0;border-radius:999px;padding:4px 14px 4px 4px;font:inherit;font-weight:800;color:var(--brown);cursor:pointer}
+}
+svg.lucide{width:1.15em;height:1.15em;stroke-width:2;vertical-align:-.2em;flex:none}
+nav button svg.lucide{width:22px;height:22px;display:block;margin:0 auto 2px;vertical-align:baseline}
+nav .sbh svg.lucide{width:22px;height:22px}
+.brand{display:inline-flex;width:44px;height:44px;border-radius:50%;align-items:center;justify-content:center;background:linear-gradient(135deg,#8b6cff,#5b3fd1);color:#fff}
+.brand svg.lucide{width:26px;height:26px}
+header .link svg.lucide{width:24px;height:24px;color:var(--brown)}
+header .spill svg.lucide{width:22px;height:22px}
+.ti{display:flex;padding:12px;background:rgba(255,255,255,.16);border-radius:22px}
+.ti svg.lucide{width:56px;height:56px;stroke-width:1.4;color:#fff;vertical-align:baseline}
+.ta svg.lucide{width:18px;height:18px;vertical-align:baseline}
+.crown svg.lucide{width:36px;height:36px;color:#ffc94d;fill:#ffc94d;vertical-align:baseline}
+.deco svg.lucide{width:54px;height:54px;stroke-width:1.2;color:#fff;opacity:.85}
+.gm svg.lucide{width:34px;height:34px;color:#fff;vertical-align:baseline}
+.nimg svg.lucide{width:44px;height:44px;color:#fff;stroke-width:1.4}
+.gi svg.lucide{width:84px;height:84px;stroke-width:1.2;color:#fff;opacity:.9}
+.lnk svg.lucide,.btn svg.lucide{width:16px;height:16px}
+.mi2 span{display:inline-flex;color:var(--pink)}
+.mi2 svg.lucide{width:22px;height:22px}
+.dv{display:flex;align-items:center;gap:8px;padding:5px 2px}
+.od{display:inline-block;width:8px;height:8px;border-radius:50%;background:#22b35e;margin-right:6px}
+@media(min-width:900px){nav button svg.lucide{display:inline;margin:0}}
 .dot{position:absolute;top:38px;right:6px;width:13px;height:13px;border-radius:50%;background:#3fae6a;border:2px solid var(--cream)}
 input[type=date]{width:100%;border:1px solid var(--sand);background:#fff;border-radius:14px;padding:12px 14px;font:inherit;font-size:16px;color:var(--brown)}
 html[data-theme="ny"]{--bg:#DDEBE6;--cream:#FBFFFD;--pink:#C73A4C;--pink-l:#F4C9CF;--yellow:#F1C45A;--brown:#17352A;--sand:#B9CFC5;--muted:#5F7A6E}
@@ -210,6 +312,7 @@ html[data-theme="ny"]{--bg:#DDEBE6;--cream:#FBFFFD;--pink:#C73A4C;--pink-l:#F4C9
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lucide@0.469.0/dist/umd/lucide.min.js"></script>
 <script>
 const SUPABASE_URL = 'https://ipsjqltiioszdqbtelcw.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_y_fifckKopytDf7y3WMmTg_nMXzCpAn';
@@ -307,17 +410,22 @@ function showAuth() {
 function shell() {
   $('#app').innerHTML = `
   <div class="wrap">
-    <header><div class="logo">OUR WORLD</div><div><button class="link" id="bell">🔔<span id="nb"></span></button><button class="link" id="menu" style="font-size:24px">☰</button></div></header>
+    <header><div class="logo">OUR WORLD</div><div class="spill" id="spill"><i data-lucide="search"></i> <span>Поиск по OUR WORLD…</span></div><div class="hr"><button class="link" id="bell"><i data-lucide="bell"></i><span id="nb"></span></button><button class="upill" id="upill"></button><button class="link" id="menu"><i data-lucide="menu"></i></button></div></header>
     <main id="view"></main>
   </div>
   <nav>
-    <button data-t="home">Главная</button>
-    <button data-t="world">Мир</button>
-    <button data-t="chat">Чат</button>
-    <button data-t="memories">Память</button>
-    <button data-t="profile">Профиль</button>
+    <div class="sbh"><span class="brand"><i data-lucide="globe"></i></span><span>OUR<br>WORLD</span><i data-lucide="sparkles"></i></div>
+    <button data-t="home"><i data-lucide="house"></i><span>Главная</span></button>
+    <button data-t="world"><i data-lucide="globe"></i><span>Мир</span></button>
+    <button data-t="chat"><i data-lucide="message-circle"></i><span>Чат</span></button>
+    <button data-t="memories"><i data-lucide="camera"></i><span>Память</span></button>
+    <button data-t="profile"><i data-lucide="user"></i><span>Профиль</span></button>
+    <button class="sbo" data-t="games"><i data-lucide="gamepad-2"></i><span>Игры</span></button>
+    <button class="sbo" data-t="quests"><i data-lucide="target"></i><span>Задания</span></button>
+    <button class="sbo" data-t="friends"><i data-lucide="users"></i><span>Друзья</span></button>
+    <div class="sbf" id="sbf"></div>
   </nav>`;
-  $('#menu').onclick = openMenu;
+  $('#menu').onclick = openMenu; initChrome();
   document.querySelectorAll('nav button').forEach(b => b.onclick = () => { tab = b.dataset.t; if (tab === 'chat') chatOpen = false; render(); });
   render();
   startRealtime();
@@ -1309,7 +1417,7 @@ function setSit(g, on) {
 }
 
 /* ---------- v7: games, wheel, themes, character v2, chat tools, update ---------- */
-const APP_VER = '2026-12-22g';
+const APP_VER = '2026-12-23a';
 let leaderId = null;
 const nm = p => (p.id === leaderId ? '👑 ' : '') + esc(p.display_name);
 async function loadLeader() { const { data } = await sb.from('leaderboard').select('*').order('points', { ascending: false }).limit(1); leaderId = data && data[0] && data[0].points > 0 ? data[0].user_id : null; }
@@ -1366,7 +1474,7 @@ const patt = e => `url('data:image/svg+xml,${encodeURIComponent(`<svg xmlns="htt
 const chatKey = () => chatWith === null ? 'general' : isG() ? chatWith : 'dm:' + [me.id, chatWith].sort().join(':');
 function initChatExtras() {
   const key = 'ow-ct-' + String(chatWith), box = $('#msgs'), emo = $('#emo');
-  const apply = k => { const t = CT[k] || CT.none; box.style.background = t.e ? `${patt(t.e)}, ${t.bg}` : t.bg; box.style.setProperty('--mine', t.mine || ''); box.style.setProperty('--minet', t.txt || ''); };
+  const apply = k => { const t = CT[k] || CT.none; box.style.background = t.e ? `${patt(t.e)}, ${t.bg}` : t.bg; box.style.setProperty('--mine', t.mine || ''); box.style.setProperty('--minet', t.txt || (t.mine ? '#2a2540' : '')); };
   let cur = lsGet(key) || 'none'; if (CT[cur].lead && leaderId !== me.id) cur = 'none'; apply(cur);
   $('#cth').onclick = () => {
     const o = document.createElement('div'); o.className = 'vw'; o.style.cssText = 'align-items:center;justify-content:center;padding:16px'; o.onclick = e => { if (e.target === o) o.remove(); };
@@ -1663,10 +1771,10 @@ RELEASES.push({ v: '2026-12-22g', items: ['🛠 Исправлена кнопк�
 /* menu, updates */
 function openMenu() {
   const o = document.createElement('div'); o.className = 'vw'; o.style.cssText = 'flex-direction:row;justify-content:flex-end'; o.onclick = e => { if (e.target === o) o.remove(); };
-  const it = (ic, t, f) => `<button class="mi2" data-f="${f}"><span>${ic}</span>${t}</button>`;
-  o.innerHTML = `<div class="drawer"><div class="logo" style="margin-bottom:12px">OUR WORLD</div>${it('📰', 'Лента', 'feed')}${it('👥', 'Участники', 'friends')}${it('🎯', 'Задания', 'quests')}${it('🎮', 'Игры и колесо', 'games')}${it('📅', 'Календарь', 'calendar')}${it('💡', 'Доска идей', 'ideas')}${it('🔔', 'Уведомления', 'notifs')}${it('✨', 'Обновления', 'updates')}
-    <div class="tag" style="margin:16px 0 6px">В разработке</div>${['🖼 Фоторедактор', '🥗 ИИ-подсчёт калорий', '🧩 Мини-приложения и боты', '👗 Гардероб', '🛍 Магазин', '🎆 Салют 1 января', '▶ Видео-разбор приложения'].map(x => `<div class="muted" style="padding:5px 2px">${x} — скоро</div>`).join('')}
-    ${it('🚪', 'Выйти', '__out')}</div>`;
+  const it = (ic, t, f) => `<button class="mi2" data-f="${f}"><span><i data-lucide="${ic}"></i></span>${t}</button>`;
+  o.innerHTML = `<div class="drawer"><div class="logo" style="margin-bottom:12px">OUR WORLD</div>${it('newspaper', 'Лента', 'feed')}${it('users', 'Участники', 'friends')}${it('target', 'Задания', 'quests')}${it('gamepad-2', 'Игры и колесо', 'games')}${it('calendar', 'Календарь', 'calendar')}${it('lightbulb', 'Доска идей', 'ideas')}${it('bell', 'Уведомления', 'notifs')}${it('sparkles', 'Обновления', 'updates')}
+    <div class="tag" style="margin:16px 0 6px">В разработке</div>${[['image', 'Фоторедактор'], ['salad', 'ИИ-подсчёт калорий'], ['puzzle', 'Мини-приложения и боты'], ['shirt', 'Гардероб'], ['shopping-bag', 'Магазин'], ['party-popper', 'Салют 1 января'], ['circle-play', 'Видео-разбор приложения']].map(([i, x]) => `<div class="muted dv"><i data-lucide="${i}"></i> ${x} — скоро</div>`).join('')}
+    ${it('log-out', 'Выйти', '__out')}</div>`;
   document.body.appendChild(o);
   o.querySelectorAll('[data-f]').forEach(b => b.onclick = async () => { const f = b.dataset.f; o.remove(); if (f === '__out') { await sb.auth.signOut(); location.reload(); } else go(f); });
 }
@@ -1838,6 +1946,68 @@ function openPiano() {
   o.querySelectorAll('.pk').forEach(b => b.addEventListener('pointerdown', () => { const os = ac.createOscillator(), g = ac.createGain(); os.type = 'triangle'; os.frequency.value = +b.dataset.f; g.gain.setValueAtTime(.3, ac.currentTime); g.gain.exponentialRampToValueAtTime(.001, ac.currentTime + 1.2); os.connect(g); g.connect(ac.destination); os.start(); os.stop(ac.currentTime + 1.2); }));
 }
 
+/* ---------- v10 stage 1: design 3.0 (purple), sidebar, search, home dashboard ---------- */
+{ const st = lsGet('ow-style'); document.documentElement.dataset.style = st || 'v3'; }
+function setStyleK(k) { try { localStorage.setItem('ow-style', k); } catch (e) {} document.documentElement.dataset.style = k; if (tab === 'home') renderHome(); }
+function setBadge() { const b = document.querySelector('nav [data-t="chat"] span'); if (b) b.textContent = unread ? 'Чат (' + unread + ')' : 'Чат'; }
+const MONTHS = ['января', 'февраля', 'марта', 'апреля', 'мая', 'июня', 'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря'];
+function initChrome() {
+  const my = profiles[me.id], up = $('#upill'); if (up) { up.innerHTML = avatar(my, 30) + `<span>${esc(my?.display_name || '')}</span>`; up.onclick = () => go('profile'); }
+  const sp = $('#spill'); if (sp) sp.onclick = openSearch;
+  const sf = $('#sbf'); if (sf) sf.innerHTML = `<div class="sbcard"><b><i data-lucide="tree-pine"></i> До Нового года</b><div class="sbd">${nyParts()[0]} дн.</div><button class="btn sm" onclick="showNews(true)"><i data-lucide="sparkles"></i> Что нового</button></div>`;
+}
+function openSearch() {
+  const o = document.createElement('div'); o.className = 'vw'; o.style.cssText = 'align-items:center;justify-content:flex-start;padding:calc(60px + env(safe-area-inset-top)) 16px 16px'; o.onclick = e => { if (e.target === o) o.remove(); };
+  const PG = [['house', 'Главная', 'home'], ['globe', 'Мир', 'world'], ['message-circle', 'Чаты', 'chat'], ['camera', 'Память', 'memories'], ['gamepad-2', 'Игры и колесо', 'games'], ['target', 'Задания', 'quests'], ['users', 'Участники', 'friends'], ['calendar', 'Календарь', 'calendar'], ['lightbulb', 'Доска идей', 'ideas'], ['newspaper', 'Лента', 'feed'], ['bell', 'Уведомления', 'notifs'], ['sparkles', 'Обновления', 'updates'], ['user', 'Профиль и настройки', 'profile']];
+  o.innerHTML = `<div class="card" style="width:100%;max-width:560px;margin:0"><input type="text" id="sq" placeholder="Поиск по OUR WORLD…"><div id="sr" style="margin-top:10px;max-height:60vh;overflow:auto"></div></div>`;
+  document.body.appendChild(o);
+  const draw = () => {
+    const q = $('#sq').value.trim().toLowerCase(), items = [...PG.map(([i, t, g]) => ({ i, t, f: () => go(g) })), ...Object.values(profiles).map(p => ({ i: 'user', t: p.display_name + (p.nickname ? ' @' + p.nickname : ''), f: () => openUser(p.id) }))].filter(x => !q || x.t.toLowerCase().includes(q));
+    $('#sr').innerHTML = items.length ? items.map((x, k) => `<button class="mi2" data-k="${k}"><span><i data-lucide="${x.i}"></i></span>${esc(x.t)}</button>`).join('') : '<p class="muted">Ничего не найдено</p>';
+    $('#sr').querySelectorAll('.mi2').forEach(b => b.onclick = () => { o.remove(); items[+b.dataset.k].f(); });
+  };
+  $('#sq').oninput = draw; draw(); $('#sq').focus();
+}
+function drawOnline() {
+  const h = $('#hm');
+  if (h) h.innerHTML = Object.values(profiles).map(p => { const on = (p.id === me.id) || online.has(p.id); return `<div class="fr" onclick="openUser('${p.id}')" style="cursor:pointer;position:relative">${avatar(p, 52)}${on ? '<i class="dot"></i>' : ''}<span>${esc(p.display_name)}</span>${!on && !p.hide_seen && p.last_seen ? `<small class="muted" style="font-size:10px">${ago(p.last_seen)}</small>` : ''}</div>`; }).join('');
+  const l = $('#on3'); if (!l) return;
+  const P = Object.values(profiles).filter(p => p.id !== me.id).sort((a, b) => (online.has(b.id) ? 1 : 0) - (online.has(a.id) ? 1 : 0));
+  $('#on3c').textContent = '● ' + P.filter(p => online.has(p.id)).length;
+  l.innerHTML = P.length ? P.map(p => `<div class="orow" onclick="openUser('${p.id}')">${avatar(p, 40)}<div><b>${nm(p)}</b><small>${online.has(p.id) ? '<span class="od"></span>В сети' : (!p.hide_seen && p.last_seen ? 'был(а) ' + ago(p.last_seen) : 'не в сети')}</small></div></div>`).join('') : '<p class="muted">Пока никого, кроме вас</p>';
+}
+let phR = null;
+function portrait(look, w, h, full) {
+  if (typeof THREE === 'undefined' || !hasGL()) return '';
+  try {
+    if (!phR) phR = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true });
+    phR.setSize(w, h); const sc = new THREE.Scene(), cam = new THREE.PerspectiveCamera(full ? 32 : 26, w / h, .1, 30), g = buildChar(look, '');
+    g.children.forEach(c => { if (c.isSprite) c.visible = false; }); g.rotation.y = -.35; sc.add(g); sc.add(new THREE.AmbientLight(0xffffff, .85));
+    const dl = new THREE.DirectionalLight(0xffffff, .7); dl.position.set(1.5, 2.5, 3); sc.add(dl);
+    if (full) { cam.position.set(0, 1, 4.4); cam.lookAt(0, .95, 0); } else { cam.position.set(0, 1.38, 2.3); cam.lookAt(0, 1.3, 0); }
+    phR.render(sc, cam); return phR.domElement.toDataURL();
+  } catch (e) { return ''; }
+}
+function homeV3() {
+  const v = $('#view'); if (!v) return; const my = profiles[me.id], look = Object.assign({}, my?.look, { crown: me.id === leaderId }), last = RELEASES[RELEASES.length - 1];
+  const full = portrait(look, 300, 420, true), head = portrait(look, 140, 140, false), dt = last.v.slice(0, 10).split('-'), clean = x => x.replace(/^[^\p{L}\p{N}]+/u, '');
+  const tile = (c, ic, t, s, g) => `<button class="tile ${c}" onclick="go('${g}')"><span class="ti"><i data-lucide="${ic}"></i></span><b>${t}</b><small>${s}</small><span class="ta"><i data-lucide="arrow-right"></i></span></button>`;
+  v.insertAdjacentHTML('afterbegin', `<div class="dash">
+  <section class="hero3"><div class="snowd"></div><div class="h3t"><div class="crown"><i data-lucide="crown"></i></div><div class="h3n">OUR WORLD</div><p>Твой виртуальный мир<br>для общения, игр и приключений!</p><div class="h3b"><button class="btn" onclick="go('world')"><i data-lucide="play"></i> Начать играть</button><button class="btn ghost round" onclick="go('games')"><i data-lucide="arrow-right"></i></button></div></div>${full ? `<img class="h3i" src="${full}" alt="">` : ''}<span class="deco"><i data-lucide="tree-pine"></i></span><span class="deco d2"><i data-lucide="house"></i></span><span class="deco d3"><i data-lucide="gift"></i></span></section>
+  <aside class="greet3"><div><b class="g1">Привет, ${esc(my?.display_name || '')}!</b><p>Рады видеть тебя снова!</p></div>${head ? `<img class="g3i" src="${head}" alt="">` : ''}<button class="btn" onclick="go('profile')">Мой профиль <i data-lucide="arrow-right"></i></button></aside>
+  <div class="tiles">${tile('t1', 'house', 'Мир', 'Гостиная с ёлкой и камином', 'world')}${tile('t2', 'camera', 'Воспоминания', 'Фото и видео вашей компании', 'memories')}${tile('t3', 'gamepad-2', 'Игры', 'Играй с друзьями и побеждай', 'games')}${tile('t4', 'message-circle', 'Общение', 'Чаты, стикеры и эмоции', 'chat')}</div>
+  <aside class="card online3"><div class="oh"><b>Друзья онлайн</b><span class="cnt" id="on3c"></span></div><div id="on3"></div><button class="btn sm ghost" style="width:100%;margin-top:8px" onclick="go('friends')">Все друзья <i data-lucide="arrow-right"></i></button></aside>
+  <div class="bot3"><div class="card"><div class="nh"><b><i data-lucide="star"></i> Последние обновления</b><a class="lnk" onclick="go('updates')">Все новости <i data-lucide="arrow-right"></i></a></div><div class="nbx"><div class="nimg"><i data-lucide="tree-pine"></i></div><div><span class="badge">Обновление</span><b class="nt">${esc(clean(last.items[0]))}</b><p class="muted" style="margin:6px 0">${esc(last.items.slice(1, 3).map(clean).join(' · '))}</p><small class="muted"><i data-lucide="calendar"></i> ${+dt[2]} ${MONTHS[+dt[1] - 1]} ${dt[0]}</small></div></div></div>
+   <div class="card"><div class="nh"><b><i data-lucide="gamepad-2"></i> Популярное</b><a class="lnk" onclick="go('games')">Все игры <i data-lucide="arrow-right"></i></a></div><div class="g4">${[['disc-3', 'Колесо фортуны', 'games', 'g-a'], ['brain', 'Викторина', 'games', 'g-b'], ['target', 'Задания', 'quests', 'g-c'], ['trophy', 'Рейтинг', 'games', 'g-d']].map(([i, t, g, c]) => `<button class="gm ${c}" onclick="go('${g}')"><span><i data-lucide="${i}"></i></span><small>${t}</small></button>`).join('')}</div></div></div>
+  <aside class="gift3"><div><b>Подарки и бонусы!</b><p>Получай награды и открывай новые возможности!</p></div><span class="gi"><i data-lucide="gift"></i></span><button class="btn" onclick="go('games')">Получить подарок</button></aside></div>`);
+  drawOnline();
+}
+{ const _r2 = renderHome; renderHome = function () { _r2(); if (document.documentElement.dataset.style === 'v3') homeV3(); }; }
+RELEASES.push({ v: '2026-12-23a', items: ['🎨 Дизайн 3.0: новая фиолетовая палитра, кнопки, карточки и поля', '🧭 Боковое меню на широких экранах и новая нижняя панель с иконками на телефоне', '🔍 Поиск по разделам и друзьям', '🏠 Новая главная по макету: баннер, плитки, друзья онлайн, обновления, игры, подарки', '🖼 Настоящие иконки (Lucide) вместо смайликов'] });
+
+/* lucide icons: replaces <i data-lucide> after any render */
+(function () { const run = () => { if (!window.lucide) return; lucide.createIcons(); document.querySelectorAll('svg[data-lucide]').forEach(e => e.removeAttribute('data-lucide')); }; new MutationObserver(() => { clearTimeout(window.__lt); window.__lt = setTimeout(run, 20); }).observe(document.body, { childList: true, subtree: true }); window.addEventListener('load', run); })();
+
 /* ---------- profile ---------- */
 function renderProfile() {
   const my = profiles[me.id];
@@ -1877,7 +2047,7 @@ function renderProfile() {
   <select onchange="setAccent(this.value)" style="margin-top:12px">${[['', 'Акцент: розовый'], ['mint', 'Акцент: мятный'], ['sky', 'Акцент: голубой'], ['lilac', 'Акцент: сиреневый']].map(([k, l]) => `<option value="${k}" ${(lsGet('ow-accent') || '') === k ? 'selected' : ''}>${l}</option>`).join('')}</select>
   <label class="muted" style="display:block;margin-top:10px"><input type="checkbox" ${lsGet('ow-snow') !== '0' ? 'checked' : ''} onchange="setSnow(this.checked)"> Снег в новогодней теме</label>
   <label class="muted" style="display:block;margin-top:10px"><input type="checkbox" ${lsGet('ow-light') === '1' ? 'checked' : ''} onchange="setLight(this.checked)"> Лёгкий режим «Мира» (без 3D)</label>
-  <label class="muted" style="display:block;margin-top:10px"><input type="checkbox" ${(lsGet('ow-style') || 'v2') === 'v2' ? 'checked' : ''} onchange="setStyle(this.checked)"> Новый дизайн 2.0</label>
+  <select onchange="setStyleK(this.value)" style="margin-top:10px">${[['v3', 'Дизайн 3.0 (новый)'], ['v2', 'Дизайн 2.0'], ['classic', 'Классический']].map(([k, l]) => `<option value="${k}" ${(lsGet('ow-style') || 'v3') === k ? 'selected' : ''}>${l}</option>`).join('')}</select>
   <button class="btn sm ghost" style="margin-top:12px" onclick="checkUpdate(true)">🔄 Проверить обновления</button></div>
   <div class="card"><b>Безопасность</b><input type="password" id="np" placeholder="Новый пароль (от 6 символов)" style="margin:10px 0" autocomplete="new-password"><button class="btn sm" onclick="changePass()">Сменить пароль</button><div id="pwm" class="msg"></div></div>
   <div id="stats"></div>
