@@ -624,6 +624,14 @@ html body .owhome .ny-card .nyb{width:46px!important;padding:5px 2px}.owhome .ny
 body.inchat .owgar,body:has(.w3.full) .owgar{display:none}
 html[data-style="v3"] nav::before{content:'';position:absolute;left:18px;right:18px;top:-7px;height:12px;background:radial-gradient(circle at 10px 10px,#fff 9px,transparent 10px) 0 0/22px 14px repeat-x;pointer-events:none}
 @media(min-width:700px){html[data-style="v3"] nav::before{display:none}}
+.owe{display:inline-grid;place-items:center;width:1.45em;height:1.45em;border-radius:.45em;vertical-align:-.38em;margin:0 .1em;flex:none;box-shadow:0 2px 6px rgba(40,25,100,.22),inset 0 1px 0 rgba(255,255,255,.45)}
+.owe svg,#view .owe svg,.vw .card.mn .owe svg{width:68%!important;height:68%!important;margin:0!important;color:#fff!important;fill:rgba(255,255,255,.28)!important;stroke-width:2.4}
+.av>.owe{width:62%;height:62%;box-shadow:none}
+.owpick{position:relative;cursor:pointer;overflow:visible!important}
+.owcam{position:absolute;right:-4px;bottom:-4px;width:19px;height:19px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 2px 6px rgba(0,0,0,.25);color:#5b3fd1}.owcam svg{width:12px;height:12px}
+.owname{display:flex;flex-direction:column;margin-top:8px}.owname b{font-size:19px}.owname small{color:#2f9e72;font-weight:800}.owname small.off{color:#8a86a8}
+.wheelbox{width:320px!important;filter:drop-shadow(0 12px 18px rgba(74,47,176,.35))}
+.pointer{font-size:0!important;width:36px;height:44px;top:-12px!important;background:linear-gradient(#ff6b78,#c41f3d);clip-path:polygon(0 0,100% 0,50% 100%)}
 </style>
 </head>
 <body>
@@ -2359,7 +2367,7 @@ function renderOutdoorWorld() {
 }
 
 function renderWorld() {
-  if (typeof THREE === 'undefined' || !hasGL() || lsGet('ow-light') === '1') return renderWorld2D();
+  if (typeof THREE === 'undefined' || !hasGL()) { $('#view').innerHTML = '<div class="card"><b>3D-мир не загрузился</b><p class="muted">Проверьте интернет и обновите страницу.</p></div>'; return; }
   $('#view').innerHTML = `<div class="w3 full" id="w3"><div class="w3top"><button class="w3b" id="w3x">✕</button><span class="w3i" id="w3n">В комнате: 1</span><span style="flex:1"></span><button class="w3b" id="w3q"></button></div><div class="joy" id="joy"><i id="knob"></i></div><div class="w3act"><button class="w3b" id="a-dance">💃</button><button class="w3b" id="a-wave">👋</button></div></div>`;
   const Q = lsGet('ow-q') || 'high', box = $('#w3'), r = new THREE.WebGLRenderer({ antialias: Q !== 'low' }); document.body.style.overflow = 'hidden'; r.setPixelRatio(Q === 'low' ? .75 : Q === 'mid' ? 1 : Math.min(devicePixelRatio, 2)); r.shadowMap.enabled = Q !== 'low'; box.prepend(r.domElement);
   const sc = new THREE.Scene(); sc.background = new THREE.Color('#2a1d1a'); const cam = new THREE.PerspectiveCamera(50, 1, .1, 60), R = buildRoom(sc); loadFrames(R);
@@ -2590,7 +2598,7 @@ function setSit(g, on) {
 }
 
 /* ---------- v7: games, wheel, themes, character v2, chat tools, update ---------- */
-const APP_VER = '2026-12-24g';
+const APP_VER = '2026-12-24h';
 let leaderId = null;
 const nm = p => (p.id === leaderId ? '👑 ' : '') + esc(p.display_name);
 async function loadLeader() { const { data } = await sb.from('leaderboard').select('*').order('points', { ascending: false }).limit(1); leaderId = data && data[0] && data[0].points > 0 ? data[0].user_id : null; }
@@ -2814,7 +2822,7 @@ function playRound(game, qs) {
 }
 async function loadLb() {
   const el = $('#lb'); if (!el) return; const { data } = await sb.from('leaderboard').select('*').order('points', { ascending: false });
-  el.innerHTML = (data || []).length ? data.map((r, i) => `<div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--sand)"><span>${['🥇', '🥈', '🥉'][i] || (i + 1) + '.'} ${i === 0 ? '👑 ' : ''}${esc(profiles[r.user_id]?.display_name || '?')}</span><b>${r.points}</b></div>`).join('') + '<p class="muted" style="margin-top:8px;font-size:12px">👑 Лидер получает корону в 3D-мире, в списках и эксклюзивную тему чата «Золото».</p>' : '<p class="muted">Пока нет очков. Крутите колесо и играйте!</p>';
+  el.innerHTML = (data || []).length ? data.map((r, i) => `<div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--sand)"><span>${['🥇', '🥈', '🥉'][i] || (i + 1) + '.'} ${i === 0 ? '👑 🪙 ' : ''}${esc(profiles[r.user_id]?.display_name || '?')}</span><b>${r.points}</b></div>`).join('') + '<p class="muted" style="margin-top:8px;font-size:12px">👑 Лидер получает корону и 🪙 монету в 3D-мире, в списках и эксклюзивную тему чата «Золото».</p>' : '<p class="muted">Пока нет очков. Крутите колесо и играйте!</p>';
 }
 async function renderGames() {
   $('#view').innerHTML = `<h2>Игры</h2>
@@ -3178,6 +3186,7 @@ RELEASES.push({ v: '2026-12-24d', items: ['🏡 Новые дома, ёлки, �
 RELEASES.push({ v: '2026-12-24e', items: ['🐱 В комнате котик, какао, граммофон и аквариум', '🪟 За окном день и ночь по вашим часам', '👀 Дома и ёлки становятся прозрачными, когда вы за ними', '🔔 Звук при нажатии на кнопки, исправлены кресла, крыши и сугробы'] });
 RELEASES.push({ v: '2026-12-24f', items: ['🎨 Новый интерфейс: главная, меню, календарь, настройки и управление в мире', '⛄ Со снеговиком в городке теперь можно поиграть'] });
 RELEASES.push({ v: '2026-12-24g', items: ['🎄 Гирлянда, снег и новогодние темы чата', '🎨 Компактная главная с цветными кнопками и новое меню сообщения', '✨ Значки вместо эмодзи на кнопках'] });
+RELEASES.push({ v: '2026-12-24h', items: ['🖼 Миниатюрные картинки вместо эмодзи', '📷 Фото для общего и групповых чатов', '🎡 Новое колесо фортуны', '👑 Лидер получает корону и монету'] });
 
 /* ---------- интерфейс 4.0 по макетам ---------- */
 const OW_PLANET = '<svg class="owpl" viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="owg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a99bff"/><stop offset="1" stop-color="#4a2fc4"/></linearGradient></defs><circle cx="24" cy="24" r="14" fill="url(#owg)"/><ellipse cx="24" cy="25" rx="22" ry="7" fill="none" stroke="#6a52e0" stroke-width="3.5" transform="rotate(-20 24 24)" stroke-dasharray="78 20" stroke-linecap="round"/></svg>';
@@ -3257,6 +3266,84 @@ function owIcons() {
 }
 new MutationObserver(owIcons).observe(document.body, { childList: true, subtree: true });
 { const g = document.createElement('div'); g.className = 'owgar'; g.setAttribute('aria-hidden', 'true'); g.innerHTML = '<i></i>'.repeat(14); document.body.appendChild(g); }
+/* ---------- миниатюрные картинки вместо всех эмодзи ---------- */
+const OW_PIC = {};
+[['cake', '#ff8fb1', '#e8447a', '🎂 🍰'], ['crown', '#ffd45c', '#e89a0c', '👑'], ['coins', '#ffe07a', '#d68a00', '🪙 💰'], ['trophy', '#ffc44d', '#e8710a', '🏆'], ['medal', '#ffd45c', '#e89a0c', '🥇'], ['medal', '#d5dde8', '#8a99ad', '🥈'], ['medal', '#e7b08a', '#b0693a', '🥉'],
+  ['thumbs-up', '#6fc0ff', '#2476d9', '👍'], ['thumbs-down', '#aab4c4', '#6b7689', '👎'], ['heart', '#ff7a8f', '#e0264a', '❤ ♥ 💖 💕 😍 🥰'], ['heart-crack', '#b9a0e8', '#7a5cc4', '💔'], ['flame', '#ffa04d', '#ef4a12', '🔥'], ['star', '#ffd85c', '#ee9d06', '⭐ 🌟 ★'], ['sparkles', '#b79bff', '#7a4fe0', '✨ 🎇 🎆'], ['party-popper', '#ff9ad5', '#c94fb4', '🎉 🥳 🎊'],
+  ['gift', '#ff7b7b', '#d6314a', '🎁'], ['tree-pine', '#57d39b', '#13875a', '🎄 🌲'], ['snowflake', '#8fd6ff', '#3b8fd9', '❄ ⛄ ☃ 🌨'], ['bell', '#ffcf55', '#ee8f0c', '🔔'], ['message-circle', '#6fb4ff', '#3466e0', '💬 🗨'], ['mail', '#57d3b0', '#138a75', '✉ 📩 📨'], ['camera', '#ff8fb1', '#d9447a', '📷 📸'], ['image', '#c49bff', '#8350d9', '🖼 🌄'], ['video', '#ff9a6b', '#e05220', '🎥 🎬 📹'], ['film', '#b9a0ff', '#6f4fd0', '🎞'],
+  ['ferris-wheel', '#ff9ad5', '#8a5cf0', '🎡'], ['gamepad-2', '#a78bff', '#5b3fd1', '🎮 🕹'], ['brain', '#ff9ec0', '#d94f8c', '🧠'], ['target', '#ff8a8a', '#d9304a', '🎯'], ['dices', '#ff9a6b', '#e05220', '🎲'], ['calendar-days', '#ff9a6b', '#e8620f', '📅 📆 🗓'], ['users', '#57d39b', '#13875a', '👥 🤝 👫'], ['user', '#8fb4ff', '#4a6ad9', '👤 👕'], ['lightbulb', '#ffe06b', '#e8a10d', '💡'], ['pin', '#ff9a6b', '#e0431f', '📌 📍'], ['trash-2', '#ff8a8a', '#d9304a', '🗑'],
+  ['mic', '#ff8fb1', '#e0437a', '🎤 🎙'], ['aperture', '#66d1ff', '#1283c9', '⭕'], ['paperclip', '#57d3b0', '#138a75', '📎'], ['palette', '#d99bff', '#9a45d9', '🎨'], ['settings', '#aab4c4', '#66738a', '⚙'], ['moon', '#9d8cff', '#43389f', '🌙 🌌'], ['sun', '#ffd45c', '#ee8f0c', '☀ 🌞'], ['lock', '#aab4c4', '#66738a', '🔒 🔐'], ['music-2', '#b79bff', '#7a4fe0', '🎵 🎶 🎼 🎧'], ['volume-2', '#8fb4ff', '#4a6ad9', '🔊 📻 📢 📣'], ['rocket', '#ff9a6b', '#d9304a', '🚀'], ['hand', '#ffcf7a', '#e8950f', '👋 ✋ 👏 🙏'], ['accessibility', '#ff8fb1', '#c94fb4', '💃 🕺'],
+  ['house', '#ffb46b', '#d96a1f', '🏠 🏡'], ['sofa', '#57d3b0', '#138a75', '🛋 🪑'], ['door-open', '#d9a577', '#8a5a35', '🚪'], ['cat', '#ffb46b', '#d96a1f', '🐱 🐈 🦊'], ['dog', '#e0b080', '#9a6a3a', '🐶 🐾'], ['fish', '#66d1ff', '#1283c9', '🐠 🐟'], ['coffee', '#d9a577', '#8a5a35', '☕'], ['refresh-cw', '#6fb4ff', '#3466e0', '🔄 🔁'], ['check', '#57d39b', '#13875a', '✅ ✔'], ['search', '#8fb4ff', '#4a6ad9', '🔍 🔎'], ['pencil', '#ffcf55', '#d9820c', '✏ 📝'], ['copy', '#57d3b0', '#138a75', '📋'], ['download', '#66d1ff', '#1283c9', '⬇ 📥'], ['reply', '#6fb4ff', '#3466e0', '↩'], ['play', '#57d39b', '#13875a', '▶'], ['scissors', '#ff8fb1', '#d9447a', '💇 ✂'], ['eye', '#8fb4ff', '#4a6ad9', '👀 👁'], ['book-open', '#d9a577', '#8a5a35', '📖 📚'], ['smile', '#ffd45c', '#ee9d06', '😊 😀 😁 😂 🤣 😄 🙂 😎 🤩 😜'], ['frown', '#8fb4ff', '#4a6ad9', '😢 😭 😮 😅'], ['mars', '#6fb4ff', '#3466e0', '♂'], ['venus', '#ff8fb1', '#d9447a', '♀']
+].forEach(([icon, a, b, list]) => list.split(' ').forEach(e => OW_PIC[e] = [icon, a, b]));
+const OW_EMO = /(?:\p{Extended_Pictographic}|[♥★⭕])[\uFE0F\u{1F3FB}-\u{1F3FF}]*(?:\u200D\p{Extended_Pictographic}\uFE0F?)*/gu;
+const OW_KEEP = 'script,style,textarea,input,select,canvas,svg,.owe,.mb,.stk,.quote,#eg';
+let owPicWait = false;
+function owPictures() {
+  owPicWait = false;
+  document.querySelectorAll('option').forEach(o => { OW_EMO.lastIndex = 0; if (OW_EMO.test(o.textContent)) { if (!o.hasAttribute('value')) o.value = o.textContent; o.textContent = o.textContent.replace(OW_EMO, '').trim(); } });
+  const walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT), found = [];
+  for (let n = walk.nextNode(); n; n = walk.nextNode()) { OW_EMO.lastIndex = 0; if (OW_EMO.test(n.nodeValue) && n.parentElement && !n.parentElement.closest(OW_KEEP)) found.push(n); }
+  found.forEach(n => {
+    const frag = document.createDocumentFragment(), s = n.nodeValue; let at = 0;
+    s.replace(OW_EMO, (m, pos) => {
+      frag.append(s.slice(at, pos)); at = pos + m.length;
+      const [icon, a, b] = OW_PIC[m.replace(/[\uFE0F\u{1F3FB}-\u{1F3FF}]/gu, '')] || ['sparkles', '#b79bff', '#7a4fe0'];
+      const w = document.createElement('span'), i = document.createElement('i'); w.className = 'owe'; w.style.background = `linear-gradient(145deg,${a},${b})`; i.setAttribute('data-lucide', icon); w.append(i); frag.append(w); return m;
+    });
+    frag.append(s.slice(at)); n.replaceWith(frag);
+  });
+  if (found.length && window.lucide) lucide.createIcons();
+}
+new MutationObserver(() => { if (!owPicWait) { owPicWait = true; requestAnimationFrame(owPictures); } }).observe(document.body, { childList: true, subtree: true });
+
+/* ---------- картинка общего и группового чата ---------- */
+const OW_CHAT_PIC = '🖼 Новое фото чата';
+async function owChatPics() {
+  const { data } = await sb.from('messages').select('chat_id,media_path').eq('body', OW_CHAT_PIC).is('recipient_id', null).not('media_path', 'is', null).order('created_at', { ascending: false }).limit(100);
+  const map = {}; (data || []).forEach(m => { const k = m.chat_id ? 'g:' + m.chat_id : 'general'; if (!map[k]) map[k] = m.media_path; });
+  await sign(Object.values(map)); return map;
+}
+const owPicImg = url => `<img src="${esc(url)}" alt="" style="width:100%;height:100%;object-fit:cover;border-radius:50%">`;
+{ const _list = renderChatList; renderChatList = async function () {
+  await _list(); const map = await owChatPics().catch(() => ({}));
+  document.querySelectorAll('#cl .crow').forEach(row => {
+    const t = row.querySelector('b')?.textContent.trim(), g = groups.find(x => x.title === t), k = t === 'Общий чат' ? 'general' : g ? 'g:' + g.id : null, av = row.querySelector('.av');
+    if (av && k && urls[map[k]]) av.innerHTML = owPicImg(urls[map[k]]);
+  });
+}; }
+{ const _chat = renderChat; renderChat = async function () {
+  await _chat(); if (!chatOpen || !(chatWith === null || isG())) return;
+  const av = document.querySelector('.chead .av'); if (!av) return;
+  const chat = chatWith, map = await owChatPics().catch(() => ({})), url = urls[map[chat === null ? 'general' : chat]];
+  if (!av.isConnected) return;
+  av.innerHTML = (url ? owPicImg(url) : av.innerHTML) + '<span class="owcam"><i data-lucide="camera"></i></span>';
+  av.classList.add('owpick'); av.title = 'Сменить фото чата';
+  av.onclick = () => { const f = document.createElement('input'); f.type = 'file'; f.accept = 'image/*'; f.onchange = async () => { if (!f.files[0]) return; await sendMsg({ file: f.files[0], text: OW_CHAT_PIC }); if (chatWith === chat) renderChat(); }; f.click(); };
+  if (window.lucide) lucide.createIcons();
+}; }
+
+/* ---------- колесо фортуны ---------- */
+function drawWheel(c) {
+  c.width = c.height = 600; const x = c.getContext('2d'); x.translate(300, 300);
+  const C = [['#ff8a5c', '#e8431f'], ['#ffd257', '#e89a0c'], ['#4fd6a0', '#12905f'], ['#5cc4f5', '#2466d9'], ['#a98bff', '#5b36cf'], ['#ff8ab8', '#d9306f'], ['#ffe27a', '#f0a80c'], ['#ff6b78', '#c41f3d']];
+  const disc = (r, fill) => { x.beginPath(); x.arc(0, 0, r, 0, 7); x.fillStyle = fill; x.fill(); };
+  disc(298, '#3a2485'); disc(286, '#ffd257'); disc(278, '#4a2fb0');
+  WHEEL.forEach((v, i) => {
+    const a = (i * 45 - 90) * Math.PI / 180, g = x.createRadialGradient(0, 0, 40, 0, 0, 262); g.addColorStop(0, C[i][0]); g.addColorStop(1, C[i][1]);
+    x.beginPath(); x.moveTo(0, 0); x.arc(0, 0, 262, a, a + Math.PI / 4); x.closePath(); x.fillStyle = g; x.fill(); x.lineWidth = 5; x.strokeStyle = '#fff6dc'; x.stroke();
+    x.save(); x.rotate(a + Math.PI / 8); x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillStyle = '#fff'; x.shadowColor = 'rgba(0,0,0,.35)'; x.shadowBlur = 6; x.font = '900 40px Nunito,system-ui,sans-serif'; x.fillText('+' + v, 188, 0); x.restore();
+  });
+  for (let i = 0; i < 24; i++) { const a = i * Math.PI / 12; x.beginPath(); x.arc(Math.cos(a) * 274, Math.sin(a) * 274, 8, 0, 7); x.fillStyle = i % 2 ? '#fff' : '#ffe27a'; x.shadowColor = '#fff3b0'; x.shadowBlur = 12; x.fill(); }
+  x.shadowBlur = 0; disc(58, '#fff6dc'); disc(46, '#ffb827');
+  x.beginPath(); for (let i = 0; i < 10; i++) { const a = i * Math.PI / 5 - Math.PI / 2, r = i % 2 ? 13 : 31; x.lineTo(Math.cos(a) * r, Math.sin(a) * r); } x.closePath(); x.fillStyle = '#fff'; x.fill();
+}
+
+/* ---------- профиль: имя и статус под аватаркой ---------- */
+{ const _p = renderProfile; renderProfile = function () {
+  _p(); document.querySelector('#view .owme')?.remove();
+  const my = profiles[me.id], label = $('#avf')?.closest('div');
+  if (label) label.insertAdjacentHTML('beforebegin', `<div class="owname"><b>${nm(my || { display_name: '' })}</b><small class="${my?.hide_seen ? 'off' : ''}">${my?.hide_seen ? 'Не в сети для других' : 'Онлайн'}</small></div>`);
+}; }
 /* lucide icons: replaces <i data-lucide> after any render */
 (function () { const run = () => { if (!window.lucide) return; lucide.createIcons(); document.querySelectorAll('svg[data-lucide]').forEach(e => e.removeAttribute('data-lucide')); }; new MutationObserver(() => { clearTimeout(window.__lt); window.__lt = setTimeout(run, 20); }).observe(document.body, { childList: true, subtree: true }); window.addEventListener('load', run); })();
 
@@ -3303,7 +3390,7 @@ function renderProfile() {
   <select onchange="setFont(this.value)" style="margin-top:12px">${[['', 'Шрифт: Inter (по умолчанию)'], ['Nunito', 'Шрифт: Nunito (округлый)'], ['Lora', 'Шрифт: Lora (книжный)'], ['Playfair', 'Шрифт: Playfair (журнальный)'], ['mono', 'Шрифт: моноширинный']].map(([k, l]) => `<option value="${k}" ${(lsGet('ow-font') || '') === k ? 'selected' : ''}>${l}</option>`).join('')}</select>
   <select onchange="setAccent(this.value)" style="margin-top:12px">${[['', 'Акцент: розовый'], ['mint', 'Акцент: мятный'], ['sky', 'Акцент: голубой'], ['lilac', 'Акцент: сиреневый']].map(([k, l]) => `<option value="${k}" ${(lsGet('ow-accent') || '') === k ? 'selected' : ''}>${l}</option>`).join('')}</select>
   <label class="muted" style="display:block;margin-top:10px"><input type="checkbox" ${lsGet('ow-snow') !== '0' ? 'checked' : ''} onchange="setSnow(this.checked)"> Снег в новогодней теме</label>
-  <label class="muted" style="display:block;margin-top:10px"><input type="checkbox" ${lsGet('ow-light') === '1' ? 'checked' : ''} onchange="setLight(this.checked)"> Лёгкий режим «Мира» (без 3D)</label>
+  
   <select onchange="setStyleK(this.value)" style="margin-top:10px">${[['v3', 'Дизайн 3.0 (новый)'], ['v2', 'Дизайн 2.0'], ['classic', 'Классический']].map(([k, l]) => `<option value="${k}" ${(lsGet('ow-style') || 'v3') === k ? 'selected' : ''}>${l}</option>`).join('')}</select>
   <button class="btn sm ghost" style="margin-top:12px" onclick="checkUpdate(true)">🔄 Проверить обновления</button></div>
   <div class="card" id="music-settings">
