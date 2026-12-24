@@ -2823,7 +2823,7 @@ function setSit(g, on) {
 }
 
 /* ---------- v7: games, wheel, themes, character v2, chat tools, update ---------- */
-const APP_VER = '2026-12-24u';
+const APP_VER = '2026-12-24v';
 let leaderId = null;
 const nm = p => (p.id === leaderId ? '👑 ' : '') + esc(p.display_name);
 async function loadLeader() { const { data } = await sb.from('leaderboard').select('*').order('points', { ascending: false }).limit(1); leaderId = data && data[0] && data[0].points > 0 ? data[0].user_id : null; }
@@ -3140,18 +3140,23 @@ function buildChar(look, name) {
   const put = (par, geo, c, x, y, z) => { const m = new THREE.Mesh(geo, M(c)); m.position.set(x, y, z); m.castShadow = true; par.add(m); return m; };
   const cyl = (a, b, h) => new THREE.CylinderGeometry(a, b, h, 14), sph = (r, ...a) => new THREE.SphereGeometry(r, 16, 12, ...a), bx = (a, b, c) => new THREE.BoxGeometry(a, b, c);
   const limb = (x, y, len, r, c1, c2, t) => { const p = new THREE.Group(); p.position.set(x, y, 0); if (t > 0) put(p, cyl(r, r, t), c1, 0, -t / 2, 0); if (len - t > 0) put(p, cyl(r, r * .9, len - t), c2, 0, -t - (len - t) / 2, 0); put(p, sph(r * 1.05), t >= len ? c1 : c2, 0, -len, 0); g.add(p); return p; };
+  const it = owItems(L), hat = ['beanie','beret','earmuffs'].includes(acc);
   const lt = bot === 'pants' ? .5 : bot === 'shorts' ? .26 : 0;
   const legL = limb(-.1, .5, .5, .075, L.pants, sk, lt), legR = limb(.1, .5, .5, .075, L.pants, sk, lt);
-  // Зимние ботинки: голень закрыта, носок и подошва двигаются вместе с ногой.
-  [legL, legR].forEach((l, i) => {
+  [legL, legR].forEach(l => {
     l.remove(l.children[l.children.length - 1]);
-    const boot = L.bootColor || '#302b32', sole = L.soleColor || '#17171b';
-    put(l, cyl(.092, .096, .27), boot, 0, -.365, 0);
-    put(l, bx(.19, .11, .31), boot, 0, -.47, .05);
-    put(l, bx(.195, .03, .32), sole, 0, -.53, .05);
-    put(l, bx(.105, .018, .035), '#b7a18a', 0, -.39, .13);
+    const c = L.bootColor || '#302b32', so = L.soleColor || '#17171b', sh = it['Обувь'] || '';
+    if (sh.startsWith('sneakers')) { put(l, cyl(.083, .09, .09), c, 0, -.45, 0); put(l, bx(.18, .085, .3), c, 0, -.475, .06); put(l, sph(.09), c, 0, -.485, .17).scale.set(1, .6, 1); put(l, bx(.2, .045, .36), '#ffffff', 0, -.53, .065); put(l, bx(.21, .012, .37), so, 0, -.55, .065);
+      [.1, .14, .18].forEach(z => put(l, bx(.1, .012, .018), sh === 'sneakers_blue' ? '#ffffff' : '#555566', 0, -.428, z)); [-.093, .093].forEach(x => put(l, bx(.008, .025, .18), so, x, -.475, .06).rotation.x = -.3); }
+    else if (sh === 'boots_snow') { put(l, cyl(.108, .1, .25), c, 0, -.37, 0); put(l, cyl(.125, .125, .08), '#ffffff', 0, -.235, 0); put(l, bx(.21, .11, .32), c, 0, -.47, .05); put(l, bx(.22, .045, .34), so, 0, -.535, .05); [-.05, .05].forEach(x => put(l, sph(.032), '#ffffff', x, -.29, .12)); }
+    else { put(l, cyl(.092, .096, .24), c, 0, -.38, 0); put(l, bx(.19, .1, .31), c, 0, -.47, .05); put(l, bx(.205, .05, .33), so, 0, -.535, .05); [-.44, -.39, -.34, -.29].forEach(y => put(l, bx(.11, .014, .02), '#f3dfc0', 0, y, .098)); }
   });
-  if (bot === 'pants') [legL, legR].forEach(l => put(l, cyl(.082, .082, .035), shade(L.pants, .8), 0, -.265, 0));
+  if (bot === 'pants') [legL, legR].forEach((l, i) => { const p = it['Низ'] || '', x = i ? .08 : -.08;
+    if (p.startsWith('jeans')) { put(l, cyl(.086, .086, .06), shade(L.pants, 1.3), 0, -.27, 0); put(l, bx(.012, .46, .012), '#f0c46a', x, -.24, .03); put(l, bx(.085, .09, .012), shade(L.pants, .75), 0, -.07, .074);
+      if (p === 'jeans_pink') put(l, cyl(.085, .12, .2), L.pants, 0, -.36, 0); }
+    else { put(l, bx(.014, .48, .012), shade(L.pants, 1.5), 0, -.25, .078); put(l, cyl(.083, .083, .03), shade(L.pants, .7), 0, -.02, 0); } });
+  if (bot === 'shorts') [legL, legR].forEach((l, i) => { if (it['Низ'] === 'shorts_mint') { put(l, bx(.012, .25, .045), '#ffffff', i ? .078 : -.078, -.13, 0); put(l, cyl(.079, .079, .025), '#ffffff', 0, -.255, 0); } else { put(l, cyl(.09, .09, .06), shade(L.pants, 1.35), 0, -.245, 0); put(l, bx(.08, .07, .012), shade(L.pants, .7), 0, -.07, .074); } });
+  if (bot === 'pleated') { put(g, cyl(.22, .34, .32), L.pants, 0, .51, 0); for (let i = 0; i < 18; i++) { const n = i / 18 * Math.PI * 2; const m = put(g, bx(.025, .32, .025), shade(L.pants, .72), Math.sin(n) * .283, .51, Math.cos(n) * .283); m.rotation.order = 'YXZ'; m.rotation.y = n; m.rotation.x = -.36; } }
   if (bot === 'skirt') { put(g, cyl(.22, .34, .3), L.pants, 0, .52, 0); put(g, cyl(.345, .345, .03), shade(L.pants, .8), 0, .38, 0); }
   if (bot === 'dress') { put(g, cyl(.22, .4, .5), L.pants, 0, .42, 0); put(g, cyl(.405, .405, .035), shade(L.pants, .8), 0, .18, 0); }
   const tw = (f ? .19 : .22) + (top === 'jacket' ? .035 : 0);
@@ -3160,14 +3165,15 @@ function buildChar(look, name) {
   [-.3, .3].forEach(x => put(g, sph(.09), L.shirt, x, 1.02, 0));
   if (top !== 'tshirt') [armL, armR].forEach(a => put(a, cyl(.075, .075, .05), shade(L.shirt, .78), 0, -.43, 0)); else [armL, armR].forEach(a => put(a, cyl(.07, .07, .03), shade(L.shirt, .85), 0, -.19, 0));
   put(g, cyl(.1, .1, .03), shade(L.shirt, .85), 0, 1.07, 0);
-  if (top === 'hoodie') { const hd = new THREE.Mesh(new THREE.TorusGeometry(.17, .07, 8, 18), M(shade(L.shirt, .9))); hd.position.set(0, 1.1, -.04); hd.rotation.x = Math.PI / 2.3; g.add(hd); put(g, sph(.2, 0, Math.PI * 2, 0, Math.PI * .6), shade(L.shirt, .85), 0, 1.12, -.14); put(g, bx(.28, .13, .05), shade(L.shirt, .8), 0, .64, tw + .03); [-.05, .05].forEach(x => put(g, cyl(.012, .012, .15), '#fff', x, .97, tw + .02)); put(g, cyl(tw + .035, tw + .04, .07), shade(L.shirt, .8), 0, .52, 0); }
+  if (top === 'hoodie') { const hd = new THREE.Mesh(new THREE.TorusGeometry(.17, .07, 8, 18), M(shade(L.shirt, .9))); hd.position.set(0, 1.1, -.04); hd.rotation.x = Math.PI / 2.3; g.add(hd); if (acc !== 'backpack') put(g, sph(.2, 0, Math.PI * 2, 0, Math.PI * .6), shade(L.shirt, .85), 0, 1.12, -.14); put(g, bx(.28, .13, .05), shade(L.shirt, .8), 0, .64, tw + .03); [-.05, .05].forEach(x => put(g, cyl(.012, .012, .15), '#fff', x, .97, tw + .02)); put(g, cyl(tw + .035, tw + .04, .07), shade(L.shirt, .8), 0, .52, 0); }
   if (top === 'sweater') { [.6, .72, .84].forEach((y, i) => put(g, cyl(tw + .04, tw + .04, .04), i === 1 ? '#c73a4c' : '#fff8e8', 0, y, 0)); put(g, cyl(.11, .11, .12), L.shirt, 0, 1.12, 0); put(g, cyl(tw + .035, tw + .04, .07), shade(L.shirt, .8), 0, .52, 0); }
   if (top === 'jacket') { put(g, bx(.025, .56, .02), '#e8e8e8', 0, .78, tw + .02); put(g, cyl(.14, .14, .1), shade(L.shirt, .85), 0, 1.11, 0); [-.1, .1].forEach(x => put(g, bx(.1, .12, .03), shade(L.shirt, .75), x, .6, tw + .02)); put(g, cyl(tw + .04, tw + .04, .06), shade(L.shirt, .8), 0, .52, 0); }
   put(g, sph(.24), sk, 0, 1.28, 0); put(g, sph(.03), shade(sk, .92), 0, 1.25, .235); [-.085, .085].forEach(x => put(g, sph(.028), '#222', x, 1.29, .225));
   [-.085, .085].forEach(x => put(g, bx(.07, .012, .02), shade(L.hair, .8), x, 1.35, .225));
   if (f) [-.14, .14].forEach(x => put(g, sph(.035), '#f4a3b0', x, 1.22, .2));
   const cap = (r, th) => put(g, sph(r, 0, Math.PI * 2, 0, th), L.hair, 0, 1.31, -.03);
-  if (hs === 'buzz') cap(.25, Math.PI / 2.5);
+  if (hat) { cap(.25, Math.PI / 2.15); if (hs === 'curly') for (let i = 0; i < 11; i++) { const n = Math.PI * (.55 + i * .19); put(g, sph(.062), L.hair, Math.sin(n) * .215, 1.27, Math.cos(n) * .215 - .03); } }
+  else if (hs === 'buzz') cap(.25, Math.PI / 2.5);
   else if (hs === 'curly') { cap(.255, Math.PI / 2.3); for (let i = 0; i < 18; i++) { const a = i / 18 * Math.PI * 2; put(g, sph(.07), L.hair, Math.cos(a) * .2, 1.4 + (i % 3) * .045, Math.sin(a) * .2 - .03); } for (let i = 0; i < 7; i++) put(g, sph(.08), L.hair, (i - 3) * .07, 1.52, -.03 + (i % 2) * .05); }
   else if (hs === 'quiff') { cap(.262, Math.PI / 2.15); put(g, bx(.3, .1, .22), L.hair, 0, 1.53, .09); }
   else if (hs === 'wavy') { cap(.262, Math.PI / 2.1); [-.24, .24].forEach(x => put(g, cyl(.055, .04, .26), L.hair, x, 1.2, -.02)); put(g, bx(.46, .3, .1), L.hair, 0, 1.2, -.2); }
@@ -3176,16 +3182,30 @@ function buildChar(look, name) {
   else cap(.262, Math.PI / 2.15);
   if (hs === 'long') { put(g, bx(.5, .5, .13), L.hair, 0, 1.08, -.2); [-.24, .24].forEach(x => put(g, cyl(.04, .035, .36), L.hair, x, 1.14, -.02)); }
   if (hs === 'ponytail') { put(g, sph(.1), L.hair, 0, 1.32, -.28); put(g, cyl(.05, .02, .4), L.hair, 0, 1.1, -.31); }
+  const hem = tw + .045, id = it['Верх'] || '';
+  if (top === 'coat') { put(g, cyl(tw + .03, tw + .11, .42), L.shirt, 0, .5, 0); put(g, cyl(tw + .065, tw + .065, .045), '#c9a45c', 0, .66, 0); [-.09, .09].forEach(x => { put(g, bx(.08, .2, .03), shade(L.shirt, 1.35), x, .95, tw + .025).rotation.z = x > 0 ? -.45 : .45; [.82, .57, .45].forEach(y => put(g, sph(.022), '#e8c77a', x * .7, y, tw + (y > .7 ? .045 : .09))); }); }
+  if (top === 'vest') { [.57, .68, .79, .9, 1].forEach(y => put(g, cyl(tw + .055, tw + .055, .095), L.shirt, 0, y, 0)); put(g, bx(.022, .52, .02), '#56647a', 0, .78, tw + .062); put(g, cyl(.13, .15, .09), shade(L.shirt, .8), 0, 1.09, 0); }
+  if (top === 'cardigan') { put(g, bx(.1, .52, .02), '#fff3e4', 0, .79, tw + .03); [-.065, .065].forEach(x => put(g, bx(.035, .56, .03), shade(L.shirt, .7), x, .78, tw + .038)); [.62, .74, .86].forEach(y => put(g, sph(.018), '#ffe0a0', .065, y, tw + .065)); [-.14, .14].forEach(x => put(g, bx(.09, .1, .03), shade(L.shirt, .8), x, .6, tw + .02)); }
+  if (top === 'blouse') { [-.07, .07].forEach(x => put(g, sph(.07), '#ffffff', x, 1.04, tw - .02).scale.set(1.1, .55, .45)); [.94, .84, .74, .64].forEach(y => put(g, sph(.017), '#b79a7a', 0, y, tw + .03)); put(g, cyl(hem, hem, .05), shade(L.shirt, .8), 0, .53, 0); [armL, armR].forEach(a => put(a, sph(.085), L.shirt, 0, -.08, 0)); }
+  if (id === 'hoodie_snow') [0, 1, 2].forEach(i => put(g, bx(.018, .17, .012), '#3f6fc0', 0, .81, tw + .045).rotation.z = i * Math.PI / 3);
+  if (id === 'hoodie_lilac') [armL, armR].forEach(a => [-.18, -.23].forEach(y => put(a, cyl(.068, .068, .022), '#ffffff', 0, y, 0)));
+  if (id === 'sweater_mint') for (let i = -2; i <= 2; i++) put(g, bx(.04, .04, .012), '#ffffff', i * .07, .93, tw + .04).rotation.z = Math.PI / 4;
+  if (id === 'coat_cream') [.62, .74, .86, .98].forEach(y => put(g, cyl(tw + .043, tw + .043, .022), '#b7a58a', 0, y, 0));
+  if (id === 'jacket_blue') { const fur = new THREE.Mesh(new THREE.TorusGeometry(.18, .065, 8, 18), M('#f4efe6')); fur.position.set(0, 1.09, -.02); fur.rotation.x = Math.PI / 2; g.add(fur); put(g, cyl(tw + .045, tw + .07, .14), L.shirt, 0, .47, 0); }
+  if (id === 'tshirt_star') [0, 1, 2, 3, 4].forEach(i => { const n = i * Math.PI * 2 / 5; put(g, new THREE.ConeGeometry(.028, .1, 4), '#ffffff', -Math.sin(n) * .055, .83 + Math.cos(n) * .055, tw + .03).rotation.z = n; });
+  if (bot === 'skirt') { if (it['Низ'] === 'skirt_lilac') { put(g, cyl(.29, .39, .11), shade(L.pants, 1.2), 0, .42, 0); } else put(g, cyl(.35, .36, .06), '#ffffff', 0, .38, 0); }
+  if (bot === 'dress') { if (it['Низ'] === 'dress_berry') { put(g, cyl(hem, hem, .06), '#f3d3a0', 0, .66, 0); [-.06, .06].forEach(x => put(g, sph(.05), '#f3d3a0', x, .66, hem).scale.set(1.3, .7, .5)); } else for (let i = 0; i < 12; i++) { const n = i / 12 * Math.PI * 2; put(g, sph(.028), '#ffffff', Math.sin(n) * .36, .26, Math.cos(n) * .36); } }
   const ac = L.accColor || { scarf:'#f1c45a', beanie:'#e8eff8', earmuffs:'#e99abd', bow:'#e9bd57', beret:'#e9dfcc', backpack:'#65bca5' }[acc];
   const ring = (r, t, c, y, arc) => { const m = new THREE.Mesh(new THREE.TorusGeometry(r, t, 8, 24, arc || Math.PI * 2), M(c)); m.position.set(0, y, 0); g.add(m); return m; };
-  if (acc === 'scarf') { ring(.14, .06, ac, 1.09).rotation.x = Math.PI / 2; put(g, bx(.1, .32, .04), ac, .09, .92, tw + .055); }
+  if (acc === 'scarf') { const big = top !== 'tshirt' && top !== 'blouse', rr = big ? .2 : .14, y = big ? 1.12 : 1.085, z = tw + (big ? .1 : .06), sn = it['Аксессуар'] || ''; ring(rr, .062, ac, y).rotation.x = Math.PI / 2;
+    (sn === 'scarf_lilac' ? [-.08, .08] : [.09]).forEach(x => { put(g, bx(.1, .34, .035), ac, x, .9, z); if (sn === 'scarf_red') [.98, .88, .79].forEach(v => put(g, bx(.104, .028, .04), '#ffffff', x, v, z)); if (sn === 'scarf_mint') [-.035, 0, .035].forEach(d => put(g, bx(.016, .06, .02), ac, x + d, .71, z)); }); }
   if (acc === 'glasses') { [-.088, .088].forEach(x => { ring(.06, .011, '#222', 1.29).position.set(x, 1.29, .265); put(g, bx(.012, .012, .24), '#222', x * 2.7, 1.3, .15); put(g, bx(.09, .012, .012), '#222', x * 2.1, 1.3, .264); }); put(g, bx(.056, .012, .012), '#222', 0, 1.3, .265); }
   if (acc === 'beanie') { put(g, sph(.275, 0, Math.PI * 2, 0, Math.PI * .5), ac, 0, 1.39, -.025); const r = ring(.272, .033, '#91afd9', 1.395); r.position.z = -.025; r.rotation.x = Math.PI / 2; put(g, sph(.07), ac, 0, 1.69, -.025); }
   if (acc === 'beret') { const hat = put(g, sph(.29), ac, .04, 1.52, -.04); hat.scale.y = .36; hat.rotation.z = -.2; put(g, cyl(.018, .018, .07), ac, .07, 1.635, -.04); }
   if (acc === 'earmuffs') { ring(.295, .018, '#4a3b55', 1.3, Math.PI); [-.285, .285].forEach(x => { put(g, sph(.095), ac, x, 1.27, 0).scale.x = .65; }); }
   if (acc === 'bow') { put(g, sph(.045), ac, .15, 1.52, .17); [-.08, .08].forEach(x => put(g, sph(.07), ac, .15 + x, 1.52, .16).scale.set(1.2, .75, .5)); }
-  if (acc === 'backpack') { put(g, bx(.36, .44, .2), ac, 0, .8, -tw - .12); put(g, bx(.26, .18, .06), shade(ac, .8), 0, .7, -tw - .24); [-.13, .13].forEach(x => { put(g, bx(.045, .46, .03), shade(ac, .75), x, .82, tw + .04); put(g, bx(.045, .03, tw * 2 + .1), shade(ac, .75), x, 1.055, 0); }); }
-  const cy = acc === 'beanie' ? 1.73 : acc === 'beret' ? 1.68 : 1.6;
+  if (acc === 'backpack') { const d = tw + (['coat', 'vest', 'cardigan', 'hoodie', 'jacket'].includes(top) ? .07 : .02); put(g, bx(.36, .4, .18), ac, 0, .76, -d - .11); put(g, cyl(.18, .18, .18), ac, 0, .96, -d - .11).rotation.x = Math.PI / 2; put(g, bx(.26, .17, .06), shade(ac, .8), 0, .68, -d - .22); [-.14, .14].forEach(x => { put(g, bx(.048, .46, .025), shade(ac, .7), x, .83, d + .005); put(g, bx(.048, .025, d * 2 + .06), shade(ac, .7), x, 1.065, 0); }); }
+  const cy = acc === 'beanie' ? 1.73 : acc === 'beret' ? 1.68 : ['curly', 'bun', 'quiff'].includes(hs) ? 1.66 : 1.6;
   if (L.crown) { const cn = put(g, cyl(.065, .065, .02), '#ffd54a', 0, .93, tw + .035); cn.rotation.x = Math.PI / 2; const chn = new THREE.Mesh(new THREE.TorusGeometry(.125, .012, 6, 20), M('#f1c232')); chn.position.set(0, 1.04, 0); chn.rotation.x = Math.PI / 2; g.add(chn); put(g, cyl(.2, .17, .1), '#f1c232', 0, cy, 0); for (let i = 0; i < 5; i++) { const a = i * Math.PI * 2 / 5; put(g, new THREE.ConeGeometry(.04, .1, 6), '#f1c232', Math.cos(a) * .17, cy + .1, Math.sin(a) * .17); } }
   const sp = labelSprite(name); sp.position.y = 2.15; g.add(sp); g.userData = { legL, legR, armL, armR }; return g;
 }
@@ -3948,7 +3968,7 @@ async function renderClothingShop(){
  try{const [bal]=await Promise.all([owWalletBalance(),owLoadWardrobe()]);if(!$('#ow-shop-grid'))return;$('#ow-cloth-balance').textContent=bal+' ⭐';owDrawShop();}catch(e){const m=$('#ow-shop-msg');if(m)m.textContent='Не удалось загрузить магазин: '+e.message;}
  $('#view').querySelectorAll('[data-shop-filter]').forEach(b=>b.onclick=()=>{owShopFilter=b.dataset.shopFilter;renderClothingShop()});
 }
-function owDrawShop(){const g=$('#ow-shop-grid');if(!g)return;const items=OW_CLOTHES.filter(x=>owShopFilter==='Все'||x.type===owShopFilter);g.innerHTML=items.map(x=>owClothesCard(x,owWardrobeOwned.includes(x.id),true)).join('');g.querySelectorAll('[data-buy-cloth]').forEach(b=>b.onclick=()=>owBuyCloth(b.dataset.buyCloth,b));if(window.lucide)lucide.createIcons()}
+function owDrawShop(){const g=$('#ow-shop-grid');if(!g)return;const items=OW_CLOTHES.filter(owSh);g.innerHTML=items.map(x=>owClothesCard(x,owWardrobeOwned.includes(x.id),true)).join('');g.querySelectorAll('[data-buy-cloth]').forEach(b=>b.onclick=()=>owBuyCloth(b.dataset.buyCloth,b));if(window.lucide)lucide.createIcons()}
 async function owBuyCloth(id,btn){const item=OW_CLOTHES.find(x=>x.id===id);if(!item||btn.disabled)return;btn.disabled=true;const msg=$('#ow-shop-msg');try{const {data,error}=await sb.rpc('purchase_clothing',{p_item_code:id});if(error)throw error;await owLoadWardrobe();const bal=await owWalletBalance();$('#ow-cloth-balance').textContent=bal+' ⭐';owDrawShop();if(msg)msg.textContent='Покупка успешна! '+item.name+' добавлена в гардероб.';}catch(e){btn.disabled=false;if(msg)msg.textContent=e.message.includes('Insufficient')?'Недостаточно искорок для покупки.':'Покупка не выполнена: '+e.message;}}
 async function renderWardrobe(){
  $('#view').innerHTML=`${owBackHead('Гардероб')}<div class="card"><p class="muted">Здесь находятся все купленные вещи. Надень предмет, чтобы изменить образ персонажа.</p><div class="ow-outfits"><h3>Мои образы · 3 слота</h3><div class="ow-outfit-grid" id="ow-outfit-grid"></div></div><div class="clothes-tabs">${['Все','Верх','Низ','Обувь','Аксессуар'].map(x=>`<button class="${owWardrobeFilter===x?'on':''}" data-wardrobe-filter="${x}">${x}</button>`).join('')}</div><div class="clothes-grid" id="ow-wardrobe-grid"><p class="muted">Загрузка…</p></div><p class="muted" id="ow-wardrobe-msg" style="font-size:12px;margin-top:10px"></p><button class="btn ghost" style="width:100%;margin-top:10px" onclick="go('clothing_shop')">Открыть магазин</button></div>`;
@@ -3981,13 +4001,29 @@ function owStage(extra){
   let x=null;box.onpointerdown=e=>{x=e.clientX};box.onpointermove=e=>{if(x===null)return;stAng+=(e.clientX-x)/60;x=e.clientX;draw()};box.onpointerup=box.onpointercancel=box.onpointerleave=()=>{x=null};
 }
 function owTryBind(sel,list){const g=$(sel);if(!g)return;[...g.querySelectorAll(':scope>.clothes-item')].forEach((el,i)=>el.onclick=e=>{if(!e.target.closest('button')&&list[i])owStage(list[i].look)});}
+
+/* какие вещи надеты (по цвету и фасону) */
+function owItems(L){const o={};if(typeof OW_CLOTHES!=='undefined')OW_CLOTHES.forEach(x=>{const k=Object.entries(x.look);if(k.length>1&&k.every(([a,v])=>L[a]===v))o[x.type]=x.id});return o;}
+const owThumbs={};
+function owThumb(item){
+  const key=item.id+(owCurrentLook().gender||'');if(owThumbs[key])return owThumbs[key];
+  if(typeof THREE==='undefined'||!hasGL())return '';
+  if(!stR){stR=new THREE.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:true});stR.setSize(360,460);}
+  const sc=new THREE.Scene(),cam=new THREE.PerspectiveCamera(28,360/460,.1,30),g=buildChar(Object.assign({},owCurrentLook(),{acc:'none'},item.look),'');
+  g.children.forEach(o=>{if(o.isSprite)o.visible=false});sc.add(g,new THREE.AmbientLight(0xffffff,.8));const dl=new THREE.DirectionalLight(0xffffff,.6);dl.position.set(1,2,3);sc.add(dl);
+  const v={'Верх':[.8,2.3],'Низ':[.38,2.2],'Обувь':[.08,1.25],'Аксессуар':[1.3,1.9]}[item.type];
+  g.rotation.y=item.id.startsWith('backpack')?2.6:item.type==='Обувь'?-.7:-.25;cam.position.set(0,v[0]+.15,v[1]);cam.lookAt(0,v[0],0);stR.render(sc,cam);return owThumbs[key]=stR.domElement.toDataURL();
+}
+function owPics(sel,list){const g=$(sel);if(g)[...g.querySelectorAll(':scope>.clothes-item')].forEach((el,i)=>{const u=list[i]&&owThumb(list[i]),a=el.querySelector('.clothes-art');if(u&&a)a.innerHTML=`<img src="${u}" alt="" style="width:100%;height:130px;object-fit:contain">`;});}
+const owSh=x=>x.id!=='crown_snow'&&(owShopFilter==='Все'||x.type===owShopFilter);
 const owDS=owDrawShop, owDW=owDrawWardrobe;
-owDrawShop=function(){owDS();owStage();owTryBind('#ow-shop-grid',OW_CLOTHES.filter(x=>owShopFilter==='Все'||x.type===owShopFilter));};
-owDrawWardrobe=function(){owDW();owStage();owTryBind('#ow-wardrobe-grid',OW_CLOTHES.filter(x=>owWardrobeOwned.includes(x.id)&&(owWardrobeFilter==='Все'||x.type===owWardrobeFilter)));};
+owDrawShop=function(){owDS();owStage();owTryBind('#ow-shop-grid',OW_CLOTHES.filter(owSh));owPics('#ow-shop-grid',OW_CLOTHES.filter(owSh));};
+owDrawWardrobe=function(){const c=owWardrobeOwned.indexOf('crown_snow');if(me.id===leaderId){if(c<0)owWardrobeOwned.push('crown_snow')}else if(c>=0)owWardrobeOwned.splice(c,1);owDW();owPics('#ow-wardrobe-grid',OW_CLOTHES.filter(x=>owWardrobeOwned.includes(x.id)&&(owWardrobeFilter==='Все'||x.type===owWardrobeFilter)));owStage();owTryBind('#ow-wardrobe-grid',OW_CLOTHES.filter(x=>owWardrobeOwned.includes(x.id)&&(owWardrobeFilter==='Все'||x.type===owWardrobeFilter)));};
 RELEASES.push({v:'2026-12-24s',items:['🏠 Исправлен главный экран','🏆 Новый рейтинг с пьедесталом','💜 «Слово на букву» в светлом стиле OUR WORLD','🚪 Карточка «Бункер» — игра скоро','🧹 Убраны викторина и «Угадай фото»']});
 RELEASES.push({v:'2026-12-24t',items:['❄️ Новая обложка открытого мира','🛍 Магазин и гардероб с примерочной: вещи можно примерить на персонажа','💜 Новый дизайн игры «Слово на букву»']});
 
 RELEASES.push({v:'2026-12-24u',items:['🧢 Шапки, берет, очки, наушники, шарф, бант и рюкзак правильно сидят на персонаже','⚡ Колёса крутятся плавнее','🖼 Ровные углы у обложки «Слова на букву»']});
+RELEASES.push({v:'2026-12-24v',items:['👟 У каждой вещи своя модель: кроссовки, ботинки, джинсы, шорты, куртки и платья','🧢 Волосы больше не торчат из-под шапок, шарф и рюкзак сидят поверх одежды','👑 Корона только у лидера']});
 </script>
 <style>
 html body[data-active-tab="home"] #view .dash.owhome{grid-template-columns:minmax(0,1fr)!important;width:100%}
