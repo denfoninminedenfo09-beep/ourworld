@@ -2823,7 +2823,7 @@ function setSit(g, on) {
 }
 
 /* ---------- v7: games, wheel, themes, character v2, chat tools, update ---------- */
-const APP_VER = '2026-12-24j';
+const APP_VER = '2026-12-24s';
 let leaderId = null;
 const nm = p => (p.id === leaderId ? '👑 ' : '') + esc(p.display_name);
 async function loadLeader() { const { data } = await sb.from('leaderboard').select('*').order('points', { ascending: false }).limit(1); leaderId = data && data[0] && data[0].points > 0 ? data[0].user_id : null; }
@@ -2863,7 +2863,7 @@ function showNews(again) {
 const rd = s => { let a = s + 0x6D2B79F5; a = Math.imul(a ^ a >>> 15, a | 1); a ^= a + Math.imul(a ^ a >>> 7, a | 61); return ((a ^ a >>> 14) >>> 0) / 4294967296; };
 const dn = () => Math.floor(Date.now() / 864e5), pk = (a, s) => a[Math.floor(rd(dn() * 31 + s) * a.length)];
 const PH2 = ['Друзья — это семья, которую выбираешь сам.', 'Лучшие воспоминания начинаются со слов «а давайте…».', 'Смех с друзьями лечит почти всё.', 'Самые важные планы всегда рождаются в чате.', 'Сегодня отличный день, чтобы написать другу.', 'Хорошая компания делает любой понедельник лучше.', 'Не копи тёплые слова — отправляй их сразу.', 'Настоящие друзья помнят даже то, что ты уже забыл.', 'Маленькая радость, разделённая на пятерых, становится большой.', 'Лучший подарок — время, проведённое вместе.', 'Зима — повод собраться и греться друг о друга.', 'Если день не задался, у тебя всё ещё есть чат с друзьями.', 'Вспомни сегодня то, из-за чего вы смеялись до слёз.', 'Дружба — это когда можно молчать и всё равно не скучно.', 'Каждый вечер с друзьями — будущее воспоминание.', 'Один вопрос «как ты?» может изменить чей-то день.', 'Новый год начинается с людей, с которыми хочется его встретить.', 'Не откладывай встречу «на потом» — потом бывает редко.', 'Лучшие шутки понятны только своим.', 'Тёплый чай, снег за окном и свои люди рядом.', 'Сегодня поддержи друга так, как хотел бы, чтобы поддержали тебя.', 'У каждой компании есть свой язык. У вашей — самый смешной.', 'Хорошие друзья — как огоньки на ёлке: рядом и становится светло.', 'Любая погода лучше, если есть с кем её обсудить.', 'Иногда достаточно одного стикера, чтобы человек улыбнулся.', 'Чем больше общих историй, тем крепче компания.', 'Не бойся быть собой — свои тебя уже любят.', 'Дружба не требует повода, только желания написать.', 'Сделай сегодня что-нибудь, о чём вы будете вспоминать через год.', 'Лучшие фото — те, где все смеются.', 'Пятеро друзей — это целая вселенная.', 'Если скучно — позови друзей, и скучно уже не будет.', 'Благодарность любимым людям никогда не бывает лишней.', 'Праздник — это не дата, а люди рядом.', 'Каждый друг приносит в компанию свой цвет.', 'Сегодня можно позволить себе немного безумств в хорошей компании.', 'Помни: у вас есть общий мир, и он только растёт.', 'Хороший друг — тот, кому можно написать в три ночи.', 'Не ищи идеальный день: идеально то, что вы вместе.', 'Каждое «спасибо» между друзьями — как тёплый плед.', 'В хорошей компании даже дедлайны не страшны.', 'Подари сегодня кому-нибудь из друзей комплимент.', 'Сегодня твоя очередь придумать, чем заняться всем вместе.', 'Старые фото — лучшая машина времени.', 'Дружба — единственная игра, где выигрывают все.'];
-const TK = [['Отправь в общий чат ', ['фото того, что видишь прямо сейчас', 'любимый мем недели', 'стикер, который описывает твоё настроение', 'фото из своего детства', 'скриншот песни, которая сейчас играет', 'самое смешное фото из своей галереи', 'фото своего завтрака, обеда или ужина']], ['Загрузи в «Память» ', ['самое уютное совместное фото', 'снимок, который напоминает о лете', 'фото с последней встречи', 'смешной кадр с друзьями', 'любое видео до 30 секунд с друзьями', 'фото, от которого у тебя улыбка', 'снимок вашей любимой компании']], ['Задай друзьям вопрос: ', ['что вас сегодня порадовало?', 'какая у вас любимая новогодняя традиция?', 'куда бы вы поехали прямо сейчас?', 'чему вы научились за этот год?', 'что вы мечтаете получить в подарок?', 'какой был лучший день этого года?', 'кого бы вы пригласили на ужин из любой эпохи?']], ['Сделай сегодня ', ['мем из старого фото в «Мем-студии»', 'комплимент каждому в общем чате', 'кружок с поздравлением для кого-то из друзей', 'голосовое с пожеланием хорошего дня', 'выбор новой темы для любимого чата', 'новый образ для своего персонажа в «Мире»', 'идею для встречи на доске идей']], ['Загляни в ', ['«Мир» и посиди на диване у камина', '«Игры» и сыграй в викторину про друзей', '«Календарь» и проверь ближайшие даты', '«Память» и найди самое старое фото', '«Настройки» и выбери оформление', '«Мир» и зажги гирлянду на ёлке']], ['Вспомни и напиши в чат ', ['самую смешную историю с друзьями', 'самое неожиданное, что случалось с вами вместе', 'что вам больше всего запомнилось в этом году', 'какой фильм или сериал хочется посмотреть вместе', 'любимое место, где вы бывали вместе', 'самый вкусный ужин, который вы разделили']]];
+const TK = [['Отправь в общий чат ', ['фото того, что видишь прямо сейчас', 'любимый мем недели', 'стикер, который описывает твоё настроение', 'фото из своего детства', 'скриншот песни, которая сейчас играет', 'самое смешное фото из своей галереи', 'фото своего завтрака, обеда или ужина']], ['Загрузи в «Память» ', ['самое уютное совместное фото', 'снимок, который напоминает о лете', 'фото с последней встречи', 'смешной кадр с друзьями', 'любое видео до 30 секунд с друзьями', 'фото, от которого у тебя улыбка', 'снимок вашей любимой компании']], ['Задай друзьям вопрос: ', ['что вас сегодня порадовало?', 'какая у вас любимая новогодняя традиция?', 'куда бы вы поехали прямо сейчас?', 'чему вы научились за этот год?', 'что вы мечтаете получить в подарок?', 'какой был лучший день этого года?', 'кого бы вы пригласили на ужин из любой эпохи?']], ['Сделай сегодня ', ['мем из старого фото в «Мем-студии»', 'комплимент каждому в общем чате', 'кружок с поздравлением для кого-то из друзей', 'голосовое с пожеланием хорошего дня', 'выбор новой темы для любимого чата', 'новый образ для своего персонажа в «Мире»', 'идею для встречи на доске идей']], ['Загляни в ', ['«Мир» и посиди на диване у камина', '«Активности» и сыграй в «Слово на букву»', '«Календарь» и проверь ближайшие даты', '«Память» и найди самое старое фото', '«Настройки» и выбери оформление', '«Мир» и зажги гирлянду на ёлке']], ['Вспомни и напиши в чат ', ['самую смешную историю с друзьями', 'самое неожиданное, что случалось с вами вместе', 'что вам больше всего запомнилось в этом году', 'какой фильм или сериал хочется посмотреть вместе', 'любимое место, где вы бывали вместе', 'самый вкусный ужин, который вы разделили']]];
 const QK = ['Какое наше лучшее общее воспоминание?', 'Куда бы вы поехали всей компанией на выходные?', 'Какой фильм посмотрим вместе?', 'Что вас больше всего рассмешило на этой неделе?', 'Какая песня — саундтрек нашей компании?', 'Что бы вы хотели сделать вместе в следующем году?', 'Если бы у компании был девиз, какой?', 'Какое блюдо нужно приготовить на новогодний стол?', 'Какой подарок вы бы хотели получить от друзей?', 'Какая зимняя активность вам ближе: каток, санки или горячий шоколад?', 'Какую традицию мы могли бы придумать для нашей компании?', 'Какой был самый нелепый момент за последний месяц?', 'Кто в компании главный организатор и почему?', 'Какую игру хотелось бы сыграть вместе?', 'Что вы цените в друзьях больше всего?', 'Какой день года самый любимый и почему?', 'Какой смайлик лучше всего описывает ваш сегодняшний день?', 'Какая книга или сериал вас недавно зацепили?', 'Где бы вы хотели встретить следующий Новый год?', 'Какое слово или шутка стали «внутренними» в вашей компании?', 'Что бы вы показали инопланетянам, чтобы рассказать про вашу дружбу?', 'Какой навык вы бы хотели освоить вместе?', 'Какой напиток соберёт нас всех за столом?', 'Что вам помогает, когда плохое настроение?', 'Если бы вас снимали в фильме, какого жанра он был бы?', 'Какой костюм вы бы выбрали для общего маскарада?', 'Какая мелочь делает ваш день лучше?', 'Куда вы хотите съездить хотя бы раз в жизни?', 'Какой подарок самому себе вы сделаете в этом месяце?', 'Что бы вы сказали друзьям, если бы у вас была минута славы?', 'Какая у вас любимая зимняя песня?', 'О чём вы мечтали ребёнком?', 'Чем вы займётесь в первый день каникул?', 'Что вам больше всего нравится в нашем приложении?', 'Какую функцию вы бы добавили в OUR WORLD?'];
 const dayPhrase = () => pk(PH2, 1), dayQuestion = () => pk(QK, 3), dayTask = () => { const [a, b] = pk(TK, 2); return a + pk(b, 7) + '.'; };
 
@@ -3018,36 +3018,13 @@ async function wheelHint() {
 const shuf = a => a.slice().sort(() => Math.random() - .5);
 const mc = (html, right, pool) => ({ html: `<p><b>${html}</b></p>`, opts: shuf([right, ...shuf([...new Set(pool)].filter(x => x !== right)).slice(0, 3)]).map(t => ({ t, ok: t === right })) });
 const TRIV = [['Какого цвета шапка у Деда Мороза?', 'Красная', ['Синяя', 'Зелёная', 'Жёлтая']], ['Кто приходит к детям вместе с Дедом Морозом?', 'Снегурочка', ['Баба-яга', 'Кощей', 'Леший']], ['Какой праздник мы ждём в конце декабря?', 'Новый год', ['Хэллоуин', 'Пасха', '8 марта']], ['Сколько месяцев в году?', '12', ['10', '11', '13']], ['Из чего лепят снеговика?', 'Из снега', ['Из песка', 'Из глины', 'Из травы']]];
-function quizQs() {
-  const P = Object.values(profiles), MN = ['января', 'февраля', 'марта', 'апреля', 'мая', 'июня', 'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря'], names = P.map(p => p.display_name), qs = [];
-  P.forEach(p => {
-    if (p.birthday) qs.push(mc(`В каком месяце день рождения у ${esc(p.display_name)}?`, MN[+p.birthday.split('-')[1] - 1], MN));
-    if (p.song) qs.push(mc(`Чья любимая песня «${esc(p.song)}»?`, p.display_name, names));
-    if (p.status) qs.push(mc(`У кого такой статус: «${esc(p.status)}»?`, p.display_name, names));
-  });
-  const bd = P.filter(p => p.created_at).sort((a, b) => a.created_at < b.created_at ? -1 : 1); if (bd.length > 2) qs.push(mc('Кто из вас зарегистрировался в приложении первым?', bd[0].display_name, names));
-  const out = shuf(qs).slice(0, 5); shuf(TRIV).forEach(([q, r, w]) => { if (out.length < 5) out.push(mc(q, r, [r, ...w])); }); return out;
-}
-async function guessQs() {
-  const { data } = await sb.from('memories').select('*').limit(300), ph = shuf((data || []).filter(m => !isVideo(m.media_path) && profiles[m.owner_id])).slice(0, 5); if (!ph.length) return [];
-  await sign(ph.map(m => m.media_path)); const names = Object.values(profiles).map(p => p.display_name);
-  return ph.map(m => { const q = mc('Кто загрузил это фото?', profiles[m.owner_id].display_name, names); q.html = `<img src="${esc(urls[m.media_path])}" style="width:100%;border-radius:16px;max-height:300px;object-fit:cover;margin-bottom:8px">` + q.html; return q; });
-}
-function playRound(game, qs) {
-  const box = $('#gp'); let i = 0, ok = 0;
-  const next = async () => {
-    if (i >= qs.length) {
-      const pts = ok * 10, { count } = await sb.from('scores').select('*', { count: 'exact', head: true }).eq('user_id', me.id).eq('game', game).eq('day', today()); let note = '';
-      if ((count || 0) < 3 && pts) { const { error } = await sb.from('scores').insert({ user_id: me.id, game, points: pts, day: today() }); note = error ? error.message : `+${pts} искорок в рейтинг! ★`; } else if (pts) note = 'Искорки за эту игру на сегодня закончились (3 раунда в день).' ;
-      box.innerHTML = `<div class="card" style="text-align:center"><h2>Верно: ${ok} из ${qs.length}</h2><p>${note}</p><button class="btn" onclick="render()">Ещё раз</button></div>`; loadLb(); loadLeader(); return;
-    }
-    const q = qs[i]; box.innerHTML = `<div class="card"><div class="tag">Вопрос ${i + 1} из ${qs.length}</div>${q.html}<div class="chips" style="margin:12px 0 0">${q.opts.map((o, k) => `<button class="chip" data-k="${k}">${esc(o.t)}</button>`).join('')}</div></div>`;
-    box.querySelectorAll('.chip').forEach(b => b.onclick = () => { const o = q.opts[+b.dataset.k]; if (o.ok) ok++; box.querySelectorAll('.chip').forEach((x, k) => { x.disabled = true; x.style.background = q.opts[k].ok ? '#bfe8c9' : (x === b ? '#f4c3c3' : ''); }); i++; setTimeout(next, 900); });
-  }; next();
-}
 async function loadLb() {
-  const el = $('#lb'); if (!el) return; const { data } = await sb.from('leaderboard').select('*').order('points', { ascending: false });
-  el.innerHTML = (data || []).length ? data.map((r, i) => `<div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--sand)"><span>${['🥇', '🥈', '🥉'][i] || (i + 1) + '.'} ${i === 0 ? '👑 🪙 ' : ''}${esc(profiles[r.user_id]?.display_name || '?')}</span><b class="spark-balance">${r.points} <i data-lucide="star" class="spark-icon"></i></b></div>`).join('') + '<p class="muted" style="margin-top:8px;font-size:12px">★ Искорки начисляются за задания, колесо и игры. 👑 Лидер получает корону, особый значок в 3D-мире и эксклюзивную тему чата «Золото».</p>' : '<p class="muted">Пока нет очков. Крутите колесо и играйте!</p>';
+  const el = $('#lb'); if (!el) return; const { data, error } = await sb.from('leaderboard').select('*').order('points', { ascending: false });
+  if (!el.isConnected) return;
+  if (error || !(data || []).length) { el.innerHTML = `<p class="muted">${error ? 'Не удалось загрузить рейтинг' : 'Пока нет очков. Крути колесо и выполняй задания!'}</p>`; return; }
+  const pl = r => profiles[r.user_id] || { display_name: '?' };
+  const top = i => data[i] ? `<div class="pod p${i + 1}"><i>👑</i>${avatar(pl(data[i]), i ? 58 : 74)}<em>${i + 1}</em><b>${esc(pl(data[i]).display_name)}</b><span>⭐ ${data[i].points}</span></div>` : '<div></div>';
+  el.innerHTML = `<div class="podium">${top(1)}${top(0)}${top(2)}</div>` + data.slice(3).map((r, i) => `<div class="lbrow${r.user_id === me?.id ? ' mine' : ''}"><em>${i + 4}</em>${avatar(pl(r), 40)}<b>${esc(pl(r).display_name)}${r.user_id === me?.id ? ' <small>Ты</small>' : ''}</b><span>⭐ ${r.points}</span></div>`).join('') + '<p class="muted" style="font-size:12px;text-align:center">Искорки начисляются за задания, колесо и игры. Лидер получает корону.</p>';
 }
 /* ---------- активности ---------- */
 const actHead = (icon, title) => `<div class="owhead"><button class="owback" onclick="go('activities')" aria-label="Назад"><i data-lucide="chevron-left"></i></button><i data-lucide="${icon}"></i><b>${title}</b></div>`;
@@ -3059,14 +3036,15 @@ function renderActivities() {
   if (window.lucide) lucide.createIcons();
 }
 function renderRating() {
-  $('#view').innerHTML = `${actHead('trophy', 'Рейтинг')}<div class="card"><div class="tag">🏆 Таблица лидеров</div><div id="lb"><p class="muted">Загрузка…</p></div></div>`;
+  $('#view').innerHTML = `${actHead('trophy', 'Рейтинг')}<div class="act-wrap"><div id="lb"><p class="muted">Загрузка…</p></div></div>`;
   loadLb(); if (window.lucide) lucide.createIcons();
 }
 
 const GAMES = [
-  { id: 'wordletter', icon: 'type', title: 'Слово на букву', short: 'Играй с друзьями в общей комнате', bg: '#462080,#9a62ee', text: 'Объясни секретное слово, используя только слова на выпавшую букву.' }
+  { id: 'wordletter', icon: 'type', title: 'Слово на букву', short: 'Играй с друзьями в общей комнате', bg: '#462080,#9a62ee', text: 'Объясни секретное слово, используя только слова на выпавшую букву.' },
+  { id: 'bunker', icon: 'shield', title: 'Бункер', short: 'Скоро · выживет не каждый', bg: '#2b1040,#c2364f' }
 ];
-let gameId = 'quiz';
+let gameId = 'wordletter';
 function openGame(id) { gameId = id; go('game'); }
 const gameArt = g => g.id === 'wordletter' ? `<div class="gart wg-game-tile-art">${wgGameCoverArt('tile')}</div>` : `<div class="gart" style="background:linear-gradient(135deg,${g.bg})"><i data-lucide="${g.icon}"></i></div>`;
 function renderGames() {
@@ -3075,22 +3053,12 @@ function renderGames() {
 }
 function renderGame() {
   if (gameId === 'wordletter') { if (wordGameRoom?.id) { if (!$('#view').classList.contains('wg-screen')) wordGameLastViewKey=''; wgRefresh().catch(wgErr); return; } renderWordLetterGame(); return; }
-  const g = GAMES.find(x => x.id === gameId) || GAMES[0];
-  $('#view').innerHTML = `<div class="owhead"><button class="owback" onclick="go('games')" aria-label="Назад"><i data-lucide="chevron-left"></i></button><b>Игры</b></div><div class="act-wrap">
-    <div class="card gpage">${gameArt(g)}<h2>${g.title}</h2><p>${g.text}</p>
-    <p class="muted">Игроков: 1. Выбирай один ответ на вопрос. За каждый верный ответ 10 очков. Очки идут в рейтинг за первые 3 раунда в день.</p>
-    <button class="btn" id="play">Играть</button></div><div id="gp"></div></div>`;
+  $('#view').innerHTML = `${actHead('gamepad-2', 'Игры')}<div class="act-wrap">
+    <div class="bunk"><h2>Бункер</h2><p>Выживет не каждый. Докажи, что достоин места.</p><div><span>👥 Компанией</span><span>🃏 Карточная игра</span></div></div>
+    <button class="btn" disabled>▶ Играть — скоро</button>
+    <div class="card"><h3>Описание игры</h3><p>Каждый получает карточки персонажа. Игроки по очереди раскрывают их, спорят и голосуют, кто останется за дверью бункера.</p></div></div>`;
   if (window.lucide) lucide.createIcons();
-  $('#play').onclick = async () => {
-    const btn = $('#play'), box = $('#gp'); btn.disabled = true;
-    try {
-      const qs = await g.load(); if (!box.isConnected) return;
-      if (!qs.length) { toast('Пока не хватает данных для этой игры'); btn.disabled = false; return; }
-      btn.closest('.card').hidden = true; playRound(g.id, qs);
-    } catch (e) { btn.disabled = false; toast('Не удалось начать игру'); }
-  };
 }
-
 async function mountWheel() {
   drawWheel($('#wh'));
   const { data: sp } = await sb.from('wheel_spins').select('prize').eq('user_id', me.id).eq('day', today());
@@ -3997,7 +3965,26 @@ async function owToggleCloth(id){const item=OW_CLOTHES.find(x=>x.id===id);if(!it
 
 RELEASES.push({v:'2026-12-24r',items:['🧥 Переработана 3D-одежда: новые силуэты пальто, кардиганов, жилетов, блузок, шорт и юбок.','🧵 Добавлены текстуры ткани, швы, пуговицы и декоративные детали.','👗 В гардеробе доступны три слота для сохранения и повторного надевания образов.']});
 
+RELEASES.push({v:'2026-12-24s',items:['🏠 Исправлен главный экран','🏆 Новый рейтинг с пьедесталом','💜 «Слово на букву» в светлом стиле OUR WORLD','🚪 Карточка «Бункер» — игра скоро','🧹 Убраны викторина и «Угадай фото»']});
 </script>
+<style>
+html body[data-active-tab="home"] #view .dash.owhome{grid-template-columns:minmax(0,1fr)!important;width:100%}
+html body #view .owhome>*{grid-column:1/-1!important;grid-row:auto!important;min-width:0;max-width:100%}
+.podium{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;align-items:end;text-align:center;margin-top:18px}
+.pod{display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 4px;border-radius:22px;border:2px solid;color:#241b50}
+.pod b{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pod i{font-style:normal;font-size:24px}.pod em{font-style:normal;font-weight:800;margin-top:-14px;background:#fff;border-radius:20px;padding:0 9px;position:relative}
+.p1{background:linear-gradient(#ffe9a8,#fff8e3);border-color:#f2b928;min-height:190px;justify-content:center}.p2{background:linear-gradient(#ddd6fb,#f6f4ff);border-color:#b3a6ee}.p3{background:linear-gradient(#ffd3dc,#fff0f3);border-color:#f095ab}
+.lbrow{display:flex;align-items:center;gap:12px;padding:10px 14px;margin-top:8px;border-radius:18px;background:#fff;color:#241b50;border:2px solid #e3defc}.lbrow b{flex:1;min-width:0}.lbrow em{font-style:normal;font-weight:800;width:22px}.lbrow.mine{border-color:#e8447a}
+.bunk{min-height:250px;display:flex;flex-direction:column;justify-content:flex-end;padding:18px;border-radius:26px;color:#fff;background:radial-gradient(circle at 82% 14%,#ff4d5e 0 6px,transparent 60px),repeating-linear-gradient(90deg,transparent 0 58px,#ffffff10 58px 62px),linear-gradient(160deg,#3a2a66,#180f30)}
+.bunk h2,.bunk p{color:#fff;margin:4px 0}.bunk h2{font-size:34px}.bunk span{display:inline-block;margin:6px 6px 0 0;padding:6px 12px;border-radius:20px;background:#ffffff22}
+html body #view.wg-screen :is(.owhead,.owhead b,h2,h3,p,small,b,span,div){color:#241b50!important}
+html body #view.wg-screen :is(.card,.wg-hero,.wg-turn,.wg-wait,.wg-player,.wg-public-room,.wg-result,.wg-roomtop .wg-room-name){background:linear-gradient(160deg,#fff,#f4f1ff)!important;border-color:#e3defc!important;box-shadow:0 8px 20px rgba(80,58,180,.10)!important}
+html body #view.wg-screen .owback,html body #view.wg-screen .btn.ghost{background:#fff!important;color:#5b3fd1!important;border-color:#d9d0fb!important}
+html body #view.wg-screen .btn:not(.ghost){background:linear-gradient(135deg,#8b6cf6,#5b3fd1)!important}
+html body #view.wg-screen .btn:not(.ghost),html body #view.wg-screen .btn:not(.ghost) *,html body #view.wg-screen :is(.wg-letter,.wg-letter *,.wg-game-cover-art *){color:#fff!important}
+html body #view.wg-screen .wg-letter{background:#6d4ce0!important}
+html body #view.wg-screen .wg-cover-sample-pill *{color:#241b50!important}
+</style>
 </body>
 </html>
 
