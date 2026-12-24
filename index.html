@@ -633,6 +633,14 @@ html[data-style="v3"] nav::before{content:'';position:absolute;left:18px;right:1
 .wheelbox{width:320px!important;filter:drop-shadow(0 12px 18px rgba(74,47,176,.35))}
 .pointer{font-size:0!important;width:36px;height:44px;top:-12px!important;background:linear-gradient(#ff6b78,#c41f3d);clip-path:polygon(0 0,100% 0,50% 100%)}
 </style>
+<style>
+.act-wrap{display:grid;gap:12px;max-width:640px;margin:0 auto}.act-wrap .card{margin:0}
+.act-world{text-align:center}.act-world .btn{width:100%}
+.act-art{height:180px;border-radius:18px;overflow:hidden;background:linear-gradient(#241b50,#5b3fd1);display:flex;align-items:flex-end;justify-content:center}
+.act-art svg{position:static!important;width:100%!important;height:100%!important;opacity:1!important}
+.act-row{display:flex;align-items:center;gap:14px;width:100%;border:0;font:inherit;color:inherit;text-align:left;cursor:pointer}
+.act-row span{flex:1}.act-row small{display:block;opacity:.7}.act-row svg{width:26px;height:26px;flex:none;color:#5b3fd1}
+</style>
 </head>
 <body>
 <div id="app"></div>
@@ -743,11 +751,10 @@ function shell() {
   <nav>
     <div class="sbh"><span class="brand"><i data-lucide="globe"></i></span><span>OUR<br>WORLD</span><i data-lucide="sparkles"></i></div>
     <button data-t="home"><i data-lucide="house"></i><span>Главная</span></button>
-    <button data-t="world"><i data-lucide="globe"></i><span>Мир</span></button>
+    <button data-t="activities"><i data-lucide="gamepad-2"></i><span>Активности</span></button>
     <button data-t="chat"><i data-lucide="message-circle"></i><span>Чат</span></button>
     <button data-t="moments"><i data-lucide="camera"></i><span>Моменты</span></button>
     <button data-t="profile"><i data-lucide="user"></i><span>Профиль</span></button>
-    <button class="sbo" data-t="games"><i data-lucide="gamepad-2"></i><span>Игры</span></button>
     <button class="sbo" data-t="quests"><i data-lucide="target"></i><span>Задания</span></button>
     <button class="sbo" data-t="friends"><i data-lucide="users"></i><span>Друзья</span></button>
     <div class="sbf" id="sbf"></div>
@@ -764,9 +771,9 @@ function shell() {
 }
 function render() {
   document.body.dataset.activeTab = tab;
-  document.querySelectorAll('nav button').forEach(b => b.classList.toggle('on', b.dataset.t === tab));
+  document.querySelectorAll('nav button').forEach(b => b.classList.toggle('on', b.dataset.t === (['world', 'games', 'rating'].includes(tab) ? 'activities' : tab)));
   stopWorld(); document.body.classList.remove('inchat'); window.scrollTo(0, 0);
-  ({ quests: renderQuests, updates: renderUpdates, games: renderGames, notifs: renderNotifs, world: renderWorld, home: renderHome, user: renderUser, calendar: renderCalendar, ideas: () => renderMoments('ideas'), feed: renderFeed, chat: renderChat, moments: renderMoments, memories: () => renderMoments('memories'), friends: renderFriends, profile: renderProfile })[tab]();
+  ({ activities: renderActivities, rating: renderRating, quests: renderQuests, updates: renderUpdates, games: renderGames, notifs: renderNotifs, world: renderWorld, home: renderHome, user: renderUser, calendar: renderCalendar, ideas: () => renderMoments('ideas'), feed: renderFeed, chat: renderChat, moments: renderMoments, memories: () => renderMoments('memories'), friends: renderFriends, profile: renderProfile })[tab]();
   updateOWMusic();
 }
 
@@ -1409,7 +1416,7 @@ async function renderWishlist() {
 
 /* ---------- OUR WORLD: original instrumental music player ---------- */
 let owAudio=null,owMusicGain=null,owMusicTimer=0,owMusicMode='',owMusicIndex=0,owSelectedTrack=lsGet('ow-music-track')||'snow';
-function owScene(){return tab==='world'?'snow':tab==='home'?'fire':tab==='games'?'party':'snow';}
+function owScene(){return tab==='world'?'snow':tab==='home'?'fire':['games','activities','rating'].includes(tab)?'party':'snow';}
 const OW_TUNES={
   snow:{name:'Снежный вечер',notes:[659.25,783.99,880,783.99,659.25,587.33,659.25,523.25,587.33,659.25,783.99,659.25,587.33,523.25,587.33,493.88],bass:[220,196,174.61,196],beat:430,wave:'sine'},
   fire:{name:'У камина',notes:[392,493.88,587.33,493.88,440,523.25,659.25,523.25,392,493.88,587.33,659.25,587.33,493.88,440,392],bass:[130.81,164.81,146.83,174.61],beat:560,wave:'triangle'},
@@ -2824,12 +2831,26 @@ async function loadLb() {
   const el = $('#lb'); if (!el) return; const { data } = await sb.from('leaderboard').select('*').order('points', { ascending: false });
   el.innerHTML = (data || []).length ? data.map((r, i) => `<div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--sand)"><span>${['🥇', '🥈', '🥉'][i] || (i + 1) + '.'} ${i === 0 ? '👑 🪙 ' : ''}${esc(profiles[r.user_id]?.display_name || '?')}</span><b>${r.points}</b></div>`).join('') + '<p class="muted" style="margin-top:8px;font-size:12px">👑 Лидер получает корону и 🪙 монету в 3D-мире, в списках и эксклюзивную тему чата «Золото».</p>' : '<p class="muted">Пока нет очков. Крутите колесо и играйте!</p>';
 }
+/* ---------- активности ---------- */
+const actHead = (icon, title) => `<div class="owhead"><button class="owback" onclick="go('activities')" aria-label="Назад"><i data-lucide="chevron-left"></i></button><i data-lucide="${icon}"></i><b>${title}</b></div>`;
+function renderActivities() {
+  const card = (to, icon, title, text) => `<button class="card act-row" onclick="go('${to}')"><i data-lucide="${icon}"></i><span><b>${title}</b><small>${text}</small></span><i data-lucide="chevron-right"></i></button>`;
+  $('#view').innerHTML = `${owHead('gamepad-2', 'Активности')}<div class="act-wrap">
+    <div class="card act-world"><div class="act-art">${OW_HOUSE}</div><h3>Открытый мир</h3><p class="muted">Твоя комната и зимний городок: выходи через дверь, гуляй и сиди с друзьями на скамейках.</p><button class="btn" onclick="go('world')">Войти в мир</button></div>
+    ${card('games', 'dices', 'Игры', 'Квиз про друзей и колесо фортуны')}${card('rating', 'trophy', 'Рейтинг', 'Очки и места всех игроков')}</div>`;
+  if (window.lucide) lucide.createIcons();
+}
+function renderRating() {
+  $('#view').innerHTML = `${actHead('trophy', 'Рейтинг')}<div class="card"><div class="tag">🏆 Таблица лидеров</div><div id="lb"><p class="muted">Загрузка…</p></div></div>`;
+  loadLb(); if (window.lucide) lucide.createIcons();
+}
+
 async function renderGames() {
-  $('#view').innerHTML = `<h2>Игры</h2>
+  $('#view').innerHTML = `${actHead('gamepad-2', 'Игры')}
   <div class="card" style="text-align:center"><div class="tag">🎡 Колесо фортуны</div><div class="wheelbox"><div class="pointer">▼</div><canvas id="wh" width="300" height="300"></canvas></div><div id="wm" class="muted" style="margin:8px 0"></div><button class="btn" id="spin">Крутить</button></div>
   <div class="tools"><button class="btn ghost" id="g1">🧠 Как хорошо ты знаешь друзей</button></div>
-  <div id="gp"></div><div class="card"><div class="tag">🏆 Таблица лидеров</div><div id="lb"><p class="muted">Загрузка…</p></div></div>`;
-  drawWheel($('#wh')); loadLb();
+  <div id="gp"></div>`;
+  drawWheel($('#wh')); if (window.lucide) lucide.createIcons();
   const { data: sp } = await sb.from('wheel_spins').select('prize').eq('user_id', me.id).eq('day', today());
   if (sp && sp.length) { $('#wm').textContent = `Сегодня выпало +${WHEEL[sp[0].prize - 1]}. Новая попытка в 00:00.`; $('#spin').disabled = true; } else $('#wm').textContent = 'Одна попытка в день, обновление в 00:00';
   $('#spin').onclick = async () => {
@@ -3000,7 +3021,7 @@ function homeV2() {
   const TICK = `OUR WORLD ★ YOUR PEOPLE. YOUR MEMORIES. YOUR WORLD. ★ ${nyParts()[0]} ДНЕЙ ДО НОВОГО ГОДА ★ `;
   hero.insertAdjacentHTML('afterend', `<div class="ticker"><div>${TICK.repeat(6)}</div></div>
   <div class="card statcard"><div class="tag">Твой прогресс</div><div class="big" id="sc-l">— LVL</div><div class="muted" id="sc-p">Загрузка…</div><div class="bar2"><i id="sc-b" style="width:0"></i></div></div>
-  <div class="sq"><div class="sqi" onclick="go('quests')"><span>🎯</span><b id="sq1">—</b><small>Задания дня</small></div><div class="sqi" onclick="go('games')"><span>🎡</span><b id="sq2">—</b><small>Колесо фортуны</small></div><div class="sqi" onclick="go('games')"><span>🏆</span><b id="sq3">—</b><small>Рейтинг</small></div><div class="sqi" onclick="go('calendar')"><span>🎂</span><b id="sq4">—</b><small>Ближайшая дата</small></div></div>
+  <div class="sq"><div class="sqi" onclick="go('quests')"><span>🎯</span><b id="sq1">—</b><small>Задания дня</small></div><div class="sqi" onclick="go('games')"><span>🎡</span><b id="sq2">—</b><small>Колесо фортуны</small></div><div class="sqi" onclick="go('rating')"><span>🏆</span><b id="sq3">—</b><small>Рейтинг</small></div><div class="sqi" onclick="go('calendar')"><span>🎂</span><b id="sq4">—</b><small>Ближайшая дата</small></div></div>
   <div class="card ny-card" style="text-align:center">
     <div class="ny-garland"><span>✦</span><span>●</span><span>✧</span><span>●</span><span>✦</span><span>●</span><span>✧</span></div>
     <div class="ny-decor"><span class="ny-tree">🎄</span><span class="ny-tangerine">🍊</span><span class="ny-tangerine second">🍊</span></div>
@@ -3147,7 +3168,7 @@ function initChrome() {
 }
 function openSearch() {
   const o = document.createElement('div'); o.className = 'vw'; o.style.cssText = 'align-items:center;justify-content:flex-start;padding:calc(60px + env(safe-area-inset-top)) 16px 16px'; o.onclick = e => { if (e.target === o) o.remove(); };
-  const PG = [['house', 'Главная', 'home'], ['globe', 'Мир', 'world'], ['message-circle', 'Чаты', 'chat'], ['camera', 'Моменты', 'moments'], ['gamepad-2', 'Игры и колесо', 'games'], ['target', 'Задания', 'quests'], ['users', 'Участники', 'friends'], ['calendar', 'Календарь', 'calendar'], ['newspaper', 'Лента', 'feed'], ['bell', 'Уведомления', 'notifs'], ['sparkles', 'Обновления', 'updates'], ['user', 'Профиль и настройки', 'profile']];
+  const PG = [['house', 'Главная', 'home'], ['globe', 'Открытый мир', 'world'], ['message-circle', 'Чаты', 'chat'], ['camera', 'Моменты', 'moments'], ['gamepad-2', 'Активности', 'activities'], ['gamepad-2', 'Игры и колесо', 'games'], ['trophy', 'Рейтинг', 'rating'], ['target', 'Задания', 'quests'], ['users', 'Участники', 'friends'], ['calendar', 'Календарь', 'calendar'], ['newspaper', 'Лента', 'feed'], ['bell', 'Уведомления', 'notifs'], ['sparkles', 'Обновления', 'updates'], ['user', 'Профиль и настройки', 'profile']];
   o.innerHTML = `<div class="card" style="width:100%;max-width:560px;margin:0"><input type="text" id="sq" placeholder="Поиск по OUR WORLD…"><div id="sr" style="margin-top:10px;max-height:60vh;overflow:auto"></div></div>`;
   document.body.appendChild(o);
   const draw = () => {
@@ -3197,8 +3218,8 @@ function homeV3() {
   const tile = (ic, t, g) => `<button class="owtile" onclick="go('${g}')"><i data-lucide="${ic}"></i><span>${t}</span></button>`;
   v.insertAdjacentHTML('afterbegin', `<div class="dash owhome">
     <button class="owuser" onclick="go('profile')">${avatar(my, 52)}<span class="owtx"><b>${nm(my || { display_name: '' })}</b><small>Онлайн</small></span><i data-lucide="chevron-right"></i></button>
-    <div class="owtiles">${tile('calendar-days', 'Календарь', 'calendar')}${tile('image', 'Моменты', 'moments')}${tile('users', 'Участники', 'friends')}${tile('gamepad-2', 'Игры', 'games')}${tile('lightbulb', 'Доска идей', 'ideas')}${tile('bell', 'Уведомления', 'notifs')}</div>
-    <div class="owstat"><b class="owt"><i data-lucide="star"></i> Статистика</b><div><button onclick="go('games')"><i data-lucide="star"></i><span>Рейтинг<b id="ow-rank">…</b></span></button><button onclick="go('quests')"><i data-lucide="trophy"></i><span>Задания дня<b id="ow-quests">…</b></span></button></div></div>
+    <div class="owtiles">${tile('calendar-days', 'Календарь', 'calendar')}${tile('image', 'Моменты', 'moments')}${tile('users', 'Участники', 'friends')}${tile('gamepad-2', 'Активности', 'activities')}${tile('lightbulb', 'Доска идей', 'ideas')}${tile('bell', 'Уведомления', 'notifs')}</div>
+    <div class="owstat"><b class="owt"><i data-lucide="star"></i> Статистика</b><div><button onclick="go('rating')"><i data-lucide="star"></i><span>Рейтинг<b id="ow-rank">…</b></span></button><button onclick="go('quests')"><i data-lucide="trophy"></i><span>Задания дня<b id="ow-quests">…</b></span></button></div></div>
     <button class="ownews" onclick="go('updates')"><i data-lucide="megaphone"></i><span><b>Что нового?</b><small>${esc(last.items[0].replace(/^[^\p{L}\p{N}]+/u, ''))}</small></span><i data-lucide="chevron-right"></i></button>
     <aside class="card online3"><div class="oh"><b>Друзья онлайн</b><span class="cnt" id="on3c"></span></div><div id="on3"></div></aside></div>`);
   const ny = v.querySelector('.ny-card');
@@ -3215,7 +3236,7 @@ function openMenu() {
   const o = document.createElement('div'); o.className = 'vw owmenu'; o.style.cssText = 'flex-direction:row;justify-content:flex-end'; o.onclick = e => { if (e.target === o) o.remove(); };
   const it = (ic, t, f) => `<button class="mi2" data-f="${f}"><span><i data-lucide="${ic}"></i></span><em>${t}</em><i data-lucide="chevron-right"></i></button>`;
   o.innerHTML = `<div class="drawer"><div class="owbrand">${OW_PLANET}<div><b>OUR WORLD</b><small>Твой виртуальный мир</small></div><button class="owback" id="ow-mx" aria-label="Закрыть"><i data-lucide="x"></i></button></div>
-    <div class="owgroup">${it('newspaper', 'Лента', 'feed')}${it('users', 'Участники', 'friends')}${it('target', 'Задания', 'quests')}${it('gamepad-2', 'Игры и колесо', 'games')}${it('calendar-days', 'Календарь', 'calendar')}${it('lightbulb', 'Доска идей', 'ideas')}${it('bell', 'Уведомления', 'notifs')}${it('star', 'Обновления', 'updates')}${it('settings', 'Настройки', 'profile')}</div>
+    <div class="owgroup">${it('newspaper', 'Лента', 'feed')}${it('users', 'Участники', 'friends')}${it('target', 'Задания', 'quests')}${it('gamepad-2', 'Активности', 'activities')}${it('calendar-days', 'Календарь', 'calendar')}${it('lightbulb', 'Доска идей', 'ideas')}${it('bell', 'Уведомления', 'notifs')}${it('star', 'Обновления', 'updates')}${it('settings', 'Настройки', 'profile')}</div>
     <div class="owdev-t">В разработке</div><div class="owgroup owdev">${['Фоторедактор', 'ИИ-подсчёт калорий', 'Мини-приложения и боты', 'Гардероб', 'Магазин', 'Салют 1 января'].map(x => `<div><i data-lucide="flask-conical"></i>${x} — скоро</div>`).join('')}</div>
     <button class="owout" data-f="__out"><i data-lucide="log-out"></i> Выйти</button></div>`;
   document.body.appendChild(o);
