@@ -1779,7 +1779,7 @@ function renderOutdoorWorld() {
     add(new THREE.BoxGeometry(2,.65,.13),mat('#9a6748'),0,.95,-.22,g);
     [-.72,.72].forEach(a=>add(new THREE.BoxGeometry(.12,.55,.12),mat('#465565'),a,.28,0,g));
     const hit=add(new THREE.BoxGeometry(2.2,1.1,.9),new THREE.MeshBasicMaterial({visible:false}),0,.65,0,g);
-    hit.userData.action='bench';
+    hit.userData.action='bench';hit.userData.seat={x,z};
   }
   bench(-4,5);bench(4,5);bench(-13,-1);bench(13,-1);
 
@@ -1835,7 +1835,7 @@ function renderOutdoorWorld() {
         const p=profiles[id],g=buildChar(Object.assign({},p?.look,{crown:id===leaderId}),p?.display_name||'Друг');
         scene.add(g);others[id]={g,x:m.x,z:m.z};
       }
-      others[id].x=m.x;others[id].z=m.z;
+      others[id].x=m.x;others[id].z=m.z;others[id].sit=!!m.sit;
     });
     const counter=$('#ow-online');if(counter)counter.textContent='На улице: '+(Object.keys(others).length+1);
   }).subscribe(async status=>{
@@ -1844,7 +1844,17 @@ function renderOutdoorWorld() {
 
   // Управление: джойстик, клавиатура, касание земли
   const joy=$('#ow-joy'),knob=$('#ow-knob');
-  let jx=0,jz=0,target=null,keys={},lastSend=0,t=0,emote=null,emoteEnd=0,snowOn=true;
+  let jx=0,jz=0,target=null,keys={},lastSend=0,t=0,emote=null,emoteEnd=0,snowOn=true,seat=null;
+  const send=()=>{if(!profiles[me.id]?.hide_seen)channel.track({x:mine.position.x,z:mine.position.z,sit:seat?1:0});};
+  const standUp=()=>{if(!seat)return;mine.position.set(seat.x,0,seat.z+1.05);seat=null;setSit(mine,false);send();};
+  const sitDown=b=>{
+    if(Math.hypot(mine.position.x-b.x,mine.position.z-b.z)>3.5){target=new THREE.Vector3(b.x,0,b.z+1.05);return 'Подойди ближе и нажми на скамейку ещё раз';}
+    const x=[b.x-.5,b.x+.5].find(x=>!Object.values(others).some(o=>o.sit&&Math.hypot(o.x-x,o.z-b.z)<.4));
+    if(x===undefined)return 'На скамейке нет свободных мест';
+    target=null;emote=null;seat={x,z:b.z};mine.position.set(x,.22,b.z);mine.rotation.set(0,0,0);
+    mine.userData.armL.rotation.z=mine.userData.armR.rotation.z=0;setSit(mine,true);send();
+    return '🪑 Отдыхаем. Чтобы встать, двинься';
+  };
   const joyMove=e=>{
     const p=e.touches[0],b=joy.getBoundingClientRect();
     let x=(p.clientX-b.left-b.width/2)/(b.width/2),y=(p.clientY-b.top-b.height/2)/(b.height/2);
@@ -1877,8 +1887,11 @@ function renderOutdoorWorld() {
       let obj=hits[0].object;while(obj&&!obj.userData.action)obj=obj.parent;
       if(obj?.userData.action){
         const action=obj.userData.action;
-        const messages={hotel:'🏨 Отель «Снежный». Здесь скоро можно будет заселиться!',shop:'🛍️ Магазин скоро откроется!',cafe:'☕ Кафе. Самое время согреться!',house:'🏠 Уютный зимний домик.',bench:'🪑 Здесь можно будет присесть в следующем обновлении.',animal:'🐾 Какой милый зверёк! Он живёт в нашем зимнем городке!'};
-        $('#ow-hint').textContent=messages[action]||'Красивое место!';
+        const messages={hotel:'🏨 Отель «Снежный». Здесь скоро можно будет заселиться!',shop:'🛍️ Магазин скоро откроется!',cafe:'☕ Кафе. Самое время согреться!',house:'🏠 Уютный зимний домик.',animal:'🐾 Какой милый зверёк! Он живёт в нашем зимнем городке!'};
+        let msg=messages[action]||'Красивое место!';
+        if(action==='bench')msg=sitDown(obj.userData.seat);
+        if(action==='animal'){const a=animals.find(a=>a.g===obj);if(a){a.happy=t+2.5;msg='❤️ Зверёк радуется тебе!';}}
+        $('#ow-hint').textContent=msg;
         return;
       }
     }
@@ -1886,8 +1899,8 @@ function renderOutdoorWorld() {
   });
 
   $('#ow-map-help').onclick=()=>toast('Двигайся джойстиком. Нажми на здание или животное, чтобы узнать о нём.');
-  $('#ow-wave').onclick=()=>{emote='wave';emoteEnd=t+2.6;};
-  $('#ow-dance').onclick=()=>{emote='dance';emoteEnd=t+4;};
+  $('#ow-wave').onclick=()=>{standUp();emote='wave';emoteEnd=t+2.6;};
+  $('#ow-dance').onclick=()=>{standUp();emote='dance';emoteEnd=t+4;};
   $('#ow-snow').onclick=()=>{snowOn=!snowOn;snow.visible=snowOn;};
   const resize=()=>{
     const w=box.clientWidth,h=box.clientHeight;
@@ -1902,6 +1915,7 @@ function renderOutdoorWorld() {
     const dt=Math.min(clock.getDelta(),.045);t+=dt;
     let dx=(keys.d||keys.arrowright?1:0)-(keys.a||keys.arrowleft?1:0)+jx;
     let dz=(keys.s||keys.arrowdown?1:0)-(keys.w||keys.arrowup?1:0)+jz;
+    if(seat&&(dx||dz||target))standUp();
     if(dx||dz)target=null;
     if(!dx&&!dz&&target){
       dx=target.x-mine.position.x;dz=target.z-mine.position.z;
@@ -1925,22 +1939,23 @@ function renderOutdoorWorld() {
       const u=mine.userData;
       if(emote==='wave'){u.armR.rotation.z=2.55+Math.sin(t*10)*.35;u.armL.rotation.z=0;}
       else{u.armL.rotation.z=-1.8;u.armR.rotation.z=1.8;mine.position.y=Math.abs(Math.sin(t*8))*.08;}
-    }else{
+    }else if(!seat){
       mine.position.y=0;mine.userData.armL.rotation.z=mine.userData.armR.rotation.z=0;
       mine.userData.legL.rotation.x=mine.userData.legR.rotation.x=0;
     }
-    if(t>emoteEnd){emote=null;mine.position.y=0;mine.userData.armL.rotation.z=mine.userData.armR.rotation.z=0;}
-    if(moving&&Date.now()-lastSend>180&&!profiles[me.id]?.hide_seen){lastSend=Date.now();channel.track({x:mine.position.x,z:mine.position.z});}
+    if(t>emoteEnd&&!seat){emote=null;mine.position.y=0;mine.userData.armL.rotation.z=mine.userData.armR.rotation.z=0;}
+    if(moving&&Date.now()-lastSend>180&&!profiles[me.id]?.hide_seen){lastSend=Date.now();send();}
     Object.values(others).forEach(o=>{
       o.g.position.x+=(o.x-o.g.position.x)*Math.min(1,dt*6);
       o.g.position.z+=(o.z-o.g.position.z)*Math.min(1,dt*6);
+      o.g.position.y=o.sit?.22:0;setSit(o.g,o.sit);
     });
     // Небольшие естественные движения животных
     animals.forEach(a=>{
       a.g.position.x=a.baseX+Math.sin(t*.32+a.phase)*.65;
       a.g.position.z=a.baseZ+Math.cos(t*.25+a.phase)*.45;
       a.g.rotation.y=Math.sin(t*.32+a.phase)*.35;
-      a.g.position.y=.025+Math.abs(Math.sin(t*2+a.phase))*.035;
+      a.g.position.y=.025+Math.abs(Math.sin(t*(t<a.happy?9:2)+a.phase))*(t<a.happy?.35:.035);
     });
     // Мерцание ёлочных огней
     animated.forEach((b,i)=>{b.mesh.material.emissive=new THREE.Color(['#493300','#401018','#063847','#183d20'][i%4]);b.mesh.material.emissiveIntensity=.25+.45*Math.sin(t*3+b.phase);});
@@ -2211,7 +2226,7 @@ function setSit(g, on) {
 }
 
 /* ---------- v7: games, wheel, themes, character v2, chat tools, update ---------- */
-const APP_VER = '2026-12-23a';
+const APP_VER = '2026-12-24a';
 let leaderId = null;
 const nm = p => (p.id === leaderId ? '👑 ' : '') + esc(p.display_name);
 async function loadLeader() { const { data } = await sb.from('leaderboard').select('*').order('points', { ascending: false }).limit(1); leaderId = data && data[0] && data[0].points > 0 ? data[0].user_id : null; }
@@ -2831,6 +2846,7 @@ function homeV3() {
 }
 { const _r2 = renderHome; renderHome = function () { _r2(); if (document.documentElement.dataset.style === 'v3') homeV3(); }; }
 RELEASES.push({ v: '2026-12-23a', items: ['🎨 Дизайн 3.0: новая фиолетовая палитра, кнопки, карточки и поля', '🧭 Боковое меню на широких экранах и новая нижняя панель с иконками на телефоне', '🔍 Поиск по разделам и друзьям', '🏠 Новая главная по макету: баннер, плитки, друзья онлайн, обновления, игры, подарки', '🖼 Настоящие иконки (Lucide) вместо смайликов'] });
+RELEASES.push({ v: '2026-12-24a', items: ['❄️ Зимний городок: выйди из дома через дверь и прогуляйся по улице', '🪑 На скамейках в городке можно посидеть вместе с друзьями', '🦊 Нажми на лисёнка или оленёнка, и они обрадуются'] });
 
 /* lucide icons: replaces <i data-lucide> after any render */
 (function () { const run = () => { if (!window.lucide) return; lucide.createIcons(); document.querySelectorAll('svg[data-lucide]').forEach(e => e.removeAttribute('data-lucide')); }; new MutationObserver(() => { clearTimeout(window.__lt); window.__lt = setTimeout(run, 20); }).observe(document.body, { childList: true, subtree: true }); window.addEventListener('load', run); })();
