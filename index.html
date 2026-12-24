@@ -582,6 +582,48 @@ html body .ny-card .nyb{background:#fff;color:#241b50;min-width:0;width:54px;pad
 .owcal-g button{aspect-ratio:1;border:0;border-radius:11px;background:#f3f1ff;color:#241b50;font:800 13px 'Nunito',system-ui,sans-serif;padding:0;position:relative;cursor:pointer}
 .owcal-g button.on{background:linear-gradient(135deg,#8b6cff,#5b3fd1);color:#fff}.owcal-g button.ev::after{content:'';position:absolute;bottom:4px;left:50%;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:#f2a81d}
 .owme{display:flex;flex-direction:column;align-items:center;gap:4px}.owme small{color:#2f9e72;font-weight:800}
+/* компактнее, цветные акценты, значки, новый год */
+.owi,svg.owi{width:20px;height:20px;vertical-align:-4px;margin-right:4px}
+#view .cmf button .owi,#view .cmf label .owi,#view .chead .owi{margin:0;width:22px;height:22px}
+html[data-style="v3"] #view .cmf #cs{background:linear-gradient(135deg,#ff8a3d,#ef4f7a)}
+html[data-style="v3"] #view .cmf{display:flex;align-items:center;gap:6px}
+html[data-style="v3"] #view .cmf :is(button,label.file){width:42px;height:42px;padding:0!important;display:grid;place-items:center;border-radius:14px;flex:none}
+html[data-style="v3"] #view .cmf input[type=text]{flex:1;min-width:0}
+html[data-style="v3"] body.inchat #view{display:flex;flex-direction:column;min-height:calc(100dvh - env(safe-area-inset-top) - 16px)}
+html[data-style="v3"] body.inchat #view .msgs{flex:1}
+html[data-style="v3"] body.inchat #view .composer{margin-top:auto;bottom:0;padding-bottom:calc(8px + env(safe-area-inset-bottom))}
+html[data-style="v3"] .m.mine :is(.muted,small,button,.link){color:var(--minet,#fff)!important;opacity:.8}
+.vw .card.mn{background:linear-gradient(180deg,#fff,#f4f1ff)!important;border-radius:28px 28px 0 0!important;padding:14px 14px calc(16px + env(safe-area-inset-bottom))!important;font-family:'Nunito',system-ui,sans-serif}
+.vw .card.mn>.row{background:#fff;border-radius:99px;padding:6px 10px;box-shadow:0 4px 14px rgba(80,58,180,.14);margin-bottom:10px!important}
+.vw .card.mn>button:not(.eb){display:flex;align-items:center;gap:12px;width:100%;border:0!important;background:#fff!important;border-radius:16px;margin-top:6px;padding:11px 12px;font:800 15px 'Nunito',system-ui,sans-serif;color:#241b50;text-align:left;box-shadow:0 2px 8px rgba(80,58,180,.08)}
+.vw .card.mn .owi{width:22px;height:22px;margin:0}
+.vw .card.mn #ma{color:#e0364f;background:#fff0f2!important}
+html[data-style="v3"] nav{padding-bottom:8px!important}
+html[data-style="v3"] body:not(.inchat){padding-bottom:calc(92px + env(safe-area-inset-bottom))}
+@media(min-width:700px){html[data-style="v3"] body:not(.inchat){padding-bottom:30px}}
+.owhome{gap:9px!important}
+.owuser{padding:8px 12px!important;border-radius:18px!important}.owuser>:is(img,.av){width:42px!important;height:42px!important}
+.owtiles{grid-template-columns:repeat(3,1fr)!important;gap:8px!important}
+.owhome .owtile{padding:10px 4px!important;font-size:11.5px!important;gap:5px!important;border-radius:18px!important;border:0!important;color:#fff!important;background:linear-gradient(145deg,var(--a),var(--b))!important;box-shadow:0 6px 14px color-mix(in srgb,var(--b) 35%,transparent)!important}
+.owhome .owtile svg{width:24px;height:24px;color:#fff!important;fill:rgba(255,255,255,.28)!important}
+.owtile:nth-child(1){--a:#ffb03a;--b:#f9731a}.owtile:nth-child(2){--a:#ff7aa2;--b:#e8447a}.owtile:nth-child(3){--a:#4ccf9a;--b:#159b73}.owtile:nth-child(4){--a:#9d86ff;--b:#6041d6}.owtile:nth-child(5){--a:#ffd257;--b:#e8a10d}.owtile:nth-child(6){--a:#5cc4f5;--b:#2476d9}
+html body #view .owhome .card.ny-card{padding:10px 12px!important;margin:0!important}
+html body .owhome .ny-card .tag{font-size:14px;margin-bottom:6px}
+html body .owhome .ny-card .nyb{width:46px!important;padding:5px 2px}.owhome .ny-card .nyb :is(b,span:first-child){font-size:18px}
+.owhome .owhs{width:86px}
+.owhome .owstat{padding:9px!important;background:linear-gradient(160deg,#fff7ea,#fff)!important;border-color:#ffe3b8!important}
+.owhome .owstat button{padding:7px 9px!important}.owstat button:last-child{background:#eefbf4!important;border-color:#cdeedd!important}.owstat button:last-child svg{color:#159b73;fill:#bfead6}.owstat button span b{font-size:15px!important}
+.owhome .ownews{padding:9px 12px!important;background:linear-gradient(135deg,#fff0f3,#fff)!important;border-color:#ffd3dc!important}.owhome .ownews>svg{color:#e8447a!important}
+.owhome .online3{padding:12px!important;margin:0}
+/* гирлянда и снег */
+.owgar{position:fixed;top:env(safe-area-inset-top);left:0;right:0;height:16px;display:flex;justify-content:space-around;pointer-events:none;z-index:4;border-top:2px solid #3c6b55}
+.owgar i{width:7px;height:11px;border-radius:50% 50% 55% 55%;background:#ff5d6c;box-shadow:0 0 8px currentColor;color:#ff5d6c;animation:owbl 1.8s ease-in-out infinite}
+.owgar i:nth-child(4n+2){background:#ffc93c;color:#ffc93c;animation-delay:.45s}.owgar i:nth-child(4n+3){background:#3ecf8e;color:#3ecf8e;animation-delay:.9s}.owgar i:nth-child(4n){background:#4db8ff;color:#4db8ff;animation-delay:1.35s}
+@keyframes owbl{50%{opacity:.45}}
+@media(prefers-reduced-motion:reduce){.owgar i{animation:none}}
+body.inchat .owgar,body:has(.w3.full) .owgar{display:none}
+html[data-style="v3"] nav::before{content:'';position:absolute;left:18px;right:18px;top:-7px;height:12px;background:radial-gradient(circle at 10px 10px,#fff 9px,transparent 10px) 0 0/22px 14px repeat-x;pointer-events:none}
+@media(min-width:700px){html[data-style="v3"] nav::before{display:none}}
 </style>
 </head>
 <body>
@@ -2548,7 +2590,7 @@ function setSit(g, on) {
 }
 
 /* ---------- v7: games, wheel, themes, character v2, chat tools, update ---------- */
-const APP_VER = '2026-12-24f';
+const APP_VER = '2026-12-24g';
 let leaderId = null;
 const nm = p => (p.id === leaderId ? '👑 ' : '') + esc(p.display_name);
 async function loadLeader() { const { data } = await sb.from('leaderboard').select('*').order('points', { ascending: false }).limit(1); leaderId = data && data[0] && data[0].points > 0 ? data[0].user_id : null; }
@@ -2593,7 +2635,10 @@ const QK = ['Какое наше лучшее общее воспоминани�
 const dayPhrase = () => pk(PH2, 1), dayQuestion = () => pk(QK, 3), dayTask = () => { const [a, b] = pk(TK, 2); return a + pk(b, 7) + '.'; };
 
 /* chat themes (Telegram-like) */
+const owNY = (f, t, o) => `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120' opacity='${o}'><g stroke='${f}' stroke-width='1.6' stroke-linecap='round'><path d='M22 12v20M12 22h20M15 15l14 14M29 15L15 29M94 76v12M88 82h12M90 78l8 8M98 78l-8 8'/></g><path fill='${t}' d='M78 18l12 18h-7l11 16H62l11-16h-7zM30 74l9 13h-5l8 12H18l8-12h-5z'/><circle cx='60' cy='66' r='2' fill='${f}'/><circle cx='108' cy='40' r='2.5' fill='${f}'/></svg>`)}")`;
 const CT = {
+  xmas: { n: 'Снежная ночь', bg: 'linear-gradient(170deg,#1c2b5a,#3b3f8f 60%,#6a58c9)', mine: '#e8485f', txt: '#fff', img: owNY('#ffffff', '#1f7a55', '.5') },
+  holly: { n: 'Новогодняя', bg: 'linear-gradient(170deg,#fff3f0,#eaf7ef)', mine: '#1f8a5f', txt: '#fff', img: owNY('#e8485f', '#2a9b6a', '.3') },
   none: { n: 'Без темы', bg: 'transparent' }, classic: { n: 'Классическая', bg: 'linear-gradient(160deg,#c7d9a0,#7fb38a)', mine: '#dcf5b8', e: '🏠' }, chick: { n: 'Цыплёнок', bg: 'linear-gradient(160deg,#b9d36a,#5f9e6e)', mine: '#e8f7b0', e: '🐥' },
   snow: { n: 'Снеговик', bg: 'linear-gradient(160deg,#9fd0ee,#b7a9ea)', mine: '#e7f3ff', e: '⛄' }, gem: { n: 'Бриллиант', bg: 'linear-gradient(160deg,#a9d7ec,#d7a8e8)', mine: '#e5f7fb', e: '💎' },
   math: { n: 'Школа', bg: 'linear-gradient(160deg,#5fb7b0,#9bd06a)', mine: '#e4f7bf', e: '📐' }, tulip: { n: 'Тюльпан', bg: 'linear-gradient(160deg,#e3b4e8,#f1b78f)', mine: '#fbf0c4', e: '🌷' },
@@ -2605,11 +2650,11 @@ const patt = e => `url('data:image/svg+xml,${encodeURIComponent(`<svg xmlns="htt
 const chatKey = () => chatWith === null ? 'general' : isG() ? chatWith : 'dm:' + [me.id, chatWith].sort().join(':');
 function initChatExtras() {
   const key = 'ow-ct-' + String(chatWith), box = $('#msgs'), emo = $('#emo');
-  const apply = k => { const t = CT[k] || CT.none; box.style.background = t.e ? `${patt(t.e)}, ${t.bg}` : t.bg; box.style.setProperty('--mine', t.mine || ''); box.style.setProperty('--minet', t.txt || (t.mine ? '#2a2540' : '')); };
-  let cur = lsGet(key) || 'none'; if (CT[cur].lead && leaderId !== me.id) cur = 'none'; apply(cur);
+  const apply = k => { const t = CT[k] || CT.none; box.style.background = t.img ? `${t.img}, ${t.bg}` : t.e ? `${patt(t.e)}, ${t.bg}` : t.bg; box.style.setProperty('--mine', t.mine || ''); box.style.setProperty('--minet', t.txt || (t.mine ? '#2a2540' : '')); };
+  let cur = lsGet(key) || 'xmas'; if (!CT[cur]) cur = 'xmas'; if (CT[cur].lead && leaderId !== me.id) cur = 'none'; apply(cur);
   $('#cth').onclick = () => {
     const o = document.createElement('div'); o.className = 'vw'; o.style.cssText = 'align-items:center;justify-content:center;padding:16px'; o.onclick = e => { if (e.target === o) o.remove(); };
-    o.innerHTML = `<div class="card" style="max-width:480px;width:100%;margin:0;max-height:88vh;overflow:auto"><h2>Темы для чатов</h2><div class="tgrid">${Object.entries(CT).map(([k, t]) => `<div class="tc ${cur === k ? 'on' : ''}" data-k="${k}" style="background:${t.e ? patt(t.e) + ',' : ''}${t.bg}"><i style="background:${t.mine || '#fff'}"></i><b></b>${t.lead && leaderId !== me.id ? '<span class="lock">🔒</span>' : ''}<small>${t.n}</small></div>`).join('')}</div><button class="btn" id="tx" style="width:100%;margin-top:12px">Закрыть</button></div>`;
+    o.innerHTML = `<div class="card" style="max-width:480px;width:100%;margin:0;max-height:88vh;overflow:auto"><h2>Темы для чатов</h2><div class="tgrid">${Object.entries(CT).map(([k, t]) => `<div class="tc ${cur === k ? 'on' : ''}" data-k="${k}" style="background:${t.img ? t.img.replace(/"/g, '&quot;') + ',' : t.e ? patt(t.e) + ',' : ''}${t.bg}"><i style="background:${t.mine || '#fff'}"></i><b></b>${t.lead && leaderId !== me.id ? '<span class="lock">🔒</span>' : ''}<small>${t.n}</small></div>`).join('')}</div><button class="btn" id="tx" style="width:100%;margin-top:12px">Закрыть</button></div>`;
     document.body.appendChild(o); o.querySelector('#tx').onclick = () => o.remove();
     o.querySelectorAll('.tc').forEach(c => c.onclick = () => {
       const k = c.dataset.k; if (CT[k].lead && leaderId !== me.id) return toast('Эта тема доступна только лидеру таблицы 👑');
@@ -3132,6 +3177,7 @@ RELEASES.push({ v: '2026-12-24c', items: ['🎄 В центре городка �
 RELEASES.push({ v: '2026-12-24d', items: ['🏡 Новые дома, ёлки, подарки, лавки и сугробы с текстурами', '🖼 Уютная комната: новые цвета, картины и спокойный камин', '🥾 Исправлены ботинки персонажей', '🧹 Убраны лишние кнопки на улице'] });
 RELEASES.push({ v: '2026-12-24e', items: ['🐱 В комнате котик, какао, граммофон и аквариум', '🪟 За окном день и ночь по вашим часам', '👀 Дома и ёлки становятся прозрачными, когда вы за ними', '🔔 Звук при нажатии на кнопки, исправлены кресла, крыши и сугробы'] });
 RELEASES.push({ v: '2026-12-24f', items: ['🎨 Новый интерфейс: главная, меню, календарь, настройки и управление в мире', '⛄ Со снеговиком в городке теперь можно поиграть'] });
+RELEASES.push({ v: '2026-12-24g', items: ['🎄 Гирлянда, снег и новогодние темы чата', '🎨 Компактная главная с цветными кнопками и новое меню сообщения', '✨ Значки вместо эмодзи на кнопках'] });
 
 /* ---------- интерфейс 4.0 по макетам ---------- */
 const OW_PLANET = '<svg class="owpl" viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="owg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a99bff"/><stop offset="1" stop-color="#4a2fc4"/></linearGradient></defs><circle cx="24" cy="24" r="14" fill="url(#owg)"/><ellipse cx="24" cy="25" rx="22" ry="7" fill="none" stroke="#6a52e0" stroke-width="3.5" transform="rotate(-20 24 24)" stroke-dasharray="78 20" stroke-linecap="round"/></svg>';
@@ -3196,6 +3242,21 @@ async function owCalGrid() {
   _chrome(); const logo = document.querySelector('header .logo'); if (logo) logo.innerHTML = OW_PLANET + '<span>OUR WORLD</span>';
   const menu = $('#menu'); if (menu && !$('#ow-gear')) { menu.insertAdjacentHTML('beforebegin', '<button class="link" id="ow-gear" title="Настройки"><i data-lucide="settings"></i></button>'); $('#ow-gear').onclick = () => go('profile'); }
 }; }
+/* ---------- значки вместо эмодзи ---------- */
+const OW_ICONS = { '😊': ['smile', '#f59e0b'], '🎤': ['mic', '#ef4f7a'], '⭕': ['aperture', '#0ea5e9'], '📎': ['paperclip', '#10a37f'], '→': ['send-horizontal', ''], '←': ['arrow-left', ''], '🎨': ['palette', '#a855f7'], '🗑': ['trash-2', '#ef4444'], '↩': ['reply', '#3b82f6'], '📌': ['pin', '#f97316'], '📋': ['copy', '#10a37f'], '⬇': ['download', '#0ea5e9'], '🎲': ['shuffle', '#f97316'], '▶': ['play', '#10a37f'], '🎭': ['laugh', '#a855f7'], '♥': ['heart', '#ef4f7a'], '💬': ['message-circle', '#3b82f6'], '🌟': ['star', '#f59e0b'], '🔥': ['flame', '#f97316'], '📸': ['camera', '#ef4f7a'], '🎞': ['film', '#a855f7'], '✉': ['mail', '#10a37f'], '🔄': ['refresh-cw', '#3b82f6'], '💇': ['scissors', '#ef4f7a'] };
+const OW_ICON_AT = '#view .cmf button,#view .cmf label.file,#view .chead button,#view .chead .av,.mn>button:not(.eb),#view .btn,#view label.btn,#view .chip,#view .ach,#view .badge';
+function owIcons() {
+  let changed = false;
+  document.querySelectorAll(OW_ICON_AT).forEach(el => {
+    const n = [...el.childNodes].find(c => c.nodeType === 3 && c.nodeValue.trim()); if (!n) return;
+    const s = n.nodeValue.trimStart(), k = Object.keys(OW_ICONS).find(k => s.startsWith(k)); if (!k) return;
+    const i = document.createElement('i'); i.setAttribute('data-lucide', OW_ICONS[k][0]); i.className = 'owi'; if (OW_ICONS[k][1]) i.style.color = OW_ICONS[k][1];
+    n.nodeValue = s.slice(k.length).replace(/^\uFE0F?\s*/, ''); el.insertBefore(i, n); changed = true;
+  });
+  if (changed && window.lucide) lucide.createIcons();
+}
+new MutationObserver(owIcons).observe(document.body, { childList: true, subtree: true });
+{ const g = document.createElement('div'); g.className = 'owgar'; g.setAttribute('aria-hidden', 'true'); g.innerHTML = '<i></i>'.repeat(14); document.body.appendChild(g); }
 /* lucide icons: replaces <i data-lucide> after any render */
 (function () { const run = () => { if (!window.lucide) return; lucide.createIcons(); document.querySelectorAll('svg[data-lucide]').forEach(e => e.removeAttribute('data-lucide')); }; new MutationObserver(() => { clearTimeout(window.__lt); window.__lt = setTimeout(run, 20); }).observe(document.body, { childList: true, subtree: true }); window.addEventListener('load', run); })();
 
