@@ -636,7 +636,7 @@ html[data-style="v3"] nav::before{content:'';position:absolute;left:18px;right:1
 .spark-icon{width:15px;height:15px;display:inline-block;vertical-align:-2px;color:#f2b928;fill:rgba(242,185,40,.18);stroke-width:2.6}.spark-reward{display:inline-flex;align-items:center;gap:4px;color:#b78312;font-weight:800;white-space:nowrap}.spark-balance{display:inline-flex;align-items:center;gap:5px;color:var(--brown)}
 
 /* OUR WORLD clothing shop + wardrobe */
-.clothes-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}.clothes-item{border:1px solid var(--sand);border-radius:18px;padding:12px;background:var(--cream);min-width:0}.clothes-art{height:92px;border-radius:14px;background:linear-gradient(145deg,#f4eee8,#e8e1f4);display:grid;place-items:center;font-size:42px;margin-bottom:9px}.clothes-item b{display:block}.clothes-item small{display:block;color:var(--muted);margin:4px 0 9px}.clothes-item .btn{width:100%;font-size:12px;padding:9px 6px}.clothes-balance{display:flex;justify-content:space-between;align-items:center;padding:12px 14px;border:1px solid var(--sand);border-radius:16px;margin:10px 0}.clothes-tabs{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0}.clothes-tabs button{border:1px solid var(--sand);border-radius:30px;padding:8px 12px;background:transparent;color:inherit}.clothes-tabs button.on{background:var(--sand)}html[data-style="v3"] .av{background:#eee9e2!important;color:#6d625a!important;border-color:var(--cream)!important}html[data-style="v3"] .btn.round{background:var(--cream)!important;color:#6d625a!important;border:1px solid var(--sand)!important}html[data-style="v3"] .brand{background:#eee9e2!important;color:#6d625a!important}@media(max-width:360px){.clothes-grid{grid-template-columns:1fr}}
+.clothes-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}.clothes-item{border:1px solid var(--sand);border-radius:18px;padding:12px;background:var(--cream);min-width:0}.clothes-art{height:142px;border-radius:14px;background:linear-gradient(145deg,#f7f3ed,#eee9f5);display:grid;place-items:center;overflow:hidden;margin-bottom:10px}.clothes-art svg{width:100%;height:100%;max-width:190px;display:block}.clothes-item{padding:10px}.clothes-item b{font-size:13px;line-height:1.25;min-height:32px}.clothes-item small{font-size:11px;line-height:1.35;min-height:30px}.clothes-item b{display:block}.clothes-item small{display:block;color:var(--muted);margin:4px 0 9px}.clothes-item .btn{width:100%;font-size:12px;padding:9px 6px}.clothes-balance{display:flex;justify-content:space-between;align-items:center;padding:12px 14px;border:1px solid var(--sand);border-radius:16px;margin:10px 0}.clothes-tabs{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0}.clothes-tabs button{border:1px solid var(--sand);border-radius:30px;padding:8px 12px;background:transparent;color:inherit}.clothes-tabs button.on{background:var(--sand)}html[data-style="v3"] .av{background:#eee9e2!important;color:#6d625a!important;border-color:var(--cream)!important}html[data-style="v3"] .btn.round{background:var(--cream)!important;color:#6d625a!important;border:1px solid var(--sand)!important}html[data-style="v3"] .brand{background:#eee9e2!important;color:#6d625a!important}@media(max-width:360px){.clothes-grid{grid-template-columns:1fr}}
 </style>
 <style>
 .act-wrap{display:grid;gap:12px;max-width:640px;margin:0 auto}.act-wrap .card{margin:0}
@@ -3167,8 +3167,12 @@ function buildChar(look, name) {
   else cap(.262, Math.PI / 2.15);
   if (hs === 'long') { put(g, bx(.5, .5, .13), L.hair, 0, 1.08, -.2); [-.24, .24].forEach(x => put(g, cyl(.04, .035, .36), L.hair, x, 1.14, -.02)); }
   if (hs === 'ponytail') { put(g, sph(.1), L.hair, 0, 1.32, -.28); put(g, cyl(.05, .02, .4), L.hair, 0, 1.1, -.31); }
-  if (acc === 'scarf') { const sc2 = new THREE.Mesh(new THREE.TorusGeometry(.14, .05, 8, 18), M('#f1c45a')); sc2.position.set(0, 1.08, 0); sc2.rotation.x = Math.PI / 2; g.add(sc2); put(g, bx(.09, .32, .04), '#f1c45a', .1, .9, tw + .03); }
+  if (acc === 'scarf') { const ac=L.accColor||'#f1c45a'; const sc2 = new THREE.Mesh(new THREE.TorusGeometry(.14, .05, 8, 18), M(ac)); sc2.position.set(0, 1.08, 0); sc2.rotation.x = Math.PI / 2; g.add(sc2); put(g, bx(.09, .32, .04), ac, .1, .9, tw + .03); }
   if (acc === 'glasses') { [-.085, .085].forEach(x => { const r = new THREE.Mesh(new THREE.TorusGeometry(.055, .01, 6, 16), M('#222')); r.position.set(x, 1.29, .24); g.add(r); }); put(g, bx(.05, .01, .01), '#222', 0, 1.29, .245); }
+  if (acc === 'beanie') { const ac=L.accColor||'#e8eff8'; put(g, sph(.255, 0, Math.PI * 2, 0, Math.PI * .48), ac, 0, 1.48, -.015); put(g, cyl(.245, .245, .07), '#91afd9', 0, 1.36, 0); put(g, sph(.065), ac, 0, 1.68, -.015); }
+  if (acc === 'earmuffs') { const ac=L.accColor||'#e99abd'; [-.235,.235].forEach(x => put(g, sph(.075), ac, x, 1.24, .02)); }
+  if (acc === 'bow') { const ac=L.accColor||'#e9bd57'; put(g, sph(.075), ac, 0, 1.51, .12); [-.09,.09].forEach(x => { const wing=put(g,sph(.09),ac,x,1.51,.1); wing.scale.set(1.25,.72,.55); }); }
+
   if (L.crown) { const cn = put(g, cyl(.065, .065, .02), '#ffd54a', 0, .93, tw + .035); cn.rotation.x = Math.PI / 2; const chn = new THREE.Mesh(new THREE.TorusGeometry(.125, .012, 6, 20), M('#f1c232')); chn.position.set(0, 1.04, 0); chn.rotation.x = Math.PI / 2; g.add(chn); put(g, cyl(.2, .17, .1), '#f1c232', 0, 1.6, 0); for (let i = 0; i < 5; i++) { const a = i * Math.PI * 2 / 5; put(g, new THREE.ConeGeometry(.04, .1, 6), '#f1c232', Math.cos(a) * .17, 1.7, Math.sin(a) * .17); } }
   const sp = labelSprite(name); sp.position.y = 2.15; g.add(sp); g.userData = { legL, legR, armL, armR }; return g;
 }
@@ -3856,20 +3860,58 @@ RELEASES.push({ v: '2026-12-24o', items: ['⚙️ Настройки упрощ�
 
 /* ---------- OUR WORLD: persistent wardrobe and clothing shop ---------- */
 const OW_CLOTHES = [
- {id:'hoodie_snow',name:'Снежный худи',type:'Верх',price:35,icon:'🧥',desc:'Тёплый зимний худи',look:{top:'hoodie',shirt:'#d9e8ff'}},
- {id:'sweater_red',name:'Новогодний свитер',type:'Верх',price:45,icon:'🧶',desc:'Праздничный свитер',look:{top:'sweater',shirt:'#b83d4b'}},
- {id:'coat_cream',name:'Кремовая куртка',type:'Верх',price:55,icon:'🤍',desc:'Светлая зимняя куртка',look:{top:'jacket',shirt:'#e9dfcc'}},
- {id:'jeans_blue',name:'Голубые джинсы',type:'Низ',price:30,icon:'👖',desc:'Повседневные джинсы',look:{bottom:'pants',pants:'#6686b8'}},
- {id:'skirt_winter',name:'Зимняя юбка',type:'Низ',price:40,icon:'🩰',desc:'Юбка для прогулок',look:{bottom:'skirt',pants:'#b68ba8'}},
- {id:'boots_snow',name:'Сапожки',type:'Обувь',price:25,icon:'🥾',desc:'Обувь для снежного города',look:{bootColor:'#d8e6f4',soleColor:'#8fa0b8'}},
- {id:'scarf_red',name:'Красный шарф',type:'Аксессуар',price:20,icon:'🧣',desc:'Яркий зимний аксессуар',look:{acc:'scarf'}},
- {id:'glasses_star',name:'Звёздные очки',type:'Аксессуар',price:50,icon:'🕶️',desc:'Стильный праздничный образ',look:{acc:'glasses'}}
+ {id:'hoodie_snow',name:'Снежный худи',type:'Верх',price:35,art:'hoodie',c1:'#d9e8ff',c2:'#91afd9',desc:'Тёплый зимний худи',look:{top:'hoodie',shirt:'#d9e8ff'}},
+ {id:'sweater_red',name:'Новогодний свитер',type:'Верх',price:45,art:'sweater',c1:'#b83d4b',c2:'#fff2d7',desc:'Свитер с праздничным узором',look:{top:'sweater',shirt:'#b83d4b'}},
+ {id:'coat_cream',name:'Кремовая куртка',type:'Верх',price:55,art:'jacket',c1:'#e9dfcc',c2:'#b7a58a',desc:'Светлая зимняя куртка',look:{top:'jacket',shirt:'#e9dfcc'}},
+ {id:'hoodie_lilac',name:'Лавандовый худи',type:'Верх',price:42,art:'hoodie',c1:'#b8a2e8',c2:'#8068b5',desc:'Мягкий худи нежного оттенка',look:{top:'hoodie',shirt:'#b8a2e8'}},
+ {id:'sweater_mint',name:'Мятный свитер',type:'Верх',price:48,art:'sweater',c1:'#83cdb7',c2:'#eafff5',desc:'Свитер с белым орнаментом',look:{top:'sweater',shirt:'#83cdb7'}},
+ {id:'jacket_blue',name:'Голубая парка',type:'Верх',price:65,art:'jacket',c1:'#568bbd',c2:'#d8edff',desc:'Парка для зимних прогулок',look:{top:'jacket',shirt:'#568bbd'}},
+ {id:'tshirt_star',name:'Футболка «Звезда»',type:'Верх',price:28,art:'tshirt',c1:'#f1d36c',c2:'#fff4c6',desc:'Футболка со звездой',look:{top:'tshirt',shirt:'#f1d36c'}},
+ {id:'jeans_blue',name:'Голубые джинсы',type:'Низ',price:30,art:'pants',c1:'#6686b8',c2:'#405e91',desc:'Классические джинсы',look:{bottom:'pants',pants:'#6686b8'}},
+ {id:'skirt_winter',name:'Зимняя юбка',type:'Низ',price:40,art:'skirt',c1:'#b68ba8',c2:'#e9c9dc',desc:'Юбка для праздника',look:{bottom:'skirt',pants:'#b68ba8'}},
+ {id:'trousers_black',name:'Графитовые брюки',type:'Низ',price:38,art:'pants',c1:'#55566b',c2:'#292a3c',desc:'Прямые брюки',look:{bottom:'pants',pants:'#55566b'}},
+ {id:'jeans_pink',name:'Розовые джинсы',type:'Низ',price:42,art:'pants',c1:'#d98eb0',c2:'#a95880',desc:'Джинсы нежно-розового цвета',look:{bottom:'pants',pants:'#d98eb0'}},
+ {id:'skirt_lilac',name:'Сиреневая юбка',type:'Низ',price:44,art:'skirt',c1:'#a88bd6',c2:'#7657a8',desc:'Пышная сиреневая юбка',look:{bottom:'skirt',pants:'#a88bd6'}},
+ {id:'dress_snow',name:'Платье «Снежинка»',type:'Низ',price:70,art:'dress',c1:'#8bb9df',c2:'#e6f5ff',desc:'Праздничное голубое платье',look:{bottom:'dress',pants:'#8bb9df'}},
+ {id:'boots_snow',name:'Сапожки',type:'Обувь',price:25,art:'boots',c1:'#d8e6f4',c2:'#8fa0b8',desc:'Для снежных прогулок',look:{bootColor:'#d8e6f4',soleColor:'#8fa0b8'}},
+ {id:'boots_pink',name:'Розовые ботинки',type:'Обувь',price:32,art:'boots',c1:'#e8a4c4',c2:'#a85d82',desc:'Тёплые розовые ботинки',look:{bootColor:'#e8a4c4',soleColor:'#a85d82'}},
+ {id:'sneakers_white',name:'Белые кроссовки',type:'Обувь',price:36,art:'sneakers',c1:'#f5f4ef',c2:'#b9b9c3',desc:'Лёгкие белые кроссовки',look:{bootColor:'#f5f4ef',soleColor:'#b9b9c3'}},
+ {id:'sneakers_blue',name:'Небесные кроссовки',type:'Обувь',price:39,art:'sneakers',c1:'#83bde8',c2:'#477cae',desc:'Голубые кроссовки',look:{bootColor:'#83bde8',soleColor:'#477cae'}},
+ {id:'scarf_red',name:'Красный шарф',type:'Аксессуар',price:20,art:'scarf',c1:'#c94755',c2:'#f3b4ad',desc:'Праздничный шарф',look:{acc:'scarf',accColor:'#c94755'}},
+ {id:'glasses_star',name:'Звёздные очки',type:'Аксессуар',price:50,art:'glasses',c1:'#6c5aa8',c2:'#e8d8ff',desc:'Стильные очки',look:{acc:'glasses'}},
+ {id:'scarf_mint',name:'Мятный шарф',type:'Аксессуар',price:24,art:'scarf',c1:'#65bca5',c2:'#d5fff1',desc:'Мягкий мятный шарф',look:{acc:'scarf',accColor:'#65bca5'}},
+ {id:'scarf_lilac',name:'Сиреневый шарф',type:'Аксессуар',price:24,art:'scarf',c1:'#9c80cc',c2:'#e6d9ff',desc:'Нежный сиреневый шарф',look:{acc:'scarf',accColor:'#9c80cc'}},
+ {id:'beanie_snow',name:'Шапка с помпоном',type:'Аксессуар',price:30,art:'beanie',c1:'#e8eff8',c2:'#91afd9',desc:'Зимняя шапка',look:{acc:'beanie',accColor:'#e8eff8'}},
+ {id:'earmuffs_pink',name:'Розовые наушники',type:'Аксессуар',price:34,art:'earmuffs',c1:'#e99abd',c2:'#a95c7d',desc:'Меховые наушники',look:{acc:'earmuffs',accColor:'#e99abd'}},
+ {id:'crown_snow',name:'Корона Снежинки',type:'Аксессуар',price:75,art:'crown',c1:'#e7c96d',c2:'#fff1ad',desc:'Золотая праздничная корона',look:{crown:true}},
+ {id:'bow_gold',name:'Золотой бантик',type:'Аксессуар',price:28,art:'bow',c1:'#e9bd57',c2:'#fff0b0',desc:'Маленький праздничный бантик',look:{acc:'bow',accColor:'#e9bd57'}}
 ];
 let owWardrobeOwned = [], owWardrobeFilter = 'Все', owShopFilter = 'Все';
 async function owWalletBalance(){const {data,error}=await sb.from('wallets').select('balance').eq('user_id',me.id).maybeSingle();if(error)throw error;return Number(data?.balance ?? 0)}
 async function owLoadWardrobe(){const {data,error}=await sb.from('wardrobe_items').select('item_code').eq('user_id',me.id);if(error)throw error;owWardrobeOwned=(data||[]).map(x=>x.item_code)}
 function owBackHead(title){return `<div class="owhead"><button class="owback" onclick="go('activities')" aria-label="Назад"><i data-lucide="chevron-left"></i></button><b>${title}</b></div>`}
-function owClothesCard(item,owned,shop){return `<div class="clothes-item"><div class="clothes-art">${item.icon}</div><b>${esc(item.name)}</b><small>${esc(item.desc)}</small>${shop?(owned?'<button class="btn ghost" disabled>✓ Уже куплено</button>':`<button class="btn" data-buy-cloth="${item.id}">Купить · ${item.price} ⭐</button>`):`<button class="btn ${owIsEquipped(item)?'ghost':''}" data-equip-cloth="${item.id}">${owIsEquipped(item)?'Снять':'Надеть'}</button>`}</div>`}
+function owClothesArt(item){
+ const a=item.c1,b=item.c2,id=item.id;
+ const shapes={
+ hoodie:`<path d="M56 35 70 25Q80 19 90 25L104 35 125 48 113 68 103 61 108 112H52L57 61 47 68 35 48Z" fill="url(#g-${id})"/><path d="M68 28Q80 8 92 28L88 43H72Z" fill="${a}" stroke="${b}" stroke-width="2"/><path d="M69 94H91V108H69Z" fill="${b}" opacity=".3"/>`,
+ sweater:`<path d="M58 34 70 27H90L102 34 125 48 113 68 103 61 108 112H52L57 61 47 68 35 48Z" fill="url(#g-${id})"/><path d="M54 82H106M54 91H106" stroke="#fff" stroke-width="4"/><path d="M61 75l5 5 5-5 5 5 5-5 5 5 5-5 5 5 5-5" fill="none" stroke="${b}" stroke-width="2"/>`,
+ jacket:`<path d="M58 34 70 26H90L102 34 126 49 113 70 103 62 108 114H52L57 62 47 70 34 49Z" fill="url(#g-${id})"/><path d="M80 29V113" stroke="#fff" stroke-width="3"/><path d="M66 39 76 48 70 55 59 43M94 39 84 48 90 55 101 43" fill="none" stroke="${b}" stroke-width="2"/>`,
+ tshirt:`<path d="M59 34 70 27H90L101 34 126 49 114 69 102 61 106 108H54L58 61 46 69 34 49Z" fill="url(#g-${id})"/><path d="m80 58 4 8 9 1-7 6 2 9-8-5-8 5 2-9-7-6 9-1Z" fill="#fff4c6"/>`,
+ pants:`<path d="M55 24H105L108 54 103 116H82L78 62 74 116H52L49 54Z" fill="url(#g-${id})"/><path d="M55 32H105M80 31V61" stroke="#fff" stroke-width="2" opacity=".7"/>`,
+ skirt:`<path d="M57 27H103L108 48 126 111Q80 126 34 111L52 48Z" fill="url(#g-${id})"/><path d="M52 48H108M46 91Q80 102 114 91" fill="none" stroke="#fff" stroke-width="3"/>`,
+ dress:`<path d="M62 27 72 22H88L98 27 111 42 100 59 94 51 108 115Q80 128 52 115L66 51 60 59 49 42Z" fill="url(#g-${id})"/><path d="M58 89Q80 98 102 89" fill="none" stroke="#fff" stroke-width="3"/><path d="m80 62 3 6 7 1-5 5 1 7-6-4-6 4 1-7-5-5 7-1Z" fill="#fff"/>`,
+ boots:`<path d="M48 22H72V76L84 91Q91 103 80 111H35Q27 104 37 94L48 82Z" fill="url(#g-${id})"/><path d="M91 22h23v54l12 15q8 13-5 20H80q-8-8 2-18l9-11Z" fill="url(#g-${id})"/><path d="M35 105H82M80 105h47" stroke="#fff" stroke-width="5" stroke-linecap="round"/>`,
+ sneakers:`<path d="M22 83Q37 78 48 55L62 65Q70 79 92 81L123 87Q137 92 131 107H27Q15 101 22 83Z" fill="url(#g-${id})"/><path d="M22 99H132" stroke="#fff" stroke-width="7" stroke-linecap="round"/><path d="m54 68 19 17m-11-21 19 18m-8-13 18 12" stroke="${b}" stroke-width="3"/>`,
+ scarf:`<path d="M48 31Q80 8 112 31L105 54Q80 39 55 54Z" fill="url(#g-${id})"/><path d="M58 46 54 112Q65 120 77 113L82 51Z" fill="url(#g-${id})"/><path d="m55 106-5 10m13-10-2 12m10-12 1 12" stroke="${b}" stroke-width="3"/>`,
+ glasses:`<rect x="20" y="40" width="57" height="48" rx="15" fill="${a}" fill-opacity=".35" stroke="${b}" stroke-width="6"/><rect x="83" y="40" width="57" height="48" rx="15" fill="${a}" fill-opacity=".35" stroke="${b}" stroke-width="6"/><path d="M77 57Q80 51 83 57M20 52 8 47m132 5 12-5" stroke="${b}" stroke-width="5" stroke-linecap="round"/>`,
+ beanie:`<path d="M37 78Q36 30 80 22Q124 30 123 78Z" fill="url(#g-${id})"/><path d="M34 75Q80 86 126 75V91Q80 102 34 91Z" fill="${b}"/><circle cx="80" cy="20" r="12" fill="${a}" stroke="${b}" stroke-width="2"/>`,
+ earmuffs:`<path d="M39 80V58Q39 18 80 18Q121 18 121 58V80" fill="none" stroke="${b}" stroke-width="9" stroke-linecap="round"/><rect x="25" y="61" width="29" height="43" rx="14" fill="url(#g-${id})"/><rect x="106" y="61" width="29" height="43" rx="14" fill="url(#g-${id})"/>`,
+ crown:`<path d="M35 92 27 42 57 64 80 25 103 64 133 42 125 92Z" fill="url(#g-${id})"/><path d="M35 93H125V106H35Z" fill="${b}"/><circle cx="27" cy="40" r="6" fill="#fff2ad"/><circle cx="80" cy="23" r="7" fill="#fff2ad"/><circle cx="133" cy="40" r="6" fill="#fff2ad"/>`,
+ bow:`<path d="M77 67Q48 28 27 47Q17 77 73 83Z" fill="url(#g-${id})"/><path d="M83 67Q112 28 133 47Q143 77 87 83Z" fill="url(#g-${id})"/><circle cx="80" cy="74" r="12" fill="${b}"/><path d="m74 85-9 30 18-13 18 13-9-30" fill="${a}" stroke="${b}" stroke-width="2"/>`
+ };
+ return `<svg viewBox="0 0 160 132" role="img" aria-label="${esc(item.name)}" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="g-${id}" x1="0" y1="0" x2="1" y2="1"><stop stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs><ellipse cx="80" cy="119" rx="48" ry="5" fill="#8b7b9b" opacity=".12"/><g stroke="${b}" stroke-width="2" stroke-linejoin="round">${shapes[item.art]||''}</g></svg>`;
+}
+function owClothesCard(item,owned,shop){return `<div class="clothes-item"><div class="clothes-art">${owClothesArt(item)}</div><b>${esc(item.name)}</b><small>${esc(item.desc)}</small>${shop?(owned?'<button class="btn ghost" disabled>✓ Уже куплено</button>':`<button class="btn" data-buy-cloth="${item.id}">Купить · ${item.price} ⭐</button>`):`<button class="btn ${owIsEquipped(item)?'ghost':''}" data-equip-cloth="${item.id}">${owIsEquipped(item)?'Снять':'Надеть'}</button>`}</div>`}
 function owIsEquipped(item){const l=profiles[me.id]?.look||{};return Object.entries(item.look).every(([k,v])=>l[k]===v)}
 async function renderClothingShop(){
  $('#view').innerHTML=`${owBackHead('Магазин одежды')}<div class="card"><p class="muted">Выбирай вещи для своего персонажа. Покупки сохраняются в твоём аккаунте.</p><div class="clothes-balance"><span>Твой баланс</span><b id="ow-cloth-balance">Загрузка…</b></div><div class="clothes-tabs">${['Все','Верх','Низ','Обувь','Аксессуар'].map(x=>`<button class="${owShopFilter===x?'on':''}" data-shop-filter="${x}">${x}</button>`).join('')}</div><div class="clothes-grid" id="ow-shop-grid"></div><p class="muted" id="ow-shop-msg" style="font-size:12px;margin-top:10px"></p></div>`;
@@ -3890,3 +3932,5 @@ async function owToggleCloth(id){const item=OW_CLOTHES.find(x=>x.id===id);if(!it
 </body>
 </html>
 
+
+RELEASES.push({v:'2026-12-24q',items:['🛍️ Каталог магазина расширен: 25 предметов одежды, обуви и аксессуаров.','🖼️ У каждого предмета появились отдельные иллюстрированные изображения в магазине и гардеробе.','🧢 Добавлены новые аксессуары: шапка, наушники и бантик; их можно надевать на персонажа.']});
