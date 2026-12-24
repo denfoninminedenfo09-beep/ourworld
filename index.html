@@ -636,6 +636,17 @@ html[data-style="v3"] nav::before{content:'';position:absolute;left:18px;right:1
 .spark-icon{width:15px;height:15px;display:inline-block;vertical-align:-2px;color:#f2b928;fill:rgba(242,185,40,.18);stroke-width:2.6}.spark-reward{display:inline-flex;align-items:center;gap:4px;color:#b78312;font-weight:800;white-space:nowrap}.spark-balance{display:inline-flex;align-items:center;gap:5px;color:var(--brown)}
 
 /* OUR WORLD clothing shop + wardrobe */
+
+.ow-outfits{margin:14px 0 16px;padding:14px;border:1px solid var(--sand);border-radius:18px;background:var(--cream)}
+.ow-outfits h3{margin:0 0 10px;font-size:15px}
+.ow-outfit-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.ow-outfit-slot{min-width:0;border:1px solid var(--sand);border-radius:14px;padding:8px;background:var(--bg,#fff);display:flex;flex-direction:column;gap:6px}
+.ow-outfit-number{font-size:9px;letter-spacing:.08em;font-weight:800;color:var(--muted)}
+.ow-outfit-slot b{font-size:12px;overflow-wrap:anywhere}
+.ow-outfit-slot small{font-size:10px;color:var(--muted);min-height:26px}
+.ow-outfit-actions{display:grid;gap:5px}
+.ow-outfit-actions .btn{width:100%;font-size:10px;padding:7px 3px}
+@media(max-width:390px){.ow-outfit-grid{gap:5px}.ow-outfit-slot{padding:6px}.ow-outfit-actions .btn{font-size:9px}}
 .clothes-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}.clothes-item{border:1px solid var(--sand);border-radius:18px;padding:12px;background:var(--cream);min-width:0}.clothes-art{height:142px;border-radius:14px;background:linear-gradient(145deg,#f7f3ed,#eee9f5);display:grid;place-items:center;overflow:hidden;margin-bottom:10px}.clothes-art svg{width:100%;height:100%;max-width:190px;display:block}.clothes-item{padding:10px}.clothes-item b{font-size:13px;line-height:1.25;min-height:32px}.clothes-item small{font-size:11px;line-height:1.35;min-height:30px}.clothes-item b{display:block}.clothes-item small{display:block;color:var(--muted);margin:4px 0 9px}.clothes-item .btn{width:100%;font-size:12px;padding:9px 6px}.clothes-balance{display:flex;justify-content:space-between;align-items:center;padding:12px 14px;border:1px solid var(--sand);border-radius:16px;margin:10px 0}.clothes-tabs{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0}.clothes-tabs button{border:1px solid var(--sand);border-radius:30px;padding:8px 12px;background:transparent;color:inherit}.clothes-tabs button.on{background:var(--sand)}html[data-style="v3"] .av{background:#eee9e2!important;color:#6d625a!important;border-color:var(--cream)!important}html[data-style="v3"] .btn.round{background:var(--cream)!important;color:#6d625a!important;border:1px solid var(--sand)!important}html[data-style="v3"] .brand{background:#eee9e2!important;color:#6d625a!important}@media(max-width:360px){.clothes-grid{grid-template-columns:1fr}}
 </style>
 <style>
@@ -1777,16 +1788,46 @@ function labelSprite(text) {
   const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(c), transparent: true, depthWrite: false })); sp.scale.set(1.6, .4, 1); return sp;
 }
 function buildChar(look, name) {
-  const L = Object.assign({}, DEFLOOK, look || {}), g = new THREE.Group(), M = c => new THREE.MeshLambertMaterial({ color: c });
-  const box = (w, h, d, c, x, y, z) => { const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), M(c)); m.position.set(x, y, z); m.castShadow = true; g.add(m); return m; };
-  const legL = box(.17, .5, .2, L.pants, -.12, .25, 0), legR = box(.17, .5, .2, L.pants, .12, .25, 0);
-  box(.5, .55, .28, L.shirt, 0, .78, 0);
-  const armL = box(.13, .5, .13, L.shirt, -.33, .78, 0), armR = box(.13, .5, .13, L.shirt, .33, .78, 0);
-  const head = new THREE.Mesh(new THREE.SphereGeometry(.24, 18, 14), M(L.skin)); head.position.y = 1.28; head.castShadow = true; g.add(head);
-  const hair = new THREE.Mesh(new THREE.SphereGeometry(.26, 18, 12, 0, Math.PI * 2, 0, Math.PI / 2.1), M(L.hair)); hair.position.set(0, 1.31, -.03); g.add(hair);
-  [-.09, .09].forEach(x => { const e = new THREE.Mesh(new THREE.SphereGeometry(.03, 8, 8), M('#222')); e.position.set(x, 1.29, .23); g.add(e); });
-  const sp = labelSprite(name); sp.position.y = 2.1; g.add(sp);
-  g.userData = { legL, legR, armL, armR }; return g;
+  const L=Object.assign({},DEFLOOK,look||{}),g=new THREE.Group();
+  const mat=(c,tex=true)=>new THREE.MeshLambertMaterial({color:c,...(tex&&typeof owTex==='function'?{map:owTex('fabric',2,2)}:{})});
+  const add=(geo,m,x=0,y=0,z=0)=>{const o=new THREE.Mesh(geo,m);o.position.set(x,y,z);o.castShadow=true;o.receiveShadow=true;g.add(o);return o;};
+  const box=(w,h,d,c,x,y,z,tex=true)=>add(new THREE.BoxGeometry(w,h,d),mat(c,tex),x,y,z);
+  const pants=mat(L.pants),shirt=mat(L.shirt);
+  let legL=add(new THREE.BoxGeometry(.17,.5,.2),pants,-.12,.25,0),legR=add(new THREE.BoxGeometry(.17,.5,.2),pants,.12,.25,0);
+  const bottom=L.bottom||'pants';
+  if(['skirt','pleated','dress'].includes(bottom)){
+    g.remove(legL);g.remove(legR);
+    const skirt=add(new THREE.CylinderGeometry(.31,.47,.48,16),mat(L.pants),0,.49,0);skirt.scale.z=.72;
+    if(bottom==='pleated')for(let i=0;i<12;i++){const a=i*Math.PI/6;const seam=box(.012,.42,.012,'#f6e8df',Math.sin(a)*.34,.49,Math.cos(a)*.24,false);seam.rotation.y=a;}
+    if(bottom==='dress')box(.47,.36,.28,L.shirt,0,.91,0);
+  } else if(bottom==='shorts'){
+    g.remove(legL);g.remove(legR);box(.48,.25,.27,L.pants,0,.65,0);
+    legL=add(new THREE.CylinderGeometry(.085,.085,.38,8),pants,-.12,.29,0);
+    legR=add(new THREE.CylinderGeometry(.085,.085,.38,8),pants,.12,.29,0);
+  }
+  box(.46,.52,.27,L.shirt,0,.79,0);
+  const armL=add(new THREE.BoxGeometry(.13,.48,.14),shirt,-.33,.78,0),armR=add(new THREE.BoxGeometry(.13,.48,.14),shirt,.33,.78,0);
+  const top=L.top||'basic';
+  if(top==='hoodie'){add(new THREE.SphereGeometry(.16,12,8,0,Math.PI*2,0,Math.PI/2),mat(L.shirt),0,1.04,-.11);box(.24,.09,.025,L.shirt,0,.58,.15);[-.055,.055].forEach(x=>add(new THREE.CylinderGeometry(.006,.006,.16,6),mat('#f2e8df',false),x,.65,.153));}
+  if(top==='sweater'){box(.49,.035,.285,'#fff0d4',0,.95,0,false);for(let y=.64;y<.96;y+=.12)box(.475,.018,.282,'#fff0d4',0,y,0,false);}
+  if(top==='jacket'||top==='coat'){box(.5,.55,.3,L.shirt,0,.79,.015);box(.025,.52,.012,'#f3e5d4',0,.79,.17,false);for(let y=.62;y<1.01;y+=.11)add(new THREE.SphereGeometry(.014,6,6),mat('#e8c879',false),.035,y,.185);if(top==='coat'){box(.52,.22,.035,L.shirt,0,.48,-.13);add(new THREE.ConeGeometry(.09,.18,4),mat('#f0e6d9',false),-.12,1.06,.12);add(new THREE.ConeGeometry(.09,.18,4),mat('#f0e6d9',false),.12,1.06,.12);}}
+  if(top==='cardigan'){box(.18,.52,.035,'#f5e9dd',0,.79,.16,false);for(let y=.62;y<1.02;y+=.12)add(new THREE.SphereGeometry(.018,6,6),mat('#e5c783',false),.025,y,.19);}
+  if(top==='vest'){box(.5,.55,.3,L.shirt,0,.79,.015);box(.14,.55,.018,'#f1e8dc',0,.79,.18,false);for(let y=.65;y<.98;y+=.14)box(.49,.012,.305,'#fff',0,y,.015,false);}
+  if(top==='blouse'){add(new THREE.ConeGeometry(.09,.16,4),mat('#fff5e9',false),-.1,1.04,.12);add(new THREE.ConeGeometry(.09,.16,4),mat('#fff5e9',false),.1,1.04,.12);}
+  [-.33,.33].forEach(x=>box(.135,.025,.145,'#e9dfd4',x,.57,.005,false));
+  add(new THREE.SphereGeometry(.24,18,14),mat(L.skin,false),0,1.28,0);
+  add(new THREE.SphereGeometry(.26,18,12,0,Math.PI*2,0,Math.PI/2),mat(L.hair,false),0,1.31,-.03);
+  [-.09,.09].forEach(x=>add(new THREE.SphereGeometry(.03,8,8),mat('#222',false),x,1.29,.23));
+  const shoeColor=L.bootColor||'#4b5265',soleColor=L.soleColor||'#242938';
+  [-.12,.12].forEach(x=>{add(new THREE.BoxGeometry(.19,.12,.31),mat(shoeColor),x,.055,.055);add(new THREE.BoxGeometry(.195,.035,.32),mat(soleColor,false),x,.015,.055);});
+  const acc=L.acc;
+  if(acc==='scarf'){add(new THREE.TorusGeometry(.19,.045,8,18),mat(L.accColor||'#c94755'),0,1.08,.015);box(.075,.28,.045,L.accColor||'#c94755',.1,.91,.16);}
+  if(acc==='beanie'||acc==='beret'){add(new THREE.SphereGeometry(.25,14,9,0,Math.PI*2,0,Math.PI/2),mat(L.accColor||'#e8eff8'),0,1.48,-.015);box(.49,.055,.27,L.accColor||'#91afd9',0,1.37,0);if(acc==='beanie')add(new THREE.SphereGeometry(.06,8,8),mat('#fff',false),0,1.69,0);}
+  if(acc==='earmuffs'){add(new THREE.TorusGeometry(.245,.025,8,24,Math.PI),mat(L.accColor||'#e99abd'),0,1.34,-.02).rotation.x=Math.PI/2;[-.235,.235].forEach(x=>add(new THREE.SphereGeometry(.075,10,8),mat(L.accColor||'#e99abd'),x,1.24,.02));}
+  if(acc==='glasses'){[-.09,.09].forEach(x=>add(new THREE.TorusGeometry(.055,.01,6,16),mat('#222',false),x,1.29,.24));box(.1,.012,.012,'#222',0,1.29,.24,false);}
+  if(acc==='bow'){[-.07,.07].forEach(x=>{const wing=add(new THREE.SphereGeometry(.08,10,8),mat(L.accColor||'#e9bd57'),x,1.51,.1);wing.scale.set(1.3,.7,.5);});}
+  if(acc==='backpack'){const pack=add(new THREE.BoxGeometry(.3,.38,.14),mat(L.accColor||'#65bca5'),0,.79,-.19);pack.rotation.x=-.08;}
+  const sp=labelSprite(name);sp.position.y=2.1;g.add(sp);g.userData={legL,legR,armL,armR};return g;
 }
 /* ---------- текстуры и модели мира ---------- */
 const TEXC = {};
@@ -3642,7 +3683,7 @@ function renderProfile() {
   $('#music-test').onclick = () => { musicEnabled.checked = true; try { localStorage.setItem('ow-music-enabled', '1'); } catch(e) {} const pick = $('#song').value, key = ({'Снежный вечер':'snow','У камина':'fire','Новогоднее настроение':'party','Зимняя прогулка':'walk','Тихий снегопад':'quiet','Звёздная ночь':'stars'})[pick] || 'fire'; playOWMusic(key, true); };
   $('#save').onclick = async () => {
     const name = $('#dn').value.trim(); if (!name) return say('Введите имя');
-    const { error } = await sb.from('profiles').update({ display_name: name, birthday: getBd(), hide_seen: $('#hs').checked, cover: $('#cvr').value || null, song: $('#song').value.trim() || null, look: getLook() }).eq('id', me.id);
+    const { error } = await sb.from('profiles').update({ display_name: name, birthday: getBd(), hide_seen: $('#hs').checked, cover: $('#cvr').value || null, song: $('#song').value.trim() || null, look: Object.assign(getLook(), { savedOutfits: (profiles[me.id]?.look?.savedOutfits || []) }) }).eq('id', me.id);
     if (error) return say(error.message);
     await loadProfiles(); say('Сохранено', true);
   };
@@ -3884,15 +3925,40 @@ const OW_CLOTHES = [
  {id:'beanie_snow',name:'Шапка с помпоном',type:'Аксессуар',price:30,art:'beanie',c1:'#e8eff8',c2:'#91afd9',desc:'Зимняя шапка',look:{acc:'beanie',accColor:'#e8eff8'}},
  {id:'earmuffs_pink',name:'Розовые наушники',type:'Аксессуар',price:34,art:'earmuffs',c1:'#e99abd',c2:'#a95c7d',desc:'Меховые наушники',look:{acc:'earmuffs',accColor:'#e99abd'}},
  {id:'crown_snow',name:'Корона Снежинки',type:'Аксессуар',price:75,art:'crown',c1:'#e7c96d',c2:'#fff1ad',desc:'Золотая праздничная корона',look:{crown:true}},
- {id:'bow_gold',name:'Золотой бантик',type:'Аксессуар',price:28,art:'bow',c1:'#e9bd57',c2:'#fff0b0',desc:'Маленький праздничный бантик',look:{acc:'bow',accColor:'#e9bd57'}}
+ {id:'bow_gold',name:'Золотой бантик',type:'Аксессуар',price:28,art:'bow',c1:'#e9bd57',c2:'#fff0b0',desc:'Маленький праздничный бантик',look:{acc:'bow',accColor:'#e9bd57'}},
+ {id:'coat_midnight',name:'Пальто «Полночь»',type:'Верх',price:78,art:'coat',c1:'#39445f',c2:'#20283d',desc:'Длинное пальто с воротником',look:{top:'coat',shirt:'#39445f'}},
+ {id:'cardigan_berry',name:'Кардиган «Ягода»',type:'Верх',price:58,art:'cardigan',c1:'#a94e72',c2:'#6f2e4b',desc:'Кардиган с пуговицами',look:{top:'cardigan',shirt:'#a94e72'}},
+ {id:'vest_snow',name:'Пуховый жилет',type:'Верх',price:62,art:'vest',c1:'#d8e6f4',c2:'#829ab5',desc:'Объёмный простёганный жилет',look:{top:'vest',shirt:'#d8e6f4'}},
+ {id:'blouse_pearl',name:'Блузка «Жемчуг»',type:'Верх',price:52,art:'blouse',c1:'#f0e9df',c2:'#c9b9a7',desc:'Блузка с воротником',look:{top:'blouse',shirt:'#f0e9df'}},
+ {id:'shorts_denim',name:'Джинсовые шорты',type:'Низ',price:34,art:'shorts',c1:'#7295c2',c2:'#3e5f8c',desc:'Шорты с отворотами',look:{bottom:'shorts',pants:'#7295c2'}},
+ {id:'shorts_mint',name:'Мятные шорты',type:'Низ',price:32,art:'shorts',c1:'#83cdb7',c2:'#478c79',desc:'Мягкий мятный оттенок',look:{bottom:'shorts',pants:'#83cdb7'}},
+ {id:'skirt_pleated',name:'Плиссированная юбка',type:'Низ',price:49,art:'pleated',c1:'#d6b3a0',c2:'#9d6f62',desc:'Юбка с объёмными складками',look:{bottom:'pleated',pants:'#d6b3a0'}},
+ {id:'dress_berry',name:'Платье «Клюква»',type:'Низ',price:82,art:'dress',c1:'#a8445c',c2:'#642b46',desc:'Платье с пышной юбкой',look:{bottom:'dress',pants:'#a8445c'}},
+ {id:'beret_cream',name:'Кремовый берет',type:'Аксессуар',price:33,art:'beanie',c1:'#e9dfcc',c2:'#b7a58a',desc:'Мягкий элегантный берет',look:{acc:'beret',accColor:'#e9dfcc'}},
+ {id:'backpack_mint',name:'Мини-рюкзак',type:'Аксессуар',price:46,art:'backpack',c1:'#65bca5',c2:'#347d6b',desc:'Рюкзак за плечами',look:{acc:'backpack',accColor:'#65bca5'}}
 ];
 let owWardrobeOwned = [], owWardrobeFilter = 'Все', owShopFilter = 'Все';
+const OW_LOOK_KEYS=['skin','hair','shirt','pants','gender','hairStyle','top','bottom','acc','accColor','bootColor','soleColor'];
+function owCurrentLook(){const l=profiles[me.id]?.look||{},o={};OW_LOOK_KEYS.forEach(k=>{if(l[k]!==undefined)o[k]=l[k]});return o;}
+function owSavedLooks(){const a=profiles[me.id]?.look?.savedOutfits;return Array.isArray(a)?a.slice(0,3):[];}
+async function owPersistLook(l){const {error}=await sb.from('profiles').update({look:l}).eq('id',me.id);if(error)throw error;await loadProfiles();}
+async function owSaveOutfit(i){const a=owSavedLooks(),old=a[i]||{},name=prompt('Название образа',old.name||('Образ '+(i+1)));if(name===null)return;a[i]={name:name.trim().slice(0,24)||('Образ '+(i+1)),look:owCurrentLook()};const l=Object.assign({},profiles[me.id]?.look||{},{savedOutfits:a});try{await owPersistLook(l);renderWardrobe();toast('Образ сохранён');}catch(e){toast('Не удалось сохранить: '+e.message);}}
+async function owWearOutfit(i){const o=owSavedLooks()[i];if(!o?.look)return;const l=Object.assign({},profiles[me.id]?.look||{},o.look,{savedOutfits:owSavedLooks()});try{await owPersistLook(l);renderWardrobe();toast('Образ надет');}catch(e){toast('Не удалось надеть: '+e.message);}}
+async function owDeleteOutfit(i){const a=owSavedLooks();a[i]=null;const l=Object.assign({},profiles[me.id]?.look||{},{savedOutfits:a});try{await owPersistLook(l);renderWardrobe();}catch(e){toast('Не удалось удалить: '+e.message);}}
 async function owWalletBalance(){const {data,error}=await sb.from('wallets').select('balance').eq('user_id',me.id).maybeSingle();if(error)throw error;return Number(data?.balance ?? 0)}
 async function owLoadWardrobe(){const {data,error}=await sb.from('wardrobe_items').select('item_code').eq('user_id',me.id);if(error)throw error;owWardrobeOwned=(data||[]).map(x=>x.item_code)}
 function owBackHead(title){return `<div class="owhead"><button class="owback" onclick="go('activities')" aria-label="Назад"><i data-lucide="chevron-left"></i></button><b>${title}</b></div>`}
 function owClothesArt(item){
  const a=item.c1,b=item.c2,id=item.id;
  const shapes={
+ coat:`<path d="M58 31 70 24H90L102 31 124 48 112 69 102 60 111 119H49L58 60 48 69 36 48Z" fill="url(#g-${id})"/><path d="M68 28 80 46 92 28 87 115H73Z" fill="${b}"/><path d="M80 47V115M70 64h7m6 0h7m-14 17h7m6 0h7" stroke="#f7e9d8" stroke-width="2"/>`,
+ cardigan:`<path d="M58 32 70 25H90L102 32 124 49 112 68 102 60 108 114H52L58 60 48 68 36 49Z" fill="url(#g-${id})"/><path d="M80 29V114" stroke="#f5e8dc" stroke-width="4"/><circle cx="85" cy="56" r="2.5" fill="#f5e8dc"/><circle cx="85" cy="72" r="2.5" fill="#f5e8dc"/><circle cx="85" cy="88" r="2.5" fill="#f5e8dc"/>`,
+ vest:`<path d="M62 29 72 24H88L98 29 112 48 101 62 94 53 101 114H59L66 53 59 62 48 48Z" fill="url(#g-${id})"/><path d="M80 29V113M62 48H98M61 66H99M60 84H100" stroke="#fff" stroke-width="3" opacity=".7"/>`,
+ blouse:`<path d="M59 34 70 27H90L101 34 124 49 112 68 102 60 107 110H53L58 60 48 68 36 49Z" fill="url(#g-${id})"/><path d="M68 28 80 48 92 28 86 55 80 64 74 55Z" fill="#fff8ed" stroke="${b}" stroke-width="2"/>`,
+ shorts:`<path d="M51 25H109L108 65 104 104H82L78 69 74 104H52L48 65Z" fill="url(#g-${id})"/><path d="M51 36H109M80 35V68M52 56H76M84 56H106" stroke="#fff" stroke-width="3" opacity=".75"/>`,
+ pleated:`<path d="M57 27H103L108 48 128 111Q80 127 32 111L52 48Z" fill="url(#g-${id})"/><path d="M52 48H108M55 51 46 109M68 51 64 115M80 51V118M92 51 96 115M105 51 114 109" stroke="#fff" stroke-width="3" opacity=".7"/>`,
+ backpack:`<path d="M48 42Q48 25 80 25Q112 25 112 42V105Q80 119 48 105Z" fill="url(#g-${id})" stroke="${b}" stroke-width="3"/><path d="M59 39Q80 12 101 39" fill="none" stroke="${b}" stroke-width="6"/><path d="M56 70Q80 62 104 70V96Q80 105 56 96Z" fill="${a}" stroke="${b}" stroke-width="2"/>`,
+
  hoodie:`<path d="M56 35 70 25Q80 19 90 25L104 35 125 48 113 68 103 61 108 112H52L57 61 47 68 35 48Z" fill="url(#g-${id})"/><path d="M68 28Q80 8 92 28L88 43H72Z" fill="${a}" stroke="${b}" stroke-width="2"/><path d="M69 94H91V108H69Z" fill="${b}" opacity=".3"/>`,
  sweater:`<path d="M58 34 70 27H90L102 34 125 48 113 68 103 61 108 112H52L57 61 47 68 35 48Z" fill="url(#g-${id})"/><path d="M54 82H106M54 91H106" stroke="#fff" stroke-width="4"/><path d="M61 75l5 5 5-5 5 5 5-5 5 5 5-5 5 5 5-5" fill="none" stroke="${b}" stroke-width="2"/>`,
  jacket:`<path d="M58 34 70 26H90L102 34 126 49 113 70 103 62 108 114H52L57 62 47 70 34 49Z" fill="url(#g-${id})"/><path d="M80 29V113" stroke="#fff" stroke-width="3"/><path d="M66 39 76 48 70 55 59 43M94 39 84 48 90 55 101 43" fill="none" stroke="${b}" stroke-width="2"/>`,
@@ -3921,16 +3987,18 @@ async function renderClothingShop(){
 function owDrawShop(){const g=$('#ow-shop-grid');if(!g)return;const items=OW_CLOTHES.filter(x=>owShopFilter==='Все'||x.type===owShopFilter);g.innerHTML=items.map(x=>owClothesCard(x,owWardrobeOwned.includes(x.id),true)).join('');g.querySelectorAll('[data-buy-cloth]').forEach(b=>b.onclick=()=>owBuyCloth(b.dataset.buyCloth,b));if(window.lucide)lucide.createIcons()}
 async function owBuyCloth(id,btn){const item=OW_CLOTHES.find(x=>x.id===id);if(!item||btn.disabled)return;btn.disabled=true;const msg=$('#ow-shop-msg');try{const {data,error}=await sb.rpc('purchase_clothing',{p_item_code:id});if(error)throw error;await owLoadWardrobe();const bal=await owWalletBalance();$('#ow-cloth-balance').textContent=bal+' ⭐';owDrawShop();if(msg)msg.textContent='Покупка успешна! '+item.name+' добавлена в гардероб.';}catch(e){btn.disabled=false;if(msg)msg.textContent=e.message.includes('Insufficient')?'Недостаточно искорок для покупки.':'Покупка не выполнена: '+e.message;}}
 async function renderWardrobe(){
- $('#view').innerHTML=`${owBackHead('Гардероб')}<div class="card"><p class="muted">Здесь находятся все купленные вещи. Надень предмет, чтобы изменить образ персонажа.</p><div class="clothes-tabs">${['Все','Верх','Низ','Обувь','Аксессуар'].map(x=>`<button class="${owWardrobeFilter===x?'on':''}" data-wardrobe-filter="${x}">${x}</button>`).join('')}</div><div class="clothes-grid" id="ow-wardrobe-grid"><p class="muted">Загрузка…</p></div><p class="muted" id="ow-wardrobe-msg" style="font-size:12px;margin-top:10px"></p><button class="btn ghost" style="width:100%;margin-top:10px" onclick="go('clothing_shop')">Открыть магазин</button></div>`;
+ $('#view').innerHTML=`${owBackHead('Гардероб')}<div class="card"><p class="muted">Здесь находятся все купленные вещи. Надень предмет, чтобы изменить образ персонажа.</p><div class="ow-outfits"><h3>Мои образы · 3 слота</h3><div class="ow-outfit-grid" id="ow-outfit-grid"></div></div><div class="clothes-tabs">${['Все','Верх','Низ','Обувь','Аксессуар'].map(x=>`<button class="${owWardrobeFilter===x?'on':''}" data-wardrobe-filter="${x}">${x}</button>`).join('')}</div><div class="clothes-grid" id="ow-wardrobe-grid"><p class="muted">Загрузка…</p></div><p class="muted" id="ow-wardrobe-msg" style="font-size:12px;margin-top:10px"></p><button class="btn ghost" style="width:100%;margin-top:10px" onclick="go('clothing_shop')">Открыть магазин</button></div>`;
  try{await owLoadWardrobe();owDrawWardrobe()}catch(e){const m=$('#ow-wardrobe-msg');if(m)m.textContent='Не удалось загрузить гардероб: '+e.message}
  $('#view').querySelectorAll('[data-wardrobe-filter]').forEach(b=>b.onclick=()=>{owWardrobeFilter=b.dataset.wardrobeFilter;renderWardrobe()});
 }
-function owDrawWardrobe(){const g=$('#ow-wardrobe-grid');if(!g)return;const items=OW_CLOTHES.filter(x=>owWardrobeOwned.includes(x.id)&&(owWardrobeFilter==='Все'||x.type===owWardrobeFilter));g.innerHTML=items.length?items.map(x=>owClothesCard(x,true,false)).join(''):'<p class="muted">Пока здесь пусто. Загляни в магазин одежды ⭐</p>';g.querySelectorAll('[data-equip-cloth]').forEach(b=>b.onclick=()=>owToggleCloth(b.dataset.equipCloth));if(window.lucide)lucide.createIcons()}
+function owDrawOutfits(){const g=$('#ow-outfit-grid');if(!g)return;const a=owSavedLooks();g.innerHTML=[0,1,2].map(i=>{const o=a[i];return `<div class="ow-outfit-slot"><div class="ow-outfit-number">ОБРАЗ ${i+1}</div><b>${o?esc(o.name||('Образ '+(i+1))):'Пустой слот'}</b><small>${o?'Сохранённый комплект':'Сохрани текущий вид'}</small><div class="ow-outfit-actions">${o?`<button class="btn" data-wear-outfit="${i}">Надеть</button><button class="btn ghost" data-save-outfit="${i}">Заменить</button><button class="btn ghost" data-delete-outfit="${i}">Удалить</button>`:`<button class="btn" data-save-outfit="${i}">Сохранить</button>`}</div></div>`}).join('');g.querySelectorAll('[data-save-outfit]').forEach(b=>b.onclick=()=>owSaveOutfit(+b.dataset.saveOutfit));g.querySelectorAll('[data-wear-outfit]').forEach(b=>b.onclick=()=>owWearOutfit(+b.dataset.wearOutfit));g.querySelectorAll('[data-delete-outfit]').forEach(b=>b.onclick=()=>owDeleteOutfit(+b.dataset.deleteOutfit));}
+function owDrawWardrobe(){owDrawOutfits();const g=$('#ow-wardrobe-grid');if(!g)return;const items=OW_CLOTHES.filter(x=>owWardrobeOwned.includes(x.id)&&(owWardrobeFilter==='Все'||x.type===owWardrobeFilter));g.innerHTML=items.length?items.map(x=>owClothesCard(x,true,false)).join(''):'<p class="muted">Пока здесь пусто. Загляни в магазин одежды ⭐</p>';g.querySelectorAll('[data-equip-cloth]').forEach(b=>b.onclick=()=>owToggleCloth(b.dataset.equipCloth));if(window.lucide)lucide.createIcons()}
 async function owToggleCloth(id){const item=OW_CLOTHES.find(x=>x.id===id);if(!item||!owWardrobeOwned.includes(id))return;const look=Object.assign({},profiles[me.id]?.look||{});const remove=owIsEquipped(item);if(remove)Object.keys(item.look).forEach(k=>delete look[k]);else Object.assign(look,item.look);const {error}=await sb.from('profiles').update({look}).eq('id',me.id);if(error){toast('Не удалось сохранить образ: '+error.message);return}await loadProfiles();owDrawWardrobe();toast(remove?'Вещь снята':'Образ сохранён!');}
+
+RELEASES.push({v:'2026-12-24r',items:['🧥 Переработана 3D-одежда: новые силуэты пальто, кардиганов, жилетов, блузок, шорт и юбок.','🧵 Добавлены текстуры ткани, швы, пуговицы и декоративные детали.','👗 В гардеробе доступны три слота для сохранения и повторного надевания образов.']});
 
 </script>
 </body>
 </html>
 
 
-RELEASES.push({v:'2026-12-24q',items:['🛍️ Каталог магазина расширен: 25 предметов одежды, обуви и аксессуаров.','🖼️ У каждого предмета появились отдельные иллюстрированные изображения в магазине и гардеробе.','🧢 Добавлены новые аксессуары: шапка, наушники и бантик; их можно надевать на персонажа.']});
