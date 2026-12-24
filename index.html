@@ -645,6 +645,68 @@ html[data-style="v3"] nav::before{content:'';position:absolute;left:18px;right:1
 .act-row{display:flex;align-items:center;gap:14px;width:100%;border:0;font:inherit;color:inherit;text-align:left;cursor:pointer}
 .act-row span{flex:1}.act-row small{display:block;opacity:.7}.act-row svg{width:26px;height:26px;flex:none;color:#5b3fd1}
 </style>
+
+<style id="word-game-public-wheel-style">
+/* OUR WORLD — responsive home and the agreed neon-purple game room */
+html[data-style="v3"] .wrap{width:min(100%,1160px);max-width:1160px;margin:0 auto;padding-left:clamp(12px,2.4vw,28px);padding-right:clamp(12px,2.4vw,28px)}
+html[data-style="v3"] #view{width:100%;max-width:1120px;margin:0 auto;min-width:0}
+html[data-style="v3"] .dash.owhome{width:100%;grid-template-columns:minmax(0,1.15fr) minmax(280px,.85fr);gap:14px;align-items:start}
+html[data-style="v3"] .owhome>.owuser{grid-column:1/-1}
+html[data-style="v3"] .owhome>.owtiles{grid-column:1;grid-row:2}
+html[data-style="v3"] .owhome>.ny-card{grid-column:2;grid-row:2}
+html[data-style="v3"] .owhome>.owstat{grid-column:1/-1;grid-row:3}
+html[data-style="v3"] .owhome>.ownews{grid-column:1/-1;grid-row:4}
+html[data-style="v3"] .owhome>.online3{grid-row:5}
+html[data-style="v3"] .owhome>.online3{grid-column:1/-1}
+html[data-style="v3"] .owtiles{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+html[data-style="v3"] .owhome .owtile{min-width:0;min-height:92px;padding:14px 8px!important;font-size:clamp(11px,1.1vw,14px)!important;line-height:1.2;overflow-wrap:anywhere}
+html[data-style="v3"] .owhome .owtile svg{width:27px;height:27px}
+html[data-style="v3"] .owhome .owstat{min-width:0}
+@media(max-width:760px){html[data-style="v3"] .wrap{padding-left:12px;padding-right:12px}html[data-style="v3"] .dash.owhome{grid-template-columns:minmax(0,1fr);gap:10px}html[data-style="v3"] .owhome>.owuser,html[data-style="v3"] .owhome>.owtiles,html[data-style="v3"] .owhome>.owstat,html[data-style="v3"] .owhome>.ownews,html[data-style="v3"] .owhome>.online3{grid-column:1;grid-row:auto}html[data-style="v3"] .owhome .owtile{min-height:82px;padding:11px 4px!important}}
+@media(max-width:360px){html[data-style="v3"] .owtiles{gap:6px}html[data-style="v3"] .owhome .owtile{font-size:10.5px!important}.owhome .ny-card .nyb{width:42px!important}}
+
+#view.wg-screen{max-width:760px!important;margin:0 auto!important;padding:0 10px 24px;color:#f8f4ff}
+#view.wg-screen .owhead{color:#d5b9ff;margin:8px 0 14px}
+#view.wg-screen .owhead b{color:#fff}
+#view.wg-screen .owback{background:#211638;color:#d9c1ff;border:1px solid #6241a3}
+#view.wg-screen .act-wrap{max-width:700px;gap:14px}
+#view.wg-screen .card{background:radial-gradient(ellipse at 50% 0%,rgba(113,64,205,.2),transparent 58%),linear-gradient(155deg,#171027,#0c0918)!important;color:#f7f1ff!important;border:1px solid rgba(164,112,255,.35)!important;border-radius:24px!important;box-shadow:0 12px 36px rgba(0,0,0,.32),0 0 22px rgba(115,63,224,.13)!important}
+#view.wg-screen .muted,#view.wg-screen .wg-hero p,#view.wg-screen .wg-wait p{color:#b8accd!important}
+#view.wg-screen .btn{background:linear-gradient(135deg,#a35cff,#6426d7)!important;color:#fff!important;border:1px solid #b98aff!important;border-radius:16px!important;box-shadow:0 6px 20px #7b3fe855}
+#view.wg-screen .btn.ghost{background:#211832!important;border-color:#554078!important;color:#e3d3ff!important;box-shadow:none}
+#view.wg-screen .wg-hero,#view.wg-screen .wg-turn,#view.wg-screen .wg-wait{padding:20px 16px;text-align:center;background:radial-gradient(circle at 50% 0%,rgba(133,83,255,.22),transparent 55%),#120d20!important}
+#view.wg-screen .wg-orb{width:78px;height:78px;font-size:42px;border-radius:24px}
+#view.wg-screen .wg-roomtop{padding:18px;text-align:left}
+#view.wg-screen .wg-roomtop .wg-room-name{font-size:20px;font-weight:900;color:#fff}
+#view.wg-screen .wg-players{gap:8px}
+#view.wg-screen .wg-player{background:rgba(143,102,220,.13);border:1px solid rgba(177,137,255,.12);border-radius:16px}
+#view.wg-screen .wg-ready{color:#c7a2ff}
+#view.wg-screen .wg-public-list{display:grid;gap:9px;margin-top:12px}
+#view.wg-screen .wg-public-room{display:flex;align-items:center;gap:11px;padding:12px;border-radius:17px;background:#1d1530;border:1px solid #4b3470;min-width:0}
+#view.wg-screen .wg-public-room .wg-public-meta{flex:1;min-width:0;display:grid;gap:3px}
+#view.wg-screen .wg-public-room .wg-public-meta b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#view.wg-screen .wg-public-room .wg-public-meta small{color:#b9a9d0}
+#view.wg-screen .wg-public-room .btn{padding:9px 13px;white-space:nowrap;flex:none}
+#view.wg-screen .wg-wheel-wrap{position:relative;width:min(78vw,340px);aspect-ratio:1;margin:4px auto 16px;filter:drop-shadow(0 0 16px #874aff88)}
+#view.wg-screen #wg-wheel{width:100%;height:100%;display:block;transform:rotate(0deg);transition:transform 4.2s cubic-bezier(.12,.72,.08,1);}
+#view.wg-screen .wg-wheel-pointer{position:absolute;z-index:2;left:50%;top:-5px;transform:translateX(-50%);width:38px;height:48px;background:linear-gradient(180deg,#d9b7ff,#7a35ed);clip-path:polygon(0 0,100% 0,50% 100%);filter:drop-shadow(0 3px 6px #000);}
+#view.wg-screen .wg-result{padding:19px 12px 14px;border:1.5px solid #9a5aff;border-radius:22px;background:linear-gradient(145deg,#24143d,#120d21);box-shadow:0 0 24px #8e54ff33}
+#view.wg-screen .wg-result small{display:block;color:#c5a8ed;letter-spacing:1px;font-weight:800}
+#view.wg-screen .wg-result h2{font-size:clamp(28px,7vw,44px);margin:7px 0;color:#fff;text-shadow:0 0 18px #9a5aff88}
+#view.wg-screen .wg-letter{display:inline-grid;place-items:center;min-width:76px;height:76px;padding:0 12px;border-radius:18px;background:linear-gradient(145deg,#8c45ff,#4c20ae);border:1px solid #c09aff;color:white;font-size:54px;box-shadow:0 0 22px #8a4bff77}
+#view.wg-screen .wg-category{color:#caaaff;font-size:12px;letter-spacing:1.3px;font-weight:900;text-transform:uppercase}
+#view.wg-screen .wg-timer{color:#c99aff;text-shadow:0 0 20px #974fff88}
+#view.wg-screen .wg-turn .row{gap:10px}
+#view.wg-screen .wg-turn .row button{min-height:56px}
+#view.wg-screen .wg-player-strip{display:flex;justify-content:center;gap:clamp(7px,2vw,16px);flex-wrap:wrap;margin:0 0 18px}
+#view.wg-screen .wg-player-mini{display:grid;justify-items:center;gap:4px;min-width:48px;font-size:11px;color:#e7dcf8}
+#view.wg-screen .wg-player-mini.active .av{border:3px solid #a76bff;box-shadow:0 0 18px #9d5cff}
+#view.wg-screen .wg-player-mini small{font-size:10px;color:#c19cff}
+#view.wg-screen .wg-wait{min-height:370px}
+#view.wg-screen .wg-wait-art{height:150px}
+@media(max-width:420px){#view.wg-screen{padding-left:6px;padding-right:6px}#view.wg-screen .wg-turn{padding:16px 10px}#view.wg-screen .wg-wheel-wrap{width:min(76vw,300px)}#view.wg-screen .wg-player-mini{min-width:42px}#view.wg-screen .wg-player-mini .av{width:42px!important;height:42px!important}}
+</style>
+
 </head>
 <body>
 <div id="app"></div>
@@ -774,6 +836,7 @@ function shell() {
   showNews();
 }
 function render() {
+  if (tab !== 'game') $('#view')?.classList.remove('wg-screen');
   document.body.dataset.activeTab = tab;
   document.querySelectorAll('nav button').forEach(b => b.classList.toggle('on', b.dataset.t === (['world', 'games', 'game', 'rating'].includes(tab) ? 'activities' : tab)));
   stopWorld(); document.body.classList.remove('inchat'); window.scrollTo(0, 0);
@@ -1212,7 +1275,7 @@ async function renderMemories() {
 }
 
 /* ---------- v3: home, users, calendar, ideas, news ---------- */
-const VERSION = '2026-12-22b';
+const VERSION = '2026-12-24k';
 const NEWS = ['🌍 «Мир» теперь настоящий 3D: комната с ёлкой, камином и гирляндой, друзья ходят в реальном времени (в профиле есть лёгкий режим)', '🧍 Редактор персонажа в профиле: цвет кожи, волос, одежды, шапка', '🔔 Уведомления: колокольчик вверху', '🔄 В кружках можно переключать камеру', '🎵 В профиле: настроение и любимая песня'];
 const PHRASES = ['Друзья — это семья, которую выбираешь сам.', 'Лучшие воспоминания начинаются со слов «а давайте…».', 'Хороший день — это день, когда вы вместе.', 'Смех с друзьями лечит почти всё.', 'Самые важные планы всегда начинаются в чате.', 'Сегодня отличный день, чтобы написать другу.'];
 const TASKS = ['Отправь другу своё любимое фото из архива.', 'Напиши в общий чат что-нибудь хорошее.', 'Поставь лайк трём публикациям.', 'Загрузи одно воспоминание в «Память».', 'Сделай мем из старого фото.', 'Предложи идею для встречи.'];
@@ -1873,7 +1936,7 @@ function buildRoom(sc) {
 .wg-hero h2{margin:16px 0 8px}.wg-hero p,.wg-wait p{color:var(--muted,#aaa);line-height:1.5}
 .wg-orb{width:94px;height:94px;margin:0 auto;border-radius:28px;display:grid;place-items:center;font-size:54px;font-weight:900;color:#fff;background:linear-gradient(145deg,#9b62ff,#5425b8);box-shadow:0 0 45px #854cff88;transform:rotate(-7deg)}
 .wg-join{margin-top:14px}.wg-join .row{gap:8px}.wg-join input{min-width:0;flex:1;text-transform:uppercase}
-.wg-roomtop{text-align:center;padding:24px}.wg-code{font-size:42px;letter-spacing:10px;font-weight:900;color:#c5a5ff;margin:12px 0}.wg-players{display:grid;gap:10px;margin:16px 0}.wg-player{display:flex;align-items:center;gap:12px;padding:10px;border-radius:16px;background:rgba(140,105,210,.09)}.wg-player>span:nth-child(2){display:grid;gap:3px;flex:1}.wg-player small{color:var(--muted,#aaa)}.wg-ready{font-size:24px;color:#b99aff}
+.wg-roomtop{text-align:center;padding:24px}.wg-players{display:grid;gap:10px;margin:16px 0}.wg-player{display:flex;align-items:center;gap:12px;padding:10px;border-radius:16px;background:rgba(140,105,210,.09)}.wg-player>span:nth-child(2){display:grid;gap:3px;flex:1}.wg-player small{color:var(--muted,#aaa)}.wg-ready{font-size:24px;color:#b99aff}
 .wg-turn{overflow:hidden}.wg-wheel{width:174px;height:174px;margin:4px auto 20px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(#9b68ff,#42218b,#c5a0ff,#6036b2,#9b68ff);padding:9px;box-shadow:0 0 40px #8e54ff77;animation:wgspin 2.6s cubic-bezier(.16,.7,.25,1) both}.wg-wheel-inner{width:100%;height:100%;border-radius:50%;background:#19112f;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#d9c5ff;gap:8px}.wg-wheel-inner b{font-size:13px;letter-spacing:2px}@keyframes wgspin{0%{transform:rotate(-540deg) scale(.7)}100%{transform:rotate(0) scale(1)}}
 .wg-secret{padding:20px 12px;border-radius:22px;background:rgba(145,96,255,.12);border:1px solid rgba(177,137,255,.3)}.wg-secret small{font-size:10px;letter-spacing:1.5px;color:#bda4ee}.wg-secret h2{font-size:30px;margin:12px 0}.wg-letter{font-size:64px;font-weight:900;line-height:1.1;color:#d4b5ff;text-shadow:0 0 25px #a56cff}
 .wg-timer{font-size:42px;font-weight:900;margin:18px 0 4px;color:#c5a5ff;font-variant-numeric:tabular-nums}.wg-turn .row{justify-content:center;margin-top:18px}.wg-turn .row button{flex:1;max-width:180px}
@@ -2853,7 +2916,7 @@ function renderActivities() {
   const card = (to, icon, title, text) => `<button class="card act-row" onclick="go('${to}')"><i data-lucide="${icon}"></i><span><b>${title}</b><small>${text}</small></span><i data-lucide="chevron-right"></i></button>`;
   $('#view').innerHTML = `${owHead('gamepad-2', 'Активности')}<div class="act-wrap">
     <div class="card act-world"><div class="act-art">${OW_HOUSE}</div><h3>Открытый мир</h3><p class="muted">Твоя комната и зимний городок: выходи через дверь, гуляй и сиди с друзьями на скамейках.</p><button class="btn" onclick="go('world')">Войти в мир</button></div>
-    ${card('games', 'dices', 'Игры', 'Квиз и «Угадай фото»')}${card('rating', 'trophy', 'Рейтинг', 'Очки и места всех игроков')}</div>`;
+    ${card('games', 'dices', 'Игры', 'Многопользовательские игры с друзьями')}${card('rating', 'trophy', 'Рейтинг', 'Очки и места всех игроков')}</div>`;
   if (window.lucide) lucide.createIcons();
 }
 function renderRating() {
@@ -2862,11 +2925,7 @@ function renderRating() {
 }
 
 const GAMES = [
-  { id: 'quiz', icon: 'brain', title: 'Как хорошо ты знаешь друзей', short: 'Вопросы о вашей компании', bg: '#5b3fd1,#c65bb4',
-    text: 'Проверь, насколько внимательно ты следишь за жизнью своих друзей.', load: () => quizQs() },
-  { id: 'guess', icon: 'image', title: 'Угадай, чьё фото', short: 'Кто загрузил этот кадр?', bg: '#241b50,#2f8f9d',
-    text: 'Перед тобой фото из общих воспоминаний. Вспомни, кто из друзей его загрузил.', load: () => guessQs() },
-  { id: 'wordletter', icon: 'type', title: 'Слово на букву', short: 'Объясняй слова необычным способом', bg: '#462080,#9a62ee', text: 'Объясни секретное слово, используя только слова на выпавшую букву.' }
+  { id: 'wordletter', icon: 'type', title: 'Слово на букву', short: 'Играй с друзьями в общей комнате', bg: '#462080,#9a62ee', text: 'Объясни секретное слово, используя только слова на выпавшую букву.' }
 ];
 let gameId = 'quiz';
 function openGame(id) { gameId = id; go('game'); }
@@ -2876,7 +2935,7 @@ function renderGames() {
   if (window.lucide) lucide.createIcons();
 }
 function renderGame() {
-  if (gameId === 'wordletter') { if (wordGameRoom?.id) { wgRefresh().catch(wgErr); return; } renderWordLetterGame(); return; }
+  if (gameId === 'wordletter') { if (wordGameRoom?.id) { if (!$('#view').classList.contains('wg-screen')) wordGameLastViewKey=''; wgRefresh().catch(wgErr); return; } renderWordLetterGame(); return; }
   const g = GAMES.find(x => x.id === gameId) || GAMES[0];
   $('#view').innerHTML = `<div class="owhead"><button class="owback" onclick="go('games')" aria-label="Назад"><i data-lucide="chevron-left"></i></button><b>Игры</b></div><div class="act-wrap">
     <div class="card gpage">${gameArt(g)}<h2>${g.title}</h2><p>${g.text}</p>
@@ -3537,81 +3596,99 @@ function wgStop(){ if(wordGamePoll){clearInterval(wordGamePoll);wordGamePoll=nul
 function wgAvatar(p,size=44){ return avatar(p || {display_name:'Игрок'},size); }
 function wgPlayerName(p){ return esc(p?.display_name || 'Игрок'); }
 function wgRoomCode(){ return String(wordGameRoom?.code || ''); }
+let wordGameLobbyPoll = null;
+const WG_CATEGORIES = ['Путешествие','Лотерея','Природа','Планета','Праздник'];
+function wgScreenOn(){ $('#view')?.classList.add('wg-screen'); }
+function wgStopLobby(){ if(wordGameLobbyPoll){clearInterval(wordGameLobbyPoll);wordGameLobbyPoll=null;} }
 function renderWordLetterGame(){
-  wgStop(); wordGameRoom=null; wordGameTask=null; wordGameLastViewKey='';
+  wgStop(); wgStopLobby(); wordGameRoom=null; wordGameTask=null; wordGameLastViewKey='';
   $('#view').innerHTML=`<div class="owhead"><button class="owback" onclick="go('games')"><i data-lucide="chevron-left"></i></button><b>Слово на букву</b></div>
-  <div class="act-wrap"><div class="card wg-hero"><div class="wg-orb">П</div><h2>Слово на букву</h2><p>Объясни секретное слово, используя только слова на выпавшую букву. Остальные должны догадаться!</p>
-  <button class="btn" onclick="wgCreate()">Создать комнату</button></div>
-  <div class="card wg-join"><h3>Есть код приглашения?</h3><div class="row"><input id="wg-code" maxlength="6" placeholder="КОД" autocomplete="off"><button class="btn" onclick="wgJoin()">Войти</button></div></div></div>`;
-  if(window.lucide)lucide.createIcons();
+  <div class="act-wrap"><div class="card wg-hero"><div class="wg-orb">А</div><h2>Слово на букву</h2><p>Объясняй секретное слово, используя только слова на выпавшую букву. Создай комнату — она появится в общем списке, и друзья смогут присоединиться.</p>
+  <button class="btn" onclick="wgCreate()">＋ Создать комнату</button></div>
+  <div class="card"><div class="row" style="justify-content:space-between;align-items:center"><h3>Открытые комнаты</h3><button class="btn ghost" style="padding:8px 12px" onclick="wgLoadPublicRooms()">↻ Обновить</button></div><p class="muted" style="font-size:13px;margin-top:5px">Нажми «Присоединиться», чтобы войти в игру.</p><div id="wg-public-rooms" class="wg-public-list"><p class="muted">Загружаем комнаты…</p></div></div></div>`;
+  wgScreenOn(); if(window.lucide)lucide.createIcons();
+  wgLoadPublicRooms().catch(wgErr); wordGameLobbyPoll=setInterval(()=>wgLoadPublicRooms().catch(()=>{}),3000);
+}
+async function wgLoadPublicRooms(){
+  const box=$('#wg-public-rooms'); if(!box || tab!=='game') {wgStopLobby();return;}
+  const rows=await wgCall('word_game_public_rooms');
+  if(!box.isConnected)return;
+  if(!rows || !rows.length){box.innerHTML='<div class="wg-wait" style="min-height:100px;padding:20px"><b>Пока нет открытых комнат</b><p>Создай первую — друзья увидят её здесь.</p></div>';return;}
+  box.innerHTML=rows.map(r=>{const p=profiles[r.owner_id]||{display_name:r.owner_name||'Игрок'};return `<div class="wg-public-room">${wgAvatar(p,46)}<span class="wg-public-meta"><b>${wgPlayerName(p)} создал(а) комнату</b><small>${r.player_count} / 12 игроков · ${r.status==='lobby'?'Ожидает игроков':'Игра началась'}</small></span><button class="btn" onclick="wgJoinPublic('${r.id}')">Присоединиться</button></div>`;}).join('');
 }
 async function wgCreate(){
-  try{const d=await wgCall('word_game_create_room'); await wgOpenRoom(d.room_id);}
+  try{wgStopLobby();const d=await wgCall('word_game_create_room');await wgOpenRoom(d.room_id);}
   catch(e){wgErr(e);}
 }
-async function wgJoin(){
-  const code=($('#wg-code')?.value||'').trim().toUpperCase();
-  if(!code)return toast('Введи код комнаты');
-  try{const d=await wgCall('word_game_join_room',{p_code:code});await wgOpenRoom(d.room_id);}
-  catch(e){wgErr(e);}
+async function wgJoinPublic(id){
+  try{wgStopLobby();await wgCall('word_game_join_public_room',{p_room_id:id});await wgOpenRoom(id);}
+  catch(e){wgErr(e);renderWordLetterGame();}
 }
 async function wgOpenRoom(id){
-  wgStop(); wordGameRoom={id}; wordGameTask=null; tab='game'; render();
-  await wgRefresh();
-  wordGamePoll=setInterval(()=>wgRefresh().catch(()=>{}),1800);
+  wgStopLobby();wgStop();wordGameRoom={id};wordGameTask=null;tab='game';render();await wgRefresh();wordGamePoll=setInterval(()=>wgRefresh().catch(()=>{}),1800);
 }
 async function wgRefresh(){
   if(!wordGameRoom?.id || wordGameBusy)return;
   const data=await wgCall('word_game_state',{p_room_id:wordGameRoom.id});
   if(!data){wgStop();toast('Комната больше не существует');go('games');return;}
   wordGameRoom=data;
-  if(data.status==='playing' && data.current_player_id===me.id){
-    try{wordGameTask=await wgCall('word_game_my_task',{p_room_id:wordGameRoom.id});}catch(e){wordGameTask=null;}
-  }else wordGameTask=null;
+  if(data.status==='playing' && data.current_player_id===me.id){try{wordGameTask=await wgCall('word_game_my_task',{p_room_id:wordGameRoom.id});}catch(e){wordGameTask=null;}}
+  else wordGameTask=null;
   const viewKey=JSON.stringify({id:data.id,status:data.status,round:data.round_no,current:data.current_player_id,started:data.turn_started_at,players:data.players,task:wordGameTask});
   if(tab==='game' && viewKey!==wordGameLastViewKey){wordGameLastViewKey=viewKey;wgRenderRoom();}
 }
+function wgDrawWheel(canvas){
+  if(!canvas)return;const ctx=canvas.getContext('2d');if(!ctx)return;const size=canvas.width=canvas.height=420,c=size/2,r=190,step=Math.PI*2/WG_CATEGORIES.length;
+  const colors=['#48227f','#28164b','#59309a','#321d61','#4c267e'];
+  ctx.clearRect(0,0,size,size);
+  WG_CATEGORIES.forEach((name,i)=>{const a=-Math.PI/2+i*step;ctx.beginPath();ctx.moveTo(c,c);ctx.arc(c,c,r,a,a+step);ctx.closePath();ctx.fillStyle=colors[i];ctx.fill();ctx.strokeStyle='#9d69f5';ctx.lineWidth=4;ctx.stroke();ctx.save();ctx.translate(c,c);ctx.rotate(a+step/2);ctx.textAlign='right';ctx.textBaseline='middle';ctx.fillStyle='#fff';ctx.shadowColor='#b77aff';ctx.shadowBlur=8;ctx.font='bold 20px Nunito, sans-serif';ctx.fillText(name, r-24, 0);ctx.restore();});
+  ctx.beginPath();ctx.arc(c,c,61,0,Math.PI*2);ctx.fillStyle='#38166f';ctx.fill();ctx.lineWidth=7;ctx.strokeStyle='#b17cff';ctx.stroke();ctx.fillStyle='#fff';ctx.font='bold 48px sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('↻',c,c+1);
+  ctx.beginPath();ctx.arc(c,c,r+5,0,Math.PI*2);ctx.strokeStyle='#a56aff';ctx.lineWidth=9;ctx.shadowColor='#9b5cff';ctx.shadowBlur=22;ctx.stroke();ctx.shadowBlur=0;
+  for(let i=0;i<20;i++){const a=i*Math.PI*2/20;ctx.beginPath();ctx.arc(c+Math.cos(a)*(r+9),c+Math.sin(a)*(r+9),4.5,0,Math.PI*2);ctx.fillStyle='#ead6ff';ctx.shadowColor='#b879ff';ctx.shadowBlur=12;ctx.fill();}ctx.shadowBlur=0;
+}
+function wgSpinWheel(category){
+  const canvas=$('#wg-wheel');if(!canvas)return;wgDrawWheel(canvas);const i=Math.max(0,WG_CATEGORIES.indexOf(category));const target=360*5-(i*72+36);canvas.style.transition='none';canvas.style.transform='rotate(0deg)';void canvas.offsetWidth;canvas.style.transition='transform 4.2s cubic-bezier(.12,.72,.08,1)';canvas.style.transform=`rotate(${target}deg)`;
+}
 function wgRenderRoom(){
-  const r=wordGameRoom;if(!r)return;
-  const players=r.players||[],mine=players.find(p=>p.id===me.id),current=players.find(p=>p.id===r.current_player_id);
+  const r=wordGameRoom;if(!r)return;const players=r.players||[],mine=players.find(p=>p.id===me.id),current=players.find(p=>p.id===r.current_player_id);
   const owner=r.owner_id===me.id,playing=r.status==='playing',myTurn=playing&&r.current_player_id===me.id;
   if(!playing){
-    $('#view').innerHTML=`<div class="owhead"><button class="owback" onclick="wgLeaveView()"><i data-lucide="chevron-left"></i></button><b>Комната «Слово на букву»</b></div>
-    <div class="act-wrap"><div class="card wg-roomtop"><span class="tag">КОД ПРИГЛАШЕНИЯ</span><div class="wg-code">${esc(r.code)}</div><button class="btn ghost" onclick="navigator.clipboard?.writeText('${esc(r.code)}').then(()=>toast('Код скопирован')).catch(()=>toast('Код: ${esc(r.code)}'))">Копировать код</button><p class="muted">Отправь этот код друзьям, чтобы они подключились.</p></div>
+    $('#view').innerHTML=`<div class="owhead"><button class="owback" onclick="wgLeaveView()"><i data-lucide="chevron-left"></i></button><b>Слово на букву</b></div>
+    <div class="act-wrap"><div class="card wg-roomtop"><div class="wg-room-name">${wgPlayerName(players.find(p=>p.id===r.owner_id))} создал(а) комнату</div><p class="muted" style="margin-top:5px">Комната видна всем участникам OUR WORLD. Ожидаем игроков!</p></div>
     <div class="card"><div class="row" style="justify-content:space-between"><h3>Участники</h3><span class="tag">${players.length} / 12</span></div><div class="wg-players">${players.map(p=>`<div class="wg-player">${wgAvatar(p,48)}<span><b>${wgPlayerName(p)}</b><small>${p.id===r.owner_id?'Создатель':(p.ready?'Готов':'Ожидает')}</small></span>${p.id===me.id?`<span class="wg-ready">${p.ready?'✓':'…'}</span>`:''}</div>`).join('')}</div>
     <button class="btn ${mine?.ready?'ghost':''}" onclick="wgReady(${!mine?.ready})">${mine?.ready?'Не готов':'Я готов'}</button>
     ${owner?`<button class="btn" style="margin-top:10px" onclick="wgStart()" ${players.length<2||players.some(p=>!p.ready)?'disabled':''}>Начать игру</button>`:`<p class="muted wg-center">Создатель запустит игру, когда все будут готовы.</p>`}</div></div>`;
   }else if(myTurn){
     const left=Math.max(0,Math.ceil((new Date(r.turn_started_at).getTime()+60000-Date.now())/1000));
-    $('#view').innerHTML=`<div class="owhead"><b>Твой ход!</b><span class="tag">Раунд ${r.round_no}</span></div><div class="act-wrap"><div class="card wg-turn">
-    <div class="wg-wheel"><div class="wg-wheel-inner"><span>✦</span><b>${wordGameTask?'ГОТОВО':'КРУТИМ'}</b><span>✦</span></div></div>
-    ${wordGameTask?`<div class="wg-secret"><small>ОБЪЯСНИ ЭТО СЛОВО</small><h2>${esc(wordGameTask.word)}</h2><small>ИСПОЛЬЗУЙ ТОЛЬКО СЛОВА НА БУКВУ</small><div class="wg-letter">${esc(wordGameTask.letter)}</div></div>`:`<p>Выбираем секретное задание…</p>`}
-    <div class="wg-timer" id="wg-timer">${left}</div><p class="muted">У тебя 60 секунд. Нельзя произносить само слово и его однокоренные формы.</p>
-    <div class="row"><button class="btn ghost" onclick="wgAdvance('pass')">Пас</button><button class="btn" onclick="wgAdvance('next')">Далее</button></div></div></div>`;
-    wgStartTimer();
+    $('#view').innerHTML=`<div class="owhead"><button class="owback" onclick="wgLeaveView()"><i data-lucide="chevron-left"></i></button><b>Твой ход!</b><span class="tag">Раунд ${r.round_no}</span></div><div class="act-wrap"><div class="card wg-turn">
+    <div class="wg-player-strip">${players.map(p=>`<div class="wg-player-mini ${p.id===me.id?'active':''}">${wgAvatar(p,48)}<b>${wgPlayerName(p)}</b><small>${p.id===r.current_player_id?'Ходит':'Готов'}</small></div>`).join('')}</div>
+    <div class="wg-wheel-wrap"><div class="wg-wheel-pointer"></div><canvas id="wg-wheel" width="420" height="420" aria-label="Колесо категорий"></canvas></div>
+    ${wordGameTask?`<div class="wg-result"><small>ВЫПАЛО СЛОВО</small><h2>${esc(wordGameTask.word)}</h2><div class="wg-category">${esc(wordGameTask.category||'Случайная категория')}</div><div style="margin:8px 0 4px;color:#bba5d8">Буква</div><div class="wg-letter">${esc(wordGameTask.letter)}</div></div>`:`<p>Колесо выбирает категорию и задание…</p>`}
+    <div class="wg-timer" id="wg-timer">${left}</div><p class="muted">Тебе даётся 60 секунд, чтобы объяснить слово только словами на эту букву.</p>
+    <div class="row"><button class="btn ghost" onclick="wgAdvance('pass')">☝ Пас</button><button class="btn" onclick="wgAdvance('next')">▶ Далее</button></div></div></div>`;
+    wgSpinWheel(wordGameTask?.category||WG_CATEGORIES[Math.floor(Math.random()*WG_CATEGORIES.length)]);wgStartTimer();
   }else{
-    $('#view').innerHTML=`<div class="owhead"><b>Слово на букву</b><span class="tag">Раунд ${r.round_no}</span></div><div class="act-wrap"><div class="card wg-wait">
+    $('#view').innerHTML=`<div class="owhead"><button class="owback" onclick="wgLeaveView()"><i data-lucide="chevron-left"></i></button><b>Слово на букву</b><span class="tag">Раунд ${r.round_no}</span></div><div class="act-wrap"><div class="card wg-wait">
     <div class="wg-wait-art"><div class="wg-wait-stars">✦　✧　✦</div><div class="wg-thinking">💭</div><div class="wg-wait-dots"><i></i><i></i><i></i></div></div>
-    ${wgAvatar(current,76)}<h2>${wgPlayerName(current)}</h2><p>Ждём, пока игрок объяснит слово</p><div class="wg-random" id="wg-random">Кажется, сейчас будет интересно…</div><div class="wg-wait-timer">⏳ Ход длится до 60 секунд</div></div></div>`;
+    ${wgAvatar(current,76)}<h2>${wgPlayerName(current)}</h2><p>Ждём, пока игрок объяснит слово…</p><div class="wg-random" id="wg-random">Кажется, сейчас будет интересно!</div><div class="wg-wait-timer">⏳ Ход длится до 60 секунд</div><div class="wg-player-strip" style="margin-top:22px">${players.map(p=>`<div class="wg-player-mini ${p.id===r.current_player_id?'active':''}">${wgAvatar(p,42)}<b>${wgPlayerName(p)}</b></div>`).join('')}</div></div></div>`;
     wgStartWaitPhrases();
   }
-  if(window.lucide)lucide.createIcons();
+  wgScreenOn();if(window.lucide)lucide.createIcons();
 }
 function wgStartTimer(){
-  const el=$('#wg-timer');if(!el)return;
-  const tick=()=>{const n=Math.max(0,Math.ceil((new Date(wordGameRoom.turn_started_at).getTime()+60000-Date.now())/1000));if(el)el.textContent=n;if(n===0&&!wordGameBusy)wgAdvance('timeout');};
+  const el=$('#wg-timer');if(!el)return;const tick=()=>{const n=Math.max(0,Math.ceil((new Date(wordGameRoom.turn_started_at).getTime()+60000-Date.now())/1000));if(el)el.textContent=n;if(n===0&&!wordGameBusy)wgAdvance('timeout');};
   tick();const old=window.__wgTimer;if(old)clearInterval(old);window.__wgTimer=setInterval(tick,500);
 }
 function wgStartWaitPhrases(){
   const phrases=['Кажется, сейчас будет интересно…','Подбираем слова… но только на одну букву!','Не подсказывайте, даже глазами 👀','Это объяснение войдёт в историю.','Держим кулачки за отвечающего!'];
-  const el=$('#wg-random');if(!el)return;let i=Math.floor(Math.random()*phrases.length);el.textContent=phrases[i];
-  const old=window.__wgPhrase;if(old)clearInterval(old);window.__wgPhrase=setInterval(()=>{if(!el.isConnected)return clearInterval(window.__wgPhrase);i=(i+1)%phrases.length;el.textContent=phrases[i];},5000);
+  const el=$('#wg-random');if(!el)return;let i=Math.floor(Math.random()*phrases.length);el.textContent=phrases[i];const old=window.__wgPhrase;if(old)clearInterval(old);window.__wgPhrase=setInterval(()=>{if(!el.isConnected)return clearInterval(window.__wgPhrase);i=(i+1)%phrases.length;el.textContent=phrases[i];},5000);
 }
 async function wgReady(v){try{await wgCall('word_game_set_ready',{p_room_id:wordGameRoom.id,p_ready:v});await wgRefresh();}catch(e){wgErr(e);}}
 async function wgStart(){try{await wgCall('word_game_start',{p_room_id:wordGameRoom.id});await wgRefresh();}catch(e){wgErr(e);}}
 async function wgAdvance(action){if(wordGameBusy)return;wordGameBusy=true;try{await wgCall('word_game_advance',{p_room_id:wordGameRoom.id,p_action:action});wordGameTask=null;await wgRefresh();}catch(e){wgErr(e);}finally{wordGameBusy=false;}}
-function wgLeaveView(){wgStop();wordGameRoom=null;wordGameTask=null;wordGameLastViewKey='';go('games');}
-RELEASES.push({v:'2026-12-24a',items:['🎮 Новая многопользовательская игра «Слово на букву»: комнаты по коду, готовность игроков, секретное задание, таймер и смена ходов.']});
+function wgLeaveView(){wgStop();wgStopLobby();if(window.__wgTimer)clearInterval(window.__wgTimer);if(window.__wgPhrase)clearInterval(window.__wgPhrase);wordGameRoom=null;wordGameTask=null;wordGameLastViewKey='';go('games');}
+RELEASES.push({v:'2026-12-24a',items:['🎮 Новая многопользовательская игра «Слово на букву»: открытые комнаты, готовность игроков, секретное задание, таймер и смена ходов.']});
+RELEASES.push({v:'2026-12-24k',items:['🚪 Убраны коды приглашения: теперь открытые комнаты видны всем участникам OUR WORLD.','📱 Исправлена адаптация главной страницы для телефонов и планшетов.','🎡 В «Слове на букву» появилось большое неоновое колесо с категориями, анимацией и результатом.','🧹 Убраны игры «Угадай, чьё фото» и «Как хорошо ты знаешь друзей».']});
 
 </script>
 </body>
