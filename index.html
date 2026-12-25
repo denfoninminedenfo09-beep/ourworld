@@ -854,6 +854,7 @@ html[data-style="v3"] .owhome .owstat{min-width:0}
 .bkplate div{display:flex;gap:10px;align-items:center;padding:12px 18px;border-radius:12px;background:radial-gradient(circle at 10% 10%,#8a6a4a55,transparent 30%),linear-gradient(#e8dcc6,#c9b89b);border:3px solid #6b5138;box-shadow:0 8px 20px #0009}.bkplate em{font-style:normal;font-size:30px}.bkplate b{color:#1d1410;font-size:22px;font-weight:900;text-transform:uppercase}
 .bkplate span{padding:6px 14px;background:#f0ddb4;color:#2a1c10;font-style:italic;transform:rotate(-1.2deg);box-shadow:0 4px 10px #0007;font-size:14px}
 .bkset label{display:block;margin-bottom:10px;font-weight:800}.bkset select{display:block;width:100%;margin-top:4px;padding:11px;border-radius:14px;border:2px solid #e3defc;background:#fff;color:#241b50;font:inherit}</style>
+<style>html body #view #bk .btn{height:auto;white-space:normal;line-height:1.3;max-width:100%}</style>
 </head>
 <body>
 <div id="app"></div>
@@ -973,7 +974,7 @@ function shell() {
     <div class="sbf" id="sbf"></div>
   </nav>`;
   $('#menu').onclick = openMenu; initChrome();
-  document.querySelectorAll('nav button').forEach(b => b.onclick = () => { tab = b.dataset.t; if (tab === 'chat') chatOpen = false; render(); updateOWMusic(true); });
+  document.querySelectorAll('nav button').forEach(b => b.onclick = () => { tab = owRoute(b.dataset.t); if (tab === 'chat') chatOpen = false; render(); updateOWMusic(true); });
   render();
   startRealtime();
   startPresence();
@@ -2891,7 +2892,7 @@ function setSit(g, on) {
 }
 
 /* ---------- v7: games, wheel, themes, character v2, chat tools, update ---------- */
-const APP_VER = '2026-12-25t';
+const APP_VER = '2026-12-25u';
 let leaderId = null;
 const nm = p => (p.id === leaderId ? '👑 ' : '') + esc(p.display_name);
 async function loadLeader() { const { data } = await sb.from('leaderboard').select('*').order('points', { ascending: false }).limit(1); leaderId = data && data[0] && data[0].points > 0 ? data[0].user_id : null; }
@@ -3154,10 +3155,10 @@ const bkOpt=(id,list)=>`<select id="${id}">${list.map(([v,t])=>`<option value="$
 const bkPlate=(ci,sub)=>`<div class="bkplate" style="background-image:linear-gradient(#1a0f0a55,#1a0f0acc),url(${BK_BG})"><div><em>${BK_CAT[ci][0]}</em><b>${BK_CAT[ci][1]}</b></div><span>${sub}</span></div>`;
 const bkHero=()=>`<img class="bkcover" src="${BK_COVER}" alt="Бункер. Выживут только двое">`;
 function bkHome(list){
-  $('#bk').innerHTML=`${bkHero()}<div class="card bkset"><h3>Новая комната</h3><label>Катастрофа${bkOpt('bk-cat',[[-1,'🎲 Случайная'],...BK_CAT.map((c,i)=>[i,c[0]+' '+c[1]])])}</label><label>Мест в бункере${bkOpt('bk-sp',[[2,'2'],[1,'1'],[3,'3'],[4,'4']])}</label><label>Обсуждение${bkOpt('bk-talk',[[120,'2 минуты'],[0,'Без таймера'],[60,'1 минута'],[180,'3 минуты'],[300,'5 минут']])}</label><button class="btn bkred" id="bk-new">＋ Создать комнату</button></div>
-  <div class="card"><h3>Открытые комнаты</h3>${list.length?list.map(r=>`<div class="bkrow">${bkAva(r.host,40)}<span><b>Комната: ${bkName(r.host)}</b><small>${r.n}/10 игроков${r.status==='play'?' · игра идёт':''}</small></span><button class="btn" data-j="${r.id}">${r.mine?'Вернуться':'Войти'}</button></div>`).join(''):'<p class="muted">Пока пусто. Создай первую комнату, друзья увидят её здесь.</p>'}</div>
+  $('#bk').innerHTML=`${bkHero()}<div class="card bkset"><h3>Новая комната</h3><label>Катастрофа${bkOpt('bk-cat',[[-1,'🎲 Случайная'],...BK_CAT.map((c,i)=>[i,c[0]+' '+c[1]])])}</label><label>Игроков в комнате${bkOpt('bk-size',[2,3,4,5,6,7,8,9,10].map(n=>[n,n]))}</label><label>Мест в бункере${bkOpt('bk-sp',[[2,'2'],[1,'1'],[3,'3'],[4,'4'],[5,'5']])}</label><label>Обсуждение${bkOpt('bk-talk',[[120,'2 минуты'],[0,'Без таймера'],[60,'1 минута'],[180,'3 минуты'],[300,'5 минут']])}</label><button class="btn bkred" id="bk-new">＋ Создать комнату</button></div>
+  <div class="card"><h3>Открытые комнаты</h3>${list.length?list.map(r=>`<div class="bkrow">${bkAva(r.host,40)}<span><b>Комната: ${bkName(r.host)}</b><small>${r.n}/${r.size} игроков${r.status==='play'?' · игра идёт':''}</small></span><button class="btn" data-j="${r.id}">${r.mine?'Вернуться':'Войти'}</button></div>`).join(''):'<p class="muted">Пока пусто. Создай первую комнату, друзья увидят её здесь.</p>'}</div>
   <div class="card"><h3>Правила</h3><p>1. Нужно 2–10 игроков. Все получают по 8 секретных карточек.<br>2. По очереди открывайте по одной карточке.<br>3. Обсуждайте и голосуйте, кто покинет бункер.<br>4. Те, кто остался на местах в бункере, получают по 20 искорок.</p></div>`;
-  $('#bk-new').onclick=async()=>{try{bkSetRoom(await bkCall('bk_create',{p_cat:+$('#bk-cat').value,p_spots:+$('#bk-sp').value,p_talk:+$('#bk-talk').value}));bkPoll();}catch(e){}};
+  $('#bk-new').onclick=async()=>{try{bkSetRoom(await bkCall('bk_create',{p_cat:+$('#bk-cat').value,p_spots:+$('#bk-sp').value,p_talk:+$('#bk-talk').value,p_size:+$('#bk-size').value}));bkPoll();}catch(e){}};
   $('#bk').querySelectorAll('[data-j]').forEach(b=>b.onclick=async()=>{try{await bkCall('bk_join',{rid:b.dataset.j});bkSetRoom(b.dataset.j);bkPoll();}catch(e){}});
 }
 const bkCard=(k,v,open,btn)=>{const [ic,n,c]=BK_KEYS[k];return `<div class="bkc${open?' open':''}" style="--c:${c}"><i>${ic}</i><small>${n}</small><b>${v?esc(v):'?'}</b>${btn?`<button data-r="${k}">Открыть</button>`:''}</div>`;};
@@ -3165,7 +3166,7 @@ function bkDraw(d){
   const my=d.players.find(p=>p.id===me.id),host=d.host===me.id,live=d.players.filter(p=>p.alive),turn=d.phase==='reveal'&&d.current===me.id;
   const leave=`<button class="btn ghost" id="bk-x">${d.status==='end'?'К списку комнат':'Выйти из комнаты'}</button>`;
   let h='';
-  if(d.status==='lobby'){h=`${bkHero()}<div class="card"><h3>Комната: ${bkName(d.host)}</h3>${d.setcat>=0?bkPlate(d.setcat,'Катастрофа выбрана'):'<p>🎲 Катастрофа: случайная</p>'}<p>Мест в бункере: ${d.spots} · обсуждение: ${d.talk?d.talk/60+' мин':'без таймера'}</p><p class="muted">Игроков: ${d.players.length}/10. Друзья видят комнату в списке «Бункера».</p><div class="bkppl">${d.players.map(p=>`<span>${bkAva(p.id,52)}<small>${p.id===d.host?'👑 ':''}${bkName(p.id)}</small></span>`).join('')}</div>${host?`<button class="btn bkred" id="bk-go" ${d.players.length<2?'disabled':''}>▶ Начать игру${d.players.length<2?' (нужен ещё 1 игрок)':''}</button>`:'<p>Ждём, пока создатель начнёт игру…</p>'}</div>${leave}`;}
+  if(d.status==='lobby'){h=`${bkHero()}<div class="card"><h3>Комната: ${bkName(d.host)}</h3>${d.setcat>=0?bkPlate(d.setcat,'Катастрофа выбрана'):'<p>🎲 Катастрофа: случайная</p>'}<p>Мест в бункере: ${d.spots} · обсуждение: ${d.talk?d.talk/60+' мин':'без таймера'}</p><p class="muted">Игроков: ${d.players.length}/${d.size}. Друзья видят комнату в списке «Бункера».</p><div class="bkppl">${d.players.map(p=>`<span>${bkAva(p.id,52)}<small>${p.id===d.host?'👑 ':''}${bkName(p.id)}</small></span>`).join('')}</div>${host?`<button class="btn bkred" id="bk-go" ${d.players.length<d.size?'disabled':''}>${d.players.length<d.size?'Ждём игроков: ещё '+(d.size-d.players.length):'▶ Начать игру'}</button>`:'<p>Ждём, пока создатель начнёт игру…</p>'}</div>${leave}`;}
   else{const [ci,cn,ct]=BK_CAT[d.cat];
     const title={reveal:turn?'Твой ход: открой карточку':`Ходит ${bkName(d.current)}`,talk:'Обсуждение: кто достоин бункера?',vote:'Голосование: кто покинет бункер?',end:'Игра окончена'}[d.phase];
     h=`${bkPlate(ci,ct+' '+BK_TWIST[d.twist])}
@@ -5269,15 +5270,19 @@ RELEASES.push({ v: '2026-12-25q', items: ['✨ Обновили раздел «�
 RELEASES.push({v:'2026-12-25r',items:['🚪 Новая онлайн-игра «Бункер»: комнаты, карточки, голосование']});
 RELEASES.push({v:'2026-12-25s',items:['🖼 Новая обложка «Бункера»','👥 Пока можно играть вдвоём']});
 /* возврат в игру после чата и других разделов */
-let owResume=null;
+function owRoute(to){
+  const k='ow-resume-'+me.id;
+  try{
+    if(tab==='game'){if(to==='games'||to==='activities')localStorage.removeItem(k);else if(to!=='game')localStorage.setItem(k,gameId);return to;}
+    const g=localStorage.getItem(k);
+    if(to==='activities'&&tab!=='games'&&g&&(g==='bunker'?lsGet('ow-bk-'+me.id):wordGameRoom?.id)){gameId=g;return 'game';}
+  }catch(e){}
+  return to;
+}
 const owGo=go;
-go=function(to,...a){
-  if(tab==='game'&&!['game','games','activities'].includes(to))owResume=gameId;
-  else if(tab==='game')owResume=null;
-  if(to==='activities'&&owResume&&tab!=='game'&&tab!=='games'&&(owResume==='bunker'?bkRoom:wordGameRoom?.id)){gameId=owResume;return owGo('game',...a);}
-  return owGo(to,...a);
-};
+go=function(to,...a){return owGo(owRoute(to),...a);};
 RELEASES.push({v:'2026-12-25t',items:['⚙️ Настройки комнаты «Бункера»: катастрофа, места, обсуждение','⏱ Без таймера на карточки и голосование','↩️ Из чата и других разделов можно сразу вернуться в игру']});
+RELEASES.push({v:'2026-12-25u',items:['👥 Выбор числа игроков и 1–5 мест в бункере','↩️ Исправлен возврат в игру']});
 </script>
 </body>
 </html>
