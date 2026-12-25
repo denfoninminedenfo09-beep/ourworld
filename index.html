@@ -2037,7 +2037,7 @@ function buildRoom(sc) {
   for (let k = 0; k < 14; k++) if (k % 7 !== 2 && k % 7 !== 6) add(new THREE.BoxGeometry(.18, .05, .065), ebony, 6.11, 1.01, 2.81 + k * .1215);
   add(new THREE.BoxGeometry(.04, .38, .8), ivory, 6.27, 1.32, 3.6).rotation.z = -.15;
   add(new THREE.CylinderGeometry(.3, .3, .12, 20), M('#c73a4c'), 5.45, .52, 3.6); [[-.16, -.16], [.16, -.16], [-.16, .16], [.16, .16]].forEach(([a, b]) => add(new THREE.CylinderGeometry(.035, .025, .47, 8), lac, 5.45 + a, .24, 3.6 + b));
-  hit(1.7, 1.7, 2.2, 6.2, .85, 3.6, 'piano');
+  hit(1.05, 1.7, 2.2, 6.55, .85, 3.6, 'piano');
   add(new THREE.BoxGeometry(.5, .6, 2.2), M('#4a3524'), -6.7, .3, -.8); add(new THREE.BoxGeometry(.08, 1.1, 1.9), M('#111'), -6.9, 1.4, -.8);
   const tvMat = new THREE.MeshBasicMaterial({ color: '#111' }), tvs = new THREE.Mesh(new THREE.PlaneGeometry(1.8, 1.0), tvMat); tvs.position.set(-6.84, 1.4, -.8); tvs.rotation.y = Math.PI / 2; sc.add(tvs);
   hit(.9, 1.9, 2.4, -6.5, 1, -.8, 'tv');
@@ -2050,7 +2050,7 @@ function buildRoom(sc) {
   hit(2, 1, 1.8, -3.6, .5, -3, 'gift');
   const frames = []; [-2.2, 0, 2.2].forEach(z => { add(new THREE.BoxGeometry(.08, 1.3, 1.7), M('#6b3a2e'), 6.96, 2.6, z); const pl = new THREE.Mesh(new THREE.PlaneGeometry(1.5, 1.1), new THREE.MeshBasicMaterial({ map: owPainting(frames.length % 3) })); pl.position.set(6.91, 2.6, z); pl.rotation.y = -Math.PI / 2; sc.add(pl); frames.push(pl); });
   add(new THREE.BoxGeometry(14.4, .25, .12), M('#fff3df'), 0, .12, -5.97); [-6.97, 6.97].forEach(x => add(new THREE.BoxGeometry(.12, .25, 14.7), M('#fff3df'), x, .12, 1.3));
-  { const h = new THREE.Mesh(new THREE.BoxGeometry(.85, 1.1, .85), new THREE.MeshBasicMaterial({ visible: false })); h.position.set(5.45, .55, 3.6); h.userData = { act: 'chair', sid: 5 }; sc.add(h); }
+  { const h = new THREE.Mesh(new THREE.BoxGeometry(1, 1.35, 1), new THREE.MeshBasicMaterial({ visible: false })); h.position.set(5.45, .68, 3.6); h.userData = { act: 'chair', sid: 5 }; sc.add(h); }
   const chM = M('#5f8577'), chC = M('#76a091'), leg = M('#6b4a2e'); [2.3, 4.1].forEach((x, i) => {
     [[-.42, -.8], [.42, -.8], [-.42, 0], [.42, 0]].forEach(([a, b]) => add(new THREE.CylinderGeometry(.06, .04, .2, 10), leg, x + a, .1, b));
     add(new THREE.BoxGeometry(1.05, .32, 1), chM, x, .34, -.4); add(new THREE.BoxGeometry(.78, .16, .78), chC, x, .57, -.45);
@@ -2073,7 +2073,7 @@ function buildRoom(sc) {
     winT.needsUpdate = true;
   }; sky();
   const extras = owRoomExtras(sc, add, M, B);
-  return { sky, extras, candles, tvMat, frames, amb, dl, ll, treeL, garL, doorGlow, sg, fireG, fireL, bulbs, gar, star, obs: { boxes: [[-7.1, -1.08, -6.2, -5.86], [1.08, 7.1, -6.2, -5.86], [-1.5, .7, -2.65, -1.15], [1.45, 5.35, -6, -4.75], [1.45, 3.15, -1.25, .45], [3.25, 4.95, -1.25, .45], [5.55, 7.1, 2.3, 4.9], [5.3, 7.1, -6, -4.95], [-7.1, -5.9, -2.1, .5], [-2.75, 1.95, -6.2, -3.62], [5.9, 7.1, 5.6, 7], [-7.1, -5.9, 4.7, 6.5]], circles: [[-5, -3.5, 1.65], [-3.5, -3.1, 1.25], [2.2, 4.3, .75], [5.45, 3.6, .3], [-6.62, 2.66, .12],[-6.30, 2.55, .12],[-5.97, 2.44, .12],[-5.65, 2.33, .12],[-5.32, 2.22, .12],[-5.00, 2.11, .12]] } };
+  return { sky, extras, candles, tvMat, frames, amb, dl, ll, treeL, garL, doorGlow, sg, fireG, fireL, bulbs, gar, star, obs: { boxes: [[-7.1, -1.08, -6.2, -5.86], [1.08, 7.1, -6.2, -5.86], [-1.5, .7, -2.65, -1.15], [1.45, 5.35, -6, -4.75], [1.45, 3.15, -1.25, .45], [3.25, 4.95, -1.25, .45], [5.55, 7.1, 2.3, 4.9], [5.3, 7.1, -6, -4.95], [-7.1, -5.9, -2.1, .5], [-2.75, 1.95, -6.2, -3.62], [5.9, 7.1, 5.6, 7], [-7.1, -5.9, 4.7, 6.5]], circles: [[-5, -3.5, 1.65], [-3.5, -3.1, 1.25], [2.2, 4.3, .75], [5.45, 3.6, .3], [-6.62, 2.66, .34],[-6.30, 2.55, .34],[-5.97, 2.44, .34],[-5.65, 2.33, .34],[-5.32, 2.22, .34],[-5.00, 2.11, .34]] } };
 }
 /*
  * OUR WORLD — Christmas Open World v1
@@ -2243,12 +2243,13 @@ function renderOutdoorWorld() {
   hbox(new THREE.BoxGeometry(2.5,.18,.55),trim,0,.12,-4.15);
   // Открытая створка у левого косяка.
   const hp=new THREE.Group(); hp.position.set(-1.25,0,-4.12); home.add(hp);
-  const hdoor=new THREE.Mesh(new THREE.BoxGeometry(2.45,4.35,.16),trim); hdoor.position.set(1.225,2.175,0); hdoor.rotation.y=-1.05; hdoor.castShadow=true; hp.add(hdoor);
+  const hdoor=new THREE.Mesh(new THREE.BoxGeometry(2.45,4.35,.16),trim); hdoor.position.set(1.225,2.175,0); hp.rotation.y=1.9; hdoor.castShadow=true; hp.add(hdoor);
   [-3.15,3.15].forEach(x=>{hbox(new THREE.BoxGeometry(1.45,2.1,.12),glass,x,2.7,-4.2);hbox(new THREE.BoxGeometry(1.55,.09,.16),trim,x,2.7,-4.1);});
   const homeLamp=new THREE.PointLight(0xffd29a,1.6,12);homeLamp.position.set(0,3.8,-5.2);home.add(homeLamp);
   const homeSign=labelSprite('НАШ ДОМ');homeSign.position.set(0,5.05,-4.35);homeSign.scale.set(2.7,.58,1);home.add(homeSign);
   // Коллайдеры стен дома, центральный проход оставлен свободным.
   solidRects.push({minX:-5.45,maxX:-4.55,minZ:25.6,maxZ:34.4},{minX:4.55,maxX:5.45,minZ:25.6,maxZ:34.4},{minX:-5.45,maxX:5.45,minZ:33.55,maxZ:34.45},{minX:-5.45,maxX:-1.3,minZ:25.55,maxZ:26.45},{minX:1.3,maxX:5.45,minZ:25.55,maxZ:26.45});
+  [.2,.4,.6,.8,1].forEach(k=>solidCircles.push({x:-1.25-.79*k,z:25.88-2.32*k,r:.2}));
   // Дорожка от крыльца к главной улице.
   add(new THREE.BoxGeometry(5,.045,10),mat('#d5e4ee'),0,-.015,21.5);
 
@@ -2277,8 +2278,9 @@ function renderOutdoorWorld() {
   add(new THREE.TorusGeometry(.33,.09,10,20),mat('#d9304a',.9,'fabric'),0,1.95,0,snowman).rotation.x=Math.PI/2;
   add(new THREE.CylinderGeometry(.24,.26,.4,16),mat('#2b2f38',.9,'fabric'),0,2.65,0,snowman);
   const fence=mat('#8a5a3c',.9,'wood');
-  [-18.8,18.8].forEach(x=>{for(let z=-27;z<=23;z+=1.25){add(new THREE.BoxGeometry(.18,1,.18),fence,x,.5,z);add(new THREE.SphereGeometry(.13,8,6),snowm,x,1.02,z);}
-    [.38,.75].forEach(y=>add(new THREE.BoxGeometry(.09,.11,50),fence,x,y,-2));});
+  const post=(x,z)=>{add(new THREE.BoxGeometry(.18,1,.18),fence,x,.5,z);add(new THREE.SphereGeometry(.13,8,6),snowm,x,1.02,z);};
+  [-18.8,18.8].forEach(x=>{for(let z=-27;z<=35.5;z+=1.25)post(x,z);[.38,.75].forEach(y=>add(new THREE.BoxGeometry(.09,.11,62.5),fence,x,y,4.25));});
+  [-27,35.5].forEach(z=>{for(let x=-17.55;x<18;x+=1.253)post(x,z);[.38,.75].forEach(y=>add(new THREE.BoxGeometry(37.6,.11,.09),fence,0,y,z));});
 
   // Фонари
   const lamps=[];
@@ -2534,7 +2536,7 @@ function renderOutdoorWorld() {
     }
     const len=Math.hypot(dx,dz),moving=len>.05;
     if(moving){
-      const radius=.34, nx=clamp(mine.position.x+dx/len*4.1*dt,-19,19), nz=clamp(mine.position.z+dz/len*4.1*dt,-29,35);
+      const radius=.34, nx=clamp(mine.position.x+dx/len*4.1*dt,-18.35,18.35), nz=clamp(mine.position.z+dz/len*4.1*dt,-26.55,35);
       if(!blocked(nx,mine.position.z,radius))mine.position.x=nx;
       if(!blocked(mine.position.x,nz,radius))mine.position.z=nz;
       mine.rotation.y=Math.atan2(dx,dz);
@@ -2835,7 +2837,7 @@ function setSit(g, on) {
 }
 
 /* ---------- v7: games, wheel, themes, character v2, chat tools, update ---------- */
-const APP_VER = '2026-12-25d';
+const APP_VER = '2026-12-25e';
 let leaderId = null;
 const nm = p => (p.id === leaderId ? '👑 ' : '') + esc(p.display_name);
 async function loadLeader() { const { data } = await sb.from('leaderboard').select('*').order('points', { ascending: false }).limit(1); leaderId = data && data[0] && data[0].points > 0 ? data[0].user_id : null; }
@@ -3737,7 +3739,16 @@ function owLookPanel() {
   box.querySelectorAll('[data-sw]').forEach(b => b.onclick = () => owSetLook({ [b.dataset.sw]: b.dataset.v }));
   box.querySelectorAll('[data-jew]').forEach(b => b.onclick = () => { const k = b.dataset.jew; owSetLook({ jew: (jew.includes(k) ? jew.filter(x => x !== k) : jew.concat(k)).join(',') }); });
   box.querySelector('#ow-hair').onclick = () => { openHairCatalog(); document.body.lastElementChild.querySelectorAll('.hs').forEach(c => c.addEventListener('click', () => owSetLook({ hairStyle: c.dataset.k }))); };
+  owWardShow();
   if (window.lucide) lucide.createIcons();
+}
+let owWardTab = 'clothes';
+function owWardShow() {
+  const v = $('#view'); if (!v || tab !== 'wardrobe') return;
+  let bar = $('#ow-wtabs'); if (!bar) { bar = document.createElement('div'); bar.id = 'ow-wtabs'; v.querySelector('.owhead')?.after(bar); }
+  bar.innerHTML = [['clothes', 'Одежда'], ['look', 'Внешность']].map(([k, n]) => `<button type="button" class="${owWardTab === k ? 'on' : ''}" data-wt="${k}">${n}</button>`).join('');
+  bar.querySelectorAll('[data-wt]').forEach(b => b.onclick = () => { owWardTab = b.dataset.wt; owWardShow(); });
+  v.querySelectorAll(':scope>.card').forEach(c => c.style.display = (c.id === 'ow-look') === (owWardTab === 'look') ? '' : 'none');
 }
 { const _w = renderWardrobe; renderWardrobe = async function () { const done = _w(); owLookPanel(); owStage(); await done; }; }
 /* ---------- эмоции и значки действий ---------- */
@@ -4352,6 +4363,7 @@ renderWorld=function(){owRW();if(me){owStoryLoad();owStoryHint();}};
 RELEASES.push({v:'2026-12-25b',items:['📖 Сюжет «Тайна пропавшего Рождества», глава 1 «Погасший город»','🧣 В городке появилась Елена — выйди из дома и поговори с ней']});
 RELEASES.push({v:'2026-12-25c',items:['💬 Новое окно диалога и журнал сюжета в стиле OUR WORLD','👩 Елена в новой одежде']});
 RELEASES.push({ v: '2026-12-25d', items: ['🧑 Новые персонажи, причёски и одежда', '👗 Настройки персонажа переехали в гардероб', '⌚ Часы, браслеты, цепочка и другие украшения', '🌙 Чёрная и тёмно-зелёная темы', '🏔 Лес и горы вокруг городка'] });
+RELEASES.push({ v: '2026-12-25e', items: ['👗 Внешность персонажа в отдельном разделе гардероба', '🪑 На стул у пианино можно сесть', '🚪 Забор и двери стали твёрдыми', '💬 Кнопка разговора больше не съезжает'] });
 </script>
 <style>
 html body[data-active-tab="home"] #view .dash.owhome{grid-template-columns:minmax(0,1fr)!important;width:100%}
@@ -4439,6 +4451,8 @@ html body .card:has(.wheelbox){background:linear-gradient(180deg,#e9dcff,#fbf4ff
 .stt[hidden]{display:none!important}
 .stt{position:absolute;left:50%;bottom:150px;transform:translateX(-50%);z-index:8;padding:12px 24px;border:3px solid #fff;border-radius:30px;background:linear-gradient(135deg,#8b6cf6,#5b3fd1);color:#fff;font-weight:800;box-shadow:0 8px 22px #5b3fd188;white-space:nowrap}
 </style>
+<style id="ow-fix-css">html body #view .stt{left:0;right:0;margin:0 auto;width:max-content;max-width:calc(100% - 24px);transform:none!important}html body #view .stt:active{filter:brightness(.9)}
+#ow-wtabs{display:flex;gap:8px;margin:0 0 12px}#ow-wtabs button{flex:1;padding:12px;border-radius:18px;border:1.5px solid #e3defc;background:#fff;color:#241b50;font:800 15px 'Nunito',system-ui,sans-serif}#ow-wtabs button.on{background:linear-gradient(135deg,#ff8a3d,#ef4f7a);border-color:transparent;color:#fff}</style>
 <style id="ow-look-css">html body #ow-look #hsn{color:inherit!important;-webkit-text-fill-color:currentColor}html body #view #ow-look :is(.muted,.lookgrid label){color:#f1ecff!important}</style>
 <style id="ow-home-fix">
 @media(max-width:760px){html[data-style="v3"] body .dash.owhome{grid-template-columns:minmax(0,1fr)!important}html[data-style="v3"] body .dash.owhome>*{grid-column:1/-1!important;grid-row:auto!important;min-width:0}}
