@@ -834,6 +834,21 @@ html[data-style="v3"] .owhome .owstat{min-width:0}
 <style>.placeban{position:fixed;left:50%;top:18%;transform:translateX(-50%);z-index:999;pointer-events:none;text-align:center;min-width:240px;padding:14px 24px;border-radius:26px;background:linear-gradient(135deg,#8b6cf6,#5b3fd1);border:3px solid #fff;color:#fff;box-shadow:0 14px 36px #2c1d5c88}.placeban small,.placeban b,.placeban span{display:block}.placeban small{font-size:11px;letter-spacing:.08em;opacity:.85}.placeban b{font-size:20px;margin:4px 0}.placeban span{color:#ffe58f;font-weight:800}</style>
 <style>.runb{position:absolute;right:16px;bottom:170px;z-index:7;width:58px;height:58px;border-radius:50%;border:3px solid #fff;background:#ffffffd0;font-size:28px;box-shadow:0 8px 20px #2c1d5c55}.runb.on{background:linear-gradient(135deg,#8b6cf6,#5b3fd1)}</style>
 <style>.stq.mrq.srq{top:190px}.w3b.on{background:linear-gradient(135deg,#8b6cf6,#5b3fd1)!important}</style>
+<style>
+.bkh{position:relative;overflow:hidden;padding:20px 18px;border-radius:28px;color:#fff;background:radial-gradient(circle at 85% 20%,#ff4d6355,transparent 45%),linear-gradient(150deg,#3b2a78,#1d1340);border:2px solid #d6c9fb}
+.bkh h2{margin:0;font-size:36px;color:#fff;position:relative}.bkh b{color:#ff8a9a;position:relative}.bkh p{margin:8px 0 0;max-width:75%;color:#fff;position:relative}
+.bkdoor{position:absolute;right:-30px;top:14px;width:150px;height:150px;border-radius:50%;border:12px solid #6b6490;box-shadow:0 0 0 6px #2a2150,0 0 30px #ff4d63;background:repeating-conic-gradient(#8d86ad 0 6deg,#3f3864 6deg 45deg);opacity:.85}.bkdoor i{position:absolute;inset:40px;border-radius:50%;background:#2a2150;border:8px solid #a59dc6}
+.bkh.cat p{max-width:100%}.bkh em{font-style:normal;font-size:44px}
+.btn.bkred{background:linear-gradient(135deg,#ef5b73,#b8294a)!important;color:#fff!important}
+.bkrow{display:flex;align-items:center;gap:10px;margin-bottom:8px}.bkrow span{flex:1;min-width:0}.bkrow b,.bkrow small{display:block}
+.bkppl{display:flex;flex-wrap:wrap;gap:14px;margin:10px 0;justify-content:center}.bkppl span{display:flex;flex-direction:column;align-items:center;gap:4px}
+.bkbar{display:flex;align-items:center;gap:10px}.bkbar span{flex:1}.bkbar b,.bkbar small{display:block}.bkbar strong{min-width:56px;height:56px;display:grid;place-items:center;border-radius:50%;background:#5b3fd1;color:#fff;font-size:20px}
+.bkg{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:8px}
+.bkc{display:flex;flex-direction:column;align-items:center;text-align:center;gap:3px;min-height:112px;padding:10px 6px;border-radius:18px;border:2px dashed var(--c);background:#fff;color:#241b50}
+.bkc.open{border-style:solid;background:linear-gradient(165deg,#fff,color-mix(in srgb,var(--c) 22%,#fff));animation:bkflip .45s ease-out}@keyframes bkflip{from{transform:rotateY(90deg)}}
+.bkc i{font-style:normal;font-size:24px}.bkc small{color:var(--c);font-weight:800;font-size:11px;text-transform:uppercase}.bkc b{font-size:13px;line-height:1.2}.bkc button{margin-top:auto;border:0;border-radius:12px;padding:5px 12px;background:var(--c);color:#fff;font:inherit;font-weight:800}
+.bkdead{opacity:.55;filter:grayscale(.7)}.bkout{text-align:center;font-weight:800;color:#b8294a}.bkwin{background:linear-gradient(165deg,#fff7d6,#fff)!important;color:#241b50}
+</style>
 </head>
 <body>
 <div id="app"></div>
@@ -2871,7 +2886,7 @@ function setSit(g, on) {
 }
 
 /* ---------- v7: games, wheel, themes, character v2, chat tools, update ---------- */
-const APP_VER = '2026-12-25q';
+const APP_VER = '2026-12-25r';
 let leaderId = null;
 const nm = p => (p.id === leaderId ? '👑 ' : '') + esc(p.display_name);
 async function loadLeader() { const { data } = await sb.from('leaderboard').select('*').order('points', { ascending: false }).limit(1); leaderId = data && data[0] && data[0].points > 0 ? data[0].user_id : null; }
@@ -3094,7 +3109,7 @@ function renderRating() {
 
 const GAMES = [
   { id: 'wordletter', icon: 'type', title: 'Слово на букву', short: 'Играй с друзьями в общей комнате', bg: '#462080,#9a62ee', text: 'Объясни секретное слово, используя только слова на выпавшую букву.' },
-  { id: 'bunker', icon: 'shield', title: 'Бункер', short: 'Скоро · выживет не каждый', bg: '#2b1040,#c2364f' }
+  { id: 'bunker', icon: 'shield', title: 'Бункер', short: 'Онлайн на 3–10 игроков', bg: '#2b1040,#c2364f' }
 ];
 let gameId = 'wordletter';
 function openGame(id) { gameId = id; go('game'); }
@@ -3103,13 +3118,64 @@ function renderGames() {
   $('#view').innerHTML = `${actHead('gamepad-2', 'Игры')}<div class="gcat">${GAMES.map(g => `<button class="card gcard" onclick="openGame('${g.id}')">${gameArt(g)}<b>${g.title}</b><small>${g.short}</small></button>`).join('')}</div>`;
   if (window.lucide) lucide.createIcons();
 }
+/* ---------- «Бункер» ---------- */
+const BK_CAT=[['☢️','Ядерная война','Города разрушены, снаружи радиация.'],['🦠','Пандемия','Неизвестный вирус захватил планету.'],['☄️','Падение астероида','Небо закрыто пылью, солнца нет.'],['🧊','Ледниковый период','Мороз минус восемьдесят.'],['🌊','Всемирный потоп','Суша почти ушла под воду.'],['🧟','Зомби-апокалипсис','Толпы заражённых бродят снаружи.'],['🤖','Восстание машин','Роботы вышли из-под контроля.'],['🌋','Извержение супервулкана','Пепел покрыл континенты.'],['👽','Вторжение пришельцев','Чужие корабли над городами.'],['🔥','Солнечная вспышка','Вся электроника сгорела.']];
+const BK_TWIST=['Еды хватит только на год.','Воду придётся добывать самим.','Генератор в бункере барахлит.','В бункере есть теплица без семян.','Связи с внешним миром нет.','Выйти можно будет только через 5 лет.','Где-то в стенах завелись крысы.','Медикаментов почти нет.'];
+const BK_KEYS={job:['💼','Профессия','#2f9e6f'],age:['🎂','Возраст','#4c7ddb'],health:['❤️','Здоровье','#d9465f'],character:['🎭','Характер','#c9752a'],hobby:['🎨','Хобби','#2a9bab'],fear:['🧠','Фобия','#8b5cf6'],bag:['🎒','Багаж','#6b7a94'],fact:['⚙️','Факт','#b8891e']};
+let bkRoom=null,bkData=null,bkSeen='',bkEnd=0,bkTimer=null,bkBusy=false;
+const bkName=id=>esc(profiles[id]?.display_name||'Игрок');
+const bkAva=(id,n)=>avatar(profiles[id]||{display_name:'?'},n);
+const bkOn=()=>tab==='game'&&gameId==='bunker'&&!!$('#bk');
+async function bkCall(fn,args){const {data,error}=await sb.rpc(fn,args);if(error){toast(/bk_|schema cache/.test(error.message)?'Сначала запустите bunker.sql в Supabase':error.message);throw error;}return data;}
+async function bkDo(fn,args){if(bkBusy)return;bkBusy=true;try{await bkCall(fn,args);bkSeen='';await bkPoll();}catch(e){}finally{bkBusy=false;}}
+function renderBunker(){
+  $('#view').innerHTML=`${actHead('gamepad-2','Игры')}<div class="act-wrap" id="bk"></div>`;
+  if(window.lucide)lucide.createIcons();bkSeen='';if(!bkRoom)bkRoom=lsGet('ow-bk-'+me.id)||null;
+  clearInterval(bkTimer);let n=0;bkTimer=setInterval(()=>{if(!bkOn()){clearInterval(bkTimer);return;}const t=$('#bk-t');if(t)t.textContent=Math.max(0,Math.round((bkEnd-Date.now())/1000));if(++n%2===0&&!bkBusy)bkPoll();},1000);
+  bkPoll();
+}
+function bkSetRoom(id){bkRoom=id;bkData=null;bkSeen='';try{id?localStorage.setItem('ow-bk-'+me.id,id):localStorage.removeItem('ow-bk-'+me.id)}catch(e){}}
+async function bkPoll(){
+  if(!bkOn())return;
+  try{
+    if(bkRoom){const id=bkRoom,d=await bkCall('bk_state',{rid:id});if(!bkOn()||id!==bkRoom)return;if(!d){bkSetRoom(null);return bkPoll();}
+      bkEnd=Date.now()+d.left*1000;const key=JSON.stringify({...d,left:0});if(key===bkSeen)return;bkSeen=key;bkData=d;bkDraw(d);}
+    else{const list=await bkCall('bk_list')||[];if(!bkOn()||bkRoom)return;const key=JSON.stringify(list);if(key===bkSeen)return;bkSeen=key;bkHome(list);}
+  }catch(e){clearInterval(bkTimer);const el=$('#bk');if(el&&!bkSeen)el.innerHTML=bkHero()+'<div class="card"><p>Игра пока не подключена к базе. Запустите файл bunker.sql в Supabase.</p></div>';}
+}
+const bkHero=()=>`<div class="bkh"><div class="bkdoor"><i></i></div><h2>Бункер</h2><b>Выживет не каждый</b><p>Получи секретные карточки, убеди друзей и займи одно из двух мест.</p></div>`;
+function bkHome(list){
+  $('#bk').innerHTML=`${bkHero()}<button class="btn bkred" id="bk-new">＋ Создать комнату</button>
+  <div class="card"><h3>Открытые комнаты</h3>${list.length?list.map(r=>`<div class="bkrow">${bkAva(r.host,40)}<span><b>Комната: ${bkName(r.host)}</b><small>${r.n}/10 игроков${r.status==='play'?' · игра идёт':''}</small></span><button class="btn" data-j="${r.id}">${r.mine?'Вернуться':'Войти'}</button></div>`).join(''):'<p class="muted">Пока пусто. Создай первую комнату, друзья увидят её здесь.</p>'}</div>
+  <div class="card"><h3>Правила</h3><p>1. Нужно 3–10 игроков. Все получают по 8 секретных карточек.<br>2. По очереди открывайте по одной карточке (60 сек).<br>3. Обсуждайте (2 минуты) и голосуйте, кто покинет бункер.<br>4. Побеждают двое последних и получают по 20 искорок.</p></div>`;
+  $('#bk-new').onclick=async()=>{try{bkSetRoom(await bkCall('bk_create'));bkPoll();}catch(e){}};
+  $('#bk').querySelectorAll('[data-j]').forEach(b=>b.onclick=async()=>{try{await bkCall('bk_join',{rid:b.dataset.j});bkSetRoom(b.dataset.j);bkPoll();}catch(e){}});
+}
+const bkCard=(k,v,open,btn)=>{const [ic,n,c]=BK_KEYS[k];return `<div class="bkc${open?' open':''}" style="--c:${c}"><i>${ic}</i><small>${n}</small><b>${v?esc(v):'?'}</b>${btn?`<button data-r="${k}">Открыть</button>`:''}</div>`;};
+function bkDraw(d){
+  const my=d.players.find(p=>p.id===me.id),host=d.host===me.id,live=d.players.filter(p=>p.alive),turn=d.phase==='reveal'&&d.current===me.id;
+  const leave=`<button class="btn ghost" id="bk-x">${d.status==='end'?'К списку комнат':'Выйти из комнаты'}</button>`;
+  let h='';
+  if(d.status==='lobby'){h=`${bkHero()}<div class="card"><h3>Комната: ${bkName(d.host)}</h3><p class="muted">Игроков: ${d.players.length}/10. Друзья видят комнату в списке «Бункера».</p><div class="bkppl">${d.players.map(p=>`<span>${bkAva(p.id,52)}<small>${p.id===d.host?'👑 ':''}${bkName(p.id)}</small></span>`).join('')}</div>${host?`<button class="btn bkred" id="bk-go" ${d.players.length<3?'disabled':''}>▶ Начать игру${d.players.length<3?' (нужно 3)':''}</button>`:'<p>Ждём, пока создатель начнёт игру…</p>'}</div>${leave}`;}
+  else{const [ci,cn,ct]=BK_CAT[d.cat];
+    const title={reveal:turn?'Твой ход: открой карточку':`Ходит ${bkName(d.current)}`,talk:'Обсуждение: кто достоин бункера?',vote:'Голосование: кто покинет бункер?',end:'Игра окончена'}[d.phase];
+    h=`<div class="bkh cat"><em>${ci}</em><h2>${cn}</h2><p>${ct} ${BK_TWIST[d.twist]}</p></div>
+    <div class="card bkbar"><span><b>${title}</b><small>Раунд ${d.round} · в игре ${live.length} · мест 2</small></span>${d.status==='play'?'<strong id="bk-t"></strong>':''}</div>
+    ${d.out?`<p class="bkout">🚪 ${bkName(d.out)} не попал в бункер</p>`:''}
+    ${d.status==='end'?`<div class="card bkwin"><h3>🏆 Выжили</h3><div class="bkppl">${live.map(p=>`<span>${bkAva(p.id,64)}<small>${bkName(p.id)} · +20 ✨</small></span>`).join('')}</div></div>`:''}
+    <div class="card"><h3>Мои карточки${my.alive?'':' · ты выбыл'}</h3><div class="bkg">${Object.keys(BK_KEYS).map(k=>bkCard(k,my.cards[k],my.shown.includes(k),turn&&!my.shown.includes(k))).join('')}</div></div>
+    ${d.players.filter(p=>p.id!==me.id).map(p=>`<div class="card${p.alive?'':' bkdead'}"><div class="bkrow">${bkAva(p.id,40)}<span><b>${bkName(p.id)}</b><small>${p.alive?(d.phase==='vote'&&p.voted?'проголосовал':d.current===p.id&&d.phase==='reveal'?'сейчас ходит':'в игре'):'выбыл'}</small></span>${d.phase==='vote'&&p.alive&&my.alive?`<button class="btn${my.mine===p.id?' bkred':''}" data-v="${p.id}">${my.mine===p.id?'✓ Мой голос':'Голосовать'}</button>`:''}</div><div class="bkg">${Object.keys(BK_KEYS).filter(k=>p.cards[k]).map(k=>bkCard(k,p.cards[k],true)).join('')||'<small class="muted">Карточки ещё не открыты</small>'}</div></div>`).join('')}
+    ${host&&d.status==='play'?'<button class="btn" id="bk-s">⏭ Дальше (не ждать таймер)</button>':''}${leave}`;}
+  $('#bk').innerHTML=h;const t=$('#bk-t');if(t)t.textContent=d.left;
+  const on=(id,f)=>{const e=$(id);if(e)e.onclick=f;};
+  on('#bk-go',()=>bkDo('bk_start',{rid:d.id}));on('#bk-s',()=>bkDo('bk_skip',{rid:d.id}));
+  on('#bk-x',async()=>{if(d.status==='play'&&!confirm('Выйти из игры? Ты выбываешь.'))return;try{if(d.status!=='end')await bkCall('bk_leave',{rid:d.id});}catch(e){return;}bkSetRoom(null);bkPoll();});
+  $('#bk').querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>bkDo('bk_reveal',{rid:d.id,k:b.dataset.r}));
+  $('#bk').querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>bkDo('bk_vote',{rid:d.id,target:b.dataset.v}));
+}
 function renderGame() {
   if (gameId === 'wordletter') { if (wordGameRoom?.id) { if (!$('#view').classList.contains('wg-screen')) wordGameLastViewKey=''; wgRefresh().catch(wgErr); return; } renderWordLetterGame(); return; }
-  $('#view').innerHTML = `${actHead('gamepad-2', 'Игры')}<div class="act-wrap">
-    <div class="bunk"><h2>Бункер</h2><p>Выживет не каждый. Докажи, что достоин места.</p><div><span>👥 Компанией</span><span>🃏 Карточная игра</span></div></div>
-    <button class="btn" disabled>▶ Играть — скоро</button>
-    <div class="card"><h3>Описание игры</h3><p>Каждый получает карточки персонажа. Игроки по очереди раскрывают их, спорят и голосуют, кто останется за дверью бункера.</p></div></div>`;
-  if (window.lucide) lucide.createIcons();
+  renderBunker();
 }
 async function mountWheel() {
   drawWheel($('#wh'));
@@ -5191,6 +5257,7 @@ RELEASES.push({v:'2026-12-25n',items:['🛤 Одна брусчатка, нов�
 RELEASES.push({v:'2026-12-25o',items:['🏃 Теперь можно бегать','🐱 Новый котик в доме','🏆 Золотой шар стоит на камине','🐕 У дяди Серёжи появилась злая собака','🎄 Нарядные ели у катка']});
 RELEASES.push({v:'2026-12-25p',items:['⭐ Новое задание Ани «Старинная звезда»: ратуша, улики, жители и хранилище','🐕 Новая собака Рекс и будка','🎅 Новый Дед Мороз: после 20 щелчков остаётся на диване','🧊 Замёрзшие струи фонтана и новая беседка','🏃 Новая кнопка бега']});
 RELEASES.push({ v: '2026-12-25q', items: ['✨ Обновили раздел «Что нового»'] });
+RELEASES.push({v:'2026-12-25r',items:['🚪 Новая онлайн-игра «Бункер»: комнаты, карточки, голосование']});
 </script>
 </body>
 </html>
