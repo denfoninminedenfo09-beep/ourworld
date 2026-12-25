@@ -825,6 +825,7 @@ html[data-style="v3"] .owhome .owstat{min-width:0}
 <style>#ow-online{display:none!important}</style>
 <style>.toybar{position:absolute;right:10px;top:66px;z-index:6;display:flex;flex-direction:column;gap:6px;padding:6px;border-radius:22px;background:#fffffff0;box-shadow:0 8px 20px #503ab433}.toybar[hidden]{display:none}.toybar i{font-style:normal;width:36px;height:36px;display:grid;place-items:center;border-radius:14px;background:#e3defc;filter:grayscale(1);opacity:.45}.toybar i.got{filter:none;opacity:1;background:#fff0c2;box-shadow:0 0 10px #ffd257}</style>
 <style>.placeban{position:fixed;left:50%;top:18%;transform:translateX(-50%);z-index:999;pointer-events:none;text-align:center;min-width:240px;padding:14px 24px;border-radius:26px;background:linear-gradient(135deg,#8b6cf6,#5b3fd1);border:3px solid #fff;color:#fff;box-shadow:0 14px 36px #2c1d5c88}.placeban small,.placeban b,.placeban span{display:block}.placeban small{font-size:11px;letter-spacing:.08em;opacity:.85}.placeban b{font-size:20px;margin:4px 0}.placeban span{color:#ffe58f;font-weight:800}</style>
+<style>.runb{position:absolute;right:16px;bottom:170px;z-index:7;width:58px;height:58px;border-radius:50%;border:3px solid #fff;background:#ffffffd0;font-size:28px;box-shadow:0 8px 20px #2c1d5c55}.runb.on{background:linear-gradient(135deg,#8b6cf6,#5b3fd1)}</style>
 </head>
 <body>
 <div id="app"></div>
@@ -1934,10 +1935,28 @@ function owRoomExtras(sc, add, M, B) {
   // кот на подушке
   add(new THREE.CylinderGeometry(.7, .75, .16, 28), M('#c73a4c'), -1.6, .09, 4.6);
   const cat = new THREE.Group(); cat.position.set(-1.6, .17, 4.6); sc.add(cat);
-  const body = ball('#e2954a', 0, .22, 0, .42, .24, .3, cat), head = new THREE.Group(); head.position.set(.36, .33, .08); cat.add(head);
-  ball('#e2954a', 0, 0, 0, .2, .18, .18, head); ball('#fff1de', .14, -.05, .04, .08, .06, .09, head); ball('#d96a7a', .22, -.03, .05, .025, .02, .025, head);
-  [-.08, .1].forEach(z => { const ear = new THREE.Mesh(new THREE.ConeGeometry(.07, .14, 8), M('#e2954a')); ear.position.set(0, .2, z); head.add(ear); ball('#2b1d14', .17, .04, z * .8 + .03, .012, .03, .022, head); });
-  const tail = new THREE.Mesh(new THREE.TorusGeometry(.34, .06, 10, 24, Math.PI), M('#c97d36')); tail.rotation.x = -Math.PI / 2; tail.position.set(-.05, .08, .1); cat.add(tail);
+  const O = '#f0a04b', D = '#c8702a', W0 = '#fff6ea';
+  const cone = (c, r, h, x, y, z, par) => { const m = new THREE.Mesh(new THREE.ConeGeometry(r, h, 12), M(c)); m.position.set(x, y, z); par.add(m); return m; };
+  const body = ball(O, -.04, .24, 0, .4, .24, .3, cat); ball(W0, .24, .24, .02, .18, .19, .2, cat);
+  [-.26, -.1, .06].forEach(x => ball(D, x, .41, 0, .035, .07, .24, cat)); ball(O, -.24, .2, .02, .24, .2, .29, cat);
+  [-.11, .13].forEach(z => { ball(W0, .38, .06, z, .12, .06, .075, cat); ball(W0, -.14, .05, z * 2, .13, .05, .08, cat); });
+  const head = new THREE.Group(); head.position.set(.34, .52, .03); cat.add(head);
+  ball(O, 0, 0, 0, .23, .21, .24, head); ball(W0, .17, -.075, 0, .085, .07, .13, head); ball('#e8788a', .255, -.045, 0, .022, .017, .028, head);
+  [-1, 1].forEach(q => { const e = cone(O, .085, .17, -.01, .2, q * .13, head); e.rotation.x = q * .3; cone('#f6a8b4', .045, .1, .035, .19, q * .128, head).rotation.x = q * .3;
+    ball('#8fd46a', .19, .03, q * .092, .045, .058, .05, head); ball('#1b120c', .232, .03, q * .092, .012, .045, .016, head); ball('#ffffff', .244, .052, q * .08, .008, .012, .012, head);
+    [-.02, .025].forEach(d => { const w = new THREE.Mesh(new THREE.CylinderGeometry(.003, .003, .24, 4), M(W0)); w.position.set(.2, -.075 + d, q * .2); w.rotation.x = Math.PI / 2 + q * d * 5; head.add(w); }); });
+  [-.05, 0, .05].forEach(z => ball(D, .13, .17, z, .09, .02, .012, head));
+  const collar = new THREE.Mesh(new THREE.TorusGeometry(.17, .028, 8, 24), M('#d9304a')); collar.position.set(.3, .36, .03); collar.rotation.x = Math.PI / 2; cat.add(collar); ball('#f5c542', .48, .33, .03, .045, .045, .045, cat);
+  const tail = new THREE.Group(); tail.position.set(-.05, .08, .08); cat.add(tail);
+  for (let i = 0; i < 16; i++) { const a = Math.PI * (1.15 - i / 15 * .9); ball(i > 12 ? W0 : i % 4 ? O : D, Math.cos(a) * .46 - .02, .02, Math.sin(a) * .34 + .04, .075, .065, .075, tail); }
+  // золотой шар-трофей на каминной полке
+  const trophy = new THREE.Group(); trophy.position.set(3.4, 2.79, -5.3); trophy.visible = false; sc.add(trophy);
+  const gm = c => new THREE.MeshStandardMaterial({ color: c, metalness: .8, roughness: .22, emissive: '#7a560c', emissiveIntensity: .45 });
+  [[new THREE.CylinderGeometry(.2, .24, .12, 24), '#6b3a2e', .06], [new THREE.CylinderGeometry(.05, .09, .14, 16), '#d9a93a', .19], [new THREE.SphereGeometry(.24, 32, 24), '#f5c542', .48], [new THREE.CylinderGeometry(.06, .06, .08, 12), '#d9a93a', .75]].forEach(([g0, c, y]) => { const m = new THREE.Mesh(g0, gm(c)); m.position.y = y; trophy.add(m); });
+  const pc = document.createElement('canvas'); pc.width = 512; pc.height = 96; const px = pc.getContext('2d'); px.fillStyle = '#4b2a1c'; px.fillRect(0, 0, 512, 96); px.strokeStyle = '#f5c542'; px.lineWidth = 8; px.strokeRect(4, 4, 504, 88); px.fillStyle = '#ffe9a0'; px.font = '900 36px system-ui'; px.textAlign = 'center'; px.textBaseline = 'middle'; px.fillText('🏆 Золотой шар · трофей Ани', 256, 50, 484);
+  const plate = new THREE.Mesh(new THREE.PlaneGeometry(1.7, .32), new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(pc) })); plate.position.set(0, -.3, .36); trophy.add(plate);
+  hit(1.2, 1, .6, 3.4, 3.2, -5.2, 'trophy');
+  if (me) owMiraLoad();
   hit(1.3, .9, 1.1, -1.6, .45, 4.6, 'cat');
   // столик с какао и печеньем
   add(new THREE.CylinderGeometry(.62, .62, .08, 28), M('#8a5a35'), 2.2, .72, 4.3); add(new THREE.CylinderGeometry(.08, .12, .7, 10), M('#6b4a2e'), 2.2, .36, 4.3); add(new THREE.CylinderGeometry(.34, .38, .06, 20), M('#6b4a2e'), 2.2, .04, 4.3);
@@ -1962,12 +1981,14 @@ function owRoomExtras(sc, add, M, B) {
   const stop = () => { clearInterval(play); play = null; };
   return {
     tick(t) {
+      trophy.visible = !!mrState && mrState.s > 1; trophy.children[2].rotation.y = t;
       last = t; body.scale.y = .24 + Math.sin(t * 2) * .012; head.rotation.z = Math.sin(t * .8) * .08 + (t < purr ? Math.sin(t * 9) * .12 : 0); tail.rotation.z = Math.sin(t * (t < purr ? 9 : 1.5)) * .3;
       steam.forEach(s => { const p = (t * (t < sip ? .9 : .35) + s.userData.p + 1) % 1; s.position.set(s.userData.x + Math.sin(p * 8) * .04, 1.02 + p * .5, 4.3); s.material.opacity = .4 * (1 - p); });
       fish.forEach(f => { const i = f.userData.i, a = t * (t < fed ? 2.2 : .6) + i * 1.7; f.position.set(-6.5 + Math.sin(a * 1.7) * .2, 1.05 + i * .11 + Math.sin(a * 2) * .04, 5.6 + Math.sin(a) * .55); f.rotation.y = Math.cos(a) > 0 ? 0 : Math.PI; });
       if (play) disc.rotation.y += .06;
     },
     use(act) {
+      if (act === 'trophy') return trophy.visible ? '🏆 Золотой рождественский шар: награда за помощь Ане' : 'Здесь будет трофей за задание Ани';
       if (act === 'cat') { purr = last + 3; owSfx([110, 104, 110, 104, 110, 104, 700, 560], 'triangle', .09, .14); return '🐱 Мурр… котик доволен'; }
       if (act === 'cocoa') { sip = last + 4; owSfx([320, 260, 220], 'sine', .12); return '☕ Тёплое какао с печеньем'; }
       if (act === 'fish') { fed = last + 5; owSfx([900, 1200, 1500], 'sine', .06); return '🐠 Рыбки накормлены!'; }
@@ -2187,7 +2208,6 @@ function renderOutdoorWorld() {
   [-5.2,5.2].forEach(x => add(new THREE.BoxGeometry(1.3,.16,58),mat('#f0f6fd',.95,'snow',1,30),x,-.01,0));
   // Круглая площадь с каймой
   owPave(scene,new THREE.CircleGeometry(10,64),0,-3,.03);
-  [[10,.22,'#d9d3ee'],[6,.12,'#c8374f']].forEach(([r,t,c])=>{const m=add(new THREE.TorusGeometry(r,t,6,80),mat(c),0,.03,-3);m.rotation.x=Math.PI/2;m.scale.z=.25;});
 
   // Сугробы: неровные, по обочинам и у домов
   const driftGeo=new THREE.SphereGeometry(1,32,12,0,Math.PI*2,0,Math.PI/2);
@@ -2534,7 +2554,7 @@ function renderOutdoorWorld() {
     }
     const len=Math.hypot(dx,dz),moving=len>.05;
     if(moving){
-      const radius=.34, nx=clamp(mine.position.x+dx/len*4.1*dt,-39.3,39.3), nz=clamp(mine.position.z+dz/len*4.1*dt,-57.3,35);
+      const radius=.34, nx=clamp(mine.position.x+dx/len*4.1*(owRun||keys.shift?1.85:1)*dt,-39.3,39.3), nz=clamp(mine.position.z+dz/len*4.1*(owRun||keys.shift?1.85:1)*dt,-57.3,35);
       if(!blocked(nx,mine.position.z,radius))mine.position.x=nx;
       if(!blocked(mine.position.x,nz,radius))mine.position.z=nz;
       mine.rotation.y=Math.atan2(dx,dz);
@@ -2647,7 +2667,7 @@ function renderWorld() {
       let o = h.object; while (o && !o.userData.act && !o.userData.uid) o = o.parent;
       if (o && o.userData.act === 'sofa') { const c = [-1.5, -.4, .7].map((x, k) => [Math.abs(x - h.point.x), k]).sort((a, b) => a[0] - b[0]).find(([, k]) => !seatOwner[k] || seatOwner[k] === 'me'); if (!c) toast('Все места на диване заняты'); else trySit(c[1]); return; }
       if (o && o.userData.act === 'chair') { trySit(o.userData.sid); return; }
-      if (o && ['cat', 'cocoa', 'radio', 'fish'].includes(o.userData.act)) { toast(R.extras.use(o.userData.act)); return; }
+      if (o && ['cat', 'cocoa', 'radio', 'fish', 'trophy'].includes(o.userData.act)) { toast(R.extras.use(o.userData.act)); return; }
       if (o && o.userData.act === 'tv') { tvOn = !tvOn; return; }
       if (o && o.userData.act === 'piano') { openPiano(); return; }
       if (o && o.userData.act === 'books') { toast('📚 ' + dayPhrase()); return; }
@@ -2838,7 +2858,7 @@ function setSit(g, on) {
 }
 
 /* ---------- v7: games, wheel, themes, character v2, chat tools, update ---------- */
-const APP_VER = '2026-12-25n';
+const APP_VER = '2026-12-25o';
 let leaderId = null;
 const nm = p => (p.id === leaderId ? '👑 ' : '') + esc(p.display_name);
 async function loadLeader() { const { data } = await sb.from('leaderboard').select('*').order('points', { ascending: false }).limit(1); leaderId = data && data[0] && data[0].points > 0 ? data[0].user_id : null; }
@@ -4499,6 +4519,11 @@ function owPark(W){
   owMesh(g,new THREE.SphereGeometry(1.1,16,10),snow,-18.3,-.55,-15).scale.z=1.5;
   const flakes=[];for(let i=0;i<30;i++){const f=owMesh(g,new THREE.SphereGeometry(.09,6,5),snow,0,-5,0);flakes.push(f);}let boom=-9,now=0;W.burst=()=>boom=now;
   W.walkers.push(t=>{now=t;const k=t-boom;flakes.forEach((f,i)=>{if(k>1){f.position.y=-5;return;}const a=i*2.4,v=1+(i%4)*.4;f.position.set(-18.5+Math.cos(a)*v*k,.3+(2.5+(i%5)*.4)*k-4.5*k*k,-15+Math.sin(a)*v*k);});});
+  const xmas=[];[.75,2.3,2.72,3.14,3.56,3.98,5.5].forEach((a,i)=>{const x=OW_RINK.x+Math.cos(a)*11,z=OW_RINK.z+Math.sin(a)*11;if(onPath(x,z,1))return;pine(x,z,1.05);
+    for(let k=0;k<30;k++){const q=k/30,b=q*19+i,r=(1.62-q*1.25)*1.05;xmas.push([x+Math.cos(b)*r,(1.15+q*3)*1.05,z+Math.sin(b)*r]);}const top=owGlow('#ffe58f',.9,.9);top.position.set(x,4.9,z);g.add(top);xmas.tops=(xmas.tops||[]).concat(top);});
+  const xm=new THREE.InstancedMesh(new THREE.SphereGeometry(.1,6,5),new THREE.MeshBasicMaterial(),xmas.length),xo=new THREE.Object3D(),xc=new THREE.Color();
+  xmas.forEach((p,i)=>{xo.position.set(...p);xo.updateMatrix();xm.setMatrixAt(i,xo.matrix);xm.setColorAt(i,xc.set(['#ffd257','#ff5f7a','#6fe0ff','#9dff8a'][i%4]));});xm.frustumCulled=false;g.add(xm);
+  W.walkers.push(()=>{xm.visible=owLampsOn;(xmas.tops||[]).forEach(o=>o.visible=owLampsOn);});
   // все огоньки одним объектом
   const im=new THREE.InstancedMesh(new THREE.SphereGeometry(.09,6,5),new THREE.MeshBasicMaterial({color:'#ffd66b'}),bulbs.length),o=new THREE.Object3D();bulbs.forEach((p,i)=>{o.position.set(...p);o.updateMatrix();im.setMatrixAt(i,o.matrix);});im.frustumCulled=false;g.add(im);
   // северное сияние
@@ -4657,7 +4682,7 @@ function owJournal(){
   const parts=done===4?`<ul>${OW_PARTS.map(([n,w],i)=>`<li class="${stParts&(1<<i)?'ok':''}"><i>${stParts&(1<<i)?'✓':'•'}</i><span>${n} — ${w}</span></li>`).join('')}</ul>`:'';
   const p=owPanel(`<div class="sth"><i class="stico">📖</i><span><small>Тайна пропавшего Рождества</small><b>Глава 1. Погасший город</b></span></div>
     <div class="stbar"><i style="width:${Math.min(done,7)/7*100}%"></i></div>
-    ${block('Странная ночь',0,3)}${block('Найди дядю Серёжу',3,6)}${parts}${block('Украшения Ани',6,8)}${owMiraLog()}<button class="stb main">Закрыть</button>`);
+    ${block('Странная ночь',0,3)}${block('Найди дядю Серёжу',3,6)}${parts}${block('Украшения Ани',6,8)}${owMiraLog()}${owEggLog()}<button class="stb main">Закрыть</button>`);
   if(p)p.querySelector('.stb').onclick=()=>p.remove();
 }
 /* диалог: узел = [текст, [[ответ, следующий узел или функция]]] */
@@ -4718,9 +4743,35 @@ function owFun(W){
     }
   };
 }
+/* ---------- бег, злая собака и пасхалки ---------- */
+let owRun=false;
+const owEggs=()=>{try{return JSON.parse(lsGet('ow-eggs-'+me.id))||{}}catch(e){return {}}};
+function owEggLog(){const e=owEggs();return `<h4>Секреты</h4><ul><li class="${e.dog>=10?'ok':'now'}"><i>${e.dog>=10?'🏅':'❔'}</i><span>${e.dog>=10?'Иммунитет к собакам':'Секретное достижение'}</span></li></ul>`;}
+function owDog(W){
+  const {scene,mine}=W,X=23.2,Z=-41.6,g=new THREE.Group();g.position.set(X,0,Z);scene.add(g);W.solidCircles.push({x:X,z:Z,r:.55});
+  const C='#8a5a38',L='#e8c9a0',ball=(c,x,y,z,sx,sy,sz)=>{const m=owMesh(g,new THREE.SphereGeometry(1,16,12),c,x,y,z);m.scale.set(sx,sy,sz);return m;};
+  ball(C,0,.5,-.1,.3,.3,.45);ball(L,0,.45,.2,.22,.24,.18);[-.18,.18].forEach(x=>[.22,-.36].forEach(z=>{owMesh(g,new THREE.CylinderGeometry(.08,.09,.4,10),C,x,.2,z);ball(L,x,.05,z+.04,.11,.06,.14);}));
+  ball(C,0,.9,.3,.28,.26,.26);ball(L,0,.82,.53,.17,.13,.15);ball('#1b120c',0,.88,.67,.055,.042,.04);
+  [-1,1].forEach(q=>{ball('#5d3a22',q*.25,1.02,.26,.08,.18,.07).rotation.z=q*.5;ball('#fff',q*.1,.96,.52,.05,.04,.03);ball('#1b120c',q*.095,.955,.548,.022,.022,.014);owMesh(g,owRound(.14,.03,.04),'#2a1a10',q*.1,1.025,.54).rotation.z=q*.45;owMesh(g,new THREE.ConeGeometry(.02,.06,6),'#fff',q*.06,.73,.64).rotation.x=Math.PI;});
+  const col=owMesh(g,new THREE.TorusGeometry(.22,.045,8,24),'#c0283c',0,.7,.24);col.rotation.x=1.2;for(let i=0;i<8;i++){const a=i*Math.PI/4;owMesh(g,new THREE.ConeGeometry(.03,.09,6),'#cfd6e0',Math.cos(a)*.27,.7,.24+Math.sin(a)*.2);}
+  const tail=owMesh(g,new THREE.CylinderGeometry(.03,.06,.4,8),C,0,.75,-.58);tail.rotation.x=-.8;
+  const kennel=new THREE.Group();kennel.position.set(X-1.7,0,Z-.6);scene.add(kennel);owMesh(kennel,owRound(1.2,.9,1.2),'#8a5333',0,.45,0);owMesh(kennel,new THREE.ConeGeometry(1.05,.6,4),'#f2f5ff',0,1.2,0).rotation.y=Math.PI/4;owMesh(kennel,new THREE.CircleGeometry(.3,20),'#1b0f0a',0,.4,.61);W.solidCircles.push({x:X-1.7,z:Z-.6,r:.75});
+  const woof=labelSprite('ГАВ-ГАВ!');woof.position.set(0,1.75,.3);woof.scale.set(1.6,.4,1);woof.visible=false;g.add(woof);
+  let next=0,bark=-9,now=0;const dist=()=>Math.hypot(mine.position.x-X,mine.position.z-Z);
+  return { close:()=>dist()<2,
+    pet(){W.stop();bark=now;const e=owEggs();e.dog=(e.dog||0)+1;try{localStorage.setItem('ow-eggs-'+me.id,JSON.stringify(e))}catch(x){}owSfx([180,120],'square',.08,.2);
+      if(e.dog===10){const b=document.createElement('div');b.className='placeban';b.innerHTML='<small>СЕКРЕТНОЕ ДОСТИЖЕНИЕ</small><b>🏅 Иммунитет к собакам</b><span>Тебя укусили 10 раз и ты не сдался</span>';document.body.appendChild(b);setTimeout(()=>b.remove(),4500);}
+      else toast(e.dog<10?'🐕 Ай! Собака тебя укусила':'🐕 Кусь! Но у тебя уже иммунитет');},
+    tick(t){now=t;const d=dist(),angry=d<4.5;
+      if(angry){g.rotation.y=Math.atan2(mine.position.x-X,mine.position.z-Z);if(t>next){next=t+1.6;bark=t;owSfx([220,160,220,150],'sawtooth',.07,.1);}}
+      const k=t-bark;woof.visible=k<.7;g.position.y=k<.35?Math.sin(k/.35*Math.PI)*.16:0;tail.rotation.z=Math.sin(t*(angry?14:3))*.4;}
+  };
+}
 function owStory(W){
   owMiraLoad().then(owStoryHint);
   const fun=owFun(W);
+  const runB=document.createElement('button');runB.className='runb'+(owRun?' on':'');runB.textContent='🏃';runB.title='Бег';runB.onclick=()=>{owRun=!owRun;runB.classList.toggle('on',owRun);};W.box.appendChild(runB);
+  const dog=owDog(W);
   const {scene,box,mine}=W;
   const beacon=(txt,color)=>{const c=document.createElement('canvas');c.width=c.height=128;const x=c.getContext('2d');x.fillStyle=color;x.beginPath();x.arc(64,64,54,0,7);x.fill();x.lineWidth=8;x.strokeStyle='#fff';x.stroke();x.fillStyle='#fff';x.font='900 72px system-ui,sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText(txt,64,68);
     const s=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(c),depthTest:false}));s.scale.set(.7,.7,1);scene.add(s);return s;};
@@ -4771,6 +4822,7 @@ function owStory(W){
   owMesh(gold,new THREE.SphereGeometry(.34,32,24),'#f5c542',0,0,0,{metalness:.85,roughness:.2,emissive:'#8a6410',emissiveIntensity:.5});owMesh(gold,new THREE.TorusGeometry(.345,.02,8,32),'#fff2bd',0,0,0).rotation.x=Math.PI/2;
   owMesh(gold,new THREE.CylinderGeometry(.09,.09,.11,12),'#d9a93a',0,.37,0,{metalness:.9});gold.add(owGlow('#ffd35c',1.8,.55));let goldSpin=0;
   const use=key=>{ if(stStep===null)return;
+    if(key==='dog'){dog.pet();return;}
     if(key==='skate'){fun.skate();return;}
     if(key==='slide'){fun.slide();return;}
     if(key==='gold'){if(mrState&&mrState.s>1){goldSpin=lastT+2;owSfx([784,988,1319,1568],'triangle',.12,.14);toast('🟡 Твой эксклюзивный золотой рождественский шар');}return;}
@@ -4785,6 +4837,7 @@ function owStory(W){
   const offer=()=>{ if(box.querySelector('.stp'))return null;
     const ti=toys.findIndex((g,i)=>g.visible&&near(OW_TOYS[i][2],OW_TOYS[i][3],1.5));if(ti>=0)return ['toy'+ti,'✋ Подобрать'];
     const fo=fun.offer();if(fo)return fo;
+    if(dog.close())return ['dog','🤚 Погладить собаку'];
     if(gold.visible&&near(-3.6,-.2,1.6))return ['gold','✨ Покрутить шар'];
     for(const [id,n] of Object.entries(OW_NPC))if(near(n.x,n.z,2.2))return [id,'💬 Поговорить'];
     if(stStep===4){for(let i=0;i<2;i++)if(!(stParts&(1<<i))&&near(parts[i].x,parts[i].z,1.8))return ['part'+i,'✋ Подобрать деталь'];
@@ -4801,7 +4854,7 @@ function owStory(W){
     if(treeDark===big){treeDark=!big;darkMats.forEach(([m,c])=>m.color.setHex(big?c:0x3b4252));} };
   return {use,talk:()=>use('elena'),tick(t){
     lastT=t; if(stStep===null)return;
-    fun.tick(t);toys.forEach((g,i)=>owToyTick(g,i,t));gold.visible=!!mrState&&mrState.s>1;gold.rotation.y=t*(t<goldSpin?7:.8);gold.position.y=1.15+Math.sin(t*1.6)*.06;
+    fun.tick(t);dog.tick(t);toys.forEach((g,i)=>owToyTick(g,i,t));gold.visible=false;gold.rotation.y=t*(t<goldSpin?7:.8);gold.position.y=1.15+Math.sin(t*1.6)*.06;
     if(stStep===1&&mine.position.z<14){owStorySave(2);toast('Главная ёлка погасла… Рядом стоит кто-то встревоженный.');}
     lights(t);
     const bob=Math.sin(t*3)*.08, want={elena:stStep<3,mark:stStep===3||stStep===5,mira:stStep===6};
@@ -4984,6 +5037,7 @@ RELEASES.push({ v: '2026-12-25k', items: ['🐾 Новые животные: л�
 RELEASES.push({ v: '2026-12-25l', items: ['🪟 24 разные картинки в окнах домов и отеля'] });
 RELEASES.push({v:'2026-12-25m',items:['🌲 Мир стал больше, мастерская дяди Серёжи переехала в лес','⛲ Городской парк с фонтаном','⛸ Большой каток и новая горка','🚶 Прохожие не проходят сквозь игрока']});
 RELEASES.push({v:'2026-12-25n',items:['🛤 Одна брусчатка, новая площадь и свободные дороги','🏮 Все фонари с бантиками и горят одинаково','🧊 Фонтан замёрз','⛸ Два входа на каток, коньки снимаются сами','🛷 Горка с огнями и снежным фонтаном']});
+RELEASES.push({v:'2026-12-25o',items:['🏃 Теперь можно бегать','🐱 Новый котик в доме','🏆 Золотой шар стоит на камине','🐕 У дяди Серёжи появилась злая собака','🎄 Нарядные ели у катка']});
 </script>
 </body>
 </html>
