@@ -2230,6 +2230,7 @@ function renderOutdoorWorld() {
   building(10,-12,8,7,7,'#e7d2b7','#6c4148','ОТЕЛЬ «СНЕЖНЫЙ»','hotel');
   building(-11,8,7,6,4.8,'#a9c4d2','#4d687f','КАФЕ','cafe');
   building(11,9,7,6,5,'#c7b1d6','#69517f','ДОМИК','house');
+  building(11.5,-21,6,4.5,4,'#b9a48c','#4a5563','МАСТЕРСКАЯ','shop');
 
   // Дом игрока: фасад с открытым дверным проёмом, без телепортационной кнопки.
   const home=new THREE.Group(); solids.push(home); scene.add(home); home.position.set(0,0,30);
@@ -2455,7 +2456,7 @@ function renderOutdoorWorld() {
   const raycaster=new THREE.Raycaster(),pointer=new THREE.Vector2();
   const groundHit=add(new THREE.PlaneGeometry(100,100),new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:0,depthWrite:false,side:THREE.DoubleSide}),0,-.105,0);
   groundHit.rotation.x=-Math.PI/2;
-  const story=owStory({scene,box,mine,tree:big,treeGlow:bigGlow,solidCircles,stop:()=>{target=null;jx=jz=0;}});
+  const story=owStory({scene,box,mine,tree:big,treeGlow:bigGlow,solidCircles,lamps,firs,get winMats(){return winMats},stop:()=>{target=null;jx=jz=0;}});
   const interactables=[];
   scene.traverse(o=>{if(o.userData?.action)interactables.push(o);});
   let down=null;
@@ -2470,7 +2471,7 @@ function renderOutdoorWorld() {
       let obj=hits[0].object;while(obj&&!obj.userData.action)obj=obj.parent;
       if(obj?.userData.action){
         const action=obj.userData.action;
-        if(action==='elena'){story.talk();return;}
+        if(action==='story'){story.use(obj.userData.key);return;}
         const messages={hotel:'🏨 Отель «Снежный». Здесь скоро можно будет заселиться!',shop:'🛍️ Магазин скоро откроется!',cafe:'☕ Кафе. Самое время согреться!',house:'🏠 Уютный зимний домик.',animal:'🐾 Какой милый зверёк! Он живёт в нашем зимнем городке!'};
         let msg=messages[action]||'Красивое место!';
         if(action==='snowman'){snowUntil=t+2.5;owSfx([523,659,784,1047],'triangle',.11,.14);const W=['⛄ Снеговик желает тебе счастливого Нового года!','⛄ Загадай желание, пока падает снег','⛄ Обними друга, чтобы не замёрзнуть!','⛄ Снеговик танцует для тебя!'];msg=W[Math.floor(Math.random()*W.length)];}
@@ -2837,7 +2838,7 @@ function setSit(g, on) {
 }
 
 /* ---------- v7: games, wheel, themes, character v2, chat tools, update ---------- */
-const APP_VER = '2026-12-25e';
+const APP_VER = '2026-12-25f';
 let leaderId = null;
 const nm = p => (p.id === leaderId ? '👑 ' : '') + esc(p.display_name);
 async function loadLeader() { const { data } = await sb.from('leaderboard').select('*').order('points', { ascending: false }).limit(1); leaderId = data && data[0] && data[0].points > 0 ? data[0].user_id : null; }
@@ -4278,92 +4279,144 @@ RELEASES.push({v:'2026-12-24v',items:['👟 У каждой вещи своя м
 RELEASES.push({v:'2026-12-24w',items:['👟 Новая округлая обувь и мягкие формы одежды','🧢 Исправлены волосы и лицо под головными уборами, рюкзак и шарф','✨ Шапку, очки, шарф и рюкзак можно носить вместе']});
 RELEASES.push({v:'2026-12-25a',items:['🛍 Новая 3D-примерочная в магазине и гардеробе','🎡 Колесо фортуны в новом дизайне']});
 /* ---------- Сюжет «Тайна пропавшего Рождества», глава 1 «Погасший город» ---------- */
-const OW_QUEST=['Выйди из дома на улицу','Дойди до главной площади','Поговори с Еленой','Найди Марка'];
-let stStep=null, stLoading=null;
+const OW_QUEST=['Выйди из дома на улицу','Дойди до главной площади','Поговори с Еленой','Найди Марка','Найди три детали','Отнеси детали Марку','Найди Миру','Помоги Мире найти украшения'];
+const OW_PARTS=[['Предохранитель','на улице, по дороге от дома'],['Катушка провода','возле мастерской'],['Праздничная лампа','внутри отеля «Снежный»']];
+let stStep=null, stLoading=null, stParts=0;
+const owPartCount=()=>OW_PARTS.filter((_,i)=>stParts&(1<<i)).length;
 function owStoryLoad(){
-  return stLoading=stLoading||(async()=>{ const local=+lsGet('ow-story-'+me.id)||0; let remote=0;
-    try{const {data}=await sb.auth.getUser();remote=+data?.user?.user_metadata?.ow_story?.step||0;}catch(e){}
-    stStep=Math.max(local,remote,stStep||0); if(local>remote)owStorySave(stStep,true); owStoryHint(); return stStep; })();
+  return stLoading=stLoading||(async()=>{ const local=+lsGet('ow-story-'+me.id)||0, lp=+lsGet('ow-parts-'+me.id)||0; let remote=0,rp=0;
+    try{const {data}=await sb.auth.getUser(), m=data?.user?.user_metadata?.ow_story;remote=+m?.step||0;rp=+m?.parts||0;}catch(e){}
+    stStep=Math.max(local,remote,stStep||0); stParts=stParts|lp|rp; if(local>remote||(lp|rp)!==rp)owStorySave(stStep,true); owStoryHint(); return stStep; })();
 }
 async function owStorySave(step,force){
-  if(!force&&step<=stStep)return; stStep=step; try{localStorage.setItem('ow-story-'+me.id,step)}catch(e){} owStoryHint();
-  try{const {error}=await sb.auth.updateUser({data:{ow_story:{chapter:1,step}}});if(error)throw error;}catch(e){toast('Прогресс пока сохранён только на этом устройстве');}
+  if(!force&&step<=stStep)return; stStep=Math.max(step,stStep||0);
+  try{localStorage.setItem('ow-story-'+me.id,stStep);localStorage.setItem('ow-parts-'+me.id,stParts)}catch(e){} owStoryHint();
+  try{const {error}=await sb.auth.updateUser({data:{ow_story:{chapter:1,step:stStep,parts:stParts}}});if(error)throw error;}catch(e){toast('Прогресс пока сохранён только на этом устройстве');}
 }
+const owQuestText=()=>stStep===4?`Найди три детали · ${owPartCount()} из 3`:OW_QUEST[stStep]||OW_QUEST[OW_QUEST.length-1];
 function owStoryHint(){
   const box=$('#view .w3'); if(!box||stStep===null)return;
   let q=box.querySelector('.stq'); if(!q){q=document.createElement('button');q.className='stq';q.onclick=owJournal;box.appendChild(q);}
-  q.innerHTML=`<i>📖</i><span><small>ЗАДАНИЕ</small>${OW_QUEST[stStep]}</span>`;
+  q.innerHTML=`<i>📖</i><span><small>ЗАДАНИЕ</small>${owQuestText()}</span>`;
 }
 function owPanel(html){
   const box=$('#view .w3'); if(!box)return null; box.querySelector('.stp')?.remove();
   const p=document.createElement('div');p.className='stp';p.innerHTML=html;box.appendChild(p);
   ['pointerdown','pointerup','touchstart','touchmove'].forEach(e=>p.addEventListener(e,v=>v.stopPropagation()));return p;
 }
-function owElenaLook(){
-  const wear=['cardigan_berry','trousers_black','boots_pink','scarf_lilac','beret_cream'];
-  return Object.assign({gender:'f',skin:'#f4c7a1',hair:'#8a4b2a',hairStyle:'long'},...OW_CLOTHES.filter(x=>wear.includes(x.id)).map(x=>x.look));
-}
-let owFacePic='';
-function owFace(){
-  if(owFacePic)return owFacePic;
+const owFromWear=(base,wear)=>Object.assign(base,...OW_CLOTHES.filter(x=>wear.includes(x.id)).map(x=>x.look));
+const OW_NPC={
+  elena:{name:'Елена',x:2.6,z:1.3,look:()=>owFromWear({gender:'f',skin:'#f4c7a1',hair:'#8a4b2a',hairStyle:'long'},['cardigan_berry','trousers_black','boots_pink','scarf_lilac','beret_cream'])},
+  mark:{name:'Марк',x:11.5,z:-17.3,look:()=>({gender:'m',skin:'#e8b690',hair:'#3a2a20',hairStyle:'short',top:'vest',shirt:'#f97316',bottom:'pants',pants:'#2b3a55',bootColor:'#6b4a30',soleColor:'#2a1c14',jew:'watch'})},
+  mira:{name:'Мира',x:-7,z:13.4,look:()=>({gender:'f',skin:'#ffd9bd',hair:'#d9a441',hairStyle:'twintails',top:'hoodie',shirt:'#2fb58a',bottom:'skirt',pants:'#5a3d68',jew:'earrings,beads'})}
+};
+const owFaces={};
+function owFace(id){
+  if(owFaces[id])return owFaces[id];
   const R=new THREE.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:true});R.setSize(220,220);
-  const sc=new THREE.Scene(),cam=new THREE.PerspectiveCamera(28,1,.1,20),g=buildChar(owElenaLook(),'');
+  const sc=new THREE.Scene(),cam=new THREE.PerspectiveCamera(28,1,.1,20),g=buildChar(OW_NPC[id].look(),'');
   g.children.forEach(o=>{if(o.isSprite)o.visible=false});g.rotation.y=-.2;sc.add(g,new THREE.AmbientLight(0xffffff,.8));const d=new THREE.DirectionalLight(0xffffff,.6);d.position.set(1,2,3);sc.add(d);
-  cam.position.set(0,1.36,1.85);cam.lookAt(0,1.3,0);R.render(sc,cam);owFacePic=R.domElement.toDataURL();R.dispose();R.forceContextLoss();return owFacePic;
+  cam.position.set(0,1.38,1.9);cam.lookAt(0,1.32,0);R.render(sc,cam);owFaces[id]=R.domElement.toDataURL();R.dispose();R.forceContextLoss();return owFaces[id];
 }
 function owJournal(){
-  const done=stStep, li=(i,t)=>`<li class="${i<done?'ok':'now'}"><i>${i<done?'✓':'➤'}</i><span>${t}</span></li>`;
+  const done=stStep||0, li=(i,t)=>`<li class="${i<done?'ok':'now'}"><i>${i<done?'✓':'➤'}</i><span>${t}</span></li>`;
+  const block=(title,from,to)=>done<from?'':`<h4>${done>=to?'✓ ':''}${title}</h4><ul>${OW_QUEST.slice(from,to).map((t,i)=>i+from<=done?li(i+from,i+from===4?`Найди три детали · ${owPartCount()} из 3`:t):'').join('')}</ul>`;
+  const parts=done===4?`<ul>${OW_PARTS.map(([n,w],i)=>`<li class="${stParts&(1<<i)?'ok':''}"><i>${stParts&(1<<i)?'✓':'•'}</i><span>${n} — ${w}</span></li>`).join('')}</ul>`:'';
   const p=owPanel(`<div class="sth"><i class="stico">📖</i><span><small>Тайна пропавшего Рождества</small><b>Глава 1. Погасший город</b></span></div>
-    <div class="stbar"><i style="width:${Math.min(done,3)/3*100}%"></i></div>
-    <h4>${done<3?'Странная ночь':'✓ Странная ночь'}</h4><ul>${OW_QUEST.slice(0,3).map((t,i)=>i<=done?li(i,t):'').join('')}</ul>
-    ${done>=3?`<h4>Найди Марка</h4><ul>${li(3,'Найди местного механика: он может разобраться с электричеством')}</ul>`:''}<button class="stb main">Закрыть</button>`);
+    <div class="stbar"><i style="width:${Math.min(done,7)/7*100}%"></i></div>
+    ${block('Странная ночь',0,3)}${block('Найди Марка',3,6)}${parts}${block('Украшения Миры',6,8)}<button class="stb main">Закрыть</button>`);
   if(p)p.querySelector('.stb').onclick=()=>p.remove();
 }
-function owDialog(node){
-  const D={
-    a:['Ты тоже это видишь? Наша главная ёлка погасла… Город никогда раньше не оставался без праздничного света.',[['Что случилось?','b'],['Когда она погасла?','c']]],
-    b:['Сама не знаю. Ещё вечером вся площадь сияла, а потом — темнота.',[['Чем я могу помочь?','d']]],
-    c:['Только что, этой ночью. Я вышла на площадь, а огней уже нет.',[['Чем я могу помочь?','d']]],
-    d:['Найди Марка, нашего местного механика. Он может разобраться с электричеством.',[['Конечно, найду!','ok'],['А где его искать?','e']]],
-    e:['Он редко сидит на месте. Поспрашивай в городке. Возьмёшься?',[['Да, я найду Марка','ok']]],
-    wait:['Пожалуйста, найди Марка. Без него мы не вернём свет.',[['Уже ищу','x']]]
-  }[node];
-  const p=owPanel(`<img class="stface" src="${owFace()}" alt=""><span class="stn">Елена</span><p>${D[0]}</p>${D[1].map((c,i)=>`<button class="stb${i?'':' main'}" data-n="${c[1]}">${c[0]}<i>›</i></button>`).join('')}`);
+/* диалог: узел = [текст, [[ответ, следующий узел или функция]]] */
+function owDialog(who,nodes,id){
+  const D=nodes[id];
+  const p=owPanel(`<img class="stface" src="${owFace(who)}" alt=""><span class="stn">${OW_NPC[who].name}</span><p>${D[0]}</p>${D[1].map((c,i)=>`<button class="stb${i?'':' main'}" data-i="${i}">${c[0]}<i>›</i></button>`).join('')}`);
   if(!p)return; p.classList.add('talk');
-  p.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>{const n=b.dataset.n;if(n==='ok'){p.remove();owStorySave(3);toast('📖 Новое задание: «Найди Марка»');}else if(n==='x')p.remove();else owDialog(n);});
+  p.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{const n=D[1][+b.dataset.i][1];if(typeof n==='string')owDialog(who,nodes,n);else{p.remove();if(n)n();}});
 }
 function owStory(W){
-  const {scene,box,mine}=W, pos={x:2.6,z:1.3};
-  const elena=buildChar(owElenaLook(),'Елена');
-  elena.position.set(pos.x,0,pos.z);elena.userData.action='elena';scene.add(elena);W.solidCircles.push({x:pos.x,z:pos.z,r:.45});
-  const hit=new THREE.Mesh(new THREE.CylinderGeometry(.7,.7,2.4,8),new THREE.MeshBasicMaterial({transparent:true,opacity:0,depthWrite:false}));hit.position.y=1.2;elena.add(hit);
-  const c=document.createElement('canvas');c.width=c.height=128;const x=c.getContext('2d');x.fillStyle='#ffc93c';x.beginPath();x.arc(64,64,54,0,7);x.fill();x.lineWidth=8;x.strokeStyle='#fff';x.stroke();x.fillStyle='#43277e';x.font='900 80px system-ui';x.textAlign='center';x.textBaseline='middle';x.fillText('!',64,69);
-  const mark=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(c),depthTest:false}));mark.scale.set(.75,.75,1);scene.add(mark);
+  const {scene,box,mine}=W;
+  const beacon=(txt,color)=>{const c=document.createElement('canvas');c.width=c.height=128;const x=c.getContext('2d');x.fillStyle=color;x.beginPath();x.arc(64,64,54,0,7);x.fill();x.lineWidth=8;x.strokeStyle='#fff';x.stroke();x.fillStyle='#fff';x.font='900 72px system-ui,sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText(txt,64,68);
+    const s=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(c),depthTest:false}));s.scale.set(.7,.7,1);scene.add(s);return s;};
+  const hitBox=(parent,r,h)=>{const m=new THREE.Mesh(new THREE.CylinderGeometry(r,r,h,8),new THREE.MeshBasicMaterial({transparent:true,opacity:0,depthWrite:false}));m.position.y=h/2;parent.add(m);};
+  const npc={};
+  Object.entries(OW_NPC).forEach(([id,n])=>{const g=buildChar(n.look(),n.name);g.position.set(n.x,0,n.z);g.userData.action='story';g.userData.key=id;hitBox(g,.7,2.4);scene.add(g);W.solidCircles.push({x:n.x,z:n.z,r:.45});npc[id]={g,mark:beacon('!','#ffc93c')};});
+  // детали: предохранитель, катушка, лампа
+  const glow=c=>new THREE.MeshBasicMaterial({color:c}), metal=new THREE.MeshLambertMaterial({color:'#cfd6e2'});
+  const mesh=(g,geo,m,y)=>{const o=new THREE.Mesh(geo,m);o.position.y=y;g.add(o);return o;};
+  const part=(i,x,z)=>{const g=new THREE.Group();g.position.set(x,0,z);g.userData.action='story';g.userData.key='part'+i;scene.add(g);const spin=new THREE.Group();spin.position.y=.55;g.add(spin);
+    if(i===0){mesh(spin,new THREE.CylinderGeometry(.13,.13,.4,16),glow('#8fe9ff'),0);[-.23,.23].forEach(y=>mesh(spin,new THREE.CylinderGeometry(.15,.15,.09,16),metal,y));}
+    else{mesh(spin,new THREE.CylinderGeometry(.13,.13,.34,14),metal,0);[-.11,0,.11].forEach(y=>mesh(spin,new THREE.TorusGeometry(.2,.06,10,20),glow('#ff8a3d'),y).rotation.x=Math.PI/2);[-.19,.19].forEach(y=>mesh(spin,new THREE.CylinderGeometry(.27,.27,.04,20),metal,y));}
+    hitBox(g,.8,1.4);return {g,spin,x,z,mark:beacon('⚙','#4db8ff')};};
+  const parts=[part(0,-2.8,17),part(1,7.4,-20.3)];
+  const HOTEL={x:10,z:-7.7}, hotelMark=beacon('⚙','#4db8ff');
+  const take=i=>{stParts|=1<<i;owSfx([660,880,1175],'triangle',.09,.14);const n=owPartCount();toast(`${OW_PARTS[i][0]} найден${i?'а':''}! ${n} из 3`);owStorySave(n===3?5:4,true);};
+  const searchHotel=(msg)=>{const p=owPanel(`<div class="sth"><i class="stico">🏨</i><span><small>Отель «Снежный»</small><b>Где поискать?</b></span></div><p>${msg||'В холле темно и тихо. Где-то здесь должна быть праздничная лампа.'}</p>${['За стойкой администратора','В кладовке под лестницей','Под ёлкой в холле'].map((t,i)=>`<button class="stb" data-s="${i}">${t}<i>›</i></button>`).join('')}<button class="stb main" data-s="x">Выйти</button>`);
+    if(!p)return;p.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{const k=b.dataset.s;if(k==='x')p.remove();else if(k==='1'){p.remove();take(2);}else searchHotel(k==='0'?'За стойкой только старые открытки и колокольчик.':'Под ёлкой лежит мишура, но лампы нет.');});};
+  // огни города
+  let litAt=stStep!==null&&stStep>=6?-100:null, lastT=0;
+  const repair=()=>{litAt=lastT;stStep<6&&owStorySave(6);owSfx([523,659,784,1047,1319],'triangle',.18,.14);toast('⚡ Марк починил щит. В городе зажигаются огни!');};
+  const talkTo={
+    elena(){ if(stStep<2)owStorySave(2);
+      const go=()=>{owStorySave(3);toast('📖 Новое задание: «Найди Марка»');};
+      if(stStep>=6)return owDialog('elena',{a:['Город снова сияет! Спасибо, что помог Марку.',[['Это было здорово',null]]]},'a');
+      if(stStep>=3)return owDialog('elena',{a:['Марк работает в мастерской, за отелем, в конце улицы.',[['Иду туда',null]]]},'a');
+      owDialog('elena',{a:['Ты тоже это видишь? Наша главная ёлка погасла… Город никогда раньше не оставался без праздничного света.',[['Что случилось?','b'],['Когда она погасла?','c']]],b:['Сама не знаю. Ещё вечером вся площадь сияла, а потом — темнота.',[['Чем я могу помочь?','d']]],c:['Только что, этой ночью. Я вышла на площадь, а огней уже нет.',[['Чем я могу помочь?','d']]],d:['Найди Марка, нашего электрика. Его мастерская в конце улицы, за отелем.',[['Конечно, найду!',go]]]},'a'); },
+    mark(){
+      if(stStep<3)return owDialog('mark',{a:['Привет! Провода искрят, разбираюсь. Если что-то нужно, загляни позже.',[['Хорошо',null]]]},'a');
+      if(stStep===3)return owDialog('mark',{a:['Тебя прислала Елена? Я Марк, местный электрик. В городе серьёзные проблемы с электричеством.',[['Что сломалось?','b']]],b:['Сгорел щит праздничного освещения. Без трёх деталей мне его не собрать: предохранитель, катушка провода и лампа.',[['Где их искать?','c']]],c:['Предохранитель я обронил на улице, катушка лежит возле мастерской, а лампу унесли в отель. Поможешь?',[['Помогу!',()=>{owStorySave(4);toast('📖 Новое задание: найти три детали');}]]]},'a');
+      if(stStep===4)return owDialog('mark',{a:[`Пока у тебя ${owPartCount()} из 3. Осталось: ${OW_PARTS.filter((_,i)=>!(stParts&(1<<i))).map(([n,w])=>n.toLowerCase()+' ('+w+')').join(', ')}.`,[['Ищу дальше',null]]]},'a');
+      if(stStep===5)return owDialog('mark',{a:['Все три детали! Давай их сюда, и отойди чуть-чуть: сейчас будет свет.',[['Отдать детали',repair]]]},'a');
+      owDialog('mark',{a:['Свет горит! Кстати, Мира расстроена: она потеряла новогодние украшения. Она обычно возле кафе.',[['Схожу к ней',null]]]},'a'); },
+    mira(){
+      if(stStep<6)return owDialog('mira',{a:['Без огней так темно, что я ничего не могу найти…',[['Свет скоро вернётся',null]]]},'a');
+      if(stStep===6)return owDialog('mira',{a:['Привет, я Мира. Огни вернулись, но пропали мои новогодние украшения.',[['Что пропало?','b']]],b:['Игрушки, гирлянда и звезда для ёлки. Поможешь мне их найти?',[['Конечно!',()=>{owStorySave(7);toast('📖 Новое задание: помочь Мире найти украшения');}]]]},'a');
+      owDialog('mira',{a:['Спасибо, что согласился! Я вспомню, где была, и скоро начнём поиски.',[['Договорились',null]]]},'a'); }
+  };
+  const near=(x,z,d)=>Math.hypot(mine.position.x-x,mine.position.z-z)<d;
+  const spotOf=key=>key.startsWith('part')?parts[+key.slice(4)]:OW_NPC[key];
+  const use=key=>{ if(stStep===null)return;
+    if(key==='hotel'){if(stStep===4&&!(stParts&4)&&near(HOTEL.x,HOTEL.z,2.4)){W.stop();searchHotel();}return;}
+    const s=spotOf(key); if(!s)return;
+    if(key.startsWith('part')){const i=+key.slice(4);if(stStep!==4||stParts&(1<<i))return;if(!near(s.x,s.z,2.2)){toast('Подойди поближе к детали');return;}take(i);return;}
+    if(!near(s.x,s.z,3.2)){toast('Подойди поближе: '+s.name);return;}
+    W.stop();npc[key].g.rotation.y=Math.atan2(mine.position.x-s.x,mine.position.z-s.z);talkTo[key]();};
   const book=document.createElement('button');book.className='w3b';book.textContent='📖';book.title='Журнал сюжета';book.onclick=owJournal;box.querySelector('.w3top').appendChild(book);
-  const talkBtn=document.createElement('button');talkBtn.className='stt';talkBtn.textContent='💬 Поговорить';talkBtn.hidden=true;box.appendChild(talkBtn);
-  const talk=()=>{ if(stStep===null)return;
-    if(Math.hypot(mine.position.x-pos.x,mine.position.z-pos.z)>3.2){toast('Подойди к Елене поближе');return;}
-    W.stop();elena.rotation.y=Math.atan2(mine.position.x-pos.x,mine.position.z-pos.z);
-    if(stStep<2)owStorySave(2);owDialog(stStep>=3?'wait':'a'); };
-  talkBtn.onclick=talk;
-  owStoryLoad().then(()=>{owStoryHint();if(stStep<1)owStorySave(1);});
-  return {talk,tick(t){
-    if(stStep===null)return;
+  const act=document.createElement('button');act.className='stt';act.hidden=true;box.appendChild(act);let actKey=null;act.onclick=()=>actKey&&use(actKey);
+  const offer=()=>{ if(box.querySelector('.stp'))return null;
+    for(const [id,n] of Object.entries(OW_NPC))if(near(n.x,n.z,2.2))return [id,'💬 Поговорить'];
+    if(stStep===4){for(let i=0;i<2;i++)if(!(stParts&(1<<i))&&near(parts[i].x,parts[i].z,1.8))return ['part'+i,'✋ Подобрать деталь'];
+      if(!(stParts&4)&&near(HOTEL.x,HOTEL.z,2.2))return ['hotel','🚪 Войти в отель'];}
+    return null; };
+  owStoryLoad().then(()=>{owStoryHint();if(stStep>=6&&litAt===null)litAt=-100;if(stStep<1)owStorySave(1);});
+  const darkMats=[];W.tree.g.traverse(o=>{if(o.material&&o.material.isMeshBasicMaterial)darkMats.push([o.material,o.material.color.getHex()]);});
+  let treeDark=false;
+  const lights=(t)=>{ const p=litAt===null?0:(t-litAt)/7;
+    W.lamps.forEach((l,i)=>{ if(p<.05+i/W.lamps.length*.45)l.intensity=0; else if(p<1.6)l.intensity=1.2; });
+    W.firs.forEach((f,i)=>{ if(f===W.tree)return; const on=p>.4+i*.07; f.lights.forEach(b=>b.visible=on); });
+    if(p<.65)W.winMats.forEach(m=>m.emissiveIntensity=.02); else if(p<1.6)W.winMats.forEach(m=>m.emissiveIntensity=.9);
+    const big=p>1; W.tree.lights.forEach((b,i)=>b.visible=big&&(p>1.4||i<(p-1)*2.5*W.tree.lights.length)); if(!big)W.treeGlow.intensity=0;
+    if(treeDark===big){treeDark=!big;darkMats.forEach(([m,c])=>m.color.setHex(big?c:0x3b4252));} };
+  return {use,talk:()=>use('elena'),tick(t){
+    lastT=t; if(stStep===null)return;
     if(stStep===1&&mine.position.z<14){owStorySave(2);toast('Главная ёлка погасла… Рядом стоит кто-то встревоженный.');}
-    // глава не пройдена — главная ёлка без огней
-    W.tree.lights.forEach(b=>b.visible=false);W.treeGlow.intensity=0;
-    if(!W.dimmed){W.dimmed=true;W.tree.g.traverse(o=>{if(o.material&&o.material.isMeshBasicMaterial)o.material.color.set('#3b4252')});}
-    mark.visible=stStep<3;mark.position.set(pos.x,2.75+Math.sin(t*3)*.08,pos.z);
-    talkBtn.hidden=Math.hypot(mine.position.x-pos.x,mine.position.z-pos.z)>2.2||!!box.querySelector('.stp');
+    lights(t);
+    const bob=Math.sin(t*3)*.08, want={elena:stStep<3,mark:stStep===3||stStep===5,mira:stStep===6};
+    Object.entries(OW_NPC).forEach(([id,n])=>{npc[id].mark.visible=want[id];npc[id].mark.position.set(n.x,2.75+bob,n.z);});
+    parts.forEach((q,i)=>{const on=stStep===4&&!(stParts&(1<<i));q.g.position.y=on?0:-50;q.spin.rotation.y=t*1.8;q.spin.position.y=.55+bob;q.mark.visible=on;q.mark.position.set(q.x,1.5+bob,q.z);});
+    hotelMark.visible=stStep===4&&!(stParts&4);hotelMark.position.set(HOTEL.x,2.4+bob,HOTEL.z-.6);
+    const o=offer();actKey=o?o[0]:null;act.hidden=!o;if(o&&act.dataset.k!==o[0]){act.dataset.k=o[0];act.textContent=o[1];}
   }};
 }
 const owRW=renderWorld;
 renderWorld=function(){owRW();if(me){owStoryLoad();owStoryHint();}};
 
+
 RELEASES.push({v:'2026-12-25b',items:['📖 Сюжет «Тайна пропавшего Рождества», глава 1 «Погасший город»','🧣 В городке появилась Елена — выйди из дома и поговори с ней']});
 RELEASES.push({v:'2026-12-25c',items:['💬 Новое окно диалога и журнал сюжета в стиле OUR WORLD','👩 Елена в новой одежде']});
 RELEASES.push({ v: '2026-12-25d', items: ['🧑 Новые персонажи, причёски и одежда', '👗 Настройки персонажа переехали в гардероб', '⌚ Часы, браслеты, цепочка и другие украшения', '🌙 Чёрная и тёмно-зелёная темы', '🏔 Лес и горы вокруг городка'] });
 RELEASES.push({ v: '2026-12-25e', items: ['👗 Внешность персонажа в отдельном разделе гардероба', '🪑 На стул у пианино можно сесть', '🚪 Забор и двери стали твёрдыми', '💬 Кнопка разговора больше не съезжает'] });
+RELEASES.push({ v: '2026-12-25f', items: ['📖 Новое задание «Найди Марка»: электрик, три детали и мастерская', '⚡ После ремонта в городе загораются огни', '🧣 В городке появилась Мира'] });
 </script>
 <style>
 html body[data-active-tab="home"] #view .dash.owhome{grid-template-columns:minmax(0,1fr)!important;width:100%}
