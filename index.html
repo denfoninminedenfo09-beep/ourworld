@@ -5709,23 +5709,31 @@ html body #view .stq:active{filter:brightness(.92)}html body #view .stq i{width:
 <style id="ow-book">.owq{position:absolute;right:12px;top:calc(66px + env(safe-area-inset-top,0px));width:min(270px,78%);z-index:8;background:#fff;color:#241b50;border:1.5px solid #e3defc;border-radius:18px;padding:10px 12px;box-shadow:0 10px 26px rgba(40,25,100,.28);font-family:'Nunito',system-ui,sans-serif;text-align:left}.owq small{display:block;font-size:10px;font-weight:800;color:#7b6bb0}.owq b{display:block;font-size:14px}.owq p{margin:5px 0 0;font-size:12.5px;line-height:1.3}.owq em{display:block;margin-top:6px;font-size:10.5px;opacity:.6;font-style:normal}</style>
 
 <style id="ow-spy-style">
-.spy-wrap{max-width:760px;margin:0 auto;padding:12px 14px 32px;color:var(--text,#382b29)}
-.spy-hero{border-radius:24px;padding:22px;background:linear-gradient(135deg,#35233e,#8a526b);color:#fff;position:relative;overflow:hidden}
-.spy-hero:after{content:"";position:absolute;width:180px;height:180px;border:1px solid #ffffff35;border-radius:50%;right:-55px;top:-65px;box-shadow:0 0 0 24px #ffffff0c,0 0 0 48px #ffffff08}
-.spy-hero h2{margin:0 0 6px;font-size:25px}.spy-hero p{margin:0;opacity:.82;font-size:13px;max-width:440px}
-.spy-panel{background:var(--card,#fff);border:1px solid var(--line,#e8dfd6);border-radius:19px;padding:15px;margin-top:13px}
+/* Cozy Spy — visual layer isolated to the Spy game */
+.spy-wrap{max-width:1180px;margin:0 auto;padding:12px 14px 34px;color:#382b29}
+.spy-wrap:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 15% 10%,#f8e5d7 0,transparent 45%),linear-gradient(135deg,#d8b8a8,#f5e6d8 55%,#c99f91)}
+.spy-hero{border:1px solid #fff8ee;border-radius:28px;padding:clamp(20px,4vw,38px);background:linear-gradient(110deg,rgba(74,43,39,.94),rgba(126,78,72,.82)),radial-gradient(circle at 75% 20%,#f7d5bf,transparent 38%);color:#fff8ef;position:relative;overflow:hidden;box-shadow:0 14px 34px #4a302b35;min-height:230px}
+.spy-hero:after{content:"♠";position:absolute;right:7%;top:5%;font-size:clamp(100px,18vw,190px);line-height:1;color:#f6dfc51c;transform:rotate(-15deg)}
+.spy-hero:before{content:"🕵";position:absolute;right:16%;bottom:-25px;font-size:clamp(82px,13vw,142px);filter:drop-shadow(0 12px 10px #24130e55);opacity:.9}
+.spy-hero h2{margin:0 0 6px;font-size:clamp(32px,5vw,54px);letter-spacing:-.04em;position:relative;z-index:1}.spy-hero p{margin:0;opacity:.9;font-size:14px;max-width:420px;position:relative;z-index:1}
+.spy-hero .spy-tag{display:inline-flex;align-items:center;gap:8px;padding:7px 12px;border-radius:12px;background:#fff0df;color:#4a302b;font-weight:900;margin-bottom:12px;box-shadow:0 3px 0 #c89d88}
+.spy-hero .spy-facts{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px;position:relative;z-index:1}.spy-hero .spy-facts span{background:#fff1e4;color:#543b34;padding:8px 11px;border-radius:12px;font-size:12px;font-weight:800}
+.spy-lobby-grid{display:grid;grid-template-columns:minmax(260px,.8fr) minmax(0,1.5fr);gap:14px;margin-top:14px;align-items:stretch}
+.spy-panel{background:rgba(255,247,237,.96);border:1px solid #d9b9a5;border-radius:22px;padding:17px;margin-top:13px;box-shadow:0 7px 20px #56382b17;color:#382b29}
+.spy-lobby-grid .spy-panel{margin-top:0}.spy-panel h3{margin:0 0 8px;font-size:19px}
 .spy-row{display:flex;align-items:center;gap:10px}.spy-row>*{min-width:0}.spy-row .grow{flex:1}
-.spy-label{display:block;font-size:12px;font-weight:800;opacity:.7;margin:12px 0 6px}
-.spy-select,.spy-input{width:100%;border:1px solid var(--line,#ddd);border-radius:12px;padding:12px;background:var(--bg,#fff);color:inherit;font:inherit}
-.spy-btn{border:0;border-radius:13px;padding:12px 15px;background:#7351a5;color:#fff;font-weight:800;font:inherit;cursor:pointer}
-.spy-btn.secondary{background:#f0e9f1;color:#49354e}.spy-btn:disabled{opacity:.45}
-.spy-player{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--line,#eee)}
-.spy-player:last-child{border:0}.spy-player .grow{flex:1}
-.spy-chip{font-size:11px;padding:5px 9px;border-radius:99px;background:#f1eaf5;color:#60466f;font-weight:800}
-.spy-secret{border-radius:18px;padding:18px;background:linear-gradient(145deg,#f7e8c9,#fff8ec);color:#493629;text-align:center}
-.spy-secret h2{font-size:26px;margin:8px 0}.spy-secret p{margin:0;font-size:13px}
-.spy-vote{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px;border:1px solid var(--line,#eee);border-radius:13px;margin-top:8px}
-.spy-note{font-size:12px;opacity:.7;line-height:1.45}.spy-count{font-size:12px;font-weight:800;opacity:.7}
+.spy-label{display:block;font-size:12px;font-weight:900;color:#76594e;margin:13px 0 6px}
+.spy-select,.spy-input{width:100%;border:1px solid #d9b9a5;border-radius:13px;padding:12px;background:#fffaf3;color:#382b29;font:inherit}
+.spy-btn{border:1px solid #d99b91;border-radius:14px;padding:12px 15px;background:linear-gradient(180deg,#edaaa7,#df8f91);color:#fffaf5;font-weight:900;font:inherit;cursor:pointer;box-shadow:0 3px 0 #bd7775;transition:transform .15s,filter .15s}
+.spy-btn:active{transform:translateY(2px);box-shadow:0 1px 0 #bd7775}.spy-btn.secondary{background:#fff0df;color:#543b34;border-color:#d9b9a5;box-shadow:0 3px 0 #d1b09c}.spy-btn:disabled{opacity:.45;cursor:not-allowed}
+.spy-player{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid #ead6c7}.spy-player:last-child{border:0}.spy-player .grow{flex:1}
+.spy-chip{font-size:11px;padding:6px 10px;border-radius:99px;background:#f3d9d2;color:#754d48;font-weight:900}
+.spy-secret{border-radius:22px;padding:22px;background:radial-gradient(circle at 50% 0,#f6d5ae,#fff4e7 65%);border:1px solid #e4c5a8;color:#493629;text-align:center;box-shadow:inset 0 0 0 5px #fff8ed}
+.spy-secret h2{font-size:clamp(24px,4vw,34px);margin:8px 0}.spy-secret p{margin:0;font-size:13px}
+.spy-vote{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px;border:1px solid #e3c9b6;border-radius:14px;margin-top:8px;background:#fffaf4}
+.spy-note{font-size:12px;color:#80665a;line-height:1.45}.spy-count{font-size:12px;font-weight:800;opacity:.7}
+.spy-room-avatars{display:grid;grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:10px;margin:16px 0}.spy-room-person{text-align:center;min-width:0}.spy-room-person .spy-avatar{width:62px;height:62px;margin:0 auto 6px;border-radius:50%;border:4px solid #fff5e8;box-shadow:0 3px 10px #4b30252b;overflow:hidden}.spy-room-person b{display:block;font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.spy-room-person small{color:#896c5d;font-size:10px}
+@media(max-width:720px){.spy-lobby-grid{grid-template-columns:1fr}.spy-hero{min-height:205px}.spy-hero:before{right:5%;opacity:.42}.spy-wrap{padding:8px 10px 28px}}
 </style>
 <script id="ow-spy-game">
 /* OUR WORLD — отдельный модуль игры «Шпион». Существующие игры не переписываются. */
@@ -5746,24 +5754,24 @@ function spyBack(){spyStop();spyRoom=null;spySnap=null;go('games');}
 function spyScreen(html){const v=$('#view');v.innerHTML=spyHeader()+`<div class="spy-wrap">${html}</div>`;if(window.lucide)lucide.createIcons();}
 function spyLobby(){
  spyStop();
- spyScreen(`<section class="spy-hero"><div style="font-size:34px">⌕</div><h2>Шпион</h2><p>Найди шпиона, не раскрыв секретное место. Или стань шпионом и попробуй вычислить локацию.</p></section>
- <section class="spy-panel"><b>Создать комнату</b>
- <label class="spy-label">Количество шпионов</label><select class="spy-select" id="spy-count"><option value="1">Один шпион</option><option value="2">Два шпиона</option></select>
+ spyScreen(`<section class="spy-hero"><div class="spy-tag"><i data-lucide="user-search"></i> ИГРА ДЛЯ КОМПАНИИ</div><h2>Шпион</h2><p>Угадай, кто из нас шпион? Общайтесь, задавайте вопросы и вычислите того, кто скрывает свою роль.</p><div class="spy-facts"><span>♟ 2–10 игроков</span><span>◈ 1 или 2 шпиона</span><span>◷ 5–10 минут</span></div></section>
+ <div class="spy-lobby-grid"><section class="spy-panel"><h3>Создать комнату</h3><label class="spy-label">Количество игроков</label><select class="spy-select" id="spy-max">${Array.from({length:9},(_,i)=>`<option value="${i+2}" ${i===3?'selected':''}>${i+2} игроков</option>`).join('')}</select>
+ <label class="spy-label">Режим игры</label><select class="spy-select" id="spy-count"><option value="1">Один шпион</option><option value="2">Два шпиона</option></select>
  <label class="spy-label">Категория мест</label><select class="spy-select" id="spy-category">${Object.keys(SPY_CATEGORIES).map(x=>`<option>${x}</option>`).join('')}</select>
- <button class="spy-btn" style="width:100%;margin-top:12px" id="spy-create">＋ Создать комнату</button></section>
- <section class="spy-panel"><div class="spy-row"><b class="grow">Открытые комнаты</b><button class="spy-btn secondary" id="spy-reload">Обновить</button></div><div id="spy-rooms"><p class="spy-note">Загрузка комнат…</p></div></section>`);
+ <button class="spy-btn" style="width:100%;margin-top:16px" id="spy-create"><i data-lucide="play"></i> Создать комнату</button><p class="spy-note" style="margin:12px 0 0">Для проверки можно начать вдвоём — выбери «Один шпион».</p></section>
+ <section class="spy-panel"><div class="spy-row"><h3 class="grow">Открытые комнаты</h3><button class="spy-btn secondary" id="spy-reload">Обновить</button></div><p class="spy-note">Присоединяйся к комнате друзей или создай свою.</p><div id="spy-rooms"><p class="spy-note">Загрузка комнат…</p></div></section></div>`);
  $('#spy-create').onclick=spyCreate;$('#spy-reload').onclick=spyLoadRooms;spyLoadRooms();
 }
 async function spyLoadRooms(){
  const box=$('#spy-rooms');if(!box)return;box.innerHTML='<p class="spy-note">Загрузка…</p>';
  try{const rows=await spyCall('spy_list_rooms');if(!$('#spy-rooms'))return;
  if(!rows?.length){box.innerHTML='<p class="spy-note">Пока нет открытых комнат. Создай первую!</p>';return;}
- box.innerHTML=rows.map(r=>`<div class="spy-player"><div class="grow"><b>${spyName(r.host_id)}</b><div class="spy-note">${r.member_count}/10 игроков · ${r.spy_count===2?'Два шпиона':'Один шпион'}</div></div><button class="spy-btn" data-join="${r.id}" ${r.member_count>=10?'disabled':''}>Войти</button></div>`).join('');
+ box.innerHTML=rows.map(r=>`<div class="spy-player"><div class="grow"><b>${spyName(r.host_id)}</b><div class="spy-note">${r.member_count}/${r.max_players||10} игроков · ${r.spy_count===2?'Два шпиона':'Один шпион'}</div></div><button class="spy-btn" data-join="${r.id}" ${r.member_count>=(r.max_players||10)?'disabled':''}>Войти</button></div>`).join('');
  box.querySelectorAll('[data-join]').forEach(b=>b.onclick=()=>spyJoin(b.dataset.join));
  }catch(e){box.innerHTML=`<p class="spy-note">Не удалось загрузить комнаты. Возможно, ещё не установлен SQL-код игры.<br>${esc(e.message||e)}</p>`;}
 }
 async function spyCreate(){
- if(spyBusy)return;spyBusy=true;try{const count=Number($('#spy-count').value),category=$('#spy-category').value;const id=await spyCall('spy_create_room',{p_spy_count:count,p_category:category});await spyOpen(id);}catch(e){spyErr(e);}finally{spyBusy=false;}
+ if(spyBusy)return;spyBusy=true;try{const count=Number($('#spy-count').value),category=$('#spy-category').value,max=Number($('#spy-max').value);if(count>=max){toast('Для двух шпионов нужно минимум 3 игрока');return;}const id=await spyCall('spy_create_room',{p_spy_count:count,p_category:category,p_max_players:max});await spyOpen(id);}catch(e){spyErr(e);}finally{spyBusy=false;}
 }
 async function spyJoin(id){try{await spyCall('spy_join_room',{p_room_id:id});await spyOpen(id);}catch(e){spyErr(e);}}
 async function spyOpen(id){spyStop();spyRoom=id;await spyRefresh();spyPoll=setInterval(()=>spyRefresh().catch(spyErr),2500);}
@@ -5780,9 +5788,9 @@ async function spyGuess(){
 async function spyLeave(){if(!confirm('Выйти из комнаты?'))return;try{await spyCall('spy_leave',{p_room_id:spyRoom});}catch(e){}spyBack();}
 function spyRender(){
  const d=spySnap,meRow=d.me||{},players=d.players||[],host=d.host_id===me.id,started=d.status==='playing',ended=d.status==='finished';
- let body=`<section class="spy-panel"><div class="spy-row"><b class="grow">Игровая комната</b><span class="spy-chip">${players.length}/10 игроков</span></div><p class="spy-note">${d.category} · ${d.spy_count===2?'Два шпиона':'Один шпион'}</p><div style="margin-top:12px">`;
+ let body=`<section class="spy-panel"><div class="spy-row"><b class="grow">Игровая комната</b><span class="spy-chip">${players.length}/${d.max_players||10} игроков</span></div><p class="spy-note">${d.category} · ${d.spy_count===2?'Два шпиона':'Один шпион'}</p><div style="margin-top:12px">`;
  body+=players.map(p=>`<div class="spy-player">${avatar(spyProfile(p.user_id),40)}<div class="grow"><b>${spyName(p.user_id)}</b><div class="spy-note">${p.user_id===d.host_id?'Создатель':p.ready?'Готов':'Ожидает'}</div></div>${p.user_id===me.id?'<span class="spy-chip">Ты</span>':''}</div>`).join('');
- if(d.status==='lobby')body+=`</div><p class="spy-note">Когда все будут готовы, создатель сможет начать игру. Минимум 3 игрока.</p><div class="spy-row"><button class="spy-btn secondary grow" id="spy-ready">${meRow.ready?'Не готов':'Я готов'}</button>${host?'<button class="spy-btn grow" id="spy-start">Начать игру</button>':''}</div>`;
+ if(d.status==='lobby')body+=`</div><p class="spy-note">Когда все будут готовы, создатель сможет начать игру. Минимум 2 игрока.</p><div class="spy-row"><button class="spy-btn secondary grow" id="spy-ready">${meRow.ready?'Не готов':'Я готов'}</button>${host?'<button class="spy-btn grow" id="spy-start">Начать игру</button>':''}</div>`;
  else body+='</div>';
  if(started){
   if(meRow.role==='spy')body+=`<div class="spy-secret" style="margin-top:14px"><div style="font-size:30px">🕵️</div><b>ТВОЯ РОЛЬ</b><h2>Ты — ШПИОН</h2><p>Ты не знаешь секретное место. Слушай остальных и попробуй догадаться.</p>${d.spy_partners?.length?`<p style="margin-top:8px"><b>Твой напарник:</b> ${d.spy_partners.map(spyName).join(', ')}</p>`:''}<button class="spy-btn" style="margin-top:12px" id="spy-guess">Попробовать угадать место</button></div>`;
@@ -5812,7 +5820,7 @@ renderGames=function(){
 };
 const _owRenderGame=renderGame;
 renderGame=function(){if(gameId==='spy'){spyOpenGame();return;}_owRenderGame();};
-RELEASES.push({v:'2026-12-27-spy',items:['🕵️ Добавлена новая многопользовательская игра «Шпион»: комнаты на 3–10 игроков, выбор одного или двух шпионов, секретные роли и голосование.']});
+RELEASES.push({v:'2026-12-27-spy',items:['🕵️ Добавлена новая многопользовательская игра «Шпион»: комнаты на 2–10 игроков, выбор одного или двух шпионов, секретные роли и голосование.']});
 </script>
 
 </body>
