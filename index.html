@@ -1641,14 +1641,30 @@ async function renderWishlist() {
 /* ---------- OUR WORLD: original instrumental music player ---------- */
 let owAudio=null,owMusicGain=null,owMusicTimer=0,owMusicMode='',owMusicIndex=0,owSelectedTrack=lsGet('ow-music-track')||'snow';
 function owScene(){return tab==='world'?'snow':tab==='home'?'fire':['games','game','activities','rating'].includes(tab)?'party':'snow';}
-const OW_TUNES={
-  snow:{name:'Снежный вечер',notes:[659.25,783.99,880,783.99,659.25,587.33,659.25,523.25,587.33,659.25,783.99,659.25,587.33,523.25,587.33,493.88],bass:[220,196,174.61,196],beat:430,wave:'sine'},
-  fire:{name:'У камина',notes:[392,493.88,587.33,493.88,440,523.25,659.25,523.25,392,493.88,587.33,659.25,587.33,493.88,440,392],bass:[130.81,164.81,146.83,174.61],beat:560,wave:'triangle'},
-  party:{name:'Новогодний праздник',notes:[659.25,659.25,783.99,880,783.99,659.25,587.33,659.25,783.99,783.99,880,987.77,880,783.99,659.25,587.33],bass:[164.81,196,220,196],beat:300,wave:'triangle'},
-  walk:{name:'Зимняя прогулка',notes:[523.25,587.33,659.25,783.99,659.25,587.33,523.25,440,493.88,587.33,659.25,587.33,523.25,493.88,440,392],bass:[174.61,146.83,164.81,130.81],beat:470,wave:'sine'},
-  quiet:{name:'Тихий снегопад',notes:[349.23,440,523.25,440,392,493.88,587.33,493.88,349.23,392,440,523.25,493.88,440,392,349.23],bass:[130.81,146.83,116.54,130.81],beat:680,wave:'sine'},
-  stars:{name:'Звёздная ночь',notes:[587.33,698.46,880,1046.5,880,783.99,698.46,587.33,659.25,783.99,987.77,880,783.99,698.46,659.25,587.33],bass:[146.83,174.61,196,164.81],beat:520,wave:'sine'}
-};
+const OW_TUNES=(()=>{
+  const C=[48,52,55],F=[53,57,60],G=[43,47,50],D=[50,54,57],Em=[52,55,59],Am=[45,48,52],A=[45,49,52],Gm=[43,46,50],Eb=[51,55,58],Dm=[50,53,57];
+  const m=t=>t.split(' ').map(x=>x.split(':').map(Number));
+  return {
+    snow:{name:'Снежный вальс',bar:6,ms:250,chords:[C,Am,F,G,C,Am,Dm,G],mel:m('76:2 79:2 84:2 83:3 81:1 76:2 77:2 81:2 84:2 83:4 79:2 76:2 79:2 84:2 88:3 86:1 84:2 81:2 77:2 81:2 79:6')},
+    fire:{name:'We Wish You a Merry Christmas',bar:6,ms:220,chords:[G,C,A,D,Em,C,D,G],mel:m('79:2 79:1 81:1 79:1 78:1 76:2 76:2 76:2 81:2 81:1 83:1 81:1 79:1 78:2 74:2 74:2 83:2 83:1 84:1 83:1 81:1 79:2 76:2 74:1 74:1 76:2 81:2 78:2 79:6')},
+    party:{name:'Jingle Bells',bar:8,ms:175,drums:true,chords:[C,C,C,C,F,C,D,G],mel:m('76:2 76:2 76:4 76:2 76:2 76:4 76:2 79:2 72:3 74:1 76:8 77:2 77:2 77:3 77:1 77:2 76:2 76:2 76:1 76:1 76:2 74:2 74:2 76:2 74:4 79:4')},
+    walk:{name:'Зимняя прогулка',bar:8,ms:230,drums:true,chords:[F,Dm,C,G,F,Em,Dm,G],mel:m('81:3 84:1 88:2 84:2 86:3 84:1 81:4 79:2 84:2 88:2 91:2 86:6 83:2 81:3 84:1 89:2 88:2 83:3 79:1 76:4 77:2 81:2 86:2 84:2 83:4 79:4')},
+    quiet:{name:'Тихая ночь',bar:6,ms:380,chords:[C,C,C,C,G,G,C,C],mel:m('79:3 81:1 79:2 76:6 79:3 81:1 79:2 76:6 86:4 86:2 83:6 84:4 84:2 79:6')},
+    stars:{name:'Щедрик',bar:6,ms:170,drums:true,chords:[Gm,Gm,Eb,Eb,C,C,D,D],mel:m(Array(8).fill('82:2 81:1 82:1 79:2').join(' '))}
+  };
+})();
+const owHz=n=>440*Math.pow(2,(n-69)/12);
+let owEcho=null;
+function owVoice(n,when,dur,vol,wave,echo){
+  const o=owAudio.createOscillator(),g=owAudio.createGain();o.type=wave;o.frequency.setValueAtTime(owHz(n),when);
+  g.gain.setValueAtTime(.0001,when);g.gain.exponentialRampToValueAtTime(vol,when+Math.min(.12,dur*.2));g.gain.exponentialRampToValueAtTime(.0001,when+dur);
+  o.connect(g);g.connect(owMusicGain);if(echo&&owEcho)g.connect(owEcho);o.start(when);o.stop(when+dur+.05);
+}
+function owDrum(when,kick){
+  if(kick){const o=owAudio.createOscillator(),g=owAudio.createGain();o.frequency.setValueAtTime(130,when);o.frequency.exponentialRampToValueAtTime(45,when+.14);g.gain.setValueAtTime(.22,when);g.gain.exponentialRampToValueAtTime(.001,when+.18);o.connect(g);g.connect(owMusicGain);o.start(when);o.stop(when+.2);return;}
+  const len=Math.floor(owAudio.sampleRate*.06),b=owAudio.createBuffer(1,len,owAudio.sampleRate),d=b.getChannelData(0);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*(1-i/len)**2;
+  const src=owAudio.createBufferSource(),f=owAudio.createBiquadFilter(),g=owAudio.createGain();src.buffer=b;f.type='highpass';f.frequency.value=7000;g.gain.value=.09;src.connect(f);f.connect(g);g.connect(owMusicGain);src.start(when);
+}
 function setOWMusicVolume(v){
   if(owMusicGain&&owAudio)owMusicGain.gain.setTargetAtTime(Math.max(0,Math.min(1,+v||0))*.65,owAudio.currentTime,.12);
   try{const stored=Math.round(Math.max(0,Math.min(1,+v||0))*100);localStorage.setItem('ow-music-volume',String(stored));}catch(e){}
@@ -1672,13 +1688,17 @@ async function playOWMusic(mode,force){
     clearTimeout(owMusicTimer);owMusicMode=mode;owMusicIndex=0;
     try{localStorage.setItem('ow-music-enabled','1');localStorage.setItem('ow-music-track',mode);}catch(e){}
     setOWMusicVolume((+(lsGet('ow-music-volume')||35))/100);
-    const tune=OW_TUNES[mode],step=()=>{
+    if(!owEcho){owEcho=owAudio.createDelay(1);owEcho.delayTime.value=.27;const fb=owAudio.createGain(),wet=owAudio.createGain();fb.gain.value=.3;wet.gain.value=.32;owEcho.connect(fb);fb.connect(owEcho);owEcho.connect(wet);wet.connect(owMusicGain);}
+    const tune=OW_TUNES[mode],at={};let total=0;tune.mel.forEach(([n,l])=>{at[total]=[n,l];total+=l;});
+    const step=()=>{
       if(!owAudio||owAudio.state!=='running'||owMusicMode!==mode)return;
-      const i=owMusicIndex%tune.notes.length,now=owAudio.currentTime+.035;
-      owTone(tune.notes[i],now,.30,.13,tune.wave);
-      if(i%2===0)owTone(tune.notes[i]*2,now+.015,.18,.035,'sine');
-      if(i%4===0){const chord=tune.bass[Math.floor(i/4)%tune.bass.length];owTone(chord,now,.62,.11,'sine');owTone(chord*1.5,now+.02,.48,.035,'sine');}
-      owMusicIndex++;owMusicTimer=setTimeout(step,tune.beat);
+      const i=owMusicIndex%(total*2),k=i%total,second=i>=total,pos=k%tune.bar,ch=tune.chords[Math.floor(k/tune.bar)%tune.chords.length],now=owAudio.currentTime+.04,sec=tune.ms/1000,note=at[k];
+      if(note){owVoice(note[0],now,note[1]*sec+.35,.11,second?'sine':'triangle',true);owVoice(note[0]+12,now,note[1]*sec*.7+.2,.028,'sine',true);if(second)owVoice(note[0]-12,now,note[1]*sec+.2,.04,'triangle');}
+      if(pos===0){ch.forEach(n=>owVoice(n+12,now,tune.bar*sec+.3,.028,'triangle'));owVoice(ch[0]-12,now,sec*3,.13,'sine');}
+      if(pos===Math.floor(tune.bar/2))owVoice(ch[2]-12,now,sec*2,.09,'sine');
+      if(second)owVoice(ch[pos%3]+24,now,sec*1.6,.03,'sine',true);
+      if(tune.drums){if(pos%4===0)owDrum(now,true);if(pos%2===1)owDrum(now,false);}
+      owMusicIndex++;owMusicTimer=setTimeout(step,tune.ms);
     };
     step();
   }catch(e){/* iOS requires the player button to be tapped to start audio. */}
@@ -2901,7 +2921,7 @@ function setSit(g, on) {
 }
 
 /* ---------- v7: games, wheel, themes, character v2, chat tools, update ---------- */
-const APP_VER = '2026-12-26-cafe';
+const APP_VER = '2026-12-26-music';
 let leaderId = null;
 const nm = p => (p.id === leaderId ? '👑 ' : '') + esc(p.display_name);
 async function loadLeader() { const { data } = await sb.from('leaderboard').select('*').order('points', { ascending: false }).limit(1); leaderId = data && data[0] && data[0].points > 0 ? data[0].user_id : null; }
@@ -5602,6 +5622,7 @@ function renderHealth(){
 }
 RELEASES.push({v:'2026-12-26-ch2',items:['Глава 2 «Возвращение старинной звезды»','⛸ Узорчатый лёд и бортик на катке','🎄 Верхушка главной ёлки пока без звезды']});
 RELEASES.push({v:'2026-12-26-cafe',items:['☕ В кафе теперь можно зайти','📦 Большое хранилище за гостиницей']});
+RELEASES.push({v:'2026-12-26-music',items:['🎵 Новая праздничная музыка']});
 </script>
 <style id="ow-health-style">
 .owh-page{max-width:760px;margin:0 auto;padding:8px 0 34px;color:#382b29}
