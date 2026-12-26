@@ -867,6 +867,7 @@ html[data-style="v3"] .owhome .owstat{min-width:0}
 <style>.owmini{position:absolute;right:10px;top:64px;z-index:7;width:106px;height:122px;border-radius:18px;border:3px solid #fff;box-shadow:0 8px 20px #2c1d5c66;cursor:pointer}.toybar{top:196px!important}
 .owfade{position:fixed;inset:0;z-index:998;background:#1b1238;animation:owfade .9s both}@keyframes owfade{0%{opacity:0}35%,55%{opacity:1}100%{opacity:0}}</style>
 <style>html body #view .owmini{width:106px!important;height:122px!important;inset:64px 10px auto auto!important}html body #view .owbig{position:static!important;display:block;width:100%!important;height:auto!important;border-radius:16px}.owdone{display:block;width:100%;margin-top:6px;padding:8px;border:1.5px dashed #8b6cf6;border-radius:12px;background:transparent;color:inherit;font:inherit;font-weight:700}</style>
+<style>html body #view .owmini{width:112px!important;height:112px!important;border-radius:50%!important;inset:70px 10px auto auto!important}.owbook{position:absolute!important;z-index:8;left:12px;top:calc(70px + env(safe-area-inset-top,0px))}html body #view .owq{left:12px;right:auto;top:calc(128px + env(safe-area-inset-top,0px))}html body #view .toybar{top:196px!important}</style>
 </head>
 <body>
 <div id="app"></div>
@@ -2624,13 +2625,14 @@ function renderOutdoorWorld() {
         try{localStorage.setItem('ow-w3',JSON.stringify({x:-5.2,z:1.75,f:1,l:1,r:1}));}catch(e){}
         stopWorld();renderWorld();return;
       }
-      const u=mine.userData,s=Math.sin(t*9)*.55;
-      u.legL.rotation.x=s;u.legR.rotation.x=-s;u.armL.rotation.x=-s;u.armR.rotation.x=s;mine.position.y=Math.abs(Math.sin(t*9))*.05;
+      const u=mine.userData,run=owRun||keys.shift,p=t*(run?14:9),s=Math.sin(p)*(run?1.15:.55);
+      mine.rotation.order='YXZ';mine.rotation.x=run?.22:0;mine.rotation.z=run?Math.sin(p)*.05:0;
+      u.legL.rotation.x=s;u.legR.rotation.x=-s;u.armL.rotation.x=-s*(run?1.25:1)-(run?.25:0);u.armR.rotation.x=s*(run?1.25:1)-(run?.25:0);u.armL.rotation.z=run?-.18:0;u.armR.rotation.z=run?.18:0;mine.position.y=Math.abs(Math.sin(p))*(run?.16:.05);
     }else if(emote&&t<emoteEnd){
       const u=mine.userData;
       owEmote(mine,emote,t);
     }else if(!seat){
-      mine.position.y=0;mine.rotation.z=0;mine.userData.armL.rotation.z=mine.userData.armR.rotation.z=0;
+      mine.position.y=0;mine.rotation.x=0;mine.rotation.z=0;mine.userData.armL.rotation.z=mine.userData.armR.rotation.z=0;mine.userData.armL.rotation.z=mine.userData.armR.rotation.z=0;
       mine.userData.legL.rotation.x=mine.userData.legR.rotation.x=0;mine.userData.armL.rotation.x=mine.userData.armR.rotation.x=0;
     }
     if(t>emoteEnd&&!seat){emote=null;mine.rotation.z=0;mine.position.y=0;mine.userData.armL.rotation.z=mine.userData.armR.rotation.z=0;}
@@ -2924,7 +2926,7 @@ function setSit(g, on) {
 }
 
 /* ---------- v7: games, wheel, themes, character v2, chat tools, update ---------- */
-const APP_VER = '2026-12-26-lab';
+const APP_VER = '2026-12-27-run';
 let leaderId = null;
 const nm = p => (p.id === leaderId ? '👑 ' : '') + esc(p.display_name);
 async function loadLeader() { const { data } = await sb.from('leaderboard').select('*').order('points', { ascending: false }).limit(1); leaderId = data && data[0] && data[0].points > 0 ? data[0].user_id : null; }
@@ -4904,9 +4906,9 @@ function owTasks(){
 }
 const owCheck=list=>`<ul>${list.map(([t,ok])=>`<li class="${ok?'ok':''}"><i>${ok?'✓':'•'}</i><span>${t}</span></li>`).join('')}</ul>`;
 function owBookButton(box){
-  const top=box.querySelector('.w3top'); if(!top||top.querySelector('.owbook'))return;
+  const top=box.querySelector('.w3top'); if(!top||box.querySelector('.owbook'))return;
   if(!top.querySelector('[style*="flex:1"]'))top.insertAdjacentHTML('beforeend','<span style="flex:1"></span>');
-  const b=document.createElement('button');b.className='w3b owbook';b.textContent='📖';b.title='Журнал';top.appendChild(b);
+  const b=document.createElement('button');b.className='w3b owbook';b.textContent='📖';b.title='Журнал';box.appendChild(b);
   b.onclick=()=>{const q=box.querySelector('.owq');if(q){q.remove();owJournal();return;}
     const t=owTasks().at(-1),p=document.createElement('div');p.className='owq';
     p.innerHTML=(t?`<small>${t.title}</small><b>${t.now}</b><p>📍 ${t.where}</p>${t.list?`<p>${(t.list.find(x=>!x[1])||t.list[0])[0]}</p>`:''}`:'<b>Все задания выполнены</b><p>Гуляй по городку!</p>')+'<em>Нажми на журнал ещё раз, чтобы открыть всё</em>';
@@ -5187,26 +5189,54 @@ function owCafe(scene,solidRects){
 }
 /* ---------- мини-карта и большая карта ---------- */
 const OW_MAP=[['Отель',12.5,-13,10,8,'#d98b7a'],['Магазин',-10,-13,7,6,'#e0b07a'],['Кафе',-11,8,7,6,'#7fb0d0'],['Домик',11,9,7,6,'#b79bd8'],['Мастерская',26,-46,6,4.5,'#a9977c'],['Ратуша',27,20,8,6,'#e8d29a'],['Хранилище',12.5,-23.8,9,6.5,'#9a6a48'],['Старая мастерская',34,30,5,4,'#8a6a50'],['Павильон',12,31,5,5,'#bfe6ff'],['Горка',-26,-15,14,2,'#e8548a'],['Беседка',22,-17,5,5,'#c9c0e8'],['Фонтан',-25,21,5,5,'#8fd8f5']];
+function owTarget(){
+  const npc=(id,l)=>OW_NPC[id]&&[OW_NPC[id].x,OW_NPC[id].z,l||OW_NPC[id].name],anya=()=>npc('mira');
+  try{
+    if(owCh2Active()&&ch2.s<12){const it=CH2_ITEMS.find(([st,bit])=>st===ch2.s&&!(ch2.f>>bit&1));if(it)return [it[3],it[4],it[2]];
+      if([3,5,10].includes(ch2.s))return npc('mark');if([7,9].includes(ch2.s))return npc('mirag');return ch2.s===11?[0,1,'Главная ёлка']:anya();}
+    if(owOn('star')&&stState&&stState.s>0&&stState.s<7){const c=OW_CLUES.find(([st,bit])=>st===stState.s&&!(stState.f>>bit&1));if(c)return [c[3],c[4],c[2]];
+      if(stState.s===2){const id=Object.keys(OW_ASK).find(k=>!(stState.f>>OW_ASK[k][0]&1));return id?npc(id):null;}return anya();}
+    if(mrState&&mrState.s===1){const t=OW_TOYS.find((x,i)=>!(mrState.f>>i&1));return t?[t[2],t[3],t[0]]:anya();}
+    if(owOn('star')&&mrState&&mrState.s===2&&stState&&!stState.s)return anya();
+    if(!owOn('story')||stStep===null)return null;
+    if(stStep===0)return [0,24.6,'Выход на улицу'];if(stStep===1)return [0,1,'Главная площадь'];if(stStep===2)return npc('elena');
+    if(stStep===3||stStep===5)return npc('mark');
+    if(stStep===4){const p=[[-2.8,17],[21.9,-45.3],[12.5,-7.9]],k=[0,1,2].find(i=>!(stParts&(1<<i)));return k===undefined?npc('mark'):[p[k][0],p[k][1],OW_PARTS[k][0]];}
+    return stStep>=6&&(!mrState||!mrState.s)?anya():null;
+  }catch(e){return null;}
+}
 function owMap(W){
-  const {mine,scene,renderer}=W,c=document.createElement('canvas');c.width=220;c.height=252;c.className='owmini';c.title='Карта';W.box.appendChild(c);
+  const {mine,scene,renderer}=W,c=document.createElement('canvas');c.width=c.height=240;c.className='owmini';c.title='Карта';W.box.appendChild(c);
   ['pointerdown','pointerup','touchstart'].forEach(e=>c.addEventListener(e,v=>v.stopPropagation()));
-  const cam=new THREE.PerspectiveCamera(40,1,1,600),v=new THREE.Vector3();
-  function shot(cv,big){
-    const src=renderer.domElement,A=src.width/src.height,T=cv.width/cv.height,inside=mine.position.z>100;
-    const mx=mine.position.x,mz=mine.position.z,cx=big?0:mx,cz=big?-11:mz,needW=big?84:inside?12:30,needH=needW/T,viewH=Math.max(needH,needW/A),d=viewH/.728;
-    cam.aspect=A;cam.updateProjectionMatrix();cam.position.set(cx,d*.93,cz+d*.37);cam.lookAt(cx,0,cz);
-    const f=scene.fog,keep=f&&[f.near,f.far,f.density];if(f){if(f.isFogExp2)f.density=0;else{f.near=900;f.far=1000;}}
-    renderer.render(scene,cam);
-    if(f){if(f.isFogExp2)f.density=keep[2];else{f.near=keep[0];f.far=keep[1];}}
-    const sh=src.height*needH/viewH,sw=sh*T,sx=(src.width-sw)/2,sy=(src.height-sh)/2,x=cv.getContext('2d');x.drawImage(src,sx,sy,sw,sh,0,0,cv.width,cv.height);
-    const at=(a,y,b)=>{v.set(a,y,b).project(cam);return [((v.x+1)/2*src.width-sx)/sw*cv.width,((1-v.y)/2*src.height-sy)/sh*cv.height];};
-    if(big){x.font='800 19px system-ui';x.textAlign='center';x.textBaseline='middle';x.lineWidth=5;x.strokeStyle='#241b50';x.fillStyle='#fff';
-      [...OW_MAP,['Каток',-25,0],['Ёлка',0,-3]].forEach(([n,a,b])=>{const [px,py]=at(a,2,b),q=Math.max(70,Math.min(cv.width-70,px));x.strokeText(n,q,py);x.fillText(n,q,py);});}
-    const [px,py]=at(mx,1,mz),r=big?17:13;if(!big||!inside){x.save();x.translate(px,py);x.rotate(Math.PI-mine.rotation.y);x.fillStyle='#ff3553';x.strokeStyle='#fff';x.lineWidth=3;x.beginPath();x.moveTo(0,-r*1.3);x.lineTo(r,r);x.lineTo(0,r*.4);x.lineTo(-r,r);x.closePath();x.fill();x.stroke();x.restore();}
+  const cam=new THREE.PerspectiveCamera(30,1,1,700),v=new THREE.Vector3(),snap=document.createElement('canvas');snap.width=snap.height=1024;
+  let baked=-1,start=null,last=-9,full=null;
+  function bake(t){
+    const size=renderer.getSize(new THREE.Vector2()),pr=renderer.getPixelRatio(),f=scene.fog,keep=f&&[f.near,f.far,f.density];
+    cam.position.set(0,175,54);cam.lookAt(0,0,-11);if(f){if(f.isFogExp2)f.density=0;else{f.near=900;f.far=1000;}}mine.visible=false;
+    renderer.setPixelRatio(1);renderer.setSize(1024,1024,false);renderer.render(scene,cam);snap.getContext('2d').drawImage(renderer.domElement,0,0,1024,1024);
+    renderer.setPixelRatio(pr);renderer.setSize(size.x,size.y,false);mine.visible=true;if(f){if(f.isFogExp2)f.density=keep[2];else{f.near=keep[0];f.far=keep[1];}}baked=t;
   }
-  let last=-9,full=null;
-  c.onclick=()=>{W.stop();const p=owPanel('<h3>🗺 Карта города</h3><canvas class="owbig" width="700" height="806"></canvas><p>🔺 Ты здесь</p><button class="stb main">Закрыть</button>');if(!p)return;full=p.querySelector('canvas');last=-9;p.querySelector('.stb').onclick=()=>p.remove();};
-  return {tick(t){const open=full&&full.isConnected;if(t-last<(open?1:.4))return;last=t;shot(open?full:c,!!open);}};
+  const at=(x,z)=>{v.set(x,0,z).project(cam);return [(v.x+1)*512,(1-v.y)*512];};
+  const here=()=>mine.position.z>100?[-11,11]:[mine.position.x,mine.position.z];
+  function arrow(x,px,py,r){x.save();x.translate(px,py);x.rotate(Math.PI-mine.rotation.y);x.fillStyle='#ff3553';x.strokeStyle='#fff';x.lineWidth=4;x.beginPath();x.moveTo(0,-r*1.3);x.lineTo(r,r);x.lineTo(0,r*.4);x.lineTo(-r,r);x.closePath();x.fill();x.stroke();x.restore();}
+  function pin(x,px,py,r,t){x.beginPath();x.arc(px,py,r*(1+.18*Math.sin(t*5)),0,7);x.fillStyle='#ffc93c';x.fill();x.lineWidth=4;x.strokeStyle='#fff';x.stroke();x.fillStyle='#43277e';x.font=`900 ${Math.round(r*1.4)}px system-ui`;x.textAlign='center';x.textBaseline='middle';x.fillText('!',px,py+1);}
+  function mini(t){
+    const x=c.getContext('2d'),[mx,mz]=here(),[px,py]=at(mx,mz),k=(at(mx+10,mz)[0]-px)/10,half=17*k,q=240/(half*2);
+    x.clearRect(0,0,240,240);x.save();x.beginPath();x.arc(120,120,120,0,7);x.clip();x.fillStyle='#2b2250';x.fillRect(0,0,240,240);x.drawImage(snap,(half-px)*q,(half-py)*q,1024*q,1024*q);
+    const g=owTarget();if(g){const [gx,gy]=at(g[0],g[1]),dx=(gx-px)*q,dy=(gy-py)*q,d=Math.hypot(dx,dy),m=Math.min(1,98/(d||1));pin(x,120+dx*m,120+dy*m,15,t);}
+    arrow(x,120,120,11);x.restore();
+  }
+  function big(t){
+    const x=full.getContext('2d'),a=at(-43,-11)[0],b=at(43,-11)[0],sw=b-a,sy=(at(0,-60)[1]+at(0,37)[1])/2-sw/2,q=800/sw,P=(u,w)=>{const [i,j]=at(u,w);return [(i-a)*q,(j-sy)*q];};
+    x.fillStyle='#2b2250';x.fillRect(0,0,800,800);x.drawImage(snap,a,sy,sw,sw,0,0,800,800);
+    x.font='800 19px system-ui';x.textAlign='center';x.textBaseline='middle';x.lineWidth=5;x.strokeStyle='#241b50';x.fillStyle='#fff';
+    [...OW_MAP,['Каток',-25,0],['Ёлка',0,-3]].forEach(([n,u,w])=>{const [i,j]=P(u,w),k=Math.max(70,Math.min(730,i));x.strokeText(n,k,j);x.fillText(n,k,j);});
+    const [mx,mz]=here(),[px,py]=P(mx,mz),g=owTarget();
+    if(g){const [gx,gy]=P(g[0],g[1]);x.setLineDash([12,9]);x.lineWidth=5;x.strokeStyle='#ffc93c';x.beginPath();x.moveTo(px,py);x.lineTo(gx,gy);x.stroke();x.setLineDash([]);pin(x,gx,gy,18,t);}
+    arrow(x,px,py,15);const l=full.parentNode.querySelector('.owgoal');if(l)l.textContent=g?'⭐ Цель: '+g[2]:'Сейчас нет активной цели';
+  }
+  c.onclick=()=>{W.stop();const p=owPanel('<h3>🗺 Карта города</h3><canvas class="owbig" width="800" height="800"></canvas><p class="owgoal"></p><button class="stb main">Закрыть</button>');if(!p)return;full=p.querySelector('canvas');last=-9;if(start!==null&&start-baked>60)baked=-1;p.querySelector('.stb').onclick=()=>p.remove();};
+  return {tick(t){start=t;if(baked<0){if(t<1.5&&!(full&&full.isConnected))return;bake(t);}if(t-last<.15)return;last=t;mini(t);if(full&&full.isConnected)big(t);}};
 }
 function owStory(W){
   owMiraLoad().then(owStoryHint);
@@ -5657,6 +5687,8 @@ RELEASES.push({v:'2026-12-26-cafe',items:['☕ В кафе теперь можн
 RELEASES.push({v:'2026-12-26-music',items:['🎵 Новая праздничная музыка']});
 RELEASES.push({v:'2026-12-26-map',items:['🗺 Мини-карта и большая карта города','☕ В кафе теперь входят через дверь']});
 RELEASES.push({v:'2026-12-26-lab',items:['🗺 Мини-карта и карта города теперь объёмные']});
+RELEASES.push({v:'2026-12-27-run',items:['🏃 Новая анимация бега','📖 Журнал переехал под кнопку закрытия']});
+RELEASES.push({v:'2026-12-27-run',f:'map',items:['🗺 Круглая карта без лагов показывает, куда идти']});
 </script>
 <style id="ow-health-style">
 .owh-page{max-width:760px;margin:0 auto;padding:8px 0 34px;color:#382b29}
