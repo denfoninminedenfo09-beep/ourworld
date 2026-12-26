@@ -1,0 +1,17 @@
+<!-- OUR WORLD PWA: add these tags inside <head> in index.html -->
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#F5EFE4">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="OUR WORLD">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+
+<!-- Add this script before </body> in index.html -->
+<script>
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => {
+      navigator.serviceWorker.register("/sw.js").catch((error) => {
+        console.error("OUR WORLD service worker registration failed:", error);
+      });
+    });
+  }
+</script>
