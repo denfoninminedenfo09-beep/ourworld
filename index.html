@@ -6031,7 +6031,7 @@ const OWH_FOODS = [
   {name:'Молоко 2.5%', kcal:52, p:2.8, f:2.5, c:4.7},
   {name:'Оливковое масло', kcal:884, p:0, f:100, c:0}
 ];
-let owhItems = [], owhPhotoUrl = '', owhPhotoName = '';
+let owhItems = [], owhPhotoUrl = '', owhPhotoName = '', owhPhotoFile = null;
 const owhEsc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const owhNum = v => Math.max(0, Number(v) || 0);
 function owhSave() {
@@ -6084,12 +6084,37 @@ async function owhSearchFood(){
 function owhPhotoChanged(input){
   const file=input.files?.[0];if(!file)return;
   if(!file.type.startsWith('image/')){alert('Выбери фотографию еды.');return;}
+  if(file.size>12*1024*1024){alert('Фото должно быть меньше 12 МБ.');return;}
   if(owhPhotoUrl)URL.revokeObjectURL(owhPhotoUrl);
-  owhPhotoUrl=URL.createObjectURL(file);owhPhotoName=file.name;
+  owhPhotoFile=file;owhPhotoUrl=URL.createObjectURL(file);owhPhotoName=file.name;
   const img=document.getElementById('owh-preview');img.src=owhPhotoUrl;img.hidden=false;
   document.getElementById('owh-photo-placeholder').hidden=true;
-  document.getElementById('owh-photo-note').textContent='Фото загружено. Сейчас можно вручную указать продукты и их вес.';
+  document.getElementById('owh-photo-note').textContent='Фото готово. Можно распознать блюдо или добавить продукты вручную.';
   document.getElementById('owh-photo-state').textContent='Фото готово';
+  const btn=document.getElementById('owh-analyze');if(btn)btn.disabled=false;
+}
+function owhDataUrl(file){
+  return new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(String(r.result));r.onerror=reject;r.readAsDataURL(file);});
+}
+async function owhAnalyzePhoto(){
+  if(!owhPhotoFile)return;
+  const btn=document.getElementById('owh-analyze'),msg=document.getElementById('owh-photo-note'),state=document.getElementById('owh-photo-state');
+  if(btn)btn.disabled=true; if(state)state.textContent='Распознаём…'; if(msg)msg.textContent='Смотрю блюдо и оцениваю продукты. Это займёт несколько секунд…';
+  try{
+    const image=await owhDataUrl(owhPhotoFile);
+    const res=await fetch('/api/analyze-food',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({image})});
+    const data=await res.json().catch(()=>({}));
+    if(!res.ok)throw new Error(data.error||'Не удалось распознать фото');
+    const items=Array.isArray(data.items)?data.items:[];
+    if(!items.length)throw new Error('На фото не удалось уверенно определить продукты');
+    owhItems=items.map(x=>({name:String(x.name||'Продукт'),grams:Math.max(1,Number(x.grams)||100),kcal:Math.max(0,Number(x.kcal)||0),p:Math.max(0,Number(x.p)||0),f:Math.max(0,Number(x.f)||0),c:Math.max(0,Number(x.c)||0)}));
+    owhSave();owhRenderItems();
+    if(state)state.textContent='Готово';
+    if(msg)msg.textContent=(data.note||'Проверь продукты и граммовку перед сохранением.');
+  }catch(e){
+    if(state)state.textContent='Фото готово';
+    if(msg)msg.textContent=e.message||'Не удалось распознать фото. Можно добавить продукты вручную.';
+  }finally{if(btn)btn.disabled=false;}
 }
 function owhAddCustom(){
   const name=document.getElementById('owh-custom-name')?.value.trim();
@@ -6120,7 +6145,8 @@ function renderHealth(){
     <section class="owh-intro"><div><span class="owh-kicker">ПИТАНИЕ С УМОМ</span><h2>Что сегодня<br>на твоей тарелке?</h2><p>Добавь фото, проверь ингредиенты и рассчитай пищевую ценность.</p></div><div class="owh-orb"><i data-lucide="scan-food"></i></div></section>
     <section class="owh-panel"><div class="owh-section-title"><div><span>01 / ФОТО</span><h3>Добавь блюдо</h3></div><span class="owh-pill" id="owh-photo-state">Ожидает фото</span></div>
       <label class="owh-upload"><input type="file" accept="image/*" capture="environment" onchange="owhPhotoChanged(this)"><img id="owh-preview" hidden alt="Загруженное блюдо"><div id="owh-photo-placeholder"><i data-lucide="camera"></i><b>Сфотографировать еду</b><small>Или выбрать фото из галереи</small></div></label>
-      <p class="owh-muted" id="owh-photo-note">На этом этапе фото можно загрузить как визуальную подсказку. Автоматическое распознавание подключим отдельным этапом после выбора и настройки модели.</p>
+      <button type="button" class="owh-primary" id="owh-analyze" onclick="owhAnalyzePhoto()" disabled style="width:100%;margin-top:10px">✨ Распознать состав и калории</button>
+      <p class="owh-muted" id="owh-photo-note">Фото анализируется приблизительно: перед сохранением можно изменить продукты и граммовку</p>
     </section>
     <section class="owh-panel"><div class="owh-section-title"><div><span>02 / СОСТАВ</span><h3>Проверь ингредиенты</h3></div><span class="owh-count">${owhItems.length} шт.</span></div>
       <div id="owh-items"></div>
