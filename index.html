@@ -5586,9 +5586,15 @@ function owQuit(fn){
   const h=$('#view .owhead');h?h.after(b):$('#view').prepend(b);
 }
 const owReadyText=()=>{if(!owOn('ready'))return;$('#view').querySelectorAll('button').forEach(b=>{if(/^(Я готов|Не готов)$/.test(b.textContent.trim()))b.textContent=b.textContent.trim()+'(а)';});};
-{const base=spyScreen;spyScreen=function(h){base(h);owReadyText();if(!spyRoom)return;const id=spyRoom;
-  const leave=async()=>{try{await spyCall('spy_leave',{p_room_id:id});}catch(e){}spyBack();};
-  owQuit(async()=>{if(await owConfirm('Выйти из игры?'))leave();});if(spySnap?.status==='finished')owAutoBack('spy'+id,leave);};}
+window.__owEnhanceSpyScreen = function () {
+  const base = spyScreen;
+  spyScreen = function (h) {
+    base(h); owReadyText(); if (!spyRoom) return; const id = spyRoom;
+    const leave = async () => { try { await spyCall('spy_leave', { p_room_id: id }); } catch (e) {} spyBack(); };
+    owQuit(async () => { if (await owConfirm('Выйти из игры?')) leave(); });
+    if (spySnap?.status === 'finished') owAutoBack('spy' + id, leave);
+  };
+};
 {const base=bkDraw;bkDraw=function(d){base(d);const quit=()=>{bkSetRoom(null);go('games');};
   owQuit(async()=>{if(!(await owConfirm(d.status==='play'?'Выйти из игры? Ты выбываешь.':'Выйти из комнаты?')))return;try{if(d.status!=='end')await bkCall('bk_leave',{rid:d.id});}catch(e){return;}quit();});
   if(d.status==='end')owAutoBack('bk'+d.id,quit);};}
@@ -6170,14 +6176,14 @@ function owzDraw() {
     <div class="owz-grid">${card('a', 'food', 'Питание', 'Твой дневник еды', 'Добавить блюдо')}${card('b', 'water', 'Вода', `${(water / 1000).toLocaleString('ru-RU')} из 2 литров`, '+ стакан 250 мл')}${card('c', 'move', 'Активность', steps ? `${n(steps)} шагов` : 'Шаги не записаны', 'Записать шаги')}${card('d', 'sleep', 'Сон', sleep ? `${Math.floor(sleep / 60)} ч ${sleep % 60} мин` : 'Сон не записан', 'Записать сон')}</div>
     <section class="owz-week"><div class="owz-wh"><b>Твой прогресс</b><em>Эта неделя</em></div><strong>${n(sum)}</strong><p>Шагов за неделю</p><div class="owz-bars">${week.map((v, i) => `<div><i class="${i === todayI ? 'on' : ''}" style="height:${Math.round(14 + v / max * 70)}px"></i><span>${['Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб', 'Вс'][i]}</span></div>`).join('')}</div></section>
     <section class="owz-smart"><span>УМНАЯ ЕДА</span><h3>Что ты сегодня ел?</h3><p>Добавь фото блюда и укажи продукты — посчитаем калории и состав.</p><button type="button" data-z="food"><i data-lucide="camera"></i> Добавить еду</button><small>Фото хранится только на этом устройстве, продукты указываются вручную</small></section>`;
-  box.querySelectorAll('[data-z]').forEach(b => b.onclick = () => {
-    const k = b.dataset.z, ask = (q, v) => { const x = await owPrompt(q, v); return x === null ? null : parseFloat(String(x).replace(',', '.').replace(/\s/g, '')); };
+  box.querySelectorAll('[data-z]').forEach(b => b.onclick = async () => {
+    const k = b.dataset.z, ask = async (q, v) => { const x = await owPrompt(q, v); return x === null ? null : parseFloat(String(x).replace(',', '.').replace(/\s/g, '')); };
     if (k === 'back') go('activities');
     if (k === 'food') { const tools = document.getElementById('owz-tools'); tools.hidden = false; tools.scrollIntoView({ behavior: 'smooth' }); }
     if (k === 'water') owzSet({ water: Math.min(8000, water + 250) });
-    if (k === 'move') { const v = ask('Сколько шагов сегодня?', steps || ''); if (v >= 0) owzSet({ steps: Math.min(100000, Math.round(v)) }); }
-    if (k === 'sleep') { const v = ask('Сколько часов ты спал? Например 8,5', sleep ? sleep / 60 : ''); if (v >= 0 && v <= 24) owzSet({ sleep: Math.round(v * 60) }); }
-    if (k === 'goal') { const v = ask('Твоя дневная цель в ккал', goal); if (v >= 1200 && v <= 6000) { const d = owzData(); d.goal = Math.round(v); try { localStorage.setItem('ow-health-days-' + (me?.id || 'guest'), JSON.stringify(d)); } catch (e) {} owzDraw(); } }
+    if (k === 'move') { const v = await ask('Сколько шагов сегодня?', steps || ''); if (v >= 0) owzSet({ steps: Math.min(100000, Math.round(v)) }); }
+    if (k === 'sleep') { const v = await ask('Сколько часов ты спал? Например 8,5', sleep ? sleep / 60 : ''); if (v >= 0 && v <= 24) owzSet({ sleep: Math.round(v * 60) }); }
+    if (k === 'goal') { const v = await ask('Твоя дневная цель в ккал', goal); if (v >= 1200 && v <= 6000) { const d = owzData(); d.goal = Math.round(v); try { localStorage.setItem('ow-health-days-' + (me?.id || 'guest'), JSON.stringify(d)); } catch (e) {} owzDraw(); } }
   });
   if (window.lucide) lucide.createIcons();
 }
@@ -6250,6 +6256,9 @@ function spyName(id){return esc(spyProfile(id).display_name||'Игрок');}
 function spyHeader(){return `<div class="owhead"><button class="owback" onclick="spyBack()" aria-label="Назад"><i data-lucide="chevron-left"></i></button><i data-lucide="user-search"></i><b>Шпион</b></div>`;}
 function spyBack(){spyStop();spyRoom=null;spySnap=null;go('games');}
 function spyScreen(html){const v=$('#view');v.innerHTML=spyHeader()+`<div class="spy-wrap">${html}</div>`;if(window.lucide)lucide.createIcons();}
+
+if (window.__owEnhanceSpyScreen) window.__owEnhanceSpyScreen();
+
 function spyLobby(){
  spyStop();
  spyScreen(`<section class="spy-hero"><div class="spy-tag"><i data-lucide="user-search"></i> ИГРА ДЛЯ КОМПАНИИ</div><h2>Шпион</h2><p>Угадай, кто из нас шпион? Общайтесь, задавайте вопросы и вычислите того, кто скрывает свою роль.</p><div class="spy-facts"><span>♟ 2–10 игроков</span><span>◈ 1 или 2 шпиона</span><span>◷ 5–10 минут</span></div></section>
