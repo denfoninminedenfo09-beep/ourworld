@@ -6095,6 +6095,12 @@ async function owhSearchFood(){
     }).join('');
   }catch(e){msg.textContent='Не удалось связаться с базой. Проверь интернет или воспользуйся быстрым списком.';}
 }
+function owhPickPhoto(mode){
+  const input=document.getElementById('owh-photo-input'); if(!input)return;
+  if(mode==='camera') input.setAttribute('capture','environment'); else input.removeAttribute('capture');
+  input.click();
+}
+
 function owhPhotoChanged(input){
   const file=input.files?.[0];if(!file)return;
   if(!file.type.startsWith('image/')){alert('Выбери фотографию еды.');return;}
@@ -6158,7 +6164,9 @@ function renderHealth(){
     <header class="owh-header"><button class="owh-back" onclick="go('activities')"><i data-lucide="arrow-left"></i></button><div><span>OUR WORLD</span><h1>Health</h1><p>Твой дневник питания</p></div><div class="owh-mark"><i data-lucide="heart-pulse"></i></div></header>
     <section class="owh-intro"><div><span class="owh-kicker">ПИТАНИЕ С УМОМ</span><h2>Что сегодня<br>на твоей тарелке?</h2><p>Добавь фото, проверь ингредиенты и рассчитай пищевую ценность.</p></div><div class="owh-orb"><i data-lucide="scan-food"></i></div></section>
     <section class="owh-panel"><div class="owh-section-title"><div><span>01 / ФОТО</span><h3>Добавь блюдо</h3></div><span class="owh-pill" id="owh-photo-state">Ожидает фото</span></div>
-      <label class="owh-upload"><input type="file" accept="image/*" capture="environment" onchange="owhPhotoChanged(this)"><img id="owh-preview" hidden alt="Загруженное блюдо"><div id="owh-photo-placeholder"><i data-lucide="camera"></i><b>Сфотографировать еду</b><small>Или выбрать фото из галереи</small></div></label>
+      <input id="owh-photo-input" type="file" accept="image/*" onchange="owhPhotoChanged(this)" hidden>
+      <div class="owh-photo-actions"><button type="button" class="owh-photo-btn" onclick="owhPickPhoto('camera')"><i data-lucide="camera"></i> Сфотографировать</button><button type="button" class="owh-photo-btn" onclick="owhPickPhoto('gallery')"><i data-lucide="images"></i> Из галереи</button></div>
+      <label class="owh-upload" for="owh-photo-input"><img id="owh-preview" hidden alt="Загруженное блюдо"><div id="owh-photo-placeholder"><i data-lucide="image-plus"></i><b>Добавь фото блюда</b><small>Камера или галерея</small></div></label>
       <button type="button" class="owh-primary" id="owh-analyze" onclick="owhAnalyzePhoto()" disabled style="width:100%;margin-top:10px">✨ Распознать состав и калории</button>
       <p class="owh-muted" id="owh-photo-note">Фото анализируется приблизительно: перед сохранением можно изменить продукты и граммовку</p>
     </section>
@@ -6270,6 +6278,7 @@ if (typeof wgGameCoverArt === 'function') wgGameCoverArt = () => '<img class="co
 .owh-search{display:flex;gap:7px;margin-top:13px}.owh-search input,.owh-custom-grid input{min-width:0;flex:1;border:1px solid #e9dfd7;border-radius:12px;padding:11px;background:#fffdfa;color:#382b29;font-size:12px}.owh-search button{width:42px;border:0;border-radius:12px;background:#f5e5e5;color:#a86d78}.owh-search-result{width:100%;text-align:left;border:1px solid #f0e7df;border-radius:12px;padding:10px;margin-top:7px;background:#fffdf9;color:#493934}.owh-search-result b,.owh-search-result small{display:block}.owh-search-result b{font-size:12px}.owh-search-result small{font-size:10px;color:#927e75;margin-top:4px}.owh-custom{margin-top:13px;font-size:12px;color:#8d7168}.owh-custom summary{cursor:pointer;font-weight:800}.owh-custom-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-top:10px}.owh-custom-grid input:first-child{grid-column:1/-1}.owh-primary{border:0;border-radius:13px;background:#d99eaa;color:#fff;font-weight:800;padding:12px 15px;font-size:12px}.owh-custom-grid .owh-primary{grid-column:1/-1}
 .owh-total-card{margin-top:16px;border-radius:17px;padding:15px;background:#fff8f3;border:1px solid #f0e3d9}.owh-total-heading{display:flex;justify-content:space-between;gap:8px;align-items:center}.owh-total-heading span{font-size:9px;letter-spacing:1.2px;font-weight:900;color:#ad8278}.owh-total-heading small{font-size:9px;color:#a18e84}.owh-total-card>div:nth-child(2)>strong{display:block;font:600 30px 'Playfair Display',serif;color:#4a3934;margin:10px 0}.owh-total-card>div:nth-child(2)>strong small{font:700 12px Inter,sans-serif;color:#a9877e}.owh-macros{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}.owh-macros span{background:#fff;border-radius:11px;padding:9px;text-align:center;font-size:10px;color:#9b867c}.owh-macros b{display:block;color:#57443e;font-size:13px;margin-bottom:3px}.owh-save{width:100%;margin-top:13px}.owh-diary-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid #f1e9e3}.owh-diary-row b,.owh-diary-row small{display:block}.owh-diary-row b{font-size:12px;color:#57443e}.owh-diary-row small{font-size:10px;color:#9b8980;margin-top:4px}.owh-diary-row strong{white-space:nowrap;font-size:12px;color:#a76e79}.owh-foot{text-align:center;padding:8px 18px;color:#a28e84;font-size:10px;line-height:1.5}
 @media(max-width:480px){.owh-intro{padding:18px}.owh-intro h2{font-size:22px}.owh-orb{width:65px;height:65px;flex-basis:65px}.owh-panel{padding:14px}.owh-custom-grid{grid-template-columns:1fr 1fr}}
+.owh-photo-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:9px}.owh-photo-btn{display:flex;align-items:center;justify-content:center;gap:7px;padding:12px 8px;border:1px solid #e6b4bd;border-radius:14px;background:#fff;color:#9a5268;font:800 13px 'Nunito',system-ui,sans-serif;cursor:pointer}.owh-photo-btn:active{transform:scale(.98)}
 </style>
 
 <style id="ow-fix2">
