@@ -1046,15 +1046,22 @@ function showAuth() {
     location.reload();
   };
   $('#signup').onclick = async () => {
-    const name = $('#name').value.trim();
+    const name = $('#name').value.trim(), email = $('#email').value.trim(), pass = $('#pass').value;
     if (!name) return say('Введите имя');
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return say('Введите настоящую почту, например name@gmail.com');
+    if (pass.length < 6) return say('Пароль должен быть не короче 6 символов');
     const { data, error } = await sb.auth.signUp({
-      email: $('#email').value.trim(), password: $('#pass').value,
-      options: { data: { display_name: name } }
+      email, password: pass, options: { data: { display_name: name } }
     });
-    if (error) return say(error.message);
+    if (error) {
+      const message = error.message || '';
+      if (/already registered|already exists/i.test(message)) return say('Такая почта уже зарегистрирована. Попробуйте войти');
+      if (/rate limit|too many/i.test(message)) return say('Слишком много попыток. Подождите несколько минут и попробуйте снова');
+      if (/email/i.test(message) && /invalid/i.test(message)) return say('Проверьте адрес почты — он выглядит неправильно');
+      return say(message);
+    }
     if (data.session) location.reload();
-    else say('Проверьте почту и подтвердите адрес, затем войдите.', true);
+    else say('Регистрация создана. Проверьте почту и подтвердите адрес, затем войдите.', true);
   };
 }
 
@@ -6219,6 +6226,32 @@ function owzDraw() {
   const tools = document.createElement('div'); tools.id = 'owz-tools'; tools.hidden = true; tools.append(...page.children); page.append(tools); owzDraw();
 }; }
 { const _sm = owhSaveMeal; owhSaveMeal = function () { _sm(); owzDraw(); }; }
+</script>
+<style id="ow-user-refresh">
+/* Updated visual direction: warm editorial cards with clear mobile actions */
+.spy-hero{background-image:linear-gradient(90deg,rgba(36,20,26,.9) 0%,rgba(61,30,35,.65) 47%,rgba(61,30,35,.18) 100%),url('/assets/spy-cover.jpg')!important;background-size:cover!important;background-position:center 34%!important;min-height:300px!important}
+.spy-hero:before{content:''!important;right:4%!important;bottom:-20px!important;width:42%;height:100%;background:linear-gradient(180deg,transparent,#2c1720aa),url('/assets/spy-cover.jpg') center/cover;border-radius:28px 28px 0 0;opacity:.18!important;font-size:0!important;filter:none!important}
+.spy-hero:after{content:'🕵️'!important;font-size:clamp(42px,9vw,80px)!important;right:7%!important;top:12%!important;color:#fff!important;opacity:.9!important;transform:none!important}
+.spy-hero h2{font-size:clamp(38px,7vw,68px)!important;text-shadow:0 4px 18px #160b10}
+.spy-panel{backdrop-filter:blur(8px);background:rgba(255,250,245,.94)!important}
+.spy-btn{background:linear-gradient(135deg,#e9858f,#b94f70)!important;border-color:#a94866!important;box-shadow:0 4px 0 #873c57!important}
+.spy-btn.secondary{background:#fff7ef!important;color:#5b3138!important;border-color:#e7c6b4!important;box-shadow:0 3px 0 #d8b39e!important}
+#view.wg-screen .wg-hero .cov,.gcard .wg-game-tile-art .cov{width:100%;height:100%;min-height:178px;display:block;object-fit:cover;object-position:center;border-radius:20px}
+#view.wg-screen .wg-hero .cov{height:230px;object-position:center 42%}
+.owh-page{background:linear-gradient(180deg,#fff9f5 0%,#f7e5df 100%)!important;color:#3b2928!important}
+.owh-page:before{content:'';display:block;height:150px;margin:-8px -0px 12px;border-radius:24px;background:linear-gradient(90deg,rgba(63,35,37,.82),rgba(63,35,37,.25)),url('/assets/health-cover.jpg') center 39%/cover;box-shadow:0 12px 30px #7c4d4c22}
+.owh-header{margin-top:-132px;position:relative;padding:12px 10px 66px;color:#fff}.owh-header h1,.owh-header span,.owh-header p{color:#fff!important}.owh-header .owh-back{background:#fff9;color:#3b2928;border-color:#fff8}.owh-mark{background:#fff8!important;color:#8e4f64!important}
+.owh-intro{margin-top:0!important;background:linear-gradient(135deg,#fff7f1,#f6d4d7)!important;border:1px solid #fff!important;box-shadow:0 10px 24px #8e4f6420}
+.owh-panel{border-color:#f0d6d1!important;box-shadow:0 8px 24px #78444b12!important}
+.owh-upload{background:#fff8f4!important;border-color:#d98e9b!important;min-height:170px!important}
+#owh-analyze{background:linear-gradient(135deg,#ed7890,#c84d70)!important;color:#fff!important;border:0!important;border-radius:16px!important;padding:13px!important;font-weight:900}
+#owh-analyze:disabled{opacity:.45}
+.owh-primary{border-radius:15px!important}
+@media(max-width:480px){.owh-page:before{height:130px}.owh-header{margin-top:-116px;padding-bottom:50px}.spy-hero{min-height:250px!important}}
+</style>
+<script id="ow-user-refresh">
+/* Use the supplied editorial covers without changing game mechanics */
+if (typeof wgGameCoverArt === 'function') wgGameCoverArt = () => '<img class="cov" src="/assets/word-cover.jpg" alt="Угадай слово на букву">';
 </script>
 <style id="ow-health-style">
 .owh-page{max-width:760px;margin:0 auto;padding:8px 0 34px;color:#382b29}
