@@ -899,6 +899,8 @@ html body #view .toybar{top:134px!important}
 .bop{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid #f3d3dd}.bop>i{font-style:normal;width:38px;height:38px;display:grid;place-items:center;border-radius:50%;background:#fff;font-size:22px}.bop span{flex:1;min-width:0}.bop b,.bop small{display:block}.bop b.plus{color:#1f9d57}.bop em{font-style:normal;font-size:11px;text-align:right;opacity:.6}
 .bpig{text-align:center}.bpig>i{font-style:normal;font-size:88px;display:block}.bbar{height:14px;margin:10px 0;border-radius:10px;background:#f3d3dd;overflow:hidden}.bbar u{display:block;height:100%;background:linear-gradient(90deg,#ff6fa5,#e83e8c)}.bpig .bpink{margin-top:10px}
 </style>
+<style>.owask{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;padding:24px;background:#1b123899}.owask>div{width:min(340px,100%);padding:20px;border-radius:24px;background:#fff;color:#241b50;text-align:center}.owask input{box-sizing:border-box;width:100%;padding:12px;margin-bottom:10px;border:2px solid #e3defc;border-radius:14px;font:inherit}.owask button{width:100%;margin-top:8px;padding:13px;border:0;border-radius:16px;font:inherit;font-weight:800;background:#efeaff;color:#241b50}.owask .ok{background:linear-gradient(135deg,#8b6cf6,#5b3fd1);color:#fff}.owquit{display:block;margin:6px 0 10px auto;padding:9px 16px;border:2px solid #f3c9d8;border-radius:16px;background:#fff;color:#b8294a;font:inherit;font-weight:800}.owcount{position:fixed;left:50%;bottom:120px;transform:translateX(-50%);z-index:999;white-space:nowrap;padding:12px 20px;border-radius:20px;background:#2c1d5c;color:#fff;font-weight:800}</style>
+<style>.owmg{position:fixed;inset:0;z-index:997;display:grid;place-items:center;padding:14px;background:#140f2ecc}.owmg>div{width:min(420px,100%);max-height:92vh;overflow:auto;box-sizing:border-box;padding:18px;border-radius:26px;background:#fbf8ff;color:#241b50;text-align:center}.owmg h3{margin:0 0 6px}.owmg em{display:block;min-height:22px;margin:8px 0;font-style:normal;font-weight:800;color:#6d4ce0}.owmg button{font:inherit;font-weight:800;border:2px solid #e3defc;border-radius:14px;background:#fff;color:#241b50;padding:10px}.owmg .x{width:100%}.owmg .ph{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.owmg .ph button{height:84px;font-size:22px;background:#f3e6cf;border:5px solid #fff;box-shadow:0 3px 10px #0003}.owmg .ph button.on{border-color:#8b5cf6}.owmg .code{font-size:28px;letter-spacing:2px;line-height:1.5}.owmg .leg{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin:8px 0;font-weight:800}.owmg .out{font-size:20px;font-weight:900;margin:8px 0}.owmg .keys{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}.owmg .fl{display:grid;grid-template-columns:1fr 1fr;gap:10px}.owmg .fl button{height:96px;font-size:40px}.owmg .fl button.on{background:#ffe58f;border-color:#f2b928;transform:scale(1.06)}</style>
 </head>
 <body>
 <style id="ow-splash-css">
@@ -1170,7 +1172,7 @@ async function loadPosts() {
       </div></article>`;
   }).join('');
   box.querySelectorAll('[data-del]').forEach(b => b.onclick = async () => {
-    if (!confirm('Удалить публикацию?')) return;
+    if (!await owConfirm('Удалить публикацию?')) return;
     const post = data.find(x => x.id === b.dataset.del);
     if (post.media_paths?.length) await sb.storage.from('media').remove(post.media_paths);
     const { error } = await sb.from('posts').delete().eq('id', post.id);
@@ -1263,7 +1265,7 @@ function drawMsgs(scroll) {
     replyTo = chatMsgs.find(x => x.id === b.dataset.rp); showReply(); $('#ct').focus();
   });
   box.querySelectorAll('[data-dm]').forEach(b => b.onclick = async () => {
-    if (!confirm('Удалить сообщение?')) return;
+    if (!await owConfirm('Удалить сообщение?')) return;
     const m = chatMsgs.find(x => x.id === b.dataset.dm);
     const { error } = await sb.from('messages').delete().eq('id', m.id);
     if (error) return alert('Не получилось: ' + error.message);
@@ -1388,7 +1390,7 @@ function openViewer(items, i = 0, auto = false) {
     if (!error) { m.fav = !m.fav; changed = true; show(); }
   };
   q('#vd').onclick = async () => {
-    if (!confirm('Удалить из воспоминаний?')) return;
+    if (!await owConfirm('Удалить из воспоминаний?')) return;
     const m = items[idx].mem;
     const { error } = await sb.from('memories').delete().eq('id', m.id);
     if (error) return alert(error.message);
@@ -1703,7 +1705,7 @@ async function renderStories() {
     const author=profiles[p.author_id], text=String(p.body||'').slice('[[OW_STORY]] '.length), media=(p.media_paths||[]).filter(x=>urls[x]);
     return `<article class="card story-item"><div class="post-h">${avatar(author,40)}<div><b>${esc(author?.display_name||'Участник')}</b><small>${new Date(p.created_at).toLocaleString('ru-RU',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'})}</small></div>${p.author_id===me.id?`<button class="link" style="margin-left:auto" data-story-delete="${p.id}"><i data-lucide="trash-2"></i></button>`:''}</div>${text?`<p>${esc(text)}</p>`:''}${media.length?`<div class="story-media">${media.map(x=>isVideo(x)?`<video src="${esc(urls[x])}" controls playsinline></video>`:`<img src="${esc(urls[x])}" loading="lazy" alt="">`).join('')}</div>`:''}</article>`;
   }).join('');
-  list.querySelectorAll('[data-story-delete]').forEach(b=>b.onclick=async()=>{if(!confirm('Удалить эту историю?'))return;const row=stories.find(x=>x.id===b.dataset.storyDelete);if(row?.media_paths?.length)await sb.storage.from('media').remove(row.media_paths);const {error}=await sb.from('posts').delete().eq('id',b.dataset.storyDelete).eq('author_id',me.id);if(error)toast(error.message);else renderStories();});
+  list.querySelectorAll('[data-story-delete]').forEach(b=>b.onclick=async()=>{if(!await owConfirm('Удалить эту историю?'))return;const row=stories.find(x=>x.id===b.dataset.storyDelete);if(row?.media_paths?.length)await sb.storage.from('media').remove(row.media_paths);const {error}=await sb.from('posts').delete().eq('id',b.dataset.storyDelete).eq('author_id',me.id);if(error)toast(error.message);else renderStories();});
 }
 async function renderWishlist() {
   const host=$('#moment-body')||$('#view');
@@ -1723,7 +1725,7 @@ async function renderWishlist() {
     box.innerHTML=rows.map(i=>`<div class="card ${i.done?'wish-done':''}"><div class="row" style="justify-content:space-between;align-items:flex-start"><div style="flex:1"><div class="tag">${i.done?'✓ Уже осуществили':'☆ Мечта компании'}</div><b class="wish-title">${esc(i.title)}</b><div class="muted" style="font-size:12px;margin-top:5px">${esc(profiles[i.owner_id]?.display_name||'Участник')}</div></div>${i.owner_id===me.id?`<button class="link" data-wish-delete="${i.id}"><i data-lucide="trash-2"></i></button>`:''}</div><div class="acts"><button class="act ${i.mine?'on':''}" data-wish-vote="${i.id}"><i data-lucide="heart"></i> ${i.votes}</button>${i.owner_id===me.id?`<button class="btn sm ghost" data-wish-done="${i.id}" data-done="${i.done?'1':'0'}">${i.done?'Вернуть в планы':'Отметить выполненным'}</button>`:''}</div></div>`).join('');
     box.querySelectorAll('[data-wish-vote]').forEach(btn=>btn.onclick=async()=>{btn.disabled=true;const id=btn.dataset.wishVote, old=rows.find(x=>x.id===id);const r=old.mine?await sb.from('idea_votes').delete().eq('idea_id',id).eq('user_id',me.id):await sb.from('idea_votes').insert({idea_id:id,user_id:me.id});if(r.error)toast(r.error.message);load();});
     box.querySelectorAll('[data-wish-done]').forEach(btn=>btn.onclick=async()=>{const it=rows.find(x=>x.id===btn.dataset.wishDone),next=btn.dataset.done==='1'?'OPEN':'DONE';const {error}=await sb.from('ideas').update({title:`[OW_WISH|${next}] ${it.title}`}).eq('id',it.id);if(error)toast(error.message);else load();});
-    box.querySelectorAll('[data-wish-delete]').forEach(btn=>btn.onclick=async()=>{if(!confirm('Удалить желание?'))return;const {error}=await sb.from('ideas').delete().eq('id',btn.dataset.wishDelete);if(error)toast(error.message);else load();});
+    box.querySelectorAll('[data-wish-delete]').forEach(btn=>btn.onclick=async()=>{if(!await owConfirm('Удалить желание?'))return;const {error}=await sb.from('ideas').delete().eq('id',btn.dataset.wishDelete);if(error)toast(error.message);else load();});
   };
   $('#wish-add').onclick=async()=>{const t=$('#wish-input').value.trim();if(!t)return;const {error}=await sb.from('ideas').insert({owner_id:me.id,title:'[OW_WISH|OPEN] '+t});if(error){$('#wish-msg').textContent=error.message;return;}$('#wish-input').value='';load();};
   $('#wish-input').onkeydown=e=>{if(e.key==='Enter')$('#wish-add').click();};
@@ -2975,7 +2977,7 @@ function bdayChat(uid) {
   const t = setInterval(() => { const i = $('#ct'); if (i || ++n > 15) { clearInterval(t); if (i) { i.value = `С днём рождения, ${profiles[uid].display_name}! 🎉🎂`; i.focus(); } } }, 200);
 }
 async function giftIdea(uid) {
-  const t = prompt('Идея подарка для ' + profiles[uid].display_name + ' (увидят все, кроме именинника):'); if (!t || !t.trim()) return;
+  const t = await owPrompt('Идея подарка для ' + profiles[uid].display_name + ' (увидят все, кроме именинника):'); if (!t || !t.trim()) return;
   const { error } = await sb.from('ideas').insert({ owner_id: me.id, title: `🎁[${uid}] ${t.trim()}` });
   toast(error ? error.message : 'Идея добавлена на доску идей 🎁');
 }
@@ -3015,7 +3017,7 @@ function setSit(g, on) {
 }
 
 /* ---------- v7: games, wheel, themes, character v2, chat tools, update ---------- */
-const APP_VER = '2026-12-27-cafehome';
+const APP_VER = '2026-12-27-ch3';
 let leaderId = null;
 const nm = p => (p.id === leaderId ? '👑 ' : '') + esc(p.display_name);
 async function loadLeader() { const { data } = await sb.from('leaderboard').select('*').order('points', { ascending: false }).limit(1); leaderId = data && data[0] && data[0].points > 0 ? data[0].user_id : null; }
@@ -3040,10 +3042,14 @@ function startExtras() {
 }
 function showNews(again) {
   const last = RELEASES[RELEASES.length - 1]; let items;
-  if (again) { try { items = JSON.parse(lsGet('ow-lastnews')); } catch (e) {} items = items || last.items; }
+  const visible = () => RELEASES.filter(r => !r.hidden).flatMap(r => r.items.filter(t => t !== 'Мелкие улучшения').map(t => [t, owNewsTitle(r, t)]));
+  if (again) { try { items = JSON.parse(lsGet('ow-lastnews')); } catch (e) {} items = items || visible().slice(-4).map(x => x[1]); }
   else {
-    const seen = lsGet('ow-seen'); if (seen === last.v) return; const i = RELEASES.findIndex(r => r.v === seen);
-    items = [...new Set((i >= 0 ? RELEASES.slice(i + 1) : [last]).flatMap(r => r.items))]; try { localStorage.setItem('ow-lastnews', JSON.stringify(items)); } catch (e) {}
+    let seen; try { seen = JSON.parse(lsGet('ow-seen-items')); } catch (e) {}
+    const all = visible(); if (!seen) seen = all.slice(0, -3).map(x => x[0]);
+    const fresh = all.filter(x => !seen.includes(x[0])); if (!fresh.length) return;
+    items = fresh.slice(-8).map(x => x[1]);
+    try { localStorage.setItem('ow-seen-items', JSON.stringify(all.map(x => x[0]))); localStorage.setItem('ow-lastnews', JSON.stringify(items)); } catch (e) {}
   }
   const o = document.createElement('div'); o.className = 'vw'; o.style.cssText = 'align-items:center;justify-content:center;padding:20px';
   o.innerHTML = `<div class="card" style="max-width:420px;width:100%;margin:0;max-height:85vh;overflow:auto"><h2>Что нового ✨</h2>${items.map(n => `<p style="margin:8px 0;line-height:1.4">${n}</p>`).join('')}<button class="btn" id="nk" style="margin-top:12px;width:100%">Понятно</button></div>`;
@@ -3086,7 +3092,7 @@ function initChatExtras() {
       cur = k; try { localStorage.setItem(key, k); } catch (e) {} apply(k); o.querySelectorAll('.tc').forEach(x => x.classList.toggle('on', x === c));
     });
   };
-  $('#cclr').onclick = async () => { if (!confirm('Очистить переписку у вас? У других она останется.')) return; await sb.from('chat_clears').upsert({ user_id: me.id, chat_key: chatKey(), cleared_at: new Date().toISOString() }); loadChatExtras(); };
+  $('#cclr').onclick = async () => { if (!await owConfirm('Очистить переписку у вас? У других она останется.')) return; await sb.from('chat_clears').upsert({ user_id: me.id, chat_key: chatKey(), cleared_at: new Date().toISOString() }); loadChatExtras(); };
   $('#ce').onclick = () => {
     if (!emo.hidden) { emo.hidden = true; return; } emo.hidden = false;
     emo.innerHTML = `<div class="row" style="gap:6px;margin-bottom:6px"><button class="chip on" id="te">Эмодзи</button><button class="chip" id="ts">Стикеры</button></div><div id="eg" class="eg"></div>`;
@@ -3127,7 +3133,7 @@ function openMsgMenu(id) {
   if (q('#mc')) q('#mc').onclick = () => { done(); try { navigator.clipboard.writeText(m.body); toast('Скопировано'); } catch (e) {} };
   if (q('#md')) q('#md').onclick = () => { done(); dlFile(urls[m.media_path], fname(m.media_path) || 'file'); };
   q('#mh').onclick = async () => { done(); const { error } = await sb.from('msg_hidden').upsert({ user_id: me.id, message_id: id }, { onConflict: 'user_id,message_id', ignoreDuplicates: true }); if (error) return toast('Не удалось удалить: ' + error.message); hidden.add(id); drawMsgs(false); };
-  if (q('#ma')) q('#ma').onclick = async () => { done(); if (!confirm('Удалить сообщение у всех?')) return; const { error } = await sb.from('messages').delete().eq('id', id); if (error) return alert(error.message); if (m.media_path) sb.storage.from('media').remove([m.media_path]); chatMsgs = chatMsgs.filter(x => x.id !== id); drawMsgs(false); };
+  if (q('#ma')) q('#ma').onclick = async () => { done(); if (!await owConfirm('Удалить сообщение у всех?')) return; const { error } = await sb.from('messages').delete().eq('id', id); if (error) return alert(error.message); if (m.media_path) sb.storage.from('media').remove([m.media_path]); chatMsgs = chatMsgs.filter(x => x.id !== id); drawMsgs(false); };
 }
 function drawMsgs(scroll) {
   const box = $('#msgs'); if (!box) return;
@@ -3308,7 +3314,7 @@ function bkDraw(d){
   $('#bk').innerHTML=h;const t=$('#bk-t');if(t)t.textContent=d.left;
   const on=(id,f)=>{const e=$(id);if(e)e.onclick=f;};
   on('#bk-go',()=>bkDo('bk_start',{rid:d.id}));on('#bk-s',()=>bkDo('bk_skip',{rid:d.id}));
-  on('#bk-x',async()=>{if(d.status==='play'&&!confirm('Выйти из игры? Ты выбываешь.'))return;try{if(d.status!=='end')await bkCall('bk_leave',{rid:d.id});}catch(e){return;}bkSetRoom(null);bkPoll();});
+  on('#bk-x',async()=>{if(d.status==='play'&&!await owConfirm('Выйти из игры? Ты выбываешь.'))return;try{if(d.status!=='end')await bkCall('bk_leave',{rid:d.id});}catch(e){return;}bkSetRoom(null);bkPoll();});
   $('#bk').querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>bkDo('bk_reveal',{rid:d.id,k:b.dataset.r}));
   $('#bk').querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>bkDo('bk_vote',{rid:d.id,target:b.dataset.v}));
 }
@@ -3360,7 +3366,7 @@ function bankDraw(){
   el.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));
   const on=(id,fn)=>{const b=el.querySelector(id);if(b)b.onclick=fn;},num=id=>Math.floor(+el.querySelector(id).value);
   on('#bbonus',()=>bankDo('bank_bonus',{},'🎁 +20 искорок'));
-  on('#bsend',()=>{const n=num('#bsum');if(!bankTo||!(n>0))return toast('Выбери друга и сумму');if(confirm(`Перевести ${n} ✨ игроку ${profiles[bankTo]?.display_name}?`))bankDo('bank_send',{p_to:bankTo,p_amount:n,p_comment:el.querySelector('#bcom').value},'✅ Отправлено');});
+  on('#bsend',async ()=>{const n=num('#bsum');if(!bankTo||!(n>0))return toast('Выбери друга и сумму');if(await owConfirm(`Перевести ${n} ✨ игроку ${profiles[bankTo]?.display_name}?`))bankDo('bank_send',{p_to:bankTo,p_amount:n,p_comment:el.querySelector('#bcom').value},'✅ Отправлено');});
   on('#bput',()=>{const n=num('#bmove');if(n>0)bankDo('bank_move',{p_delta:n},'🐷 Добавлено в копилку');else toast('Введи сумму');});
   on('#btake',()=>{const n=num('#bmove');if(n>0)bankDo('bank_move',{p_delta:-n},'Искорки вернулись на баланс');else toast('Введи сумму');});
   on('#bsave',()=>bankDo('bank_goal',{p_title:el.querySelector('#bt').value,p_target:num('#bg')},'Цель сохранена'));
@@ -3395,7 +3401,7 @@ function renderFriends() {
   ${H.length ? `<h2 style="margin-top:22px">Удалённые друзья</h2>${H.map(p => `<div class="card" style="display:flex;justify-content:space-between;align-items:center">${esc(p.display_name)}<button class="btn sm ghost" onclick="restoreFriend('${p.id}')">Вернуть</button></div>`).join('')}` : ''}`;
 }
 async function removeFriend(id) {
-  if (!confirm('Удалить из друзей? Человек исчезнет только у вас, его аккаунт и сообщения останутся. Вернуть можно в «Участниках».')) return;
+  if (!await owConfirm('Удалить из друзей? Человек исчезнет только у вас, его аккаунт и сообщения останутся. Вернуть можно в «Участниках».')) return;
   const { error } = await sb.from('hidden_friends').insert({ user_id: me.id, friend_id: id }); if (error) return alert(error.message);
   await loadProfiles(); go('friends');
 }
@@ -4238,6 +4244,13 @@ function owOldMan(g) {
 /* ---------- лаборатория обновлений ---------- */
 // Новую функцию добавляй сюда с def:'test' и оборачивай в if (owOn('id')) — друзья не увидят её, пока админ не выпустит.
 const OW_FEATURES = [
+  { id: 'ch3', title: 'Глава 3 «Тайна первого снега»', desc: 'Библиотека, следы, шифр, дом Николаса и мини-игры', def: 'test', re: /Глава 3/ },
+  { id: 'exit', title: 'Выход из игр', desc: 'Кнопка выхода и возврат в каталог через 5 секунд', def: 'test', re: /^$^/ },
+  { id: 'dialogs', title: 'Свои окна вместо системных', desc: 'Подтверждения и ошибки в стиле игры', def: 'test', re: /^$^/ },
+  { id: 'ready', title: 'Кнопка «Я готов(а)»', desc: 'Новая подпись в лобби', def: 'test', re: /^$^/ },
+  { id: 'sound', title: 'Значок звука', desc: 'Исправленный значок в шапке', def: 'test', re: /^$^/ },
+  { id: 'ch2fix', title: 'Финал главы 2', desc: 'Звезду можно поставить у ёлки', def: 'test', re: /^$^/ },
+  { id: 'titles', title: 'Названия обновлений', desc: 'Мини-заголовки в «Что нового»', def: 'test', re: /^$^/ },
   { id: 'cafehome', title: 'Кафе как дома', desc: 'Новая комната кафе: стены, потолок, камера внутри', def: 'test', re: /кафе как дома/i },
   { id: 'vis', title: 'Новый визуал (пробный уголок)', desc: 'Нарядная площадь, снег, край катка и небо', def: 'test', re: /новый визуал/i },
   { id: 'bank', title: 'Банк OUR WORLD', desc: 'Баланс, переводы, бонус и копилка', def: 'test', re: /Банк OUR WORLD/i },
@@ -4267,6 +4280,7 @@ function owNewsFilter() {
   RELEASES.forEach(r => {
     r.all = r.all || r.items;
     const list = r.all.filter(t => OW_FEATURES.every(f => (r.f !== f.id && !f.re.test(t)) || owOn(f.id)));
+    r.hidden = !list.length;
     r.items = list.length ? list : ['Мелкие улучшения'];
   });
 }
@@ -4291,14 +4305,14 @@ function owLab() {
     <div class="owlab-a"><input id="owlab-t" maxlength="200" placeholder="Что нового?"><button type="button" class="btn" id="owlab-add">Добавить</button></div>
     <button type="button" class="btn" id="owlab-all" style="width:100%;margin-top:10px">Выпустить отмеченное «Всем»</button>`;
   box.querySelectorAll('[data-m]').forEach(b => b.onclick = () => { const f = b.dataset.f, m = b.dataset.m; if (m === 'live' && owState(f) !== 'live') { owDraft[f] = true; owLab(); return; } delete owDraft[f]; owLabSave({ owFlags: Object.assign({}, flags, { [f]: m }) }); });
-  box.querySelectorAll('[data-done]').forEach(b => b.onclick = () => { const f = OW_FEATURES.find(x => x.id === b.dataset.done); if (confirm(`«${f.title}» останется в игре у всех навсегда и пропадёт из лаборатории. Убрать?`)) { delete owDraft[f.id]; owLabSave({ owFlags: Object.assign({}, flags, { [f.id]: 'done' }) }); } });
+  box.querySelectorAll('[data-done]').forEach(b => b.onclick = async () => { const f = OW_FEATURES.find(x => x.id === b.dataset.done); if (await owConfirm(`«${f.title}» останется в игре у всех навсегда и пропадёт из лаборатории. Убрать?`)) { delete owDraft[f.id]; owLabSave({ owFlags: Object.assign({}, flags, { [f.id]: 'done' }) }); } });
   box.querySelectorAll('[data-pub]').forEach(b => b.onclick = () => owLabSave({ owNotes: own.map((n, i) => i === +b.dataset.pub ? { t: n.t, live: !n.live } : n) }));
-  box.querySelectorAll('[data-del]').forEach(b => b.onclick = () => { if (confirm('Удалить новость?')) owLabSave({ owNotes: own.filter((_, i) => i !== +b.dataset.del) }); });
+  box.querySelectorAll('[data-del]').forEach(b => b.onclick = async () => { if (await owConfirm('Удалить новость?')) owLabSave({ owNotes: own.filter((_, i) => i !== +b.dataset.del) }); });
   box.querySelector('#owlab-add').onclick = () => { const t = box.querySelector('#owlab-t').value.trim(); if (t) owLabSave({ owNotes: own.concat({ t, live: false }) }); };
   box.querySelector('#owlab-all').onclick = async () => {
     const ready = OW_FEATURES.filter(f => owDraft[f.id]);
     if (!ready.length) return toast('Сначала отметьте «Всем» у нужных функций');
-    if (!confirm('Выпустить для всех: ' + ready.map(f => f.title).join(', ') + '?')) return;
+    if (!await owConfirm('Выпустить для всех: ' + ready.map(f => f.title).join(', ') + '?')) return;
     if (await owLabSave({ owFlags: Object.assign({}, flags, ...ready.map(f => ({ [f.id]: 'live' }))) })) Object.keys(owDraft).forEach(k => delete owDraft[k]), owLab(), toast('Выпущено. Друзья увидят после перезагрузки');
   };
   if (window.lucide) lucide.createIcons();
@@ -4619,7 +4633,7 @@ const OW_LOOK_KEYS=['skin','hair','shirt','pants','gender','hairStyle','top','bo
 function owCurrentLook(){const l=profiles[me.id]?.look||{},o={};OW_LOOK_KEYS.forEach(k=>{if(l[k]!==undefined)o[k]=l[k]});return o;}
 function owSavedLooks(){const a=profiles[me.id]?.look?.savedOutfits;return Array.isArray(a)?a.slice(0,3):[];}
 async function owPersistLook(l){const was=profiles[me.id]?.look||{};['owFlags','owNotes','owOwner'].forEach(k=>{if(!(k in l)&&was[k])l={...l,[k]:was[k]}});const {error}=await sb.from('profiles').update({look:l}).eq('id',me.id);if(error)throw error;await loadProfiles();}
-async function owSaveOutfit(i){const a=owSavedLooks(),old=a[i]||{},name=prompt('Название образа',old.name||('Образ '+(i+1)));if(name===null)return;a[i]={name:name.trim().slice(0,24)||('Образ '+(i+1)),look:owCurrentLook()};const l=Object.assign({},profiles[me.id]?.look||{},{savedOutfits:a});try{await owPersistLook(l);renderWardrobe();toast('Образ сохранён');}catch(e){toast('Не удалось сохранить: '+e.message);}}
+async function owSaveOutfit(i){const a=owSavedLooks(),old=a[i]||{},name=await owPrompt('Название образа',old.name||('Образ '+(i+1)));if(name===null)return;a[i]={name:name.trim().slice(0,24)||('Образ '+(i+1)),look:owCurrentLook()};const l=Object.assign({},profiles[me.id]?.look||{},{savedOutfits:a});try{await owPersistLook(l);renderWardrobe();toast('Образ сохранён');}catch(e){toast('Не удалось сохранить: '+e.message);}}
 async function owWearOutfit(i){const o=owSavedLooks()[i];if(!o?.look)return;const l=Object.assign({},profiles[me.id]?.look||{},o.look,{savedOutfits:owSavedLooks()});try{await owPersistLook(l);renderWardrobe();toast('Образ надет');}catch(e){toast('Не удалось надеть: '+e.message);}}
 async function owDeleteOutfit(i){const a=owSavedLooks();a[i]=null;const l=Object.assign({},profiles[me.id]?.look||{},{savedOutfits:a});try{await owPersistLook(l);renderWardrobe();}catch(e){toast('Не удалось удалить: '+e.message);}}
 async function owWalletBalance(){const {data,error}=await sb.from('wallets').select('balance').eq('user_id',me.id).maybeSingle();if(error)throw error;return Number(data?.balance ?? 0)}
@@ -5050,6 +5064,7 @@ const OW_NPC={
   hotelier:{name:'Хозяин гостиницы',x:9.4,z:-7.6,look:()=>({gender:'m',skin:'#e8b690',hair:'#6b6b73',hairStyle:'short',top:'coat',shirt:'#3b4a6b',bottom:'pants',pants:'#22283a'})},
   kate:{name:'Катя',x:-13,z:13.3,look:()=>({gender:'f',skin:'#f4c7a1',hair:'#c98a3c',hairStyle:'bun',top:'cardigan',shirt:'#e8a4b8',bottom:'skirt',pants:'#6b4a8f',neck:'scarf',neckColor:'#fff4e6'})},
   andrey:{name:'Андрей',x:-5,z:2.8,look:()=>({gender:'m',skin:'#d99b72',hair:'#2b1d14',hairStyle:'quiff',top:'jacket',shirt:'#2f8f6a',bottom:'pants',pants:'#39445f',hat:'beanie',hatColor:'#d9853f'})},
+  archivist:{name:'Хранитель архива',x:-18,z:-29.4,look:()=>({gender:'m',skin:'#e8b690',hair:'#cfd2da',hairStyle:'short',top:'coat',shirt:'#3f5a4a',bottom:'pants',pants:'#2a2a38',eyes:'glasses',neck:'scarf',neckColor:'#c9a45c'})},
   mirag:{name:'Мира',x:-8,z:22,look:()=>({gender:'f',skin:'#f1c09a',hair:'#5a2f1c',hairStyle:'ponytail',top:'coat',shirt:'#3f7a8f',bottom:'skirt',pants:'#2f4b5c',neck:'scarf',neckColor:'#f1d36c',hat:'earmuffs',hatColor:'#fff4e6'})},
   mira:{name:'Аня',x:-7,z:13.4,look:()=>({gender:'f',skin:'#f7c9a8',hair:'#8b4526',hairStyle:'long',top:'coat',shirt:'#c8374f',bottom:'skirt',pants:'#7d2942',bootColor:'#f7f3ee',soleColor:'#b9c6da',neck:'scarf',neckColor:'#fff4e6',hat:'beanie',hatColor:'#d52f45'})}
 };
@@ -5091,7 +5106,7 @@ function owBookButton(box){
 function owJournal(){
   $('#view .owq')?.remove();
   const done=stStep||0, tasks=owTasks(), past=owOn('story')?OW_QUEST.slice(0,Math.min(done,OW_QUEST.length-1)):[];
-  const extra=(owOn('story')&&owOn('mira')?owMiraLog():'')+(owOn('star')?owStarLog():'')+(owOn('ch2')?owCh2Log():'');
+  const extra=(owOn('story')&&owOn('mira')?owMiraLog():'')+(owOn('star')?owStarLog():'')+(owOn('ch2')?owCh2Log():'')+(owOn('ch3')?owCh3Log():'');
   const p=owPanel(`<div class="sth"><i class="stico">📖</i><span><small>Журнал</small><b>Что делать сейчас</b></span></div>
     ${tasks.map(t=>`<div class="jr-now"><small>${t.title}</small><b>${t.now}</b><p>📍 ${t.where}</p>${t.list?owCheck(t.list):''}</div>`).join('')||'<p>Все задания выполнены. Гуляй по городку!</p>'}
     ${past.length?`<details><summary>Пройдено · ${past.length}</summary>${owCheck(past.map(t=>[t,true]))}</details>`:''}
@@ -5357,7 +5372,7 @@ function owCh2(W){
   const talk={
     mira:{0:()=>say('mira',['Ты принёс её! Но посмотри: звезда потускнела, а внутри больше не горит свет.','Много лет назад она украшала нашу главную ёлку. После одного загадочного события она перестала сиять.','Старая мастерская на окраине города может что-то подсказать. Загляни туда.'],()=>go(1),'Иду'),
           2:()=>say('mira',['Крепкая основа, источник света и праздничное украшение… Начнём с основы.','Отнеси звезду дяде Серёже, он поможет.'],()=>go(3)),
-          11:()=>say('mira',['Пора. Поставим звезду на вершину нашей ёлки!'],()=>{if(!near(0,1,9)){toast('Теперь подойди к главной ёлке на площади');return;}show=now;},'Ставим звезду')},
+          11:()=>say('mira',['Пора. Поставим звезду на вершину нашей ёлки!'],()=>{if(!owOn('ch2fix')&&!near(0,1,9)){toast('Теперь подойди к главной ёлке на площади');return;}show=now;},'Ставим звезду')},
     mark:{3:()=>say('mark',['Дай посмотреть… Основу починить можно.','Но нужны особые детали. Они остались в старой мастерской: принесёшь?'],()=>go(4),'Принесу'),
           5:()=>say('mark',['Отлично, основа снова крепкая!','Теперь свет. Раньше такие кристаллы хранились в старом ледяном павильоне за площадью.'],()=>go(6)),
           10:()=>say('mark',['Всё на месте. Ну, активируй кристалл!','Ого… Я не видел такого яркого сияния, даже когда звезда была совсем новой!'],()=>go(11),'Активировать')},
@@ -5368,12 +5383,13 @@ function owCh2(W){
     use(key){ if(key==='cafe_in'||key==='cafe_out'){const inside=key==='cafe_in';W.stop();if(owOn('loader')&&window.owSplash){const done=owSplash.show(inside?'room':'city');setTimeout(done,500);}else{const v=document.createElement('div');v.className='owfade';document.body.appendChild(v);setTimeout(()=>v.remove(),900);}
         setTimeout(()=>{const home_=owOn('cafehome');mine.position.set(inside?(home_?-2.6:0):-11,0,inside?(home_?133.2:131.2):12.8);mine.rotation.y=inside?(home_?Math.PI/2:Math.PI):0;W.stop();},350);return true;}
       if(key==='cocoa'){W.stop();owSfx([523,659,784],'sine',.12,.16);toast('☕ Бариста налила тебе горячее какао с зефиром');return true;}
+      if(key==='chstar'){if(owCh2Active()&&ch2.s===11&&show<0){W.stop();show=now;owSfx([523,659,784,1047],'triangle',.14,.16);}return true;}
       if(key.startsWith('ch_')){const i=+key.slice(3),[st,bit,name,x,z]=CH2_ITEMS[i];if(!owCh2Active()||ch2.s!==st||ch2.f>>bit&1||!near(x,z,2.2))return true;owSfx([660,880,1175],'triangle',.09,.14);ch2.f|=1<<bit;toast('✨ '+name);
           const all=CH2_ITEMS.filter(c=>c[0]===st).length;if(ch2.f===(1<<all)-1)go(st===1?2:st+1);else save();return true;}
       if(owCh2Active()&&talk[key]?.[ch2.s]){talk[key][ch2.s]();return true;}
       if(key==='mirag'){say('mirag',['С наступающим! Праздник всё ближе.']);return true;}
       return false; },
-    offer(){ if(near(-.2,129.1,1.3))return ['cocoa','☕ Выпить какао'];if(!owCh2Active())return null;const i=CH2_ITEMS.findIndex(([st,bit,,x,z])=>ch2.s===st&&!(ch2.f>>bit&1)&&near(x,z,1.6));return i<0?null:['ch_'+i,'✋ Подобрать']; },
+    offer(){ if(near(-.2,129.1,1.3))return ['cocoa','☕ Выпить какао'];if(!owCh2Active())return null;if(owOn('ch2fix')&&ch2.s===11&&show<0&&near(0,-3,6.5))return ['chstar','⭐ Поставить звезду'];const i=CH2_ITEMS.findIndex(([st,bit,,x,z])=>ch2.s===st&&!(ch2.f>>bit&1)&&near(x,z,1.6));return i<0?null:['ch_'+i,'✋ Подобрать']; },
     tick(t,npc){ now=t;
       if(owOn('cafe')){const x=mine.position.x,z=mine.position.z;
         if(z<100&&z<11.95&&z>11&&Math.abs(x+11)<.85&&t>cafeWait){cafeWait=t+1.5;this.use('cafe_in');}
@@ -5446,6 +5462,7 @@ function owCafe(scene,solidRects){
 /* ---------- мини-карта и большая карта ---------- */
 const OW_MAP=[['Отель',12.5,-13,10,8,'#d98b7a'],['Магазин',-10,-13,7,6,'#e0b07a'],['Кафе',-11,8,7,6,'#7fb0d0'],['Домик',11,9,7,6,'#b79bd8'],['Мастерская',26,-46,6,4.5,'#a9977c'],['Ратуша',27,20,8,6,'#e8d29a'],['Хранилище',12.5,-23.8,9,6.5,'#9a6a48'],['Старая мастерская',34,30,5,4,'#8a6a50'],['Павильон',12,31,5,5,'#bfe6ff'],['Горка',-26,-15,14,2,'#e8548a'],['Беседка',22,-17,5,5,'#c9c0e8'],['Фонтан',-25,21,5,5,'#8fd8f5']];
 function owTarget(){
+  if(owCh3Active()&&ch3.s<10)return c3Target();
   const npc=(id,l)=>OW_NPC[id]&&[OW_NPC[id].x,OW_NPC[id].z,l||OW_NPC[id].name],anya=()=>npc('mira');
   try{
     if(owCh2Active()&&ch2.s<12){const it=CH2_ITEMS.find(([st,bit])=>st===ch2.s&&!(ch2.f>>bit&1));if(it)return [it[3],it[4],it[2]];
@@ -5541,12 +5558,136 @@ function owVis(W){
     glows.forEach(q=>q.visible=eve);};
   return {tick(t){const h=new Date().getHours();if(h!==hour){hour=h;paint(h);}bulbs.visible=owLampsOn;}};
 }
+/* ---------- выход из игр, окна, звук, названия ---------- */
+function owNewsTitle(r,t){
+  if(!owOn('titles'))return t;
+  const f=r.f&&OW_FEATURES.find(x=>x.id===r.f);
+  const k=f?f.title:[[/бункер/i,'Бункер'],[/банк|искор/i,'Банк'],[/карт/i,'Карта'],[/кафе/i,'Кафе'],[/глав|сюжет|задани|Ан[яи]/i,'Сюжет'],[/музык|звук/i,'Звук'],[/игр|шпион|слово/i,'Игры'],[/одежд|гардероб|магазин/i,'Гардероб'],[/кот|собак|животн/i,'Питомцы']].find(([re])=>re.test(t))?.[1]||'Город';
+  return `<b style="display:block;font-size:12px;opacity:.65">${esc(k)}</b>${t}`;
+}
+function owAsk(text,input){
+  return new Promise(done=>{const o=document.createElement('div');o.className='owask';
+    o.innerHTML=`<div><p></p>${input?'<input maxlength="200">':''}<button class="ok">${input?'Готово':'Да'}</button><button class="no">Отмена</button></div>`;
+    o.querySelector('p').textContent=text;document.body.appendChild(o);const end=v=>{o.remove();done(v);};
+    o.querySelector('.ok').onclick=()=>end(input?o.querySelector('input').value:true);o.querySelector('.no').onclick=()=>end(input?null:false);});
+}
+const owConfirm=async t=>owOn('dialogs')?owAsk(t):window.confirm(t);
+const owPrompt=async t=>owOn('dialogs')?owAsk(t,true):window.prompt(t);
+{const native=window.alert.bind(window);window.alert=m=>{try{if(owOn('dialogs'))return toast(String(m));}catch(e){}native(m);};}
+const owEnded=new Set();
+function owAutoBack(key,fn){
+  if(!owOn('exit')||owEnded.has(key))return;owEnded.add(key);
+  const d=document.createElement('div');d.className='owcount';document.body.appendChild(d);let n=5;
+  const step=()=>{if(!$('#view .owquit')){d.remove();owEnded.delete(key);return;}if(!n){d.remove();fn();return;}d.textContent=`Игра окончена. В каталог через ${n--}…`;setTimeout(step,1000);};step();
+}
+function owQuit(fn){
+  if(!owOn('exit')||$('#view .owquit'))return;
+  const b=document.createElement('button');b.type='button';b.className='owquit';b.textContent='✕ Выйти из игры';b.onclick=fn;
+  const h=$('#view .owhead');h?h.after(b):$('#view').prepend(b);
+}
+const owReadyText=()=>{if(!owOn('ready'))return;$('#view').querySelectorAll('button').forEach(b=>{if(/^(Я готов|Не готов)$/.test(b.textContent.trim()))b.textContent=b.textContent.trim()+'(а)';});};
+{const base=spyScreen;spyScreen=function(h){base(h);owReadyText();if(!spyRoom)return;const id=spyRoom;
+  const leave=async()=>{try{await spyCall('spy_leave',{p_room_id:id});}catch(e){}spyBack();};
+  owQuit(async()=>{if(await owConfirm('Выйти из игры?'))leave();});if(spySnap?.status==='finished')owAutoBack('spy'+id,leave);};}
+{const base=bkDraw;bkDraw=function(d){base(d);const quit=()=>{bkSetRoom(null);go('games');};
+  owQuit(async()=>{if(!(await owConfirm(d.status==='play'?'Выйти из игры? Ты выбываешь.':'Выйти из комнаты?')))return;try{if(d.status!=='end')await bkCall('bk_leave',{rid:d.id});}catch(e){return;}quit();});
+  if(d.status==='end')owAutoBack('bk'+d.id,quit);};}
+{const base=wgRenderRoom;wgRenderRoom=function(){base();owReadyText();owQuit(async()=>{if(await owConfirm('Выйти из игры?'))wgLeaveView();});};}
+{const base=updateOWMusic;updateOWMusic=function(g){base(g);const b=$('#music-toggle');if(!b||!owOn('sound'))return;const on=lsGet('ow-music-enabled')==='1';
+  b.innerHTML=`<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:block;margin:auto"><path d="M11 5 6 9H3v6h3l5 4z"/>${on?'<path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/>':'<path d="m16 9 6 6M22 9l-6 6"/>'}</svg>`;};}
+/* ---------- глава 3 «Тайна первого снега» ---------- */
+let ch3=null;
+const CH3=['Поговори с Аней','Встреться с хранителем архива у библиотеки','Изучи архив: найди три подходящих фото','Иди по следам от библиотеки к старому мосту','Расскажи Ане про жетон','Расшифруй записку Николаса','Найди три подсказки в доме Николаса','Найди ключ в доме','Открой тайную комнату','Покажи карту Ане'];
+const CH3_PATH=[[-18,-28],[-20,-30.6],[-19.5,-33.4],[-21.5,-35.6],[-23,-38],[-22.4,-40.8],[-24.6,-42.6],[-27,-43.4],[-28.6,-45.6],[-30.8,-46.6],[-31.6,-49],[-33,-50.5]];
+const CH3_ITEMS=[[6,0,'Остановившиеся часы',-13.4,-50.6],[6,1,'Старый портрет',-10,-51],[6,2,'Шкатулка с письмами',-10.2,-48.4],[7,0,'Ключ со снежинкой',-13.6,-48.2]];
+const owCh3Active=()=>owOn('ch3')&&!!ch3&&!!ch2&&ch2.s>11;
+const c3Target=()=>{const s=ch3.s;if(s===0||s===4||s===9)return [OW_NPC.mira.x,OW_NPC.mira.z,'Аня'];if(s===1||s===2||s===5)return [OW_NPC.archivist.x,OW_NPC.archivist.z,'Библиотека'];
+  if(s===3){const p=CH3_PATH[Math.min(ch3.f,CH3_PATH.length-1)];return [p[0],p[1],'Следы'];}if(s===6||s===7){const i=CH3_ITEMS.find(([st,b])=>st===s&&!(ch3.f>>b&1));return i?[i[3],i[4],'Дом Николаса']:null;}return s===8?[4,-50,'Тайная комната']:[24,-54,'Заснеженный лес'];};
+function owCh3Log(){if(!ch3||!(owCh3Active()||ch3.s>9))return '';return `<h4>${ch3.s>9?'✓ ':''}Глава 3. Тайна первого снега</h4><ul>${CH3.slice(0,Math.min(10,ch3.s+1)).map((t,i)=>`<li class="${i<ch3.s?'ok':'now'}"><i>${i<ch3.s?'✓':'➤'}</i><span>${t}</span></li>`).join('')}</ul>${ch3.s>8?'<p>📜 «Когда звезда снова засияет, первый снег укажет дорогу. Но не каждый готов узнать, что случилось с настоящим Рождеством».</p>':''}${ch3.s>9?'<p>🗺 Новое направление: заснеженный лес.</p>':''}`;}
+/* мини-игры */
+function owMini(title,hint){
+  document.querySelector('.owmg')?.remove();const o=document.createElement('div');o.className='owmg';o.innerHTML=`<div><h3>${title}</h3><p>${hint}</p><section></section><em></em><button class="x">Закрыть</button></div>`;document.body.appendChild(o);o.querySelector('.x').onclick=()=>o.remove();
+  return {root:o.querySelector('section'),say:t=>o.querySelector('em').textContent=t,close:()=>o.remove()};
+}
+const owMix=a=>a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(x=>x[1]);
+function mgPhotos(win){
+  const m=owMini('🖼 Архивный поиск','Найди три снимка того самого праздника: на каждом есть ёлка, звезда и человек в длинном пальто.'),pick=new Set();
+  const cards=owMix([['🎄⭐🕴️',1],['🕴️🎄⭐',1],['⭐🎄❄️🕴️',1],['🎄🕴️❄️',0],['🎄⭐⛄',0],['🕴️⭐🏠',0],['🎄❄️⛄',0],['🎄⭐👨‍👩‍👧',0],['🌲⭐🦌',0]]);
+  m.root.className='ph';cards.forEach(([art,ok],i)=>{const b=document.createElement('button');b.textContent=art;b.onclick=()=>{pick.has(i)?pick.delete(i):pick.add(i);b.classList.toggle('on',pick.has(i));
+    if(pick.size<3)return;if([...pick].every(k=>cards[k][1])){m.close();win();}else{m.say('Не те снимки. Присмотрись ещё раз.');pick.clear();m.root.querySelectorAll('button').forEach(x=>x.classList.remove('on'));}};m.root.appendChild(b);});
+}
+function mgCipher(win){
+  const key={'❄':'П','★':'Е','▲':'Р','●':'В','■':'Ы','◆':'Й','✚':'С','☾':'Н','♣':'Г'},word=[...'ПЕРВЫЙСНЕГ'],code=word.map(c=>Object.keys(key).find(k=>key[k]===c));let got='';
+  const m=owMini('🔐 Шифр Николаса','Замени символы буквами по подсказке и набери фразу.');
+  m.root.innerHTML=`<div class="code">${code.slice(0,6).join(' ')}<br>${code.slice(6).join(' ')}</div><div class="leg">${owMix(Object.entries(key)).map(([k,v])=>`<span>${k} = ${v}</span>`).join('')}</div><div class="out"></div><div class="keys">${owMix(Object.values(key)).map(c=>`<button>${c}</button>`).join('')}</div>`;
+  const out=m.root.querySelector('.out'),show=()=>out.textContent=word.map((c,i)=>got[i]||'_').join(' ');show();
+  m.root.querySelectorAll('.keys button').forEach(b=>b.onclick=()=>{if(b.textContent!==word[got.length]){m.say('Этот символ означает другую букву.');return;}got+=b.textContent;m.say('');show();if(got.length===word.length)setTimeout(()=>{m.close();win();},500);});
+}
+function mgFlakes(win){
+  const m=owMini('❄️ Замок тайной комнаты','Запомни, в каком порядке загораются снежинки, и повтори. Три раунда.');m.root.className='fl';let round=3,seq=[],pos=0,busy=true;
+  const b=['❄️','⭐','🔔','🕯️'].map((e,i)=>{const x=document.createElement('button');x.textContent=e;m.root.appendChild(x);x.onclick=()=>{if(busy)return;flash(i);if(seq[pos]!==i){m.say('Замок щёлкнул назад. Смотри ещё раз.');busy=true;setTimeout(play,900);return;}if(++pos<seq.length)return;busy=true;if(round===5){m.close();win();return;}round++;m.say('Верно!');setTimeout(play,900);};return x;});
+  const flash=i=>{b[i].classList.add('on');setTimeout(()=>b[i].classList.remove('on'),380);};
+  const play=()=>{if(!m.root.isConnected)return;pos=0;busy=true;seq=Array.from({length:round},()=>Math.floor(Math.random()*4));m.say(`Смотри… (${round-2} из 3)`);seq.forEach((v,k)=>setTimeout(()=>flash(v),600+k*650));setTimeout(()=>{busy=false;m.say('Повтори');},600+round*650);};setTimeout(play,500);
+}
+function owCh3(W){
+  const {scene,mine}=W,g=new THREE.Group();scene.add(g);const root=new THREE.Group();g.add(root);const walls=[];
+  const box=(c,x,y,z,w,h,d)=>owMesh(root,owRound(w,h,d),c,x,y,z),near=(x,z,r)=>Math.hypot(mine.position.x-x,mine.position.z-z)<r,snow='#f2f5ff';
+  const hut=(x,z,w,d,col,roof,title)=>{box('#cbb08c',x,.05,z,w,.1,d);box(col,x,1.6,z-d/2,w,3.2,.25);[-1,1].forEach(q=>box(col,x+q*w/2,.8,z,.25,1.6,d));box(roof,x,3.35,z-d/2+.5,w+.5,.3,1.5);box(snow,x,3.6,z-d/2+.5,w+.6,.25,1.6);
+    [-1,1].forEach(q=>box(snow,x+q*w/2,1.66,z,.4,.16,d));const l=labelSprite(title);l.position.set(x,4.4,z-d/2+.4);l.scale.set(3.4,.85,1);root.add(l);
+    walls.push({minX:x-w/2-.2,maxX:x+w/2+.2,minZ:z-d/2-.2,maxZ:z-d/2+.2},{minX:x-w/2-.2,maxX:x-w/2+.2,minZ:z-d/2,maxZ:z+d/2},{minX:x+w/2-.2,maxX:x+w/2+.2,minZ:z-d/2,maxZ:z+d/2});};
+  hut(-18,-31,8,5,'#a9645c','#4b3a63','БИБЛИОТЕКА');for(let i=0;i<14;i++)[.7,1.4,2.1].forEach((y,r)=>box(['#c94755','#3f7a5c','#e8c15a','#4f6fa8'][(i+r)%4],-21.4+i*.5,y,-33.2,.34,.55,.3));
+  hut(-12,-50,6,4.6,'#7a5236','#5a3b26','ДОМ НИКОЛАСА');box('#8a5333',-11.5,.55,-51,1.6,.14,.8);box('#f1c45a',-13.6,1.4,-52,.4,.4,.08);
+  hut(4,-50,4.6,4,'#5d5a70','#33304a','ТАЙНАЯ КОМНАТА');
+  const door=box('#6b4128',4,1.3,-48,4.4,2.6,.25),flake=labelSprite('❄');flake.position.set(4,1.5,-47.75);flake.scale.set(1.6,.5,1);root.add(flake);
+  const map=box('#f4ead0',4,1.02,-50.6,1.4,.05,.9);box('#8a5333',4,.5,-50.6,1.6,1,1);box('#d9304a',4.3,1.08,-50.7,.14,.06,.14);
+  const water=box('#bfe6ff',-33,.04,-52.5,10,.08,2.6);for(let i=0;i<7;i++){const x=-34.6+i*.5,y=.25+Math.sin(i/6*Math.PI)*.45;box('#8a5333',x,y,-52.5,.48,.14,3.6);box(snow,x,y+.09,-54.1,.5,.08,.3);}[-1,1].forEach(q=>box('#5a3b26',-33,1,-52.5+q*1.75,3.8,.12,.12));
+  const token=new THREE.Group();token.position.set(-33,.5,-50.6);g.add(token);owMesh(token,new THREE.CylinderGeometry(.25,.25,.06,20),'#f5c542',0,0,0,{metalness:.8,roughness:.25}).rotation.x=1.2;token.add(owGlow('#ffe58f',1.4,.7));
+  const print=(x,z,ry,c)=>{const p=new THREE.Group();p.position.set(x,.07,z);p.rotation.y=ry;g.add(p);[-.17,.17].forEach((q,i)=>{const m=new THREE.Mesh(new THREE.CircleGeometry(.14,12),new THREE.MeshBasicMaterial({color:c}));m.rotation.x=-Math.PI/2;m.scale.y=1.7;m.position.set(q,0,i*.34-.17);p.add(m);});return p;};
+  const prints=CH3_PATH.map(([x,z],i)=>{const n=CH3_PATH[i+1]||[x-1,z-1];return print(x,z,Math.atan2(n[0]-x,n[1]-z),'#4a5f95');});
+  const fake=[[-16,-34],[-15.4,-37],[-26,-36],[-29,-38],[-20,-45],[-17.5,-47]].map(([x,z],i)=>{const p=print(x,z,i,'#8b97b8');p.scale.setScalar(.6);return p;});
+  const items=CH3_ITEMS.map(([st,bit,name,x,z],i)=>{const m=new THREE.Group();m.position.set(x,0,z);g.add(m);const b=(c,y,w,h,d)=>owMesh(m,owRound(w,h,d),c,0,y,0);
+    if(i===0){b('#8a5333',.5,.4,.9,.25);owMesh(m,new THREE.CircleGeometry(.15,20),'#fff3c4',0,.72,.14);}else if(i===1){b('#c9a45c',.55,.6,.75,.08);b('#4a5a7a',.55,.46,.6,.11);}else if(i===2){b('#a8324a',.25,.55,.3,.4);b('#f5c542',.43,.57,.08,.42);}else{owMesh(m,new THREE.TorusGeometry(.14,.04,8,20),'#f5c542',-.2,.5,0);b('#f5c542',.5,.42,.07,.07).position.x=.12;}
+    const h=owGlow('#ffe58f',1.1,.5);h.position.y=.6;m.add(h);return m;});
+  const beam=new THREE.Group();beam.position.set(24,0,-54);g.add(beam);owMesh(beam,new THREE.CylinderGeometry(.5,1.1,14,20,1,true),'#9fd8ff',0,7,0,{transparent:true,opacity:.35,emissive:'#5ab8ff',emissiveIntensity:1,side:THREE.DoubleSide,depthWrite:false});
+  const save=()=>{try{localStorage.setItem('ow-ch3-'+me.id,JSON.stringify(ch3))}catch(e){}owStoryHint();sb.auth.updateUser({data:{ow_ch3:ch3}}).catch(()=>{});};
+  let a={};try{a=JSON.parse(lsGet('ow-ch3-'+me.id))||{}}catch(e){}
+  const set=b=>{ch3=(b.s||0)>(a.s||0)?{s:b.s,f:b.f||0}:{s:a.s||0,f:a.f||0};owStoryHint();};
+  sb.auth.getUser().then(({data})=>set(data?.user?.user_metadata?.ow_ch3||{})).catch(()=>set({}));
+  const go=s=>{ch3={s,f:0};save();toast(s>9?'📖 Глава 3 пройдена! Открыт путь в заснеженный лес':'📖 '+CH3[s]);};
+  const say=(who,lines,fn,last)=>{W.stop();const D={};lines.forEach((t,i)=>D['n'+i]=[t,[[i<lines.length-1?'Дальше':last||'Хорошо',i<lines.length-1?'n'+(i+1):fn||null]]]);owDialog(who,D,'n0');};
+  const won=s=>()=>{owSfx([523,659,784,1047],'triangle',.12,.15);s();};
+  const talk={
+    mira:{0:()=>say('mira',['Видел символ на снегу? Я нашла старую книгу городских легенд.','Встретимся у библиотеки: хранитель архива поможет. Это к северо-западу от площади.'],()=>go(1),'Иду'),
+      4:()=>say('mira',['Такой же знак, как на площади! Значит, человек с фотографии это Николас, прежний хранитель праздничных традиций.','Хранитель говорил, что Николас оставил записку. Расшифруй её в библиотеке.'],()=>go(5)),
+      9:()=>say('mira',['Кажется, мы нашли начало этой истории.','Но если Николас спрятал эту тайну так далеко, значит, он очень боялся, что кто-то её раскроет.'],()=>go(10),'Конец главы')},
+    archivist:{1:()=>say('archivist',['Взгляни на эту фотографию: ёлка сияет точно так же, как сегодня. А рядом человек в длинном зимнем пальто.','Говорят, в ночь первого снега загорается знак, указывающий на тайну Рождества.','В архиве есть и другие снимки того праздника. Найди их.'],()=>go(2)),
+      2:()=>mgPhotos(won(()=>{go(3);say('archivist',['Это он, на всех трёх снимках.','Посмотри в окно: на снегу свежие следы. Иди по тёмным и не сбейся: они ведут к старому мосту.']);})),
+      5:()=>mgCipher(won(()=>{go(6);say('archivist',['«Первый снег». Это пароль Николаса.','Его старый дом стоит на северной окраине. Ключ он прятал по трём подсказкам.'],null,'Найду');}))}
+  };
+  let on0=false;
+  return {
+    use(key){ if(key.startsWith('c3_')){const i=+key.slice(3),[st,bit,name,x,z]=CH3_ITEMS[i];if(!owCh3Active()||ch3.s!==st||ch3.f>>bit&1||!near(x,z,2))return true;owSfx([660,880,1175],'triangle',.09,.14);
+          if(st===6){ch3.f|=1<<bit;toast('🔎 '+name+': '+['стрелки показывают на запад','на портрете Николас смотрит в угол у двери','в письме сказано: ключ ждёт там, где встречают гостей'][i]);if(ch3.f===7)go(7);else save();}
+          else say('archivist',['В дневнике последняя запись: «Когда звезда снова засияет, первый снег укажет дорогу. Но не каждый готов узнать, что случилось с настоящим Рождеством».'],()=>go(8),'Взять ключ');return true;}
+      if(key==='c3door'){if(owCh3Active()&&ch3.s===8)mgFlakes(won(()=>{go(9);toast('🗺 Внутри карта с отметкой глубоко в лесу');}));return true;}
+      if(owCh3Active()&&talk[key]?.[ch3.s]){talk[key][ch3.s]();return true;}
+      if(key==='archivist'){say('archivist',['В архиве хранится вся память города.']);return true;}
+      return false; },
+    offer(){ if(!owCh3Active())return null;const i=CH3_ITEMS.findIndex(([st,bit,,x,z])=>ch3.s===st&&!(ch3.f>>bit&1)&&near(x,z,1.5));if(i>=0)return ['c3_'+i,'🔎 Осмотреть'];return ch3.s===8&&near(4,-47.4,1.8)?['c3door','❄️ Открыть дверь']:null; },
+    tick(t,npc){ const show=owOn('ch3'),on=owCh3Active();root.visible=show;if(show!==on0){on0=show;walls.forEach(w=>{const i=W.solidRects.indexOf(w);if(show&&i<0)W.solidRects.push(w);if(!show&&i>=0)W.solidRects.splice(i,1);});}
+      items.forEach((m,i)=>{const [st,bit]=CH3_ITEMS[i];m.visible=on&&ch3.s===st&&!(ch3.f>>bit&1);});door.visible=flake.visible=show&&!(on&&ch3.s>8);token.visible=on&&ch3.s===3;token.rotation.y=t*2;
+      prints.forEach((p,i)=>{p.visible=on&&ch3.s===3&&i>=ch3.f-1;p.scale.setScalar(i===ch3.f?1.2+Math.sin(t*6)*.12:1);});fake.forEach(p=>p.visible=on&&ch3.s===3);beam.visible=on&&ch3.s>9;beam.rotation.y=t*.5;
+      if(npc&&npc.archivist&&npc.archivist.mark)npc.archivist.mark.visible=on&&[1,2,5].includes(ch3.s);
+      if(on&&ch3.s===3&&!document.querySelector('.owmg')){const f=ch3.f,[x,z]=CH3_PATH[f];if(near(x,z,1.4)){ch3.f++;owSfx([500+f*60],'sine',.06,.1);if(ch3.f>=CH3_PATH.length){go(4);toast('🪙 Жетон с тем же символом, что и на площади');}else save();}
+        else if(f>0&&!near(x,z,7)&&!near(CH3_PATH[f-1][0],CH3_PATH[f-1][1],6)){ch3.f=0;save();toast('👣 Ты сбился со следа. Начни от библиотеки');}} }
+  };
+}
 function owStory(W){
   owMiraLoad().then(owStoryHint);
-  const storyOn=owOn('story'),miraOn=storyOn&&owOn('mira'),parkOn=owOn('park'),npcOn=id=>id==='mira'?miraOn:id==='mirag'?owOn('ch2'):storyOn;
+  const storyOn=owOn('story'),miraOn=storyOn&&owOn('mira'),parkOn=owOn('park'),npcOn=id=>id==='mira'?miraOn:id==='mirag'?owOn('ch2'):id==='archivist'?owOn('ch3'):storyOn;
   const fun=parkOn&&owOn('fun')?owFun(W):{offer:()=>null,tick(){},skate(){},slide(){}};
   const runB=document.createElement('button');runB.className='w3b'+(owRun?' on':'');runB.textContent='🏃';runB.title='Бег';runB.onclick=()=>{owRun=!owRun;runB.classList.toggle('on',owRun);};(W.box.querySelector('#ow-dance')?.parentNode||W.box).appendChild(runB);
-  const dog=owOn('dog')?owDog(W):{pet(){},close:()=>false,tick(){}}, chap=owCh2(W), map=owOn('map')?owMap(W):{tick(){}}, vis=owOn('vis')?owVis(W):{tick(){}}, star=owOn('star')?owStar(W):{use:()=>false,offer:()=>null,tick(){},anya(){}};
+  const dog=owOn('dog')?owDog(W):{pet(){},close:()=>false,tick(){}}, chap=owCh2(W), c3=owCh3(W), map=owOn('map')?owMap(W):{tick(){}}, vis=owOn('vis')?owVis(W):{tick(){}}, star=owOn('star')?owStar(W):{use:()=>false,offer:()=>null,tick(){},anya(){}};
   const {scene,box,mine}=W;
   const beacon=(txt,color)=>{const c=document.createElement('canvas');c.width=c.height=128;const x=c.getContext('2d');x.fillStyle=color;x.beginPath();x.arc(64,64,54,0,7);x.fill();x.lineWidth=8;x.strokeStyle='#fff';x.stroke();x.fillStyle='#fff';x.font='900 72px system-ui,sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText(txt,64,68);
     const s=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(c),depthTest:false}));s.scale.set(.7,.7,1);scene.add(s);return s;};
@@ -5615,6 +5756,7 @@ function owStory(W){
   owMesh(gold,new THREE.CylinderGeometry(.09,.09,.11,12),'#d9a93a',0,.37,0,{metalness:.9});gold.add(owGlow('#ffd35c',1.8,.55));let goldSpin=0;
   const use=key=>{ if(stStep===null)return;
     if(key==='dog'){dog.pet();return;}
+    if(c3.use(key))return;
     if(chap.use(key))return;
     if(star.use(key))return;
     if(key==='skate'){fun.skate();return;}
@@ -5631,6 +5773,7 @@ function owStory(W){
   const offer=()=>{ if(box.querySelector('.stp'))return null;
     const ti=toys.findIndex((g,i)=>g.visible&&near(OW_TOYS[i][2],OW_TOYS[i][3],1.5));if(ti>=0)return ['toy'+ti,'✋ Подобрать'];
     const fo=fun.offer();if(fo)return fo;
+    const c3o=c3.offer();if(c3o)return c3o;
     const co=chap.offer();if(co)return co;
     const so=star.offer();if(so)return so;
     if(dog.close())return ['dog','🤚 Погладить собаку'];
@@ -5650,7 +5793,7 @@ function owStory(W){
     if(treeDark===big){treeDark=!big;darkMats.forEach(([m,c])=>m.color.setHex(big?c:0x3b4252));} };
   return {use,talk:()=>use('elena'),tick(t){
     lastT=t; const dt=prevT===null?0:Math.min(.1,Math.max(0,t-prevT));prevT=t;Object.entries(npc).forEach(([id,n])=>stroll(id,n,dt)); if(stStep===null)return;
-    fun.tick(t);dog.tick(t);star.tick(t,npc);chap.tick(t,npc);map.tick(t);vis.tick(t);toys.forEach((g,i)=>{if(miraOn)owToyTick(g,i,t);else g.visible=false;});gold.visible=false;gold.rotation.y=t*(t<goldSpin?7:.8);gold.position.y=1.15+Math.sin(t*1.6)*.06;
+    fun.tick(t);dog.tick(t);star.tick(t,npc);chap.tick(t,npc);c3.tick(t,npc);map.tick(t);vis.tick(t);toys.forEach((g,i)=>{if(miraOn)owToyTick(g,i,t);else g.visible=false;});gold.visible=false;gold.rotation.y=t*(t<goldSpin?7:.8);gold.position.y=1.15+Math.sin(t*1.6)*.06;
     if(storyOn&&stStep===1&&mine.position.z<14){owStorySave(2);toast('Главная ёлка погасла… Рядом стоит кто-то встревоженный.');}
     if(storyOn)lights(t);
     const bob=Math.sin(t*3)*.08, want={elena:stStep<3,mark:stStep===3||stStep===5,mira:stStep===6};
@@ -6028,7 +6171,7 @@ function owzDraw() {
     <section class="owz-week"><div class="owz-wh"><b>Твой прогресс</b><em>Эта неделя</em></div><strong>${n(sum)}</strong><p>Шагов за неделю</p><div class="owz-bars">${week.map((v, i) => `<div><i class="${i === todayI ? 'on' : ''}" style="height:${Math.round(14 + v / max * 70)}px"></i><span>${['Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб', 'Вс'][i]}</span></div>`).join('')}</div></section>
     <section class="owz-smart"><span>УМНАЯ ЕДА</span><h3>Что ты сегодня ел?</h3><p>Добавь фото блюда и укажи продукты — посчитаем калории и состав.</p><button type="button" data-z="food"><i data-lucide="camera"></i> Добавить еду</button><small>Фото хранится только на этом устройстве, продукты указываются вручную</small></section>`;
   box.querySelectorAll('[data-z]').forEach(b => b.onclick = () => {
-    const k = b.dataset.z, ask = (q, v) => { const x = prompt(q, v); return x === null ? null : parseFloat(String(x).replace(',', '.').replace(/\s/g, '')); };
+    const k = b.dataset.z, ask = (q, v) => { const x = await owPrompt(q, v); return x === null ? null : parseFloat(String(x).replace(',', '.').replace(/\s/g, '')); };
     if (k === 'back') go('activities');
     if (k === 'food') { const tools = document.getElementById('owz-tools'); tools.hidden = false; tools.scrollIntoView({ behavior: 'smooth' }); }
     if (k === 'water') owzSet({ water: Math.min(8000, water + 250) });
@@ -6137,10 +6280,10 @@ async function spyReady(v){try{await spyCall('spy_set_ready',{p_room_id:spyRoom,
 async function spyStart(){try{await spyCall('spy_start_game',{p_room_id:spyRoom});await spyRefresh();}catch(e){spyErr(e);}}
 async function spyVote(id){try{await spyCall('spy_vote',{p_room_id:spyRoom,p_target:id});await spyRefresh();}catch(e){spyErr(e);}}
 async function spyGuess(){
- const val=prompt('Какое секретное место загадано?');if(!val?.trim())return;
+ const val=await owPrompt('Какое секретное место загадано?');if(!val?.trim())return;
  try{await spyCall('spy_guess',{p_room_id:spyRoom,p_guess:val.trim()});await spyRefresh();}catch(e){spyErr(e);}
 }
-async function spyLeave(){if(!confirm('Выйти из комнаты?'))return;try{await spyCall('spy_leave',{p_room_id:spyRoom});}catch(e){}spyBack();}
+async function spyLeave(){if(!await owConfirm('Выйти из комнаты?'))return;try{await spyCall('spy_leave',{p_room_id:spyRoom});}catch(e){}spyBack();}
 function spyRender(){
  const d=spySnap,meRow=d.me||{},players=d.players||[],host=d.host_id===me.id,started=d.status==='playing',ended=d.status==='finished';
  let body=`<section class="spy-panel"><div class="spy-row"><b class="grow">Игровая комната</b><span class="spy-chip">${players.length}/${d.max_players||10} игроков</span></div><p class="spy-note">${d.category} · ${d.spy_count===2?'Два шпиона':'Один шпион'}</p><div style="margin-top:12px">`;
@@ -6225,8 +6368,15 @@ RELEASES.push({v:'2026-12-27-wide',items:['🏃 Бег стал спокойне
 RELEASES.push({v:'2026-12-27-bank',f:'bank',items:['🏦 Банк OUR WORLD: переводы, бонус и копилка']});
 RELEASES.push({v:'2026-12-27-bank',items:['🧹 Убран раздел «В разработке»','В «Бункере» больше нет «Солнечной вспышки»']});
 RELEASES.push({v:'2026-12-27-vis',f:'vis',items:['✨ Новый визуал: нарядная площадь и край катка']});
-RELEASES.push({v:'2026-12-27-cafehome',items:['🔧 Карта больше не дёргается, бег без наклона, финал второй главы проходится']});
+RELEASES.push({v:'2026-12-27-lab2',f:'exit',items:['Кнопка выхода из игр и возврат в каталог после партии']});
+RELEASES.push({v:'2026-12-27-lab2',f:'dialogs',items:['Свои окна вместо системных']});
+RELEASES.push({v:'2026-12-27-lab2',f:'ready',items:['Кнопка «Я готов(а)»']});
+RELEASES.push({v:'2026-12-27-lab2',f:'sound',items:['Исправлен значок звука']});
+RELEASES.push({v:'2026-12-27-lab2',f:'ch2fix',items:['Финал главы 2 теперь проходится: звезду ставят у ёлки']});
+RELEASES.push({v:'2026-12-27-lab2',f:'titles',items:['У обновлений появились названия']});
+RELEASES.push({v:'2026-12-27-cafehome',f:'cafehome',items:['🔧 Карта больше не дёргается, бег без наклона, финал второй главы проходится']});
 RELEASES.push({v:'2026-12-27-cafehome',f:'cafehome',items:['☕ Кафе как дома: уютная комната']});
+RELEASES.push({v:'2026-12-27-ch3',f:'ch3',items:['Глава 3 «Тайна первого снега» с мини-играми']});
 </script>
 <style id="ow-map-fix">html body .owmini{border:0!important;box-shadow:none!important}</style>
 </body>
