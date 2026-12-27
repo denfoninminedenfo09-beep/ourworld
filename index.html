@@ -3670,9 +3670,9 @@ function period(p) {
   const m = new Date(n.getFullYear(), n.getMonth(), 1); return { s: m, k: dstr(m).slice(0, 7) };
 }
 const QD = {
-  daily: [['msg3', 'Напиши 3 сообщения', 'messages', 'sender_id', 3, 15], ['mem1', 'Загрузи 1 воспоминание', 'memories', 'owner_id', 1, 20], ['spin', 'Покрути колесо фортуны', 'wheel_spins', 'user_id', 1, 10], ['cm1', 'Оставь комментарий к записи', 'comments', 'author_id', 1, 10]],
-  weekly: [['msg25', 'Напиши 25 сообщений', 'messages', 'sender_id', 25, 60], ['mem5', 'Загрузи 5 воспоминаний', 'memories', 'owner_id', 5, 80], ['post3', 'Опубликуй 3 записи', 'posts', 'author_id', 3, 60], ['quiz3', 'Сыграй 3 раза в викторину', 'scores', 'user_id', 3, 50, 'quiz']],
-  monthly: [['msg100', 'Напиши 100 сообщений', 'messages', 'sender_id', 100, 150], ['mem20', 'Загрузи 20 воспоминаний', 'memories', 'owner_id', 20, 200], ['post10', 'Опубликуй 10 записей', 'posts', 'author_id', 10, 120]]
+  daily: [['msg3', 'Напиши три мысли в общий чат', 'messages', 'sender_id', 3, 15], ['mem1', 'Сохрани один момент дня', 'memories', 'owner_id', 1, 20], ['spin', 'Загляни в колесо удачи', 'wheel_spins', 'user_id', 1, 10], ['cm1', 'Поддержи чей-то пост комментарием', 'comments', 'author_id', 1, 10]],
+  weekly: [['msg25', 'Будь на связи: 25 сообщений за неделю', 'messages', 'sender_id', 25, 60], ['mem5', 'Собери пять тёплых воспоминаний', 'memories', 'owner_id', 5, 80], ['post3', 'Поделись тремя моментами', 'posts', 'author_id', 3, 60], ['quiz3', 'Проверь себя в игре три раза', 'scores', 'user_id', 3, 50, 'quiz']],
+  monthly: [['msg100', 'Стань голосом месяца: 100 сообщений', 'messages', 'sender_id', 100, 150], ['mem20', 'Собери личный архив из 20 моментов', 'memories', 'owner_id', 20, 200], ['post10', 'Оставь десять заметных историй', 'posts', 'author_id', 10, 120]]
 };
 async function questState(p) {
   const { s, k } = period(p), defs = QD[p];
@@ -4775,8 +4775,8 @@ function owStage(extra){
   const v=$('#view'); if(!v||!['clothing_shop','wardrobe'].includes(tab)||typeof THREE==='undefined'||!hasGL())return;
   let box=$('#owstage');
   if(!box){box=document.createElement('div');box.id='owstage';box.innerHTML='<span>Нажми на вещь, чтобы примерить · проведи, чтобы повернуть</span>';v.insertBefore(box,v.querySelector('.card'));}
-  if(!stRoom){const R=new THREE.WebGLRenderer({antialias:true});R.setPixelRatio(Math.min(2,window.devicePixelRatio||1));R.setSize(600,660,false);R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;
-    const cam=new THREE.PerspectiveCamera(30,600/660,.1,30);cam.position.set(0,1.25,4.7);cam.lookAt(0,.8,0);stRoom={R,cam,sc:owRoom(),g:null};}
+  if(!stRoom){const R=new THREE.WebGLRenderer({antialias:true});R.setPixelRatio(Math.min(2,window.devicePixelRatio||1));const rw=Math.min(600,Math.max(280,box.clientWidth||600)),rh=Math.round(rw*1.1);R.setSize(rw,rh,false);R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;
+    const cam=new THREE.PerspectiveCamera(30,rw/rh,.1,30);cam.position.set(0,1.25,4.7);cam.lookAt(0,.8,0);stRoom={R,cam,sc:owRoom(),g:null};}
   const {R,cam,sc}=stRoom; if(stRoom.g)sc.remove(stRoom.g);
   const g=stRoom.g=buildChar(Object.assign({},owCurrentLook(),Object.assign(stTry,extra||{})),'');
   g.children.forEach(o=>{if(o.isSprite)o.visible=false});g.traverse(o=>{if(o.isMesh)o.castShadow=true});sc.add(g);
@@ -6615,5 +6615,42 @@ body.ow-home4[data-active-tab="home"] #view>:not(#ow-home4){display:none!importa
 #ow-home4{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:8px}#ow-home4 button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;aspect-ratio:1;border:0;border-radius:26px;color:#fff;font:800 16px 'Nunito',system-ui,sans-serif;box-shadow:0 10px 22px rgba(50,30,120,.2);cursor:pointer}#ow-home4 svg{width:42px;height:42px}
 .owlab details.owlab-d{margin-top:14px}.owlab details.owlab-d summary{font-weight:900;cursor:pointer;padding:8px 0}
 </style>
+<style id="ow-product-refresh-2026-12-28">
+/* Глубокая доводка интерфейса: примерочная, банк, чат, настройки и социальные экраны */
+#owstage{width:100%;max-width:560px;margin:14px auto 18px;min-height:300px;border-radius:28px;overflow:hidden;position:relative;background:radial-gradient(circle at 50% 20%,#cfbaff,#44308c 72%);box-shadow:0 18px 40px #33215b33;touch-action:none}
+#owstage canvas{display:block;width:100%!important;height:auto!important;min-height:300px}#owstage>span{position:absolute;z-index:2;left:12px;right:12px;bottom:10px;padding:9px 12px;border-radius:14px;background:#21123dbd;color:#fff;font-size:12px;text-align:center;pointer-events:none}
+.clothes-grid{align-items:stretch}.clothes-item{transition:transform .18s,box-shadow .18s;border:1px solid transparent}.clothes-item:hover{transform:translateY(-3px);box-shadow:0 12px 24px #624b9c1c;border-color:#d9c9fa}.clothes-art{min-height:144px;display:grid;place-items:center;background:linear-gradient(145deg,#fbf9ff,#eee8ff);border-radius:18px;margin-bottom:9px}
+.bank{gap:16px}.bhero{background:linear-gradient(135deg,#493071,#a76b9e 58%,#f4bdad)!important;color:#fff!important;border:0!important;box-shadow:0 18px 35px #5c347444}.bhero h2{font-size:25px}.bbal{background:#ffffff22!important;border-color:#ffffff44!important}.bank .bkbox{background:#fffdfd;box-shadow:0 8px 22px #5c34740e}.bank .bpink{background:linear-gradient(135deg,#ee7192,#a44783);box-shadow:0 8px 16px #a4478340}.bchips button.on{background:#6841a7;color:#fff;border-color:#6841a7}
+#view.inchat,.inchat #view{background:#eef3f8}.inchat .cmf{background:#fff;border-top:1px solid #d8e0e9}.inchat .chead{background:#fff;box-shadow:0 2px 12px #22334a12}.inchat .bubble{border-radius:18px 18px 18px 5px;box-shadow:0 2px 5px #22334a0d}.inchat .bubble.mine{border-radius:18px 18px 5px 18px;background:#d9fdd3}.inchat .chat-list .card{border-radius:18px;background:#fff}.inchat textarea{border:0;background:#f1f4f7;border-radius:22px;padding:11px 15px}
+.ow-settings-hub{display:grid;gap:10px;margin-top:12px}.ow-settings-hub .ow-set-card{padding:15px 16px;border:1px solid #e8def4;border-radius:20px;background:linear-gradient(135deg,#fff,#faf7ff);display:flex;align-items:center;gap:12px}.ow-set-card b{display:block}.ow-set-card small{color:var(--muted)}.ow-set-card .ow-set-action{margin-left:auto}.ow-set-action select,.ow-set-action button{border:1px solid #d9c9ef;border-radius:12px;padding:8px 10px;background:#fff;font:inherit;color:inherit}.ow-ach-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.ow-ach{padding:15px;border-radius:20px;background:#fff;border:1px solid #eee4f6;min-height:126px}.ow-ach.secret{background:linear-gradient(145deg,#282039,#493466);color:#fff;border-color:#6d5193}.ow-ach.locked{opacity:.67;filter:saturate(.55)}.ow-ach .ow-ach-icon{font-size:28px;margin-bottom:7px}.ow-ach small{display:block;line-height:1.35;margin-top:5px;opacity:.75}.ow-ach-status{display:inline-block;margin-top:9px;font-size:11px;font-weight:900;color:#6c43b6}.ow-ach.secret .ow-ach-status{color:#ffd98a}@media(max-width:480px){.ow-ach-grid{grid-template-columns:1fr 1fr}#owstage{border-radius:22px}.ow-settings-hub .ow-set-card{padding:13px}}
+</style>
+<script id="ow-product-refresh-script">
+(() => {
+  const ACH = [
+    ['🌱','Первый шаг','Открой OUR WORLD и начни свою историю',true,false],
+    ['🎨','Свой стиль','Собери и сохрани собственный образ',() => Array.isArray(profiles?.[me?.id]?.look?.savedOutfits) && profiles[me.id].look.savedOutfits.some(Boolean),false],
+    ['💬','На связи','Напиши первое сообщение друзьям',() => Number(localStorage.getItem('ow-ach-msg') || 0) > 0,false],
+    ['✨','Коллекционер','Собери три вещи в магазине',() => Array.isArray(owWardrobeOwned) && owWardrobeOwned.length >= 3,false],
+    ['🌙','Ночной житель','Зайди в приложение после полуночи',() => new Date().getHours() < 5,true],
+    ['🐾','Иммунитет к собакам','Секрет: пережить десять встреч с собакой',() => typeof owEggs === 'function' && Number(owEggs()?.dog || 0) >= 10,true],
+    ['🎡','Удачный день','Выиграй приз в колесе фортуны',() => Boolean(localStorage.getItem('ow-wheel-win')),true],
+    ['📚','Хранитель историй','Сохрани пять моментов, к которым захочется вернуться',() => Number(localStorage.getItem('ow-ach-mem') || 0) >= 5,false],
+    ['🕵️','Никому не говори','Зайди в комнату «Шпиона» и не выдай себя',() => Boolean(localStorage.getItem('ow-ach-spy')),true],
+    ['🏆','Своя планка','Набери 100 искорок',() => Number(localStorage.getItem('ow-ach-points') || 0) >= 100,false]
+  ];
+  function achieved(item){try{return typeof item[3] === 'function' ? Boolean(item[3]()) : item[3]}catch{return false}}
+  window.renderAchievements = function(){
+    const unlocked=ACH.filter(achieved).length;
+    $('#view').innerHTML=`<div class="owhead"><button class="owback" onclick="go('profile')" aria-label="Назад">‹</button><b>Достижения</b></div><div class="card"><div class="tag">Твоя коллекция</div><h2 style="margin:6px 0">${unlocked} из ${ACH.length} открыто</h2><p class="muted">Часть достижений видна сразу, а часть специально спрятана</p><div class="bar2"><i style="width:${unlocked / ACH.length * 100}%"></i></div></div><div class="ow-ach-grid">${ACH.map(a=>{const ok=achieved(a);return `<article class="ow-ach ${a[4]?'secret':''} ${ok?'':'locked'}"><div class="ow-ach-icon">${ok?a[0]:(a[4]?'❔':'🔒')}</div><b>${ok?a[1]:(a[4]?'Секретное достижение':a[1])}</b><small>${ok?a[2]:(a[4]?'Условия открываются только в игре':'Продолжай пользоваться OUR WORLD')}</small><span class="ow-ach-status">${ok?'Открыто':'Ещё впереди'}</span></article>`}).join('')}</div>`;
+    if(window.lucide)lucide.createIcons();
+  };
+  const baseRender=render;
+  render=function(){if(tab==='achievements'){renderAchievements();updateOWMusic();return}baseRender();};
+  const baseProfile=renderProfile;
+  renderProfile=function(){const result=baseProfile();Promise.resolve(result).then(()=>{const host=$('#view');if(!host||$('#ow-settings-hub'))return;const hub=document.createElement('section');hub.id='ow-settings-hub';hub.className='ow-settings-hub';hub.innerHTML=`<div class="ow-set-card"><span style="font-size:25px">⚙️</span><div><b>Настройки приложения</b><small>Тема, шрифт, движение и приватность</small></div></div><div class="ow-set-card"><span style="font-size:25px">🏆</span><div><b>Достижения и секреты</b><small>Открытое и то, что ещё предстоит найти</small></div><div class="ow-set-action"><button id="ow-ach-open">Открыть</button></div></div><div class="ow-set-card"><span style="font-size:25px">🎨</span><div><b>Размер текста</b><small>Удобно читать на любом экране</small></div><div class="ow-set-action"><select id="ow-font-choice"><option value="s">Обычный</option><option value="l">Крупный</option><option value="xl">Очень крупный</option></select></div></div><div class="ow-set-card"><span style="font-size:25px">✨</span><div><b>Спокойный режим</b><small>Меньше анимаций и визуального шума</small></div><div class="ow-set-action"><button id="ow-calm">${localStorage.getItem('ow-calm')==='1'?'Вкл':'Выкл'}</button></div></div><div class="ow-set-card"><span style="font-size:25px">🔔</span><div><b>Уведомления</b><small>Все новые сообщения и события в одном месте</small></div><div class="ow-set-action"><button id="ow-notif-open">Открыть</button></div></div>`;host.appendChild(hub);$('#ow-ach-open').onclick=()=>go('achievements');$('#ow-notif-open').onclick=()=>go('notifs');const fc=$('#ow-font-choice');fc.value=localStorage.getItem('ow-font')||'s';fc.onchange=()=>setFont(fc.value);$('#ow-calm').onclick=()=>{const on=localStorage.getItem('ow-calm')==='1';localStorage.setItem('ow-calm',on?'0':'1');document.documentElement.classList.toggle('ow-calm',!on);$('#ow-calm').textContent=!on?'Вкл':'Выкл'};});return result;};
+  document.documentElement.classList.toggle('ow-calm',localStorage.getItem('ow-calm')==='1');
+  RELEASES.push({v:'2026-12-28-social-refresh',items:['🛍 Примерочная стала адаптивной и не выезжает за экран телефона','🏦 Банк получил более понятную структуру баланса, операций и копилки','💬 Чат получил более привычные Telegram-паттерны пузырей и списка диалогов','⚙️ В настройках появились индивидуальные параметры приложения','🏆 Добавлена коллекция обычных и секретных достижений','🎯 Задания переписаны живым языком и без формальных формулировок']});
+})();
+</script>
 </body>
 </html>
