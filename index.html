@@ -933,15 +933,16 @@ window.owSplash = (() => {
     return `<circle cx="318" cy="120" r="30" fill="#fff3c4"/>${[[40, 80], [90, 210], [150, 60], [260, 190], [360, 240], [30, 180]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="1.8" fill="#fff"/>`).join('')}<path d="M0 340L90 230L170 330L250 220L400 350V440H0Z" fill="#33407a"/>${h}<path d="M198 232L232 300H216L250 356H228L264 420H132L168 356H146L180 300H164Z" fill="#1f7a55"/><path d="M198 212l7 14 15 2-11 10 3 15-14-7-14 7 3-15-11-10 15-2Z" fill="#ffd54a"/>${lights}<path d="M0 420Q100 398 200 420T400 412V700H0Z" fill="#eaf2ff"/><path d="M170 420Q200 500 120 700H300Q220 500 228 420Z" fill="#b9b4cf"/>${fir(50, 448, 1.1)}${fir(355, 455, 1.3)}${fir(318, 438, .7)}`;
   };
   const room = () => `<rect width="400" height="700" fill="#b7c9ae"/>${[20, 70, 120, 170, 220, 270, 320, 370].map(x => `<rect x="${x}" width="14" height="430" fill="#a9bda0"/>`).join('')}<rect y="430" width="400" height="270" fill="#b9855a"/><rect y="424" width="400" height="12" fill="#6b3a2e"/><rect x="36" y="205" width="110" height="108" rx="6" fill="#6b3a2e"/><rect x="44" y="213" width="94" height="92" fill="#25325f"/><circle cx="112" cy="236" r="11" fill="#fff3c4"/><path d="M44 305Q90 270 138 300V305Z" fill="#eef4ff"/><path d="M91 213v92M44 259h94" stroke="#6b3a2e" stroke-width="5"/><rect x="220" y="280" width="140" height="150" fill="#a4553f"/><rect x="208" y="266" width="164" height="20" rx="4" fill="#6b3a2e"/><path d="M250 430V352Q290 318 330 352V430Z" fill="#2b1512"/><path class="fire" d="M270 430Q260 395 285 372Q285 395 298 385Q322 410 310 430Z" fill="#ff8a2a"/><path d="M280 430Q276 410 292 398Q306 416 298 430Z" fill="#ffe27a"/><ellipse cx="200" cy="560" rx="160" ry="52" fill="#c9505f"/><ellipse cx="200" cy="560" rx="108" ry="32" fill="#f1c45a"/><rect x="40" y="420" width="190" height="62" rx="18" fill="#b4646e"/><rect x="30" y="450" width="212" height="46" rx="16" fill="#c9808a"/>${fir(70, 405, 2.1)}<circle cx="60" cy="370" r="5" fill="#ffd257"/><circle cx="84" cy="345" r="5" fill="#ff6b78"/><circle cx="72" cy="312" r="5" fill="#6fd7ff"/><rect x="255" y="470" width="44" height="36" fill="#2f7fd6"/><rect x="273" y="470" width="8" height="36" fill="#fff1d6"/>`;
+  const cafe = () => `<rect width="400" height="700" fill="#5a3428"/>${[30, 90, 150, 210, 270, 330, 390].map(x => `<rect x="${x}" width="4" height="460" fill="#6e4132"/>`).join('')}<rect y="460" width="400" height="240" fill="#3b221b"/><rect y="450" width="400" height="22" fill="#d9a86c"/>${[90, 200, 310].map(x => `<path d="M${x} 0V200" stroke="#2b1a14" stroke-width="3"/><circle cx="${x}" cy="214" r="17" fill="#ffe2a0"/><circle cx="${x}" cy="214" r="34" fill="#ffd27a" opacity=".18"/>`).join('')}<path d="M130 330H270V395Q270 445 200 445T130 395Z" fill="#f4ead8"/><path d="M270 345Q320 345 310 385Q302 412 262 405" fill="none" stroke="#f4ead8" stroke-width="15"/><ellipse cx="200" cy="332" rx="70" ry="13" fill="#7a4326"/><ellipse cx="200" cy="452" rx="105" ry="15" fill="#c73a4c"/><circle cx="182" cy="326" r="11" fill="#fff"/><circle cx="208" cy="323" r="13" fill="#fff6ea"/>${[165, 200, 235].map((x, i) => `<path d="M${x} 305q-18 -20 0 -40t0 -40" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".55"><animate attributeName="opacity" values=".1;.7;.1" dur="${2 + i * .4}s" repeatCount="indefinite"/></path>`).join('')}`;
   let el = null;
   const muted = () => { try { return localStorage.getItem('ow-splash-mute') === '1'; } catch (e) { return false; } };
   return {
     show(kind) {
       el && el.remove();
       const start = Date.now(); el = document.createElement('div'); el.id = 'ows';
-      el.innerHTML = `<svg class="scene" viewBox="0 0 400 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${kind === 'room' ? room() : '<rect width="400" height="700" fill="#141a48"/>' + city()}</svg>
-        <div class="logo"><b>OUR WORLD</b><span>${kind === 'room' ? 'ДОМАШНИЙ УЮТ' : 'НАШ МИР'}</span></div>
-        <div class="bar"><div><i></i></div><p>Создаём ваш мир...</p></div><button type="button">${muted() ? 'Звук выкл' : 'Звук вкл'}</button>
+      el.innerHTML = `<svg class="scene" viewBox="0 0 400 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${kind === 'cafe' ? cafe() : kind === 'room' ? room() : '<rect width="400" height="700" fill="#141a48"/>' + city()}</svg>
+        <div class="logo"><b>OUR WORLD</b><span>${kind === 'cafe' ? 'КАФЕ' : kind === 'room' ? 'ДОМАШНИЙ УЮТ' : 'НАШ МИР'}</span></div>
+        <div class="bar"><div><i></i></div><p>${kind === 'cafe' ? 'Варим какао...' : 'Создаём ваш мир...'}</p></div><button type="button">${muted() ? 'Звук выкл' : 'Звук вкл'}</button>
         ${[...Array(18)].map((_, i) => `<i class="fl" style="left:${(i * 37) % 100}%;animation-duration:${4 + i % 4}s;animation-delay:-${(i % 7) * .8}s"></i>`).join('')}`;
       document.body.appendChild(el);
       const me_ = el, bar = me_.querySelector('.bar i'), btn = me_.querySelector('button');
@@ -2071,7 +2072,7 @@ function owPainting(n) {
   });
 }
 /* ---------- звук, вибрация, время суток, предметы комнаты ---------- */
-const OW_DAY = [[0,'#0f1a36',.42,'#a8bcff',.22,1],[6,'#1c2a4e',.42,'#a8bcff',.2,1],[8,'#e9b6a6',.48,'#ffc190',.42,.45],[10,'#8fc0ea',.55,'#fff1de',.55,0],[15,'#8fc0ea',.55,'#fff1de',.52,0],[16.5,'#e7a184',.47,'#ffac6a',.48,.4],[18.5,'#2b3b68',.44,'#a8bcff',.25,.9],[24,'#0f1a36',.42,'#a8bcff',.22,1]];
+const OW_DAY = [[0,'#0f1a36',.64,'#a8bcff',.34,1],[6,'#1c2a4e',.64,'#a8bcff',.32,1],[8,'#e9b6a6',.48,'#ffc190',.42,.45],[10,'#8fc0ea',.55,'#fff1de',.55,0],[15,'#8fc0ea',.55,'#fff1de',.52,0],[16.5,'#e7a184',.47,'#ffac6a',.48,.4],[18.5,'#2b3b68',.64,'#a8bcff',.36,.9],[24,'#0f1a36',.64,'#a8bcff',.34,1]];
 function owTime() {
   const d = new Date(), h = d.getHours() + d.getMinutes() / 60, i = OW_DAY.findIndex(k => k[0] > h), a = OW_DAY[i - 1], b = OW_DAY[i], f = (h - a[0]) / (b[0] - a[0]);
   return { h, sky: '#' + new THREE.Color(a[1]).lerp(new THREE.Color(b[1]), f).getHexString(), night: a[5] + (b[5] - a[5]) * f };
@@ -2749,6 +2750,7 @@ function renderOutdoorWorld() {
     firs.forEach(f=>f.lights.forEach((b,i)=>b.scale.setScalar(1+.3*Math.sin(t*2.5+i*.8))));
     lamps.forEach((l,i)=>{l.intensity=night>.15?(1.1+.08*Math.sin(t*2+i))*night:0;});
     // Падающий снег
+    snow.position.set(mine.position.x,0,mine.position.z);snow.visible=mine.position.z<100;
     const pos=snowGeo.attributes.position;
     for(let i=0;i<snowCount;i++){
       let y=pos.getY(i)-snowVel[i]*dt*1.8;
@@ -2764,6 +2766,7 @@ function renderOutdoorWorld() {
     if(cozy)camera.lookAt(mine.position.x,1,mine.position.z-1);else if(inCafe)camera.lookAt(mine.position.x*.35,.7,129.6);else camera.lookAt(mine.position.x,.9,mine.position.z-1.6);
     fade(dt);
     story.tick(t);
+    if(!scene.userData.lampsSolid){scene.userData.lampsSolid=true;scene.updateMatrixWorld(true);const at=new THREE.Vector3();scene.traverse(o=>{if(!o.userData.isLamp)return;o.getWorldPosition(at);if(!solidCircles.some(c=>Math.hypot(c.x-at.x,c.z-at.z)<.2))solidCircles.push({x:at.x,z:at.z,r:.34});});}
     raisa(t,dt);
     owLampsOn=lamps.some(l=>l.intensity>0);lamps.forEach(l=>(l.userData.glass||[]).forEach(o=>{o.material.emissiveIntensity=l.intensity>0?.9:0;o.material.color.set(l.intensity>0?'#ffe7b0':'#9fb0c0');o.visible=true;}));
     renderer.render(scene,camera);
@@ -3024,7 +3027,7 @@ function setSit(g, on) {
 }
 
 /* ---------- v7: games, wheel, themes, character v2, chat tools, update ---------- */
-const APP_VER = '2026-12-27-health-spy-1';
+const APP_VER = '2026-12-28-cozy';
 RELEASES.push({ v: APP_VER, f: 'photo-ai', items: ['📸 В «Здоровье» добавлено распознавание блюда по фото: продукты, примерный вес, калории и БЖУ'] });
 RELEASES.push({ v: APP_VER, f: 'covers', items: ['🎨 Обновлены обложки игр «Слово на букву» и «Шпион» без растягивания изображений'] });
 RELEASES.push({ v: APP_VER, f: 'spy-design', items: ['🕵️ Новый дизайн «Шпиона»: большая обложка, понятные комнаты и обновлённые кнопки'] });
@@ -3787,7 +3790,7 @@ function snow(on) {
 /* world helpers */
 const pk2 = a => a[Math.floor(Math.random() * a.length)];
 const GIFTWISH = ['Пусть в новом году будет больше смеха!', 'Желаю вам встреч чаще, чем дедлайнов!', 'Пусть сбудется то, о чём вы молчите!', 'Здоровья, тепла и хороших друзей рядом!', 'Пусть этот год будет ярче прошлого!'], SNOWQ = ['Я не растаю, пока вы рядом!', 'Принесите мне морковку!', 'Вы заходили так давно...', 'Как думаете, у меня красивая шляпа?'];
-function softDot() { const c = document.createElement('canvas'); c.width = c.height = 32; const s = c.getContext('2d'), g = s.createRadialGradient(16, 16, 0, 16, 16, 16); g.addColorStop(0, 'rgba(255,255,255,1)'); g.addColorStop(.5, 'rgba(255,255,255,.6)'); g.addColorStop(1, 'rgba(255,255,255,0)'); s.fillStyle = g; s.fillRect(0, 0, 32, 32); return new THREE.CanvasTexture(c); }
+function softDot() { return owDotTex([[0, 1], [.5, .6], [1, 0]], 32); }
 function forestTex() {
   const c = document.createElement('canvas'); c.width = 512; c.height = 330; const x = c.getContext('2d');
   const sky = x.createLinearGradient(0, 0, 0, 330); sky.addColorStop(0, '#0a1a3a'); sky.addColorStop(.6, '#25497a'); sky.addColorStop(1, '#6f8fb5'); x.fillStyle = sky; x.fillRect(0, 0, 512, 330);
@@ -4254,6 +4257,7 @@ function owOldMan(g) {
 /* ---------- лаборатория обновлений ---------- */
 // Новую функцию добавляй сюда с def:'test' и оборачивай в if (owOn('id')) — друзья не увидят её, пока админ не выпустит.
 const OW_FEATURES = [
+  { id: 'home4', title: 'Простая главная', desc: 'Только календарь, банк, участники и доска идей', def: 'test', re: /простая главная/i },
   { id: 'photo-ai', title: 'Распознавание еды по фото', desc: 'Фото блюда, продукты, примерные граммы, калории и БЖУ', def: 'test', re: /распознаван|фото еды|калори|БЖУ/i },
   { id: 'covers', title: 'Новые обложки игр', desc: 'Новые обложки «Слова на букву» и «Шпиона»', def: 'test', re: /обложк|Слова на букву|Шпиона/i },
   { id: 'spy-design', title: 'Новый дизайн «Шпиона»', desc: 'Герой, карточки комнат и экран игры', def: 'test', re: /дизайн.*Шпион|Шпион.*дизайн/i },
@@ -4305,6 +4309,7 @@ async function owLabSave(patch) {
 const owDraft = {};
 function owLab() {
   const v = $('#view'); if (!v || tab !== 'updates') return;
+  const notesOpen = !!v.querySelector('.owlab-d')?.open;
   v.querySelectorAll('.owlab,.ownote').forEach(e => e.remove());
   const notes = owNotes(), shown = notes.filter(n => n.live);
   if (shown.length) v.insertAdjacentHTML('afterbegin', `<div class="card ownote"><b>Объявления</b>${shown.map(n => `<p>${esc(n.t)}</p>`).join('')}</div>`);
@@ -4313,10 +4318,12 @@ function owLab() {
   const box = document.createElement('div'); box.className = 'card owlab'; v.prepend(box);
   box.innerHTML = `<b class="owlab-h"><i data-lucide="flask-conical"></i> Лаборатория</b><p class="muted">Видно только тебе. «Только я» — проверяешь сам, «Всем» — в игре у друзей.</p><button type="button" class="btn sm ghost" id="owlab-check" style="width:100%;margin:0 0 10px">🔄 Проверить обновления</button>
     ${OW_FEATURES.filter(f => owState(f.id) !== 'done').map(f => `<div class="owlab-f"><div><b>${f.title}</b><small>${f.desc}</small></div><div class="owseg">${OW_MODES.map(([k, n]) => `<button type="button" data-f="${f.id}" data-m="${k}" class="${(owDraft[f.id] ? 'live' : owState(f.id)) === k ? 'on ' + k : ''}">${n}</button>`).join('')}</div><button type="button" class="owdone" data-done="${f.id}">✓ Проверено: убрать из списка</button></div>`).join('')}
-    <b style="display:block;margin-top:14px">Свои новости</b>
+    <details class="owlab-d"><summary>Свои новости (${own.length})</summary>
     ${own.map((n, i) => `<div class="owlab-n"><span>${esc(n.t)}</span><button type="button" data-pub="${i}" class="${n.live ? 'on' : ''}">${n.live ? 'Опубликовано' : 'Черновик'}</button><button type="button" data-del="${i}" aria-label="Удалить">✕</button></div>`).join('')}
     <div class="owlab-a"><input id="owlab-t" maxlength="200" placeholder="Что нового?"><button type="button" class="btn" id="owlab-add">Добавить</button></div>
+    </details>
     <button type="button" class="btn" id="owlab-all" style="width:100%;margin-top:10px">Выпустить отмеченное «Всем»</button>`;
+  if (notesOpen) box.querySelector('.owlab-d').open = true;
   box.querySelectorAll('[data-m]').forEach(b => b.onclick = () => { const f = b.dataset.f, m = b.dataset.m; if (m === 'live' && owState(f) !== 'live') { owDraft[f] = true; owLab(); return; } delete owDraft[f]; owLabSave({ owFlags: Object.assign({}, flags, { [f]: m }) }); });
   box.querySelectorAll('[data-done]').forEach(b => b.onclick = async () => { const f = OW_FEATURES.find(x => x.id === b.dataset.done); if (await owConfirm(`«${f.title}» останется в игре у всех навсегда и пропадёт из лаборатории. Убрать?`)) { delete owDraft[f.id]; owLabSave({ owFlags: Object.assign({}, flags, { [f.id]: 'done' }) }); } });
   box.querySelectorAll('[data-pub]').forEach(b => b.onclick = () => owLabSave({ owNotes: own.map((n, i) => i === +b.dataset.pub ? { t: n.t, live: !n.live } : n) }));
@@ -4333,7 +4340,7 @@ function owLab() {
 }
 { const _u = renderUpdates; renderUpdates = function () { owNewsFilter(); const r = _u(); Promise.resolve(r).then(owLab); return r; }; }
 { const _pr = renderProfile; renderProfile = function () { _pr(); if (owAdmin() && !$('#ow-labbtn')) { const h = $('#view .owhead'); h?.insertAdjacentHTML('afterend', '<button class="btn" id="ow-labbtn" style="width:100%;margin-bottom:12px">🧪 Лаборатория обновлений</button>'); const b = $('#ow-labbtn'); if (b) b.onclick = () => go('updates'); } }; }
-{ const _h = renderHome; renderHome = function () { owNewsFilter(); return _h(); }; }
+{ const _h = renderHome; renderHome = function () { owNewsFilter(); const r = _h(); owHome4(); return r; }; }
 { const _n = showNews; showNews = function (a) { owNewsFilter(); return _n(a); }; }
 
 /* журнал и подсказка обновляются сами, пока открыты */
@@ -4811,12 +4818,43 @@ function owWindowRoom(x,n){
     x.strokeStyle='#ffffffcc';x.lineWidth=3;[[60,190,26],[190,220,34],[140,150,18]].forEach(([a,b,q])=>{for(let k=0;k<6;k++){x.beginPath();x.moveTo(a,b);x.lineTo(a+Math.cos(k*Math.PI/3)*q,b+Math.sin(k*Math.PI/3)*q);x.stroke();}});}
 }
 let owGlowTex=null;
+/* мягкое свечение без цветных крапинок: альфа считается прямо в данных, а не через canvas */
+function owDotTex(stops, size = 64) {
+  const d = new Uint8Array(size * size * 4);
+  for (let y = 0; y < size; y++) for (let x = 0; x < size; x++) {
+    const r = Math.min(1, Math.hypot(x + .5 - size / 2, y + .5 - size / 2) / (size / 2)); let i = 1; while (i < stops.length - 1 && r > stops[i][0]) i++;
+    const [a, av] = stops[i - 1], [b, bv] = stops[i], p = (y * size + x) * 4; d[p] = d[p + 1] = d[p + 2] = 255; d[p + 3] = Math.round(255 * (av + (bv - av) * (r - a) / (b - a)));
+  }
+  const t = new THREE.DataTexture(d, size, size, THREE.RGBAFormat); t.magFilter = THREE.LinearFilter; t.minFilter = THREE.LinearFilter; t.needsUpdate = true; return t;
+}
+/* уют в кафе: меню, витрина с пирожными, венок и мягкий свет */
+function owCafeCozy(g, mt, P, B) {
+  const wood = mt('#6b3a2e', 'wood'), cream = mt('#f7ead6', 'grain'), red = mt('#c73a4c', 'fabric');
+  const c = document.createElement('canvas'); c.width = 256; c.height = 320; const x = c.getContext('2d');
+  x.fillStyle = '#24362f'; x.fillRect(0, 0, 256, 320); x.strokeStyle = '#d9b98a'; x.lineWidth = 12; x.strokeRect(6, 6, 244, 308); x.fillStyle = '#fff8e8'; x.textAlign = 'center'; x.font = '900 42px system-ui,sans-serif'; x.fillText('МЕНЮ', 128, 62);
+  x.font = '700 27px system-ui,sans-serif'; ['Какао', 'Горячий шоколад', 'Чай с мятой', 'Круассан', 'Имбирный пряник', 'Штрудель'].forEach((t, i) => x.fillText(t, 128, 112 + i * 36, 220));
+  P(new THREE.PlaneGeometry(1.25, 1.56), new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(c) }), -15.16, 2.45, 9.1).rotation.y = Math.PI / 2;
+  // витрина
+  B(wood, -8.5, .5, 6.3, 1.5, 1, .7); B(cream, -8.5, 1.03, 6.3, 1.6, .07, .8);
+  const glass = new THREE.MeshPhongMaterial({ color: '#cfeaff', transparent: true, opacity: .22, depthWrite: false, shininess: 120 }); B(glass, -8.5, 1.38, 6.3, 1.5, .62, .66);
+  ['#e9a3b5', '#8a5a3a', '#f4d58a', '#c73a4c'].forEach((col, i) => { const px = -9.05 + i * .37; P(new THREE.CylinderGeometry(.13, .11, .14, 16), mt(col, 'grain'), px, 1.15, 6.3); P(new THREE.SphereGeometry(.1, 12, 8), cream, px, 1.26, 6.3); P(new THREE.SphereGeometry(.035, 8, 6), red, px, 1.37, 6.3); });
+  P(new THREE.TorusGeometry(.42, .12, 10, 28), mt('#1f6b48', 'needles', 3, 1), -11, 4.45, 5.06); B(red, -11, 4.03, 5.14, .34, .16, .08);
+  for (let i = 0; i < 17; i++) P(new THREE.SphereGeometry(.12, 8, 6), mt('#2a7251', 'needles'), -13.3 + i * .21, 1.02 - Math.abs(Math.sin(i * .8)) * .14, 6.74);
+}
+/* на главной — только календарь, банк, участники и доска идей */
+function owHome4() {
+  const on = owOn('home4') && tab === 'home'; document.body.classList.toggle('ow-home4', on); document.getElementById('ow-home4')?.remove(); if (!on) return;
+  const v = document.getElementById('view'); if (!v) return;
+  const tiles = [['calendar', 'calendar-days', 'Календарь', '#ffb03a', '#f9731a'], ['bank', 'landmark', 'Банк', '#4ccf9a', '#159b73'], ['friends', 'users', 'Участники', '#9d86ff', '#6041d6'], ['ideas', 'lightbulb', 'Доска идей', '#ffd257', '#e8a10d']];
+  v.insertAdjacentHTML('afterbegin', `<div id="ow-home4">${tiles.map(([g, i, t, a, b]) => `<button type="button" data-g="${g}" style="background:linear-gradient(145deg,${a},${b})"><i data-lucide="${i}"></i><span>${t}</span></button>`).join('')}</div>`);
+  v.querySelectorAll('#ow-home4 button').forEach(b => b.onclick = () => go(b.dataset.g)); if (window.lucide) lucide.createIcons();
+}
 function owGlow(color,size,op){
-  if(!owGlowTex){const c=document.createElement('canvas');c.width=c.height=128;const x=c.getContext('2d'),g=x.createRadialGradient(64,64,0,64,64,64);g.addColorStop(0,'#fff');g.addColorStop(.3,'#ffffff77');g.addColorStop(1,'#fff0');x.fillStyle=g;x.fillRect(0,0,128,128);owGlowTex=new THREE.CanvasTexture(c);}
+  if(!owGlowTex)owGlowTex=owDotTex([[0,1],[.3,.46],[1,0]]);
   const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:owGlowTex,color,transparent:true,opacity:op,depthWrite:false,blending:THREE.AdditiveBlending}));sp.scale.set(size,size,1);return sp;
 }
 function owMesh(p,geo,color,x,y,z,opt){const m=new THREE.Mesh(geo,new THREE.MeshStandardMaterial(Object.assign({color,roughness:.6},opt||{})));m.position.set(x,y,z);p.add(m);return m;}
-function owLamp(g,px,light){
+function owLamp(g,px,light){g.userData.isLamp=true;
   const iron={metalness:.7,roughness:.35},c='#24313f',d=px<0?1:-1;
   owMesh(g,new THREE.CylinderGeometry(.2,.27,.34,8),c,0,.17,0,iron);owMesh(g,new THREE.CylinderGeometry(.065,.1,2.75,10),c,0,1.7,0,iron);
   [.38,1.05,2.6].forEach(y=>owMesh(g,new THREE.TorusGeometry(.11,.03,8,16),'#b8924f',0,y,0,iron).rotation.x=Math.PI/2);
@@ -5266,7 +5304,9 @@ function owStar(W){
    const P=(geo,m,x,y,z)=>{const o=new THREE.Mesh(geo,m);o.position.set(x,y,z);o.castShadow=true;hg.add(o);return o;},B=(m,x,y,z,w,h,d)=>P(new THREE.BoxGeometry(w,h,d),m,x,y,z),Cy=(m,x,y,z,r,h)=>P(new THREE.CylinderGeometry(r,r,h,14),m,x,y,z);
    B(stone,12.5,.04,-22.9,4.9,.08,3.6);B(stone,12.5,.3,-24.55,4.9,.6,.45);
    for(let i=0;i<9;i++){const y=.72+i*.27;Cy(i%2?log:dark,12.5,y,-24.5,.15,4.9).rotation.z=Math.PI/2;[10.25,14.75].forEach(x=>Cy(i%2?log:dark,x,y,-23.6,.15,2.1).rotation.x=Math.PI/2);}
-   [10.25,14.75].forEach(x=>{[-24.5,-22.55].forEach(z=>B(dark,x,1.65,z,.36,3.1,.36));B(stone,x,.3,-23.6,.5,.6,2.2);hwall(x-.25,x+.25,-24.7,-22.4);});hwall(10.2,14.8,-24.7,-24.3);
+   [10.25,14.75].forEach(x=>{[-24.5,-22.55].forEach(z=>B(dark,x,1.65,z,.36,3.1,.36));B(stone,x,.3,-23.6,.5,.6,2.2);hwall(x-.25,x+.25,-24.7,-22.4);});hwall(10.2,14.8,-24.7,-24.3);hwall(10.4,14.6,-24.4,-23.9);
+   [[10.9,-23.3,.34],[11.3,-23.8,.34],[14,-23.4,.4]].forEach(([a,b,r])=>W.solidCircles.push({x:1.8*a-10,z:1.8*b+17.4,r:1.8*r}));
+   [-1,1].forEach(q=>[.3,.7,1.1,1.45].forEach(k=>W.solidCircles.push({x:1.8*(12.5+q*2.25-q*k*Math.cos(1.15))-10,z:1.8*(-22.45+k*Math.sin(1.15))+17.4,r:.3})));
    [-1,1].forEach(q=>{B(roof,12.5+q*1.35,3.55,-23.6,3,.16,2.6).rotation.z=-q*.38;B(snowm,12.5+q*1,3.78,-23.6,2.1,.1,2.65).rotation.z=-q*.38;});
    const tri=new THREE.Shape();tri.moveTo(-2.4,0);tri.lineTo(2.4,0);tri.lineTo(0,.95);P(new THREE.ExtrudeGeometry(tri,{depth:.18,bevelEnabled:false}),dark,12.5,3.05,-24.6);
    B(dark,12.5,3.05,-22.5,4.9,.24,.24);
@@ -5394,7 +5434,7 @@ function owCh2(W){
           9:()=>say('mirag',['Это она! Теперь всё готово. Неси компоненты к дяде Серёже, мы восстановим звезду.'],()=>go(10))}
   };
   return {
-    use(key){ if(key==='cafe_in'||key==='cafe_out'){const inside=key==='cafe_in';W.stop();if(owOn('loader')&&window.owSplash){const done=owSplash.show(inside?'room':'city');setTimeout(done,500);}else{const v=document.createElement('div');v.className='owfade';document.body.appendChild(v);setTimeout(()=>v.remove(),900);}
+    use(key){ if(key==='cafe_in'||key==='cafe_out'){const inside=key==='cafe_in';W.stop();if(owOn('loader')&&window.owSplash){const done=owSplash.show(inside?'cafe':'city');setTimeout(done,500);}else{const v=document.createElement('div');v.className='owfade';document.body.appendChild(v);setTimeout(()=>v.remove(),900);}
         setTimeout(()=>{const home_=owOn('cafehome');mine.position.set(inside?(home_?-2.6:0):-11,0,inside?(home_?133.2:131.2):12.8);mine.rotation.y=inside?(home_?Math.PI/2:Math.PI):0;W.stop();},350);return true;}
       if(key==='cocoa'){W.stop();owSfx([523,659,784],'sine',.12,.16);toast('☕ Бариста налила тебе горячее какао с зефиром');return true;}
       if(key==='chstar'){if(owCh2Active()&&ch2.s===11&&show<0){W.stop();show=now;owSfx([523,659,784,1047],'triangle',.14,.16);}return true;}
@@ -5448,6 +5488,9 @@ function owCafeRoom(scene,solidRects){
   B(cap,-15.17,1.45,11.2,.1,2.95,1.75);B(mt('#70472e','wood'),-15.1,1.38,11.2,.08,2.72,1.5);P(new THREE.SphereGeometry(.08,10,8),gold,-15.02,1.35,11.7);
   const ex=labelSprite('ВЫХОД');ex.position.set(-14.9,3.25,11.2);ex.scale.set(1.6,.4,1);g.add(ex);
   wall(-15.6,-6.4,4.5,5.1);wall(-15.6,-15.1,5,14.5);wall(-6.9,-6.4,5,14.5);wall(-15.6,-6.4,14.2,14.7);
+  owCafeCozy(g,mt,P,B);
+  g.traverse(o=>{const m=o.material;if(o.isMesh&&m&&m.emissive&&!o.userData.lit){o.userData.lit=true;if(!m.userData.lit){m.userData.lit=true;m.emissive.copy(m.color);m.emissiveMap=m.map;m.emissiveIntensity=.28;}}});
+  wall(-9.35,-7.65,5.9,6.75);
 }
 
 function owCafe(scene,solidRects){
@@ -6462,7 +6505,17 @@ RELEASES.push({v:'2026-12-27-lab2',f:'titles',items:['У обновлений п
 RELEASES.push({v:'2026-12-27-cafehome',f:'cafehome',items:['🔧 Карта больше не дёргается, бег без наклона, финал второй главы проходится']});
 RELEASES.push({v:'2026-12-27-cafehome',f:'cafehome',items:['☕ Кафе как дома: уютная комната']});
 RELEASES.push({v:'2026-12-27-ch3',f:'ch3',items:['Глава 3 «Тайна первого снега» с мини-играми']});
+RELEASES.push({v:'2026-12-28-cozy',items:['✨ Свечение на катке и у фонарей без крапинок, ночь стала светлее','❄ Снег идёт вокруг вас по всему городку','🧱 Фонари и хранилище стали твёрдыми','🗂 Свои новости в Лаборатории сворачиваются']});
+RELEASES.push({v:'2026-12-28-cozy',f:'cafehome',items:['☕ Кафе как дома стало уютнее: меню, витрина, венок и тёплый свет']});
+RELEASES.push({v:'2026-12-28-cozy',f:'loader',items:['⏳ Своя загрузка при входе в кафе']});
+RELEASES.push({v:'2026-12-28-cozy',f:'home4',items:['🏠 Простая главная: календарь, банк, участники и доска идей']});
 </script>
 <style id="ow-map-fix">html body .owmini{border:0!important;box-shadow:none!important}</style>
+<style id="ow-batch">
+body:has(.w3.full) canvas#snow{display:none!important}
+body.ow-home4[data-active-tab="home"] #view>:not(#ow-home4){display:none!important}
+#ow-home4{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:8px}#ow-home4 button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;aspect-ratio:1;border:0;border-radius:26px;color:#fff;font:800 16px 'Nunito',system-ui,sans-serif;box-shadow:0 10px 22px rgba(50,30,120,.2);cursor:pointer}#ow-home4 svg{width:42px;height:42px}
+.owlab details.owlab-d{margin-top:14px}.owlab details.owlab-d summary{font-weight:900;cursor:pointer;padding:8px 0}
+</style>
 </body>
 </html>
