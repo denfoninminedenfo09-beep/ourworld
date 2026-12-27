@@ -868,6 +868,37 @@ html[data-style="v3"] .owhome .owstat{min-width:0}
 .owfade{position:fixed;inset:0;z-index:998;background:#1b1238;animation:owfade .9s both}@keyframes owfade{0%{opacity:0}35%,55%{opacity:1}100%{opacity:0}}</style>
 <style>html body #view .owmini{width:106px!important;height:122px!important;inset:64px 10px auto auto!important}html body #view .owbig{position:static!important;display:block;width:100%!important;height:auto!important;border-radius:16px}.owdone{display:block;width:100%;margin-top:6px;padding:8px;border:1.5px dashed #8b6cf6;border-radius:12px;background:transparent;color:inherit;font:inherit;font-weight:700}</style>
 <style>html body #view .owmini{width:112px!important;height:112px!important;border-radius:50%!important;inset:70px 10px auto auto!important}.owbook{position:absolute!important;z-index:8;left:12px;top:calc(70px + env(safe-area-inset-top,0px))}html body #view .owq{left:12px;right:auto;top:calc(128px + env(safe-area-inset-top,0px))}html body #view .toybar{top:196px!important}</style>
+<style>
+html body #view .owmini{width:112px!important;height:112px!important;inset:calc(10px + env(safe-area-inset-top,0px)) 10px auto auto!important;overflow:hidden;background:#2b2250;padding:0}
+.owmini img{position:absolute;left:0;top:0;max-width:none!important;will-change:transform}.owmini svg{position:absolute;left:50%;top:50%;width:18px;height:18px;margin:-9px 0 0 -9px;filter:drop-shadow(0 1px 2px #0008)}
+.owmini b{position:absolute;left:0;top:0;width:18px;height:18px;border-radius:50%;background:#ffc93c;border:2px solid #fff;color:#43277e;font:900 11px/14px system-ui;text-align:center;box-sizing:border-box}.owmini b[hidden]{display:none}
+html body #view .toybar{top:134px!important}
+@media (orientation:landscape){
+  .wrap{width:100%!important;max-width:1400px!important}
+  html body #view .w3:not(.full){height:calc(100dvh - 130px)!important;min-height:300px}
+  html body #view .w3 .stp{left:auto;right:12px;margin:0;width:min(440px,52%);max-height:calc(100% - 24px);overflow:auto}
+  html body #view .w3 .stp.talk{overflow:visible;margin-top:0}
+  html body #view .owbig{width:auto!important;max-width:100%!important;max-height:52vh;margin:0 auto}
+  .act-wrap{max-width:960px!important;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
+  .act-wrap>.act-world,.act-wrap>.btn{grid-column:1/-1}
+}
+@media (orientation:landscape) and (max-height:520px){html body #view .owmini{width:92px!important;height:92px!important}html body #view .toybar{top:110px!important}}
+</style>
+<style>
+.bank{max-width:520px;margin:0 auto;display:grid;gap:12px;color:#3a1d33;font-family:'Nunito',system-ui,sans-serif;padding-bottom:20px}
+.bank button{font:inherit;font-weight:800;cursor:pointer}.bank button:disabled{opacity:.55}
+.bhero{display:grid;gap:12px;padding:18px;border-radius:28px;background:linear-gradient(170deg,#3b1f3f,#8a4a6b 55%,#f3b7c6);color:#fff}.bhero h2{margin:0;color:#fff;font-size:22px}
+.bbal{display:flex;gap:14px;align-items:center;justify-content:center;padding:16px;border-radius:30px;background:#2b1420;border:2px solid #ffc46b;box-shadow:0 0 24px #ffb34755}.bbal i{font-style:normal;font-size:44px;color:#ffd45e}.bbal b{display:block;font-size:32px;color:#fff}.bbal small{color:#ffd9e4}
+.bpink{display:block;width:100%;padding:15px;border:0;border-radius:22px;background:linear-gradient(135deg,#ff6fa5,#e83e8c);color:#fff;box-shadow:0 8px 18px #e83e8c55}.bsoft{display:block;width:100%;margin-top:8px;padding:12px;border:2px solid #f3c9d8;border-radius:22px;background:#fff;color:#3a1d33}
+.btiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.btiles button{display:grid;gap:4px;padding:12px 4px;border:0;border-radius:20px;background:#fdeef2;color:#3a1d33}.btiles i{font-style:normal;font-size:28px}
+.bbonus{display:flex;gap:10px;align-items:center;padding:12px;border-radius:20px;background:#fdeef2;color:#3a1d33}.bbonus>i{font-style:normal;font-size:30px}.bbonus span{flex:1}.bbonus b,.bbonus small{display:block}.bbonus button{border:0;border-radius:16px;padding:9px 16px;background:#e83e8c;color:#fff}
+.bkbox{padding:16px;border-radius:24px;background:#fdf1f4;border:1.5px solid #f6d3df}.bhead{display:flex;gap:12px;align-items:center;font-size:19px}.bhead button{width:44px;height:44px;border:0;border-radius:16px;background:#fdeef2;color:#3a1d33;font-size:20px}
+.bpeople{display:flex;justify-content:center;align-items:center;gap:26px;text-align:center}.bpeople span{display:flex;flex-direction:column;align-items:center;gap:6px}.bpeople i{font-style:normal;font-size:28px}
+.bchips{display:flex;gap:8px;overflow-x:auto;padding:2px}.bchips button{flex:none;padding:9px 16px;border:0;border-radius:18px;background:#f6dde5;color:#3a1d33}.bchips button.on{background:#e83e8c;color:#fff}
+.bank input,.bank textarea{box-sizing:border-box;width:100%;margin:8px 0 0;padding:14px;border:2px solid #f3c9d8;border-radius:18px;background:#fff;color:#3a1d33;font:inherit;font-size:16px}
+.bop{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid #f3d3dd}.bop>i{font-style:normal;width:38px;height:38px;display:grid;place-items:center;border-radius:50%;background:#fff;font-size:22px}.bop span{flex:1;min-width:0}.bop b,.bop small{display:block}.bop b.plus{color:#1f9d57}.bop em{font-style:normal;font-size:11px;text-align:right;opacity:.6}
+.bpig{text-align:center}.bpig>i{font-style:normal;font-size:88px;display:block}.bbar{height:14px;margin:10px 0;border-radius:10px;background:#f3d3dd;overflow:hidden}.bbar u{display:block;height:100%;background:linear-gradient(90deg,#ff6fa5,#e83e8c)}.bpig .bpink{margin-top:10px}
+</style>
 </head>
 <body>
 <style id="ow-splash-css">
@@ -1058,7 +1089,7 @@ function render() {
   document.body.dataset.activeTab = tab;
   document.querySelectorAll('nav button').forEach(b => b.classList.toggle('on', b.dataset.t === (['world', 'games', 'game', 'rating'].includes(tab) ? 'activities' : tab)));
   stopWorld(); document.body.classList.remove('inchat'); window.scrollTo(0, 0);
-  ({ game: renderGame, activities: renderActivities, rating: renderRating, quests: renderQuests, updates: renderUpdates, games: renderGames, notifs: renderNotifs, world: renderWorld, home: renderHome, user: renderUser, calendar: renderCalendar, ideas: () => renderMoments('ideas'), feed: renderFeed, chat: renderChat, moments: renderMoments, memories: () => renderMoments('memories'), friends: renderFriends, profile: renderProfile, wardrobe: renderWardrobe, clothing_shop: renderClothingShop, health: () => renderHealth() })[tab]();
+  ({ bank: renderBank, game: renderGame, activities: renderActivities, rating: renderRating, quests: renderQuests, updates: renderUpdates, games: renderGames, notifs: renderNotifs, world: renderWorld, home: renderHome, user: renderUser, calendar: renderCalendar, ideas: () => renderMoments('ideas'), feed: renderFeed, chat: renderChat, moments: renderMoments, memories: () => renderMoments('memories'), friends: renderFriends, profile: renderProfile, wardrobe: renderWardrobe, clothing_shop: renderClothingShop, health: () => renderHealth() })[tab]();
   updateOWMusic();
 }
 
@@ -2673,18 +2704,18 @@ function renderOutdoorWorld() {
     }
     const len=Math.hypot(dx,dz),moving=len>.05;
     if(moving){
-      const radius=.34, nx=clamp(mine.position.x+dx/len*4.1*(owRun||keys.shift?1.85:1)*dt,-39.3,39.3), nz=clamp(mine.position.z+dz/len*4.1*(owRun||keys.shift?1.85:1)*dt,(mine.position.z>100?122:-57.3),(mine.position.z>100?134:35));
+      const radius=.34, nx=clamp(mine.position.x+dx/len*4.1*(owRun||keys.shift?1.4:1)*dt,-39.3,39.3), nz=clamp(mine.position.z+dz/len*4.1*(owRun||keys.shift?1.4:1)*dt,(mine.position.z>100?122:-57.3),(mine.position.z>100?134:35));
       if(!blocked(nx,mine.position.z,radius))mine.position.x=nx;
       if(!blocked(mine.position.x,nz,radius))mine.position.z=nz;
       mine.rotation.y=Math.atan2(dx,dz);
       // Подошёл к открытому крыльцу — непрерывно возвращаемся в домашнюю комнату.
-      if(mine.position.z>24.65&&Math.abs(mine.position.x)<.88){
+      if(mine.position.z>24.65&&mine.position.z<100&&Math.abs(mine.position.x)<.88){
         try{localStorage.setItem('ow-w3',JSON.stringify({x:-5.2,z:1.75,f:1,l:1,r:1}));}catch(e){}
         stopWorld();renderWorld();return;
       }
-      const u=mine.userData,run=owRun||keys.shift,p=t*(run?14:9),s=Math.sin(p)*(run?1.15:.55);
-      mine.rotation.order='YXZ';mine.rotation.x=run?.22:0;mine.rotation.z=run?Math.sin(p)*.05:0;
-      u.legL.rotation.x=s;u.legR.rotation.x=-s;u.armL.rotation.x=-s*(run?1.25:1)-(run?.25:0);u.armR.rotation.x=s*(run?1.25:1)-(run?.25:0);u.armL.rotation.z=run?-.18:0;u.armR.rotation.z=run?.18:0;mine.position.y=Math.abs(Math.sin(p))*(run?.16:.05);
+      const u=mine.userData,run=owRun||keys.shift,p=t*(run?11:9),s=Math.sin(p)*(run?.9:.55);
+      mine.rotation.order='YXZ';mine.rotation.x=run?.15:0;mine.rotation.z=run?Math.sin(p)*.05:0;
+      u.legL.rotation.x=s;u.legR.rotation.x=-s;u.armL.rotation.x=-s-(run?.15:0);u.armR.rotation.x=s-(run?.15:0);u.armL.rotation.z=run?-.18:0;u.armR.rotation.z=run?.18:0;mine.position.y=Math.abs(Math.sin(p))*(run?.1:.05);
     }else if(emote&&t<emoteEnd){
       const u=mine.userData;
       owEmote(mine,emote,t);
@@ -2718,9 +2749,10 @@ function renderOutdoorWorld() {
     }
     pos.needsUpdate=true;
     // Камера следует за игроком с плавным приближением
-    const desired=new THREE.Vector3(mine.position.x,7.8,mine.position.z+10.5);
-    camera.position.lerp(desired,1-Math.pow(.001,dt));
-    camera.lookAt(mine.position.x,.9,mine.position.z-1.6);
+    const inCafe=mine.position.z>100;
+    const desired=inCafe?new THREE.Vector3(mine.position.x*.35,7,138.6):new THREE.Vector3(mine.position.x,7.8,mine.position.z+10.5);
+    if(inCafe!==(camera.position.z>100))camera.position.copy(desired);else camera.position.lerp(desired,1-Math.pow(.001,dt));
+    if(inCafe)camera.lookAt(mine.position.x*.35,.7,129.6);else camera.lookAt(mine.position.x,.9,mine.position.z-1.6);
     fade(dt);
     story.tick(t);
     raisa(t,dt);
@@ -2983,7 +3015,7 @@ function setSit(g, on) {
 }
 
 /* ---------- v7: games, wheel, themes, character v2, chat tools, update ---------- */
-const APP_VER = '2026-12-27-load';
+const APP_VER = '2026-12-27-vis';
 let leaderId = null;
 const nm = p => (p.id === leaderId ? '👑 ' : '') + esc(p.display_name);
 async function loadLeader() { const { data } = await sb.from('leaderboard').select('*').order('points', { ascending: false }).limit(1); leaderId = data && data[0] && data[0].points > 0 ? data[0].user_id : null; }
@@ -3216,7 +3248,7 @@ function renderGames() {
   if (window.lucide) lucide.createIcons();
 }
 /* ---------- «Бункер» ---------- */
-const BK_CAT=[['☢️','Ядерная война','Города разрушены, снаружи радиация.'],['🦠','Пандемия','Неизвестный вирус захватил планету.'],['☄️','Падение астероида','Небо закрыто пылью, солнца нет.'],['🧊','Ледниковый период','Мороз минус восемьдесят.'],['🌊','Всемирный потоп','Суша почти ушла под воду.'],['🧟','Зомби-апокалипсис','Толпы заражённых бродят снаружи.'],['🤖','Восстание машин','Роботы вышли из-под контроля.'],['🌋','Извержение супервулкана','Пепел покрыл континенты.'],['👽','Вторжение пришельцев','Чужие корабли над городами.'],['🔥','Солнечная вспышка','Вся электроника сгорела.']];
+const BK_CAT=[['☢️','Ядерная война','Города разрушены, снаружи радиация.'],['🦠','Пандемия','Неизвестный вирус захватил планету.'],['☄️','Падение астероида','Небо закрыто пылью, солнца нет.'],['🧊','Ледниковый период','Мороз минус восемьдесят.'],['🌊','Всемирный потоп','Суша почти ушла под воду.'],['🧟','Зомби-апокалипсис','Толпы заражённых бродят снаружи.'],['🤖','Восстание машин','Роботы вышли из-под контроля.'],['🌋','Извержение супервулкана','Пепел покрыл континенты.'],['👽','Вторжение пришельцев','Чужие корабли над городами.']];
 const BK_TWIST=['Еды хватит только на год.','Воду придётся добывать самим.','Генератор в бункере барахлит.','В бункере есть теплица без семян.','Связи с внешним миром нет.','Выйти можно будет только через 5 лет.','Где-то в стенах завелись крысы.','Медикаментов почти нет.'];
 const BK_KEYS={trait:['⚡','Особенность','#3d7fd0'],illness:['🦠','Болезнь','#4f8a5b'],job:['💼','Профессия','#2f9e6f'],age:['🎂','Возраст','#4c7ddb'],health:['❤️','Здоровье','#d9465f'],character:['🎭','Характер','#c9752a'],hobby:['🎨','Хобби','#2a9bab'],fear:['🧠','Фобия','#8b5cf6'],bag:['🎒','Багаж','#6b7a94'],fact:['⚙️','Факт','#b8891e']};
 let bkRoom=null,bkData=null,bkSeen='',bkEnd=0,bkTimer=null,bkBusy=false;
@@ -3263,10 +3295,10 @@ function bkDraw(d){
   const my=d.players.find(p=>p.id===me.id),host=d.host===me.id,live=d.players.filter(p=>p.alive),turn=d.phase==='reveal'&&d.current===me.id;
   const leave=`<button class="btn ghost" id="bk-x">${d.status==='end'?'К списку комнат':'Выйти из комнаты'}</button>`;
   let h='';
-  if(d.status==='lobby'){h=`${bkHero()}<div class="card"><h3>Комната: ${bkName(d.host)}</h3>${d.setcat>=0?bkPlate(d.setcat,'Катастрофа выбрана'):'<p>🎲 Катастрофа: случайная</p>'}<p>Мест в бункере: ${d.spots} · обсуждение: ${d.talk?d.talk/60+' мин':'без таймера'}</p><p class="muted">Игроков: ${d.players.length}/${d.size}. Друзья видят комнату в списке «Бункера».</p><div class="bkppl">${d.players.map(p=>`<span>${bkAva(p.id,52)}<small>${p.id===d.host?'👑 ':''}${bkName(p.id)}</small></span>`).join('')}</div>${host?`<button class="btn bkred" id="bk-go" ${d.players.length<d.size?'disabled':''}>${d.players.length<d.size?'Ждём игроков: ещё '+(d.size-d.players.length):'▶ Начать игру'}</button>`:'<p>Ждём, пока создатель начнёт игру…</p>'}</div>${leave}`;}
-  else{const [ci,cn,ct]=BK_CAT[d.cat];
+  if(d.status==='lobby'){h=`${bkHero()}<div class="card"><h3>Комната: ${bkName(d.host)}</h3>${d.setcat>=0?bkPlate(d.setcat%9,'Катастрофа выбрана'):'<p>🎲 Катастрофа: случайная</p>'}<p>Мест в бункере: ${d.spots} · обсуждение: ${d.talk?d.talk/60+' мин':'без таймера'}</p><p class="muted">Игроков: ${d.players.length}/${d.size}. Друзья видят комнату в списке «Бункера».</p><div class="bkppl">${d.players.map(p=>`<span>${bkAva(p.id,52)}<small>${p.id===d.host?'👑 ':''}${bkName(p.id)}</small></span>`).join('')}</div>${host?`<button class="btn bkred" id="bk-go" ${d.players.length<d.size?'disabled':''}>${d.players.length<d.size?'Ждём игроков: ещё '+(d.size-d.players.length):'▶ Начать игру'}</button>`:'<p>Ждём, пока создатель начнёт игру…</p>'}</div>${leave}`;}
+  else{const [ci,cn,ct]=BK_CAT[d.cat%9];
     const title={reveal:turn?'Твой ход: открой карточку':`Ходит ${bkName(d.current)}`,talk:'Обсуждение: кто достоин бункера?',vote:'Голосование: кто покинет бункер?',end:'Игра окончена'}[d.phase];
-    h=`${bkPlate(d.cat,ct+' '+BK_TWIST[d.twist])}
+    h=`${bkPlate(d.cat%9,ct+' '+BK_TWIST[d.twist])}
     <div class="card bkbar"><span><b>${title}</b><small>Раунд ${d.round} · в игре ${live.length} · мест ${Math.min(d.spots||2,Math.max(1,d.players.length-1))}</small></span>${d.phase==='talk'&&d.talk?'<strong id="bk-t"></strong>':''}</div>
     ${d.out?`<p class="bkout">🚪 ${bkName(d.out)} не попал в бункер</p>`:''}
     ${d.status==='end'?`<div class="card bkwin"><h3>🏆 Выжили</h3><div class="bkppl">${live.map(p=>`<span>${bkAva(p.id,64)}<small>${bkName(p.id)} · +20 ✨</small></span>`).join('')}</div></div>`:''}
@@ -3279,6 +3311,59 @@ function bkDraw(d){
   on('#bk-x',async()=>{if(d.status==='play'&&!confirm('Выйти из игры? Ты выбываешь.'))return;try{if(d.status!=='end')await bkCall('bk_leave',{rid:d.id});}catch(e){return;}bkSetRoom(null);bkPoll();});
   $('#bk').querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>bkDo('bk_reveal',{rid:d.id,k:b.dataset.r}));
   $('#bk').querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>bkDo('bk_vote',{rid:d.id,target:b.dataset.v}));
+}
+/* ---------- Банк OUR WORLD ---------- */
+let bankView='main',bankData=null,bankTo=null,bankFilter='all',bankBusy=false;
+const bankName=id=>esc(profiles[id]?.display_name||'Игрок');
+const bankNum=n=>Number(n).toLocaleString('ru-RU');
+async function renderBank(){
+  if(!owOn('bank')){go('home');return;}
+  $('#view').innerHTML='<div class="bank"><p class="muted">Загрузка…</p></div>';
+  const {data,error}=await sb.rpc('bank_get');if(tab!=='bank')return;
+  if(error){$('#view .bank').innerHTML='<div class="bkbox"><b>Банк ещё не подключён</b><p>Запусти файл bank.sql в Supabase.</p></div>';return;}
+  bankData=data;bankDraw();
+}
+async function bankDo(fn,args,ok){
+  if(bankBusy)return;bankBusy=true;
+  try{const {error}=await sb.rpc(fn,args);if(error){toast(error.message);return;}toast(ok);if(fn==='bank_send')bankView='history';await renderBank();}
+  finally{bankBusy=false;}
+}
+const bankHead=t=>`<div class="bhead"><button data-v="main" aria-label="Назад">←</button><b>${t}</b></div>`;
+function bankOp(o){
+  const plus=o.amount>0,ic=o.kind==='bonus'?'🎁':o.kind==='save'?'🐷':'';
+  const title=o.kind==='bonus'?'Ежедневный бонус':o.kind==='save'?(plus?'Снято из копилки':'В копилку'):(plus?'Перевод от ':'Перевод: ')+bankName(o.peer);
+  const d=new Date(o.created_at);
+  return `<div class="bop">${ic?`<i>${ic}</i>`:avatar(profiles[o.peer]||{display_name:'?'},38)}<span><b class="${plus?'plus':''}">${plus?'+':'−'}${bankNum(Math.abs(o.amount))} ✨</b><small>${title}</small>${o.comment?`<small>💬 ${esc(o.comment)}</small>`:''}</span><em>${d.toLocaleDateString('ru-RU',{day:'numeric',month:'short'})}<br>${d.toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'})}</em></div>`;
+}
+function bankDraw(){
+  const el=$('#view .bank');if(!el)return;const d=bankData,g=d.goal;let h='';
+  if(bankView==='main')h=`<div class="bhero"><h2>Банк искорок ✨</h2><div class="bbal"><i>✦</i><span><b>${bankNum(d.balance)}</b><small>Твой баланс</small></span></div>
+      <button class="bpink" data-v="send">➤ Перевести</button><div class="btiles"><button data-v="goal"><i>🐷</i>Копилка</button><button data-v="history"><i>📜</i>История</button><button data-go="clothing_shop"><i>🎁</i>Магазин</button></div>
+      <div class="bbonus"><i>🎁</i><span><b>Ежедневный бонус</b><small>+20 ✨</small></span><button id="bbonus" ${d.bonus?'disabled':''}>${d.bonus?'Получен':'Забрать'}</button></div></div>
+    <div class="bkbox"><b>Последние операции</b>${d.ops.slice(0,4).map(bankOp).join('')||'<p class="muted">Пока пусто</p>'}</div>`;
+  if(bankView==='send'){const friends=Object.keys(profiles).filter(id=>id!==me.id);if(!friends.includes(bankTo))bankTo=friends[0];
+    h=`${bankHead('Перевод искорок')}<div class="bpeople"><span>${avatar(profiles[me.id]||{display_name:'?'},78)}<b>Ты</b></span><i>→</i><span>${avatar(profiles[bankTo]||{display_name:'?'},78)}<b>${bankTo?bankName(bankTo):'Нет друзей'}</b></span></div>
+      <div class="bchips">${friends.map(id=>`<button class="${id===bankTo?'on':''}" data-to="${id}">${bankName(id)}</button>`).join('')}</div>
+      <input id="bsum" type="number" inputmode="numeric" min="1" placeholder="✨ Сумма (есть ${bankNum(d.balance)})"><textarea id="bcom" maxlength="120" placeholder="💬 Комментарий (необязательно). Например: Спасибо!"></textarea>
+      <button class="bpink" id="bsend">➤ Отправить</button>`;}
+  if(bankView==='history'){const f={all:()=>true,in:o=>o.amount>0,transfer:o=>o.kind==='transfer',save:o=>o.kind==='save'};
+    h=`${bankHead('История операций')}<div class="bchips">${[['all','Все'],['in','Пополнения'],['transfer','Переводы'],['save','Копилка']].map(([k,n])=>`<button class="${bankFilter===k?'on':''}" data-f="${k}">${n}</button>`).join('')}</div>
+      <div class="bkbox">${d.ops.filter(f[bankFilter]).map(bankOp).join('')||'<p class="muted">Пока пусто</p>'}</div>`;}
+  if(bankView==='goal'){const pct=g?Math.min(100,Math.round(g.saved/g.target*100)):0;
+    h=`${bankHead('Копилка')}${g?`<div class="bkbox bpig"><i>🐷</i><h3>${esc(g.title)}</h3><div class="bbar"><u style="width:${pct}%"></u></div><b>${bankNum(g.saved)} / ${bankNum(g.target)} ✨</b><p>${pct>=100?'🎉 Цель достигнута!':'Ты ближе к мечте на '+pct+'%!'}</p>
+      <input id="bmove" type="number" inputmode="numeric" min="1" placeholder="Сколько искорок (на балансе ${bankNum(d.balance)})"><button class="bpink" id="bput">＋ Пополнить</button><button class="bsoft" id="btake">Снять</button></div>`:''}
+      <div class="bkbox"><b>${g?'Изменить цель':'Создай копилку'}</b><input id="bt" maxlength="40" placeholder="Название цели" value="${g?esc(g.title):''}"><input id="bg" type="number" inputmode="numeric" min="1" placeholder="Сколько накопить" value="${g?g.target:''}"><button class="bpink" id="bsave">${g?'Сохранить цель':'Создать'}</button></div>`;}
+  el.innerHTML=h;window.scrollTo(0,0);
+  el.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{bankView=b.dataset.v;bankDraw();});
+  el.querySelectorAll('[data-to]').forEach(b=>b.onclick=()=>{const a=$('#bsum').value,c=$('#bcom').value;bankTo=b.dataset.to;bankDraw();$('#bsum').value=a;$('#bcom').value=c;});
+  el.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{bankFilter=b.dataset.f;bankDraw();});
+  el.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));
+  const on=(id,fn)=>{const b=el.querySelector(id);if(b)b.onclick=fn;},num=id=>Math.floor(+el.querySelector(id).value);
+  on('#bbonus',()=>bankDo('bank_bonus',{},'🎁 +20 искорок'));
+  on('#bsend',()=>{const n=num('#bsum');if(!bankTo||!(n>0))return toast('Выбери друга и сумму');if(confirm(`Перевести ${n} ✨ игроку ${profiles[bankTo]?.display_name}?`))bankDo('bank_send',{p_to:bankTo,p_amount:n,p_comment:el.querySelector('#bcom').value},'✅ Отправлено');});
+  on('#bput',()=>{const n=num('#bmove');if(n>0)bankDo('bank_move',{p_delta:n},'🐷 Добавлено в копилку');else toast('Введи сумму');});
+  on('#btake',()=>{const n=num('#bmove');if(n>0)bankDo('bank_move',{p_delta:-n},'Искорки вернулись на баланс');else toast('Введи сумму');});
+  on('#bsave',()=>bankDo('bank_goal',{p_title:el.querySelector('#bt').value,p_target:num('#bg')},'Цель сохранена'));
 }
 function renderGame() {
   if (gameId === 'wordletter') { if (wordGameRoom?.id) { if (!$('#view').classList.contains('wg-screen')) wordGameLastViewKey=''; wgRefresh().catch(wgErr); return; } renderWordLetterGame(); return; }
@@ -3529,7 +3614,7 @@ RELEASES.push({ v: '2026-12-22f', items: ['✨ Плавающее меню, кр
 RELEASES.push({ v: '2026-12-22g', items: ['🛠 Исправлена кнопка «Удалить у себя» в чате'] });
 /* menu, updates */
 function renderUpdates() {
-  $('#view').innerHTML = `<h2>Обновления</h2>${[...RELEASES].reverse().map((r, i) => `<div class="card"><div class="tag">[${String(RELEASES.length - i).padStart(2, '0')}] ${r.v}</div>${r.items.map(x => `<p style="margin:6px 0;line-height:1.4">${x}</p>`).join('')}</div>`).join('')}<div class="card"><div class="tag">▶ Видео-разбор приложения</div><p class="muted">В разработке: подробное видео о том, как устроено приложение.</p></div>`;
+  $('#view').innerHTML = `<h2>Обновления</h2>${[...RELEASES].reverse().map((r, i) => `<div class="card"><div class="tag">[${String(RELEASES.length - i).padStart(2, '0')}] ${r.v}</div>${r.items.map(x => `<p style="margin:6px 0;line-height:1.4">${x}</p>`).join('')}</div>`).join('')}`;
 }
 
 /* quests */
@@ -3579,7 +3664,7 @@ function homeV2() {
     <div class="tag"><i data-lucide="snowflake"></i> До Нового года</div>
     <div class="ny" id="ny"></div><div class="ny-caption">Пусть впереди будет больше тёплых моментов вместе</div>
   </div>
-  <div class="card"><div class="tag">✨ Обновления</div><p class="muted" style="margin:0 0 8px;line-height:1.4">${RELEASES[RELEASES.length - 1].items.slice(0, 3).join(' · ')}</p><button class="btn sm ghost" onclick="go('updates')">Все обновления</button><div class="muted" style="font-size:12px;margin-top:8px">▶ Видео-разбор приложения — в разработке</div></div>`);
+  <div class="card"><div class="tag">✨ Обновления</div><p class="muted" style="margin:0 0 8px;line-height:1.4">${RELEASES[RELEASES.length - 1].items.slice(0, 3).join(' · ')}</p><button class="btn sm ghost" onclick="go('updates')">Все обновления</button></div>`);
   const tk = () => { const e = $('#ny'); if (!e) { clearInterval(homeTimer); return; } const [d, h, m, s] = nyParts(); e.innerHTML = [[d, 'дн'], [h, 'ч'], [m, 'мин'], [s, 'сек']].map(([v, l]) => `<span class="nyb"><b>${v}</b><small>${l}</small></span>`).join(':'); };
   clearInterval(homeTimer); tk(); homeTimer = setInterval(tk, 1000); loadHomeStats();
 }
@@ -3771,7 +3856,7 @@ function homeV3() {
   const tile = (ic, t, g) => `<button class="owtile" onclick="go('${g}')"><i data-lucide="${ic}"></i><span>${t}</span></button>`;
   v.insertAdjacentHTML('afterbegin', `<div class="dash owhome">
     <button class="owuser" onclick="go('profile')">${avatar(my, 52)}<span class="owtx"><b>${nm(my || { display_name: '' })}</b><small>Онлайн</small></span><i data-lucide="chevron-right"></i></button>
-    <div class="owtiles">${tile('calendar-days', 'Календарь', 'calendar')}${tile('image', 'Моменты', 'moments')}${tile('users', 'Участники', 'friends')}${tile('gamepad-2', 'Активности', 'activities')}${tile('lightbulb', 'Доска идей', 'ideas')}${tile('bell', 'Уведомления', 'notifs')}</div>
+    <div class="owtiles">${tile('calendar-days', 'Календарь', 'calendar')}${tile('image', 'Моменты', 'moments')}${tile('users', 'Участники', 'friends')}${tile('gamepad-2', 'Активности', 'activities')}${owOn('bank') ? tile('landmark', 'Банк', 'bank') : ''}${tile('lightbulb', 'Доска идей', 'ideas')}${tile('bell', 'Уведомления', 'notifs')}</div>
     <div class="owstat"><b class="owt"><i data-lucide="star"></i> Статистика</b><div><button onclick="go('rating')"><i data-lucide="star"></i><span>Рейтинг<b id="ow-rank">…</b></span></button><button onclick="go('quests')"><i data-lucide="trophy"></i><span>Задания дня<b id="ow-quests">…</b></span></button></div></div>
     <button class="ownews" onclick="go('updates')"><i data-lucide="megaphone"></i><span><b>Что нового?</b><small>${esc(last.items[0].replace(/^[^\p{L}\p{N}]+/u, ''))}</small></span><i data-lucide="chevron-right"></i></button>
     <aside class="card online3"><div class="oh"><b>Друзья онлайн</b><span class="cnt" id="on3c"></span></div><div id="on3"></div></aside></div>`);
@@ -3789,8 +3874,7 @@ function openMenu() {
   const o = document.createElement('div'); o.className = 'vw owmenu'; o.style.cssText = 'flex-direction:row;justify-content:flex-end'; o.onclick = e => { if (e.target === o) o.remove(); };
   const it = (ic, t, f) => `<button class="mi2" data-f="${f}"><span><i data-lucide="${ic}"></i></span><em>${t}</em><i data-lucide="chevron-right"></i></button>`;
   o.innerHTML = `<div class="drawer"><div class="owbrand">${OW_PLANET}<div><b>OUR WORLD</b><small>Твой виртуальный мир</small></div><button class="owback" id="ow-mx" aria-label="Закрыть"><i data-lucide="x"></i></button></div>
-    <div class="owgroup">${it('newspaper', 'Лента', 'feed')}${it('users', 'Участники', 'friends')}${it('target', 'Задания', 'quests')}${it('gamepad-2', 'Активности', 'activities')}${it('shirt', 'Гардероб', 'wardrobe')}${it('shopping-bag', 'Магазин одежды', 'clothing_shop')}${it('calendar-days', 'Календарь', 'calendar')}${it('lightbulb', 'Доска идей', 'ideas')}${it('bell', 'Уведомления', 'notifs')}${it('star', 'Обновления', 'updates')}${it('settings', 'Настройки', 'profile')}</div>
-    <div class="owdev-t">В разработке</div><div class="owgroup owdev">${['Фоторедактор', 'ИИ-подсчёт калорий', 'Мини-приложения и боты', 'Салют 1 января'].map(x => `<div><i data-lucide="flask-conical"></i>${x} — скоро</div>`).join('')}</div>
+    <div class="owgroup">${it('newspaper', 'Лента', 'feed')}${it('users', 'Участники', 'friends')}${it('target', 'Задания', 'quests')}${it('gamepad-2', 'Активности', 'activities')}${it('shirt', 'Гардероб', 'wardrobe')}${it('shopping-bag', 'Магазин одежды', 'clothing_shop')}${it('calendar-days', 'Календарь', 'calendar')}${it('lightbulb', 'Доска идей', 'ideas')}${it('bell', 'Уведомления', 'notifs')}${it('star', 'Обновления', 'updates')}${owOn('bank') ? it('landmark', 'Банк', 'bank') : ''}${it('settings', 'Настройки', 'profile')}</div>
     <button class="owout" data-f="__out"><i data-lucide="log-out"></i> Выйти</button></div>`;
   document.body.appendChild(o);
   o.querySelector('#ow-mx').onclick = () => o.remove();
@@ -4154,6 +4238,8 @@ function owOldMan(g) {
 /* ---------- лаборатория обновлений ---------- */
 // Новую функцию добавляй сюда с def:'test' и оборачивай в if (owOn('id')) — друзья не увидят её, пока админ не выпустит.
 const OW_FEATURES = [
+  { id: 'vis', title: 'Новый визуал (пробный уголок)', desc: 'Нарядная площадь, снег, край катка и небо', def: 'test', re: /новый визуал/i },
+  { id: 'bank', title: 'Банк OUR WORLD', desc: 'Баланс, переводы, бонус и копилка', def: 'test', re: /Банк OUR WORLD/i },
   { id: 'loader', title: 'Загрузочный экран OUR WORLD', desc: 'Проектирование и реализация: логотип, панорама, прогресс, плавный вход', def: 'test', re: /загрузочн\S* (застав|экран)/i },
   { id: 'map', title: '3D мини-карта', desc: 'Мини-карта и большая карта города', def: 'test', re: /мини-карта|карта города/i },
   { id: 'cafe', title: 'Вход в кафе', desc: 'Отдельный зал с бариста и какао', def: 'test', re: /кафе теперь/i },
@@ -4993,6 +5079,9 @@ function owBookButton(box){
   const top=box.querySelector('.w3top'); if(!top||box.querySelector('.owbook'))return;
   if(!top.querySelector('[style*="flex:1"]'))top.insertAdjacentHTML('beforeend','<span style="flex:1"></span>');
   const b=document.createElement('button');b.className='w3b owbook';b.textContent='📖';b.title='Журнал';box.appendChild(b);
+  const fit=()=>{const x=top.querySelector('.w3b');if(!x||!b.isConnected)return;const r=x.getBoundingClientRect(),o=box.getBoundingClientRect(),cs=getComputedStyle(x);if(!r.width)return;
+    Object.entries({width:r.width+'px',height:r.height+'px',left:(r.left-o.left)+'px',top:(r.bottom-o.top+8)+'px',padding:'0',margin:'0','border-radius':cs.borderRadius,'font-size':cs.fontSize}).forEach(([k,v])=>b.style.setProperty(k,v,'important'));};
+  [0,300,1500].forEach(d=>setTimeout(fit,d));addEventListener('resize',fit);
   b.onclick=()=>{const q=box.querySelector('.owq');if(q){q.remove();owJournal();return;}
     const t=owTasks().at(-1),p=document.createElement('div');p.className='owq';
     p.innerHTML=(t?`<small>${t.title}</small><b>${t.now}</b><p>📍 ${t.where}</p>${t.list?`<p>${(t.list.find(x=>!x[1])||t.list[0])[0]}</p>`:''}`:'<b>Все задания выполнены</b><p>Гуляй по городку!</p>')+'<em>Нажми на журнал ещё раз, чтобы открыть всё</em>';
@@ -5263,7 +5352,7 @@ function owCh2(W){
   sb.auth.getUser().then(({data})=>set(data?.user?.user_metadata?.ow_ch2||{})).catch(()=>set({}));
   const go=s=>{ch2={s,f:0};save();toast(s>11?'📖 Глава 2 пройдена!':'📖 '+CH2[s]);};
   const say=(who,lines,fn,last)=>{W.stop();const D={};lines.forEach((t,i)=>D['n'+i]=[t,[[i<lines.length-1?'Дальше':last||'Хорошо',i<lines.length-1?'n'+(i+1):fn||null]]]);owDialog(who,D,'n0');};
-  let show=-1,now=0;
+  let show=-1,now=0,cafeWait=0;
   const talk={
     mira:{0:()=>say('mira',['Ты принёс её! Но посмотри: звезда потускнела, а внутри больше не горит свет.','Много лет назад она украшала нашу главную ёлку. После одного загадочного события она перестала сиять.','Старая мастерская на окраине города может что-то подсказать. Загляни туда.'],()=>go(1),'Иду'),
           2:()=>say('mira',['Крепкая основа, источник света и праздничное украшение… Начнём с основы.','Отнеси звезду дяде Серёже, он поможет.'],()=>go(3)),
@@ -5276,15 +5365,18 @@ function owCh2(W){
   };
   return {
     use(key){ if(key==='cafe_in'||key==='cafe_out'){const inside=key==='cafe_in';W.stop();const v=document.createElement('div');v.className='owfade';document.body.appendChild(v);setTimeout(()=>v.remove(),900);
-        setTimeout(()=>{mine.position.set(inside?0:-11,0,inside?131.6:12.2);mine.rotation.y=inside?Math.PI:0;W.stop();},350);return true;}
+        setTimeout(()=>{mine.position.set(inside?0:-11,0,inside?131.2:12.8);mine.rotation.y=inside?Math.PI:0;W.stop();},350);return true;}
       if(key==='cocoa'){W.stop();owSfx([523,659,784],'sine',.12,.16);toast('☕ Бариста налила тебе горячее какао с зефиром');return true;}
       if(key.startsWith('ch_')){const i=+key.slice(3),[st,bit,name,x,z]=CH2_ITEMS[i];if(!owCh2Active()||ch2.s!==st||ch2.f>>bit&1||!near(x,z,2.2))return true;owSfx([660,880,1175],'triangle',.09,.14);ch2.f|=1<<bit;toast('✨ '+name);
           const all=CH2_ITEMS.filter(c=>c[0]===st).length;if(ch2.f===(1<<all)-1)go(st===1?2:st+1);else save();return true;}
       if(owCh2Active()&&talk[key]?.[ch2.s]){talk[key][ch2.s]();return true;}
       if(key==='mirag'){say('mirag',['С наступающим! Праздник всё ближе.']);return true;}
       return false; },
-    offer(){ if(owOn('cafe')&&near(-11,11.7,1.5))return ['cafe_in','🚪 Войти в кафе'];if(near(0,132.2,1.3))return ['cafe_out','🚪 Выйти на улицу'];if(near(-.2,129.1,1.3))return ['cocoa','☕ Выпить какао'];if(!owCh2Active())return null;const i=CH2_ITEMS.findIndex(([st,bit,,x,z])=>ch2.s===st&&!(ch2.f>>bit&1)&&near(x,z,1.6));return i<0?null:['ch_'+i,'✋ Подобрать']; },
-    tick(t,npc){ now=t;const on=owCh2Active();items.forEach((m,i)=>{const [st,bit]=CH2_ITEMS[i];m.visible=on&&ch2.s===st&&!(ch2.f>>bit&1);m.rotation.y=t*.8;});
+    offer(){ if(near(-.2,129.1,1.3))return ['cocoa','☕ Выпить какао'];if(!owCh2Active())return null;const i=CH2_ITEMS.findIndex(([st,bit,,x,z])=>ch2.s===st&&!(ch2.f>>bit&1)&&near(x,z,1.6));return i<0?null:['ch_'+i,'✋ Подобрать']; },
+    tick(t,npc){ now=t;
+      if(owOn('cafe')){const x=mine.position.x,z=mine.position.z;
+        if(z<100&&z<11.95&&z>11&&Math.abs(x+11)<.85&&t>cafeWait){cafeWait=t+1.5;this.use('cafe_in');}
+        else if(z>132.15&&Math.abs(x)<1.1&&t>cafeWait){cafeWait=t+1.5;this.use('cafe_out');}}const on=owCh2Active();items.forEach((m,i)=>{const [st,bit]=CH2_ITEMS[i];m.visible=on&&ch2.s===st&&!(ch2.f>>bit&1);m.rotation.y=t*.8;});
       if(npc&&npc.mirag&&npc.mirag.mark)npc.mirag.mark.visible=on&&(ch2.s===7||ch2.s===9);
       const done=owOn('ch2')&&!!ch2&&ch2.s>11;
       if(show>=0){const q=Math.min(1,(t-show)/4),y=1.5+(9.95-1.5)*q*q*(3-2*q);star.visible=halo.visible=true;star.position.set(0,y,-3+Math.sin(q*Math.PI)*3);star.rotation.y=q*12;halo.position.copy(star.position);flash.intensity=q>=1?Math.max(0,3-(t-show-4)*.7):q;
@@ -5294,8 +5386,9 @@ function owCh2(W){
 }
 /* ---------- кафе внутри ---------- */
 function owCafe(scene,solidRects){
+  const hall=new THREE.Mesh(new THREE.BoxGeometry(44,24,34),new THREE.MeshBasicMaterial({color:'#2e1d1a',side:THREE.BackSide,fog:false}));hall.position.set(0,11.9,131);scene.add(hall);
   const g=new THREE.Group(),front=new THREE.Group(),top=new THREE.Group();scene.add(g);g.position.set(11,0,122);
-  const box=(c,x,y,z,w,h,d,p)=>owMesh(p||g,owRound(w,h,d),c,x,y,z),cyl=(c,x,y,z,r,h,p)=>owMesh(p||g,new THREE.CylinderGeometry(r,r,h,18),c,x,y,z),wall=(a,b,c,d)=>solidRects.push({minX:a+11,maxX:b+11,minZ:c+122,maxZ:d+122}),W='#a9c4d2',T='#f7f1e6';
+  const box=(c,x,y,z,w,h,d,p)=>owMesh(p||g,owRound(w,h,d),c,x,y,z),cyl=(c,x,y,z,r,h,p)=>owMesh(p||g,new THREE.CylinderGeometry(r,r,h,18),c,x,y,z),wall=(a,b,c,d)=>solidRects.push({minX:a+11,maxX:b+11,minZ:c+122,maxZ:d+122}),W='#d9a066',T='#f7f1e6';
   box('#b9855a',-11,.04,8,7,.08,6);for(let x=-14;x<-7.6;x+=.7)box('#a8754c',x,.09,8,.04,.02,5.8);
   box(W,-11,1.7,5,7,3.4,.25);[-14.5,-7.5].forEach(x=>box(W,x,1.7,8,.25,3.4,6));
   [-13.35,-8.65].forEach(x=>{box(W,x,.45,11,2.3,.9,.25,g);box(W,x,2.1,11,2.3,2.4,.25,front);const glass=new THREE.Mesh(new THREE.PlaneGeometry(1.6,1.3),new THREE.MeshBasicMaterial({color:'#ffd98a'}));glass.position.set(x,1.85,11.14);front.add(glass);box(T,x,1.85,11.16,.08,1.4,.05,front);box(T,x,1.85,11.16,1.7,.08,.05,front);});
@@ -5306,6 +5399,9 @@ function owCafe(scene,solidRects){
   // стойка и витрина
   box('#7a4a32',-11.6,.55,6.3,3.6,1.1,.7);box(T,-11.6,1.14,6.3,3.8,.1,.85);wall(-13.5,-9.7,5.9,6.7);[-12.9,-12.4,-11.9].forEach((x,i)=>{cyl(['#f4c7a1','#d9465f','#8a5a3a'][i],x,1.3,6.3,.18,.2);cyl('#ffffff',x,1.43,6.3,.19,.07);});box('#cfd8e6',-10.3,1.45,6.3,.6,.55,.45);
   [2,2.6].forEach(y=>{box('#7a4a32',-11,y,5.25,4.6,.08,.3);for(let k=0;k<9;k++)cyl(['#d9465f','#ffffff','#65bca5'][k%3],-13+k*.5,y+.17,5.27,.1,.24);});
+  // обои, ковёр, часы и картины, как дома
+  for(let x=-14;x<-7.6;x+=.55)box('#c98a52',x,1.9,5.14,.14,2.8,.03);box('#7a4a32',-11,.75,5.15,7,.16,.08);[-14.36,-7.64].forEach(x=>{box('#7a4a32',x,.75,8,.08,.16,6);box('#f7f1e6',x,2.2,7,.08,.9,1.2);box('#3f7a5c',x+(x<-11?.05:-.05),2.2,7,.04,.7,1);});
+  box('#a8324a',-11,.11,9.3,2.8,.03,2);box('#f2c46a',-11,.13,9.3,2.3,.02,1.5);cyl('#f7f1e6',-8.3,2.8,5.2,.32,.08).rotation.x=Math.PI/2;box('#2a1d14',-8.3,2.88,5.27,.04,.2,.02);
   // столики
   [[-13.3,8.7],[-8.7,8.2],[-8.9,9.9]].forEach(([x,z])=>{cyl('#e8c9a0',x,.78,z,.5,.07);cyl('#5a3b26',x,.4,z,.06,.75);cyl('#ffffff',x+.15,.9,z,.09,.14);[-.72,.72].forEach(d=>{box('#c8374f',x+d,.45,z,.42,.1,.42);box('#c8374f',x+d*1.25,.8,z,.08,.6,.42);box('#5a3b26',x+d,.22,z,.08,.4,.08);});wall(x-.45,x+.45,z-.45,z+.45);});
   [-13,-11,-9].forEach(x=>{cyl('#4b3142',x,3,7.6,.012,.8);owMesh(g,new THREE.SphereGeometry(.17,14,10),'#ffe7b0',x,2.55,7.6,{emissive:'#ffbe55',emissiveIntensity:1});const q=owGlow('#ffbf66',1.3,.45);q.position.set(x,2.55,7.6);g.add(q);});
@@ -5331,7 +5427,8 @@ function owTarget(){
   }catch(e){return null;}
 }
 function owMap(W){
-  const {mine,scene,renderer}=W,c=document.createElement('canvas');c.width=c.height=240;c.className='owmini';c.title='Карта';W.box.appendChild(c);
+  const {mine,scene,renderer}=W,c=document.createElement('div');c.className='owmini';c.title='Карта';c.innerHTML='<img alt=""><b hidden>!</b><svg viewBox="0 0 24 24"><defs><linearGradient id="owar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff8aa0"/><stop offset="1" stop-color="#e3224a"/></linearGradient></defs><path d="M12 2 20 20 12 15.5 4 20Z" fill="url(#owar)" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg>';W.box.appendChild(c);
+  const pic=c.querySelector('img'),goal=c.querySelector('b'),me_=c.querySelector('svg');
   ['pointerdown','pointerup','touchstart'].forEach(e=>c.addEventListener(e,v=>v.stopPropagation()));
   const cam=new THREE.PerspectiveCamera(30,1,1,700),v=new THREE.Vector3(),snap=document.createElement('canvas');snap.width=snap.height=1024;
   let baked=-1,start=null,last=-9,full=null;
@@ -5339,17 +5436,16 @@ function owMap(W){
     const size=renderer.getSize(new THREE.Vector2()),pr=renderer.getPixelRatio(),f=scene.fog,keep=f&&[f.near,f.far,f.density];
     cam.position.set(0,175,54);cam.lookAt(0,0,-11);if(f){if(f.isFogExp2)f.density=0;else{f.near=900;f.far=1000;}}mine.visible=false;
     renderer.setPixelRatio(1);renderer.setSize(1024,1024,false);renderer.render(scene,cam);snap.getContext('2d').drawImage(renderer.domElement,0,0,1024,1024);
-    renderer.setPixelRatio(pr);renderer.setSize(size.x,size.y,false);mine.visible=true;if(f){if(f.isFogExp2)f.density=keep[2];else{f.near=keep[0];f.far=keep[1];}}baked=t;
+    pic.src=snap.toDataURL('image/jpeg',.85);renderer.setPixelRatio(pr);renderer.setSize(size.x,size.y,false);mine.visible=true;if(f){if(f.isFogExp2)f.density=keep[2];else{f.near=keep[0];f.far=keep[1];}}baked=t;
   }
   const at=(x,z)=>{v.set(x,0,z).project(cam);return [(v.x+1)*512,(1-v.y)*512];};
   const here=()=>mine.position.z>100?[-11,11]:[mine.position.x,mine.position.z];
   function arrow(x,px,py,r){x.save();x.translate(px,py);x.rotate(Math.PI-mine.rotation.y);x.fillStyle='#ff3553';x.strokeStyle='#fff';x.lineWidth=4;x.beginPath();x.moveTo(0,-r*1.3);x.lineTo(r,r);x.lineTo(0,r*.4);x.lineTo(-r,r);x.closePath();x.fill();x.stroke();x.restore();}
   function pin(x,px,py,r,t){x.beginPath();x.arc(px,py,r*(1+.18*Math.sin(t*5)),0,7);x.fillStyle='#ffc93c';x.fill();x.lineWidth=4;x.strokeStyle='#fff';x.stroke();x.fillStyle='#43277e';x.font=`900 ${Math.round(r*1.4)}px system-ui`;x.textAlign='center';x.textBaseline='middle';x.fillText('!',px,py+1);}
-  function mini(t){
-    const x=c.getContext('2d'),[mx,mz]=here(),[px,py]=at(mx,mz),k=(at(mx+10,mz)[0]-px)/10,half=17*k,q=240/(half*2);
-    x.clearRect(0,0,240,240);x.save();x.beginPath();x.arc(120,120,120,0,7);x.clip();x.fillStyle='#2b2250';x.fillRect(0,0,240,240);x.drawImage(snap,(half-px)*q,(half-py)*q,1024*q,1024*q);
-    const g=owTarget();if(g){const [gx,gy]=at(g[0],g[1]),dx=(gx-px)*q,dy=(gy-py)*q,d=Math.hypot(dx,dy),m=Math.min(1,98/(d||1));pin(x,120+dx*m,120+dy*m,15,t);}
-    arrow(x,120,120,11);x.restore();
+  function mini(){
+    const [mx,mz]=here(),[px,py]=at(mx,mz),k=(at(mx+10,mz)[0]-px)/10,S=c.clientWidth||112,q=S/(34*k),h=S/2;
+    pic.style.width=1024*q+'px';pic.style.transform=`translate3d(${h-px*q}px,${h-py*q}px,0)`;me_.style.transform=`rotate(${Math.PI-mine.rotation.y}rad)`;
+    const g=owTarget();goal.hidden=!g;if(g){const [gx,gy]=at(g[0],g[1]),dx=(gx-px)*q,dy=(gy-py)*q,d=Math.hypot(dx,dy),n=Math.min(1,(h-12)/(d||1));goal.style.transform=`translate(${h+dx*n-9}px,${h+dy*n-9}px)`;}
   }
   function big(t){
     const x=full.getContext('2d'),a=at(-43,-11)[0],b=at(43,-11)[0],sw=b-a,sy=(at(0,-60)[1]+at(0,37)[1])/2-sw/2,q=800/sw,P=(u,w)=>{const [i,j]=at(u,w);return [(i-a)*q,(j-sy)*q];};
@@ -5358,17 +5454,64 @@ function owMap(W){
     [...OW_MAP,['Каток',-25,0],['Ёлка',0,-3]].forEach(([n,u,w])=>{const [i,j]=P(u,w),k=Math.max(70,Math.min(730,i));x.strokeText(n,k,j);x.fillText(n,k,j);});
     const [mx,mz]=here(),[px,py]=P(mx,mz),g=owTarget();
     if(g){const [gx,gy]=P(g[0],g[1]);x.setLineDash([12,9]);x.lineWidth=5;x.strokeStyle='#ffc93c';x.beginPath();x.moveTo(px,py);x.lineTo(gx,gy);x.stroke();x.setLineDash([]);pin(x,gx,gy,18,t);}
-    arrow(x,px,py,15);const l=full.parentNode.querySelector('.owgoal');if(l)l.textContent=g?'⭐ Цель: '+g[2]:'Сейчас нет активной цели';
+    arrow(x,px,py,11);const l=full.parentNode.querySelector('.owgoal');if(l)l.textContent=g?'⭐ Цель: '+g[2]:'Сейчас нет активной цели';
   }
   c.onclick=()=>{W.stop();const p=owPanel('<h3>🗺 Карта города</h3><canvas class="owbig" width="800" height="800"></canvas><p class="owgoal"></p><button class="stb main">Закрыть</button>');if(!p)return;full=p.querySelector('canvas');last=-9;if(start!==null&&start-baked>60)baked=-1;p.querySelector('.stb').onclick=()=>p.remove();};
-  return {tick(t){start=t;if(baked<0){if(t<1.5&&!(full&&full.isConnected))return;bake(t);}if(t-last<.15)return;last=t;mini(t);if(full&&full.isConnected)big(t);}};
+  return {tick(t){start=t;if(baked<0){if(t<1.5&&!(full&&full.isConnected))return;bake(t);}mini();if(full&&full.isConnected&&t-last>.25){last=t;big(t);}}};
+}
+/* ---------- пробный уголок в новом визуале ---------- */
+function owVis(W){
+  const {scene}=W,g=new THREE.Group();scene.add(g);let n=17;const R=()=>(n=(n*16807)%2147483647)/2147483647;
+  const snow='#f1f3ff',o=new THREE.Object3D();
+  const box=(c,x,y,z,w,h,d,p)=>owMesh(p||g,owRound(w,h,d),c,x,y,z),ball=(c,x,y,z,r,sy,p)=>{const m=owMesh(p||g,new THREE.SphereGeometry(r,14,10),c,x,y,z);if(sy)m.scale.y=sy;return m;},block=(x,z,r)=>W.solidCircles.push({x,z,r});
+  const many=(geo,mat,list)=>{const m=new THREE.InstancedMesh(geo,mat,list.length),col=new THREE.Color();list.forEach(([x,y,z,sc,sy,c],i)=>{o.position.set(x,y,z);o.scale.set(sc,sc*(sy||1),sc);o.updateMatrix();m.setMatrixAt(i,o.matrix);if(c)m.setColorAt(i,col.set(c));});m.frustumCulled=false;g.add(m);return m;};
+  const sph=r=>new THREE.SphereGeometry(r,10,8),white=new THREE.MeshStandardMaterial({color:snow,roughness:.9,emissive:'#5a5f9a',emissiveIntensity:.18});
+  const caps=[],toys=[],lights=[],green=[];
+  // главная ёлка: снег на ветвях, шары, гирлянда, банты
+  const rad=y=>Math.max(.25,3.45*(1-(y-1.3)/8.1));
+  for(let i=0;i<130;i++){const y=1.5+R()*7.2,a=R()*6.283,r=rad(y)*.93;caps.push([Math.cos(a)*r,y,-3+Math.sin(a)*r,.2+R()*.2,.42]);}
+  for(let i=0;i<70;i++){const y=1.5+i*.103,a=i*2.4,r=rad(y)+.08;toys.push([Math.cos(a)*r,y,-3+Math.sin(a)*r,.15+R()*.06,1,['#e0314b','#f5c542','#4f9cf0','#e0314b'][i%4]]);}
+  for(let i=0;i<260;i++){const q=i/260,y=1.4+q*7.6,a=q*44,r=rad(y)+.1;lights.push([Math.cos(a)*r,y,-3+Math.sin(a)*r,.065,1,'#ffe08a']);}
+  for(let i=0;i<12;i++){const y=2+i*.55,a=i*1.9,r=rad(y)+.16,x=Math.cos(a)*r,z=-3+Math.sin(a)*r;[-1,1].forEach(q=>{const c=owMesh(g,new THREE.ConeGeometry(.17,.36,8),'#d8243f',x+Math.cos(a+1.57)*q*.16,y,z+Math.sin(a+1.57)*q*.16);c.rotation.set(0,-a,q*1.57);});ball('#b8142f',x,y,z,.09);}
+  // подарки под ёлкой и снеговик
+  [[-2.3,-.5,.8,'#d8243f'],[-1.3,.1,.55,'#2f8f6a'],[1.2,.05,.65,'#f0b62e'],[2.4,-.8,.9,'#d8243f'],[-3,-1.9,.6,'#4a6fd0'],[3.1,-2.2,.7,'#2f8f6a']].forEach(([x,z,k,c],i)=>{const p=new THREE.Group();p.position.set(x,0,z);p.rotation.y=i*.7;g.add(p);box(c,0,k/2,0,k,k,k,p);box('#ffe08a',0,k/2,0,k*.18,k*1.04,k*1.04,p);box('#ffe08a',0,k/2,0,k*1.04,k*1.04,k*.18,p);[-1,1].forEach(q=>ball('#ffe08a',q*k*.16,k+.07,0,k*.14,.6,p));block(x,z,k*.6);});
+  const S=new THREE.Group();S.position.set(-4.4,0,2);S.rotation.y=.5;g.add(S);
+  ball(snow,0,.55,0,.6,0,S);ball(snow,0,1.33,0,.43,0,S);ball(snow,0,1.95,0,.31,0,S);owMesh(S,new THREE.CylinderGeometry(.22,.22,.36,18),'#1c1830',0,2.35,0);owMesh(S,new THREE.CylinderGeometry(.34,.34,.05,18),'#1c1830',0,2.18,0);owMesh(S,new THREE.CylinderGeometry(.23,.23,.08,18),'#d8243f',0,2.23,0);
+  owMesh(S,new THREE.ConeGeometry(.06,.34,10),'#ff8a2a',0,1.95,.43).rotation.x=1.57;[-.11,.11].forEach(x=>ball('#14101c',x,2.05,.28,.035,0,S));[1.5,1.32,1.14].forEach(y=>ball('#14101c',0,y,.43,.04,0,S));owMesh(S,new THREE.TorusGeometry(.3,.08,10,24),'#d8243f',0,1.67,0).rotation.x=1.57;box('#d8243f',.16,1.42,.36,.14,.45,.07,S);block(-4.4,2,.65);
+  // два пышных фонаря с бантами и хвоей
+  [[-6.2,-7.2],[6.2,3.8]].forEach(([x,z])=>{const l=new THREE.Group();l.position.set(x,0,z);l.scale.setScalar(1.2);g.add(l);owLamp(l,x,{intensity:1});block(x,z,.35);
+    for(let i=0;i<40;i++){const a=i*.62,y=1.45+i*.022;green.push([x+Math.cos(a)*.17,y*1.2,z+Math.sin(a)*.17,.1]);if(i%5===0)lights.push([x+Math.cos(a)*.27,y*1.2,z+Math.sin(a)*.27,.05,1,'#ffe08a']);}
+    [-1,1].forEach(q=>{const c=owMesh(l,new THREE.ConeGeometry(.24,.5,10),'#d8243f',q*.26,2.3,.16);c.rotation.z=q*1.57;box('#d8243f',q*.12,1.98,.17,.11,.5,.04,l).rotation.z=q*.28;});ball('#b8142f',0,2.3,.2,.11,0,l);});
+  // лавочка под снегом и урна
+  const B=new THREE.Group();B.position.set(6.9,0,-1.2);B.rotation.y=-1.57;g.add(B);
+  [0,.22,.44].forEach(d=>box('#a4632f',0,.55,-.2+d,2,.09,.18,B));[.9,1.15].forEach(y=>box('#a4632f',0,y,-.36,2,.18,.08,B));[-.92,.92].forEach(x=>{box('#221c2e',x,.35,0,.1,.7,.62,B);box('#221c2e',x,.85,-.38,.1,.9,.1,B);box(snow,x,.76,.05,.18,.08,.55,B);});box(snow,0,1.29,-.36,2.05,.11,.17,B);box(snow,-.45,.63,.05,.8,.07,.4,B);
+  W.solidRects.push({minX:6.5,maxX:7.4,minZ:-2.3,maxZ:-.1});
+  owMesh(g,new THREE.CylinderGeometry(.34,.29,.85,16),'#6b4128',6.9,.43,-3.1);[.2,.72].forEach(y=>owMesh(g,new THREE.TorusGeometry(.33,.025,6,24),'#221c2e',6.9,y,-3.1).rotation.x=1.57);ball(snow,6.9,.87,-3.1,.36,.4);block(6.9,-3.1,.4);
+  // пышные заснеженные кусты и сугробы
+  [[-7.6,3.6],[7.8,5.6],[-6.4,-10],[6,-12],[-8.2,-4.6],[8.6,-3.6]].forEach(([x,z])=>{for(let i=0;i<22;i++){const a=R()*6.28,r=R()*.85,y=.25+R()*.45;green.push([x+Math.cos(a)*r,y,z+Math.sin(a)*r,.3+R()*.16]);if(i<9)caps.push([x+Math.cos(a)*r*.8,y+.33,z+Math.sin(a)*r*.8,.27+R()*.16,.5]);if(i%4===0)lights.push([x+Math.cos(a)*(r+.3),y+.15,z+Math.sin(a)*(r+.3),.055,1,'#ffd36a']);}for(let i=0;i<9;i++){const a=i*.7;caps.push([x+Math.cos(a)*1.15,.02,z+Math.sin(a)*1.15,.6+R()*.3,.34]);}block(x,z,.9);});
+  // каток: снег на столбах, хвойная гирлянда и сугробы вокруг
+  const K=OW_RINK,rr=K.r+.35;
+  for(let i=0;i<34;i++){const a=i/34*6.283,b=(i+1)/34*6.283;if(owGate(a))continue;const x=K.x+Math.cos(a)*rr,z=K.z+Math.sin(a)*rr;caps.push([x,1.28,z,.27,.62]);
+    if(i%2===0)caps.push([K.x+Math.cos(a)*(rr+.75),0,K.z+Math.sin(a)*(rr+.75),.55+R()*.4,.35]);if(owGate(b))continue;
+    for(let k=0;k<=8;k++){const q=k/8,c=a+(b-a)*q,y=1.02-Math.sin(q*3.14)*.3,px=K.x+Math.cos(c)*(rr+.17),pz=K.z+Math.sin(c)*(rr+.17);green.push([px,y,pz,.1]);if(k%2)lights.push([px+Math.cos(c)*.1,y-.08,pz+Math.sin(c)*.1,.075,1,'#ffd36a']);}}
+  many(sph(1),white,caps);many(sph(1),new THREE.MeshStandardMaterial({color:'#1f6044',roughness:.9}),green);
+  many(sph(1),new THREE.MeshStandardMaterial({color:'#ffffff',metalness:.55,roughness:.25}),toys);
+  const bulbs=many(sph(1),new THREE.MeshBasicMaterial({color:'#ffffff'}),lights);
+  // звёзды-свечение и объёмное небо по вашим часам
+  const glows=[[0,5,-3,9,.3],[0,1.2,-.4,5,.22],[-25,1,0,12,.16],[-6.2,3.7,-7.2,3.2,.5],[6.2,3.7,3.8,3.2,.5]].map(([x,y,z,k,a])=>{const q=owGlow('#ffb95e',k,a);q.position.set(x,y,z);g.add(q);return q;});
+  let hour=-1,sky=null;
+  const paint=h=>{const night=h<7||h>=19,eve=h<9||h>=16;const c=night?['#0d1246','#2c2f86','#8d5aa8']:eve?['#3b3f9a','#9a6fc0','#ffb08a']:['#4f95e8','#9cccf8','#e9f3ff'];
+    const t=owCanvas(8,512,q=>{const gr=q.createLinearGradient(0,0,0,512);gr.addColorStop(0,c[0]);gr.addColorStop(.34,c[1]);gr.addColorStop(.5,c[2]);gr.addColorStop(1,c[2]);q.fillStyle=gr;q.fillRect(0,0,8,512);});
+    if(!sky){sky=new THREE.Mesh(new THREE.SphereGeometry(215,24,24),new THREE.MeshBasicMaterial({map:t,side:THREE.BackSide,fog:false,depthWrite:false}));sky.renderOrder=-2;g.add(sky);}else{sky.material.map.dispose();sky.material.map=t;}
+    glows.forEach(q=>q.visible=eve);};
+  return {tick(t){const h=new Date().getHours();if(h!==hour){hour=h;paint(h);}bulbs.visible=owLampsOn;}};
 }
 function owStory(W){
   owMiraLoad().then(owStoryHint);
   const storyOn=owOn('story'),miraOn=storyOn&&owOn('mira'),parkOn=owOn('park'),npcOn=id=>id==='mira'?miraOn:id==='mirag'?owOn('ch2'):storyOn;
   const fun=parkOn&&owOn('fun')?owFun(W):{offer:()=>null,tick(){},skate(){},slide(){}};
   const runB=document.createElement('button');runB.className='w3b'+(owRun?' on':'');runB.textContent='🏃';runB.title='Бег';runB.onclick=()=>{owRun=!owRun;runB.classList.toggle('on',owRun);};(W.box.querySelector('#ow-dance')?.parentNode||W.box).appendChild(runB);
-  const dog=owOn('dog')?owDog(W):{pet(){},close:()=>false,tick(){}}, chap=owCh2(W), map=owOn('map')?owMap(W):{tick(){}}, star=owOn('star')?owStar(W):{use:()=>false,offer:()=>null,tick(){},anya(){}};
+  const dog=owOn('dog')?owDog(W):{pet(){},close:()=>false,tick(){}}, chap=owCh2(W), map=owOn('map')?owMap(W):{tick(){}}, vis=owOn('vis')?owVis(W):{tick(){}}, star=owOn('star')?owStar(W):{use:()=>false,offer:()=>null,tick(){},anya(){}};
   const {scene,box,mine}=W;
   const beacon=(txt,color)=>{const c=document.createElement('canvas');c.width=c.height=128;const x=c.getContext('2d');x.fillStyle=color;x.beginPath();x.arc(64,64,54,0,7);x.fill();x.lineWidth=8;x.strokeStyle='#fff';x.stroke();x.fillStyle='#fff';x.font='900 72px system-ui,sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText(txt,64,68);
     const s=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(c),depthTest:false}));s.scale.set(.7,.7,1);scene.add(s);return s;};
@@ -5472,7 +5615,7 @@ function owStory(W){
     if(treeDark===big){treeDark=!big;darkMats.forEach(([m,c])=>m.color.setHex(big?c:0x3b4252));} };
   return {use,talk:()=>use('elena'),tick(t){
     lastT=t; const dt=prevT===null?0:Math.min(.1,Math.max(0,t-prevT));prevT=t;Object.entries(npc).forEach(([id,n])=>stroll(id,n,dt)); if(stStep===null)return;
-    fun.tick(t);dog.tick(t);star.tick(t,npc);chap.tick(t,npc);map.tick(t);toys.forEach((g,i)=>{if(miraOn)owToyTick(g,i,t);else g.visible=false;});gold.visible=false;gold.rotation.y=t*(t<goldSpin?7:.8);gold.position.y=1.15+Math.sin(t*1.6)*.06;
+    fun.tick(t);dog.tick(t);star.tick(t,npc);chap.tick(t,npc);map.tick(t);vis.tick(t);toys.forEach((g,i)=>{if(miraOn)owToyTick(g,i,t);else g.visible=false;});gold.visible=false;gold.rotation.y=t*(t<goldSpin?7:.8);gold.position.y=1.15+Math.sin(t*1.6)*.06;
     if(storyOn&&stStep===1&&mine.position.z<14){owStorySave(2);toast('Главная ёлка погасла… Рядом стоит кто-то встревоженный.');}
     if(storyOn)lights(t);
     const bob=Math.sin(t*3)*.08, want={elena:stStep<3,mark:stStep===3||stStep===5,mira:stStep===6};
@@ -6043,6 +6186,10 @@ html body #toasts .toast{position:static;transform:none;left:auto;top:auto;max-w
   const home = renderHome; renderHome = function (...a) { remember(); return home.apply(this, a); };
   const save = owLabSave; owLabSave = async function (p) { const r = await save(p); remember(); return r; };
 })();
+RELEASES.push({v:'2026-12-27-wide',items:['🏃 Бег стал спокойнее','📖 Кнопка журнала ровно под крестиком','↔️ Горизонтальный режим для планшета и телефона']});
+RELEASES.push({v:'2026-12-27-bank',f:'bank',items:['🏦 Банк OUR WORLD: переводы, бонус и копилка']});
+RELEASES.push({v:'2026-12-27-bank',items:['🧹 Убран раздел «В разработке»','В «Бункере» больше нет «Солнечной вспышки»']});
+RELEASES.push({v:'2026-12-27-vis',f:'vis',items:['✨ Новый визуал: нарядная площадь и край катка']});
 </script>
 </body>
 </html>
