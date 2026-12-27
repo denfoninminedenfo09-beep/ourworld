@@ -665,7 +665,7 @@ html[data-style="v3"] nav{transform:translateZ(0)}
 <style>
 .act-wrap{display:grid;gap:12px;max-width:640px;margin:0 auto}.act-wrap .card{margin:0}
 .gcat{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}.gcat .card{margin:0}
-.gcard{border:0;font:inherit;color:inherit;text-align:left;cursor:pointer}.gcard b,.gcard small{display:block;margin-top:8px}.gcard small{margin-top:2px;opacity:.7}
+.gcard{border:0;font:inherit;color:inherit;text-align:left;cursor:pointer}.gcard b,.gcard small{display:block;margin-top:8px}.gcard small{margin-top:2px;opacity:.7}.gcard .gart{aspect-ratio:16/9;height:auto;min-height:0}.gcard .gart img{display:block;width:100%;height:100%;object-fit:cover;border-radius:18px}.spy-game-tile{overflow:hidden;background:#3b202d!important}.spy-game-tile img{object-position:center 42%}
 .gart{height:130px;border-radius:18px;display:grid;place-items:center}.gart svg{width:56px;height:56px;color:#fff!important}
 .gpage .gart{height:200px}.gpage .btn{width:100%}
 .act-world{text-align:center}.act-world .btn{width:100%}
@@ -3024,7 +3024,10 @@ function setSit(g, on) {
 }
 
 /* ---------- v7: games, wheel, themes, character v2, chat tools, update ---------- */
-const APP_VER = '2026-12-27-ch3';
+const APP_VER = '2026-12-27-health-spy-1';
+RELEASES.push({ v: APP_VER, f: 'photo-ai', items: ['📸 В «Здоровье» добавлено распознавание блюда по фото: продукты, примерный вес, калории и БЖУ'] });
+RELEASES.push({ v: APP_VER, f: 'covers', items: ['🎨 Обновлены обложки игр «Слово на букву» и «Шпион» без растягивания изображений'] });
+RELEASES.push({ v: APP_VER, f: 'spy-design', items: ['🕵️ Новый дизайн «Шпиона»: большая обложка, понятные комнаты и обновлённые кнопки'] });
 let leaderId = null;
 const nm = p => (p.id === leaderId ? '👑 ' : '') + esc(p.display_name);
 async function loadLeader() { const { data } = await sb.from('leaderboard').select('*').order('points', { ascending: false }).limit(1); leaderId = data && data[0] && data[0].points > 0 ? data[0].user_id : null; }
@@ -3255,7 +3258,7 @@ const GAMES = [
 ];
 let gameId = 'wordletter';
 function openGame(id) { gameId = id; go('game'); }
-const gameArt = g => g.id === 'bunker' ? `<img class="bkcover" src="${BK_COVER}" alt="Бункер">` : g.id === 'wordletter' ? `<div class="gart wg-game-tile-art">${wgGameCoverArt('tile')}</div>` : `<div class="gart" style="background:linear-gradient(135deg,${g.bg})"><i data-lucide="${g.icon}"></i></div>`;
+const gameArt = g => g.id === 'bunker' ? `<img class="bkcover" src="${BK_COVER}" alt="Бункер">` : g.id === 'wordletter' ? `<div class="gart wg-game-tile-art">${wgGameCoverArt('tile')}</div>` : g.id === 'spy' ? `<div class="gart spy-game-tile"><img src="/assets/spy-cover.jpg" alt="Шпион"></div>` : `<div class="gart" style="background:linear-gradient(135deg,${g.bg})"><i data-lucide="${g.icon}"></i></div>`;
 function renderGames() {
   $('#view').innerHTML = `${actHead('gamepad-2', 'Игры')}<div class="gcat">${GAMES.map(g => `<button class="card gcard" onclick="openGame('${g.id}')">${gameArt(g)}<b>${g.title}</b><small>${g.short}</small></button>`).join('')}</div>`;
   if (window.lucide) lucide.createIcons();
@@ -4251,6 +4254,9 @@ function owOldMan(g) {
 /* ---------- лаборатория обновлений ---------- */
 // Новую функцию добавляй сюда с def:'test' и оборачивай в if (owOn('id')) — друзья не увидят её, пока админ не выпустит.
 const OW_FEATURES = [
+  { id: 'photo-ai', title: 'Распознавание еды по фото', desc: 'Фото блюда, продукты, примерные граммы, калории и БЖУ', def: 'test', re: /распознаван|фото еды|калори|БЖУ/i },
+  { id: 'covers', title: 'Новые обложки игр', desc: 'Новые обложки «Слова на букву» и «Шпиона»', def: 'test', re: /обложк|Слова на букву|Шпиона/i },
+  { id: 'spy-design', title: 'Новый дизайн «Шпиона»', desc: 'Герой, карточки комнат и экран игры', def: 'test', re: /дизайн.*Шпион|Шпион.*дизайн/i },
   { id: 'ch3', title: 'Глава 3 «Тайна первого снега»', desc: 'Библиотека, следы, шифр, дом Николаса и мини-игры', def: 'test', re: /Глава 3/ },
   { id: 'exit', title: 'Выход из игр', desc: 'Кнопка выхода и возврат в каталог через 5 секунд', def: 'test', re: /^$^/ },
   { id: 'dialogs', title: 'Свои окна вместо системных', desc: 'Подтверждения и ошибки в стиле игры', def: 'test', re: /^$^/ },
@@ -4305,7 +4311,7 @@ function owLab() {
   if (!owAdmin()) return;
   const mine = profiles[me.id].look || {}, flags = mine.owFlags || {}, own = mine.owNotes || [];
   const box = document.createElement('div'); box.className = 'card owlab'; v.prepend(box);
-  box.innerHTML = `<b class="owlab-h"><i data-lucide="flask-conical"></i> Лаборатория</b><p class="muted">Видно только тебе. «Только я» — проверяешь сам, «Всем» — в игре у друзей.</p>
+  box.innerHTML = `<b class="owlab-h"><i data-lucide="flask-conical"></i> Лаборатория</b><p class="muted">Видно только тебе. «Только я» — проверяешь сам, «Всем» — в игре у друзей.</p><button type="button" class="btn sm ghost" id="owlab-check" style="width:100%;margin:0 0 10px">🔄 Проверить обновления</button>
     ${OW_FEATURES.filter(f => owState(f.id) !== 'done').map(f => `<div class="owlab-f"><div><b>${f.title}</b><small>${f.desc}</small></div><div class="owseg">${OW_MODES.map(([k, n]) => `<button type="button" data-f="${f.id}" data-m="${k}" class="${(owDraft[f.id] ? 'live' : owState(f.id)) === k ? 'on ' + k : ''}">${n}</button>`).join('')}</div><button type="button" class="owdone" data-done="${f.id}">✓ Проверено: убрать из списка</button></div>`).join('')}
     <b style="display:block;margin-top:14px">Свои новости</b>
     ${own.map((n, i) => `<div class="owlab-n"><span>${esc(n.t)}</span><button type="button" data-pub="${i}" class="${n.live ? 'on' : ''}">${n.live ? 'Опубликовано' : 'Черновик'}</button><button type="button" data-del="${i}" aria-label="Удалить">✕</button></div>`).join('')}
@@ -4316,6 +4322,7 @@ function owLab() {
   box.querySelectorAll('[data-pub]').forEach(b => b.onclick = () => owLabSave({ owNotes: own.map((n, i) => i === +b.dataset.pub ? { t: n.t, live: !n.live } : n) }));
   box.querySelectorAll('[data-del]').forEach(b => b.onclick = async () => { if (await owConfirm('Удалить новость?')) owLabSave({ owNotes: own.filter((_, i) => i !== +b.dataset.del) }); });
   box.querySelector('#owlab-add').onclick = () => { const t = box.querySelector('#owlab-t').value.trim(); if (t) owLabSave({ owNotes: own.concat({ t, live: false }) }); };
+  box.querySelector('#owlab-check').onclick = () => checkUpdate(true);
   box.querySelector('#owlab-all').onclick = async () => {
     const ready = OW_FEATURES.filter(f => owDraft[f.id]);
     if (!ready.length) return toast('Сначала отметьте «Всем» у нужных функций');
@@ -6229,15 +6236,16 @@ function owzDraw() {
 </script>
 <style id="ow-user-refresh">
 /* Updated visual direction: warm editorial cards with clear mobile actions */
-.spy-hero{background-image:linear-gradient(90deg,rgba(36,20,26,.9) 0%,rgba(61,30,35,.65) 47%,rgba(61,30,35,.18) 100%),url('/assets/spy-cover.jpg')!important;background-size:cover!important;background-position:center 34%!important;min-height:300px!important}
-.spy-hero:before{content:''!important;right:4%!important;bottom:-20px!important;width:42%;height:100%;background:linear-gradient(180deg,transparent,#2c1720aa),url('/assets/spy-cover.jpg') center/cover;border-radius:28px 28px 0 0;opacity:.18!important;font-size:0!important;filter:none!important}
-.spy-hero:after{content:'🕵️'!important;font-size:clamp(42px,9vw,80px)!important;right:7%!important;top:12%!important;color:#fff!important;opacity:.9!important;transform:none!important}
+.spy-hero{background-image:linear-gradient(90deg,rgba(36,20,26,.9) 0%,rgba(61,30,35,.58) 47%,rgba(61,30,35,.18) 100%),url('/assets/spy-cover.jpg')!important;background-size:cover!important;background-position:center 38%!important;min-height:240px!important}
+.spy-hero:before{content:none!important}
+.spy-hero:after{content:'🕵️'!important;font-size:clamp(38px,8vw,70px)!important;right:7%!important;top:10%!important;color:#fff!important;opacity:.9!important;transform:none!important}
 .spy-hero h2{font-size:clamp(38px,7vw,68px)!important;text-shadow:0 4px 18px #160b10}
 .spy-panel{backdrop-filter:blur(8px);background:rgba(255,250,245,.94)!important}
 .spy-btn{background:linear-gradient(135deg,#e9858f,#b94f70)!important;border-color:#a94866!important;box-shadow:0 4px 0 #873c57!important}
 .spy-btn.secondary{background:#fff7ef!important;color:#5b3138!important;border-color:#e7c6b4!important;box-shadow:0 3px 0 #d8b39e!important}
-#view.wg-screen .wg-hero .cov,.gcard .wg-game-tile-art .cov{width:100%;height:100%;min-height:178px;display:block;object-fit:cover;object-position:center;border-radius:20px}
-#view.wg-screen .wg-hero .cov{height:230px;object-position:center 42%}
+#view.wg-screen .wg-hero .cov,.gcard .wg-game-tile-art .cov{width:100%;height:100%!important;min-height:0!important;display:block;object-fit:cover;object-position:center;border-radius:20px}
+.gcard .wg-game-tile-art{height:auto!important;aspect-ratio:16/9!important;min-height:0!important}
+#view.wg-screen .wg-hero .cov{height:230px!important;object-position:center 42%}
 .owh-page{background:linear-gradient(180deg,#fff9f5 0%,#f7e5df 100%)!important;color:#3b2928!important}
 .owh-page:before{content:'';display:block;height:150px;margin:-8px -0px 12px;border-radius:24px;background:linear-gradient(90deg,rgba(63,35,37,.82),rgba(63,35,37,.25)),url('/assets/health-cover.jpg') center 39%/cover;box-shadow:0 12px 30px #7c4d4c22}
 .owh-header{margin-top:-132px;position:relative;padding:12px 10px 66px;color:#fff}.owh-header h1,.owh-header span,.owh-header p{color:#fff!important}.owh-header .owh-back{background:#fff9;color:#3b2928;border-color:#fff8}.owh-mark{background:#fff8!important;color:#8e4f64!important}
@@ -6247,7 +6255,7 @@ function owzDraw() {
 #owh-analyze{background:linear-gradient(135deg,#ed7890,#c84d70)!important;color:#fff!important;border:0!important;border-radius:16px!important;padding:13px!important;font-weight:900}
 #owh-analyze:disabled{opacity:.45}
 .owh-primary{border-radius:15px!important}
-@media(max-width:480px){.owh-page:before{height:130px}.owh-header{margin-top:-116px;padding-bottom:50px}.spy-hero{min-height:250px!important}}
+@media(max-width:480px){.owh-page:before{height:130px}.owh-header{margin-top:-116px;padding-bottom:50px}.spy-hero{min-height:230px!important;padding:22px 18px!important}.spy-hero h2{font-size:42px!important}.spy-hero p{max-width:72%;font-size:13px!important}}
 </style>
 <script id="ow-user-refresh">
 /* Use the supplied editorial covers without changing game mechanics */
@@ -6275,7 +6283,7 @@ html body #view .stq:active{filter:brightness(.92)}html body #view .stq i{width:
 /* Cozy Spy — visual layer isolated to the Spy game */
 .spy-wrap{max-width:1180px;margin:0 auto;padding:12px 14px 34px;color:#382b29}
 .spy-wrap:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 15% 10%,#f8e5d7 0,transparent 45%),linear-gradient(135deg,#d8b8a8,#f5e6d8 55%,#c99f91)}
-.spy-hero{border:1px solid #fff8ee;border-radius:28px;padding:clamp(20px,4vw,38px);background:linear-gradient(110deg,rgba(74,43,39,.94),rgba(126,78,72,.82)),radial-gradient(circle at 75% 20%,#f7d5bf,transparent 38%);color:#fff8ef;position:relative;overflow:hidden;box-shadow:0 14px 34px #4a302b35;min-height:230px}
+.spy-hero{border:1px solid #fff8ee;border-radius:28px;padding:clamp(20px,4vw,38px);background:linear-gradient(110deg,rgba(30,17,24,.9),rgba(88,47,58,.55)),url('/assets/spy-cover.jpg') center/cover;color:#fff8ef;position:relative;overflow:hidden;box-shadow:0 14px 34px #4a302b35;min-height:230px}
 .spy-hero:after{content:"♠";position:absolute;right:7%;top:5%;font-size:clamp(100px,18vw,190px);line-height:1;color:#f6dfc51c;transform:rotate(-15deg)}
 .spy-hero:before{content:"🕵";position:absolute;right:16%;bottom:-25px;font-size:clamp(82px,13vw,142px);filter:drop-shadow(0 12px 10px #24130e55);opacity:.9}
 .spy-hero h2{margin:0 0 6px;font-size:clamp(32px,5vw,54px);letter-spacing:-.04em;position:relative;z-index:1}.spy-hero p{margin:0;opacity:.9;font-size:14px;max-width:420px;position:relative;z-index:1}
