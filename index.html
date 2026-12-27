@@ -870,6 +870,63 @@ html[data-style="v3"] .owhome .owstat{min-width:0}
 <style>html body #view .owmini{width:112px!important;height:112px!important;border-radius:50%!important;inset:70px 10px auto auto!important}.owbook{position:absolute!important;z-index:8;left:12px;top:calc(70px + env(safe-area-inset-top,0px))}html body #view .owq{left:12px;right:auto;top:calc(128px + env(safe-area-inset-top,0px))}html body #view .toybar{top:196px!important}</style>
 </head>
 <body>
+<style id="ow-splash-css">
+#ows{position:fixed;inset:0;z-index:999;background:#0d1236;color:#fff;overflow:hidden;font-family:'Nunito',system-ui,sans-serif;touch-action:none;transition:opacity .6s}
+#ows.out{opacity:0;pointer-events:none}
+#ows .scene{position:absolute;inset:0;width:100%;height:100%;opacity:0;animation:owsScene 1.6s .5s ease-out forwards}
+#ows .logo{position:absolute;left:0;right:0;top:calc(11vh + env(safe-area-inset-top,0px));text-align:center;opacity:0;animation:owsLogo 1s .1s ease-out forwards}
+#ows .logo b{display:block;font-size:clamp(38px,11vw,76px);font-weight:900;font-style:italic;letter-spacing:.02em;text-shadow:0 4px 0 #5b36cf,0 10px 30px #0008}
+#ows .logo span{font-size:13px;letter-spacing:.28em;opacity:.85}
+#ows .bar{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(7vh + env(safe-area-inset-bottom,0px));width:min(360px,76vw);text-align:center;opacity:0;animation:owsLogo .7s 1.1s forwards}
+#ows .bar div{height:10px;border-radius:99px;background:#ffffff33;overflow:hidden;margin-bottom:10px}
+#ows .bar i{display:block;height:100%;width:4%;border-radius:99px;background:linear-gradient(90deg,#ffd257,#ff8a5c,#ef4f7a);transition:width .35s}
+#ows .bar p{margin:0;font-weight:800;font-size:15px;text-shadow:0 2px 8px #000a}
+#ows button{position:absolute;right:14px;top:calc(14px + env(safe-area-inset-top,0px));border:1px solid #fff6;background:#0004;color:#fff;border-radius:99px;padding:8px 14px;font:800 13px 'Nunito',system-ui,sans-serif}
+#ows .fl{position:absolute;top:-10px;width:6px;height:6px;border-radius:50%;background:#fff;opacity:.8;animation:owsSnow linear infinite}
+@keyframes owsLogo{from{opacity:0;margin-top:14px}to{opacity:1;margin-top:0}}
+@keyframes owsScene{from{opacity:0;transform:scale(1.16) translateX(-3%)}to{opacity:1;transform:scale(1)}}
+@keyframes owsSnow{to{transform:translate(30px,105vh)}}
+@media(prefers-reduced-motion:reduce){#ows *{animation-duration:.01s!important;animation-delay:0s!important}#ows .fl{display:none}}
+</style>
+<script id="ow-splash-js">
+/* загрузочная заставка: только SVG и CSS, без картинок */
+window.owSplash = (() => {
+  const win = (x, y) => `<rect x="${x}" y="${y}" width="9" height="12" rx="2" fill="#ffd27a"/>`;
+  const fir = (x, y, s) => `<path d="M${x} ${y - 60 * s}L${x + 22 * s} ${y - 28 * s}H${x + 12 * s}L${x + 28 * s} ${y}H${x - 28 * s}L${x - 12 * s} ${y - 28 * s}H${x - 22 * s}Z" fill="#1f6b52"/>`;
+  const city = () => {
+    let h = '';
+    [[20, 300, 70, 130, '#6a4f8f'], [96, 330, 62, 100, '#8a5570'], [235, 320, 66, 110, '#4f6597'], [308, 290, 74, 140, '#73568c']].forEach(([x, y, w, ht, c]) => { h += `<rect x="${x}" y="${y}" width="${w}" height="${ht}" fill="${c}"/><path d="M${x - 8} ${y}L${x + w / 2} ${y - 36}L${x + w + 8} ${y}Z" fill="#eef4ff"/>`; for (let r = 0; r < 3; r++) for (let k = 0; k < 3; k++) h += win(x + 9 + k * (w - 27) / 2, y + 14 + r * 28); });
+    let lights = ''; for (let i = 0; i < 26; i++) { const t = i / 26; lights += `<circle cx="${198 + Math.sin(i * 2.4) * t * 48}" cy="${262 + t * 140}" r="3.4" fill="${['#ffd257', '#ff6b78', '#6fd7ff', '#8dff8a'][i % 4]}"/>`; }
+    return `<circle cx="318" cy="120" r="30" fill="#fff3c4"/>${[[40, 80], [90, 210], [150, 60], [260, 190], [360, 240], [30, 180]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="1.8" fill="#fff"/>`).join('')}<path d="M0 340L90 230L170 330L250 220L400 350V440H0Z" fill="#33407a"/>${h}<path d="M198 232L232 300H216L250 356H228L264 420H132L168 356H146L180 300H164Z" fill="#1f7a55"/><path d="M198 212l7 14 15 2-11 10 3 15-14-7-14 7 3-15-11-10 15-2Z" fill="#ffd54a"/>${lights}<path d="M0 420Q100 398 200 420T400 412V700H0Z" fill="#eaf2ff"/><path d="M170 420Q200 500 120 700H300Q220 500 228 420Z" fill="#b9b4cf"/>${fir(50, 448, 1.1)}${fir(355, 455, 1.3)}${fir(318, 438, .7)}`;
+  };
+  const room = () => `<rect width="400" height="700" fill="#b7c9ae"/>${[20, 70, 120, 170, 220, 270, 320, 370].map(x => `<rect x="${x}" width="14" height="430" fill="#a9bda0"/>`).join('')}<rect y="430" width="400" height="270" fill="#b9855a"/><rect y="424" width="400" height="12" fill="#6b3a2e"/><rect x="36" y="205" width="110" height="108" rx="6" fill="#6b3a2e"/><rect x="44" y="213" width="94" height="92" fill="#25325f"/><circle cx="112" cy="236" r="11" fill="#fff3c4"/><path d="M44 305Q90 270 138 300V305Z" fill="#eef4ff"/><path d="M91 213v92M44 259h94" stroke="#6b3a2e" stroke-width="5"/><rect x="220" y="280" width="140" height="150" fill="#a4553f"/><rect x="208" y="266" width="164" height="20" rx="4" fill="#6b3a2e"/><path d="M250 430V352Q290 318 330 352V430Z" fill="#2b1512"/><path class="fire" d="M270 430Q260 395 285 372Q285 395 298 385Q322 410 310 430Z" fill="#ff8a2a"/><path d="M280 430Q276 410 292 398Q306 416 298 430Z" fill="#ffe27a"/><ellipse cx="200" cy="560" rx="160" ry="52" fill="#c9505f"/><ellipse cx="200" cy="560" rx="108" ry="32" fill="#f1c45a"/><rect x="40" y="420" width="190" height="62" rx="18" fill="#b4646e"/><rect x="30" y="450" width="212" height="46" rx="16" fill="#c9808a"/>${fir(70, 405, 2.1)}<circle cx="60" cy="370" r="5" fill="#ffd257"/><circle cx="84" cy="345" r="5" fill="#ff6b78"/><circle cx="72" cy="312" r="5" fill="#6fd7ff"/><rect x="255" y="470" width="44" height="36" fill="#2f7fd6"/><rect x="273" y="470" width="8" height="36" fill="#fff1d6"/>`;
+  let el = null;
+  const muted = () => { try { return localStorage.getItem('ow-splash-mute') === '1'; } catch (e) { return false; } };
+  return {
+    show(kind) {
+      el && el.remove();
+      const start = Date.now(); el = document.createElement('div'); el.id = 'ows';
+      el.innerHTML = `<svg class="scene" viewBox="0 0 400 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${kind === 'room' ? room() : '<rect width="400" height="700" fill="#141a48"/>' + city()}</svg>
+        <div class="logo"><b>OUR WORLD</b><span>${kind === 'room' ? 'ДОМАШНИЙ УЮТ' : 'НАШ МИР'}</span></div>
+        <div class="bar"><div><i></i></div><p>Создаём ваш мир...</p></div><button type="button">${muted() ? 'Звук выкл' : 'Звук вкл'}</button>
+        ${[...Array(18)].map((_, i) => `<i class="fl" style="left:${(i * 37) % 100}%;animation-duration:${4 + i % 4}s;animation-delay:-${(i % 7) * .8}s"></i>`).join('')}`;
+      document.body.appendChild(el);
+      const me_ = el, bar = me_.querySelector('.bar i'), btn = me_.querySelector('button');
+      btn.onclick = () => { const m = !muted(); try { localStorage.setItem('ow-splash-mute', m ? '1' : '0'); } catch (e) {} btn.textContent = m ? 'Звук выкл' : 'Звук вкл'; };
+      let p = 4; const t = setInterval(() => { p = Math.min(90, p + (90 - p) * .14); bar.style.width = p + '%'; }, 200);
+      let done = false;
+      return () => { if (done) return; done = true; setTimeout(() => { clearInterval(t); bar.style.width = '100%'; if (!muted() && window.owSfx && navigator.userActivation?.hasBeenActive) window.owSfx([523, 659, 784], 'sine', .1, .08); setTimeout(() => { me_.classList.add('out'); setTimeout(() => me_.remove(), 650); }, 350); }, Math.max(0, 2200 - (Date.now() - start))); };
+    }
+  };
+})();
+(() => { // вход в приложение: один раз за загрузку страницы
+  try { if (localStorage.getItem('ow-loader') !== '1') return; } catch (e) { return; }
+  const done = window.owSplash.show('city'), ready = () => { const v = document.getElementById('view'), a = document.querySelector('input[type=password]'); return (v && v.children.length) || a; };
+  const t = setInterval(() => { if (ready()) { clearInterval(t); done(); } }, 150);
+  setTimeout(() => { clearInterval(t); done(); }, 8000);
+})();
+</script>
+
 <div id="app"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
@@ -2265,11 +2322,10 @@ function renderOutdoorWorld() {
   const wilds=owWilds(scene);
   // Земля и дороги
   add(new THREE.PlaneGeometry(320,320), mat('#e3edf6',.95,'snow',76,76), 0,-.12,0).rotation.x = -Math.PI/2;
-  owPave(scene,new THREE.PlaneGeometry(9,58),0,0,.026);
+  owRoads(scene);
   // Снежные обочины и тротуары
-  [-5.2,5.2].forEach(x => add(new THREE.BoxGeometry(1.3,.16,58),mat('#f0f6fd',.95,'snow',1,30),x,-.01,0));
   // Круглая площадь с каймой
-  owPave(scene,new THREE.CircleGeometry(10,64),0,-3,.03);
+  
 
   // Сугробы: неровные, по обочинам и у домов
   const driftGeo=new THREE.SphereGeometry(1,32,12,0,Math.PI*2,0,Math.PI/2);
@@ -2405,6 +2461,7 @@ function renderOutdoorWorld() {
 
   // Фонари
   const lamps=[];
+  OW_SIDE_LAMPS.forEach(([x,z])=>{const g=new THREE.Group();scene.add(g);g.position.set(x,0,z);solidCircles.push({x,z,r:.25});owLamp(g,x,{intensity:1});});
   [-5.8,5.8].forEach(x=>[-19,-10,0,10,19].forEach(z=>{
     const g=new THREE.Group();scene.add(g);g.position.set(x,0,z);solids.push(g);
     solidCircles.push({x,z,r:.32});
@@ -2819,7 +2876,7 @@ function renderWorld() {
 let nUnread = 0;
 const NICON = { comment: '💬', like: '♥', message: '✉️', post: '📰', event: '📅' };
 function setNB() { const b = $('#nb'); if (b) b.textContent = nUnread || ''; }
-function toast(t) { const d = document.createElement('div'); d.className = 'toast'; d.textContent = t; document.body.appendChild(d); setTimeout(() => d.remove(), 3500); }
+function toast(t) { let w = document.getElementById('toasts'); if (!w) { w = document.createElement('div'); w.id = 'toasts'; document.body.appendChild(w); } if ([...w.children].some(c => c.dataset.t === String(t))) return; const d = document.createElement('div'); d.className = 'toast'; d.dataset.t = t; d.textContent = t; w.appendChild(d); while (w.children.length > 3) w.firstChild.remove(); setTimeout(() => d.remove(), 3500); }
 async function startNotifs() {
   $('#bell').onclick = () => go('notifs');
   const { count } = await sb.from('notifications').select('*', { count: 'exact', head: true }).eq('user_id', me.id).eq('read', false);
@@ -2926,7 +2983,7 @@ function setSit(g, on) {
 }
 
 /* ---------- v7: games, wheel, themes, character v2, chat tools, update ---------- */
-const APP_VER = '2026-12-27-run';
+const APP_VER = '2026-12-27-load';
 let leaderId = null;
 const nm = p => (p.id === leaderId ? '👑 ' : '') + esc(p.display_name);
 async function loadLeader() { const { data } = await sb.from('leaderboard').select('*').order('points', { ascending: false }).limit(1); leaderId = data && data[0] && data[0].points > 0 ? data[0].user_id : null; }
@@ -3139,7 +3196,7 @@ function renderActivities() {
   const card = (to, icon, title, text) => `<button class="card act-row" onclick="go('${to}')"><i data-lucide="${icon}"></i><span><b>${title}</b><small>${text}</small></span><i data-lucide="chevron-right"></i></button>`;
   $('#view').innerHTML = `${owHead('gamepad-2', 'Активности')}<div class="act-wrap">
     <div class="card act-world"><img class="cov" src="${IMG_WORLD}" alt="OUR WORLD"><button class="btn" onclick="go('world')">▶ Играть</button></div>
-    ${card('wardrobe', 'shirt', 'Гардероб', 'Твоя купленная одежда и образы')}${card('clothing_shop', 'shopping-bag', 'Магазин одежды', 'Одежда, обувь и аксессуары за искорки ⭐')}${card('games', 'dices', 'Игры', 'Многопользовательские игры с друзьями')}${owOn('health') ? card('health', 'heart-pulse', 'OUR WORLD HEALTH', 'Анализ еды, калории и дневник питания') : ''}${card('rating', 'trophy', 'Рейтинг', 'Очки и места всех игроков')}</div>`;
+    ${card('wardrobe', 'shirt', 'Гардероб', 'Твоя купленная одежда и образы')}${card('clothing_shop', 'shopping-bag', 'Магазин одежды', 'Одежда, обувь и аксессуары за искорки ⭐')}${card('games', 'dices', 'Игры', 'Многопользовательские игры с друзьями')}${owOn('health') ? card('health', 'heart-pulse', 'Здоровье', 'Анализ еды, калории и дневник питания') : ''}${card('rating', 'trophy', 'Рейтинг', 'Очки и места всех игроков')}</div>`;
   if (window.lucide) lucide.createIcons();
 }
 function renderRating() {
@@ -4097,6 +4154,7 @@ function owOldMan(g) {
 /* ---------- лаборатория обновлений ---------- */
 // Новую функцию добавляй сюда с def:'test' и оборачивай в if (owOn('id')) — друзья не увидят её, пока админ не выпустит.
 const OW_FEATURES = [
+  { id: 'loader', title: 'Загрузочный экран OUR WORLD', desc: 'Проектирование и реализация: логотип, панорама, прогресс, плавный вход', def: 'test', re: /загрузочн\S* (застав|экран)/i },
   { id: 'map', title: '3D мини-карта', desc: 'Мини-карта и большая карта города', def: 'test', re: /мини-карта|карта города/i },
   { id: 'cafe', title: 'Вход в кафе', desc: 'Отдельный зал с бариста и какао', def: 'test', re: /кафе теперь/i },
   { id: 'ch2', title: 'Глава 2 «Возвращение звезды»', desc: 'Мастерская, павильон, Мира и звезда на ёлке', def: 'test', re: /Глава 2/ },
@@ -4108,7 +4166,7 @@ const OW_FEATURES = [
   { id: 'star', title: 'Задание Ани «Старинная звезда»', desc: 'Ратуша, улики, жители и хранилище', def: 'live', re: /звезд|ратуш/i },
   { id: 'dog', title: 'Собака Рекс', desc: 'Пёс и будка в городке', def: 'live', re: /Рекс|собак/i },
   { id: 'santa', title: 'Дед Мороз на диване', desc: 'Остаётся после 20 щелчков выключателем', def: 'live', re: /Мороз/i },
-  { id: 'health', title: 'OUR WORLD HEALTH', desc: 'Фото еды, состав, калории, БЖУ и дневник питания', def: 'test', re: /OUR WORLD HEALTH|дневник питания|калори[йи]|БЖУ|пищев\S* ценност/i }
+  { id: 'health', title: 'Здоровье', desc: 'Фото еды, состав, калории, БЖУ и дневник питания', def: 'test', re: /OUR WORLD HEALTH|раздел[е]? «?Здоровье|дневник питания|калори[йи]|БЖУ|пищев\S* ценност/i }
 ];
 const OW_MODES = [['off', 'Выкл'], ['test', 'Только я'], ['live', 'Всем']];
 const OW_OWNER = 2575227059; // метка аккаунта владельца (без почты в коде)
@@ -4162,6 +4220,14 @@ function owLab() {
 { const _pr = renderProfile; renderProfile = function () { _pr(); if (owAdmin() && !$('#ow-labbtn')) { const h = $('#view .owhead'); h?.insertAdjacentHTML('afterend', '<button class="btn" id="ow-labbtn" style="width:100%;margin-bottom:12px">🧪 Лаборатория обновлений</button>'); const b = $('#ow-labbtn'); if (b) b.onclick = () => go('updates'); } }; }
 { const _h = renderHome; renderHome = function () { owNewsFilter(); return _h(); }; }
 { const _n = showNews; showNews = function (a) { owNewsFilter(); return _n(a); }; }
+
+/* журнал и подсказка обновляются сами, пока открыты */
+let owLiveT = null;
+function owLiveSig() { try { return JSON.stringify(owTasks()) + (stStep || 0); } catch (e) { return ''; } }
+{ const _j = owJournal; owJournal = function () {
+  _j(); clearInterval(owLiveT); let sig = owLiveSig(); const panel = $('#view .stp'); if (!panel) return;
+  owLiveT = setInterval(() => { if (!panel.isConnected) return clearInterval(owLiveT); const now = owLiveSig(); if (now === sig) return; const open = [...panel.querySelectorAll('details')].map(d => d.open), y = panel.scrollTop; _j(); const p = $('#view .stp'); if (p) { p.querySelectorAll('details').forEach((d, i) => d.open = !!open[i]); p.scrollTop = y; } clearInterval(owLiveT); owJournal(); }, 800);
+}; }
 
 /* lucide icons: replaces <i data-lucide> after any render */
 (function () { const run = () => { if (!window.lucide) return; lucide.createIcons(); document.querySelectorAll('svg[data-lucide]').forEach(e => e.removeAttribute('data-lucide')); }; new MutationObserver(() => { clearTimeout(window.__lt); window.__lt = setTimeout(run, 20); }).observe(document.body, { childList: true, subtree: true }); window.addEventListener('load', run); })();
@@ -4650,6 +4716,24 @@ function owLamp(g,px,light){
 }
 const OW_RINK={x:-25,z:0,r:8};
 let owLampsOn=true, owPaveT=null;
+/* ---------- одно общее покрытие дорожек: ничего не накладывается и не мерцает ---------- */
+const OW_ROADS=[[0,0,9,58],[0,-3,19,19],[-10.5,0,11,3.4],[-15.5,-7,3.4,18],[22,-8,33,3.4],[0,-39,74,4],[28,-24,3.4,32],[26,-42,7,6],[-8,12.6,9,2.4],[8,13.4,9,2.4],[-8.5,-8.4,10,2.4],[5.8,-22.7,3,2.6],[16,25.2,25,2.6],[-25,9.8,3.2,3.4],[-25,21,3,22],[-16,21,21,3],
+  [31.4,25.2,7,2.6],[34,27.4,3,4.6],[12,27.6,2.6,4.6],[9,-21,9,2.4],[22,-12.6,2.4,9],[13,-9,3,3]];
+const OW_ROUND=[[0,-3,10.4],[-25,21,5.6],[12,31,3.4],[26,-42,4]];
+const OW_SIDE_LAMPS=[[-12,-2.5],[-17.9,-4],[-17.9,-13],[20,-5.6],[31,-5.6],[37.5,-10.4],[-32,-36.4],[-20,-36.4],[-10,-36.4],[10,-36.4],[20,-36.4],[34,-41.6],[30.4,-17],[30.4,-30],[-12,14.4],[11.5,15.3],[-12,-10.2],[8,27.1],[18,27.1],[23,23.2],[32,23.2],[35.9,28],[10,27.6],[-27.2,14],[-27.2,29],[-11,18.9],[-19,23.1],[24,-13]];
+function owRoads(scene){
+  const X0=-41,Z0=-59,W=82,D=95,k=20;
+  const tex=owCanvas(W*k,D*k,q=>{
+    const shapes=(grow)=>{q.beginPath();OW_ROADS.forEach(([x,z,w,d])=>{const r=Math.min(1,w/2,d/2)*k;const a=(x-w/2-grow-X0)*k,b=(z-d/2-grow-Z0)*k,c=(w+grow*2)*k,e=(d+grow*2)*k;q.moveTo(a+r,b);q.arcTo(a+c,b,a+c,b+e,r);q.arcTo(a+c,b+e,a,b+e,r);q.arcTo(a,b+e,a,b,r);q.arcTo(a,b,a+c,b,r);q.closePath();});OW_ROUND.forEach(([x,z,r])=>{q.moveTo((x+r+grow-X0)*k,(z-Z0)*k);q.arc((x-X0)*k,(z-Z0)*k,(r+grow)*k,0,7);});};
+    shapes(.3);q.fillStyle='#f7fbff';q.fill();shapes(.12);q.fillStyle='#8f8ba8';q.fill();
+    shapes(0);q.save();q.clip();q.fillStyle='#b7b2c9';q.fillRect(0,0,W*k,D*k);
+    let n=5;const R=()=>(n=(n*16807)%2147483647)/2147483647;const cols=['#aca6c2','#bdb8cf','#b2adc6','#c4bfd4'];
+    q.lineWidth=2;q.strokeStyle='#8e89ab';for(let r=0;r*14<D*k;r++)for(let c=-1;c*26<W*k;c++){const x=c*26+(r%2)*13,y=r*14;q.fillStyle=cols[R()*4|0];q.fillRect(x,y,26,14);q.strokeRect(x,y,26,14);}q.restore();
+  });
+  const m=new THREE.Mesh(new THREE.PlaneGeometry(W,D),new THREE.MeshStandardMaterial({map:tex,transparent:true,alphaTest:.5,roughness:.9}));
+  m.rotation.x=-Math.PI/2;m.position.set(X0+W/2,.033,Z0+D/2);m.receiveShadow=true;scene.add(m);
+}
+
 function owPave(g,geo,x,z,y){
   if(!owPaveT){owPaveT=owCanvas(128,128,q=>{q.fillStyle='#a9a6c4';q.fillRect(0,0,128,128);q.strokeStyle='#8582a6';q.lineWidth=3;for(let r=0;r<4;r++)for(let k=0;k<5;k++)q.strokeRect(k*32-(r%2)*16,r*32,32,32);});owPaveT.wrapS=owPaveT.wrapT=THREE.RepeatWrapping;}
   const p=geo.attributes.position,u=geo.attributes.uv;for(let i=0;i<p.count;i++)u.setXY(i,(x+p.getX(i))/3,(p.getY(i)-z)/3);
@@ -4665,9 +4749,7 @@ function owPark(W){
   const sign=(txt,x,y,z,ry,w)=>{const c=document.createElement('canvas');c.width=512;c.height=160;const q=c.getContext('2d');q.fillStyle='#7a4528';q.fillRect(0,0,512,160);q.strokeStyle='#4d2a17';q.lineWidth=14;q.strokeRect(0,0,512,160);q.fillStyle='#fff6d8';q.font='900 56px Nunito,system-ui';q.textAlign='center';q.textBaseline='middle';q.fillText(txt,256,84,480);
     const m=new THREE.Mesh(new THREE.PlaneGeometry(w,w*.31),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(c),side:THREE.DoubleSide}));m.position.set(x,y,z);m.rotation.y=ry;g.add(m);box(snow,x,y+w*.17,z,ry?.2:w,.14,ry?w:.2);[-1,1].forEach(d=>cyl(wood,x+(ry?0:d*w*.4),y/2,z+(ry?d*w*.4:0),.07,.07,y));};
   // мощёные дорожки (кусты и деревья на них не растут)
-  const roads=[[0,0,9,58],[0,-3,19,19]], onPath=(x,z,m)=>roads.some(([a,b,w,d])=>Math.abs(x-a)<w/2+m&&Math.abs(z-b)<d/2+m);
-  [[-10.5,0,11,3.4],[-15.5,-7,3.4,18],[22,-8,33,3.4],[0,-39,74,4],[28,-24,3.4,32],[26,-42,7,6],[-8,12.6,9,2.4],[8,13.4,9,2.4],[-8.5,-8.4,10,2.4],[5.8,-22.7,3,2.6],[16,25.2,25,2.4],[-25,9.8,3.2,3.4],[-25,21,3,22],[-16,21,21,3]].forEach(([x,z,w,d],i)=>{roads.push([x,z,w,d]);owPave(g,new THREE.PlaneGeometry(w,d),x,z,.034+i*.0006);});
-  owPave(g,new THREE.CircleGeometry(5.6,48),-25,21,.043);
+  const roads=OW_ROADS, onPath=(x,z,m)=>roads.some(([a,b,w,d])=>Math.abs(x-a)<w/2+m&&Math.abs(z-b)<d/2+m);
   // каток с деревянным забором и гирляндой
   const K=OW_RINK,ice=owMesh(g,new THREE.CircleGeometry(K.r,64),'#9fd2f5',K.x,.045,K.z,{roughness:.06,metalness:.4,emissive:'#2c5f94',emissiveIntensity:.3});ice.rotation.x=-Math.PI/2;
   ice.material.map=owCanvas(512,512,q=>{const gr=q.createRadialGradient(256,256,20,256,256,260);gr.addColorStop(0,'#ffffff');gr.addColorStop(1,'#b9ddf5');q.fillStyle=gr;q.fillRect(0,0,512,512);let n=11;const R=()=>(n=(n*16807)%2147483647)/2147483647;
@@ -4719,7 +4801,7 @@ function owPark(W){
     const body={x:r[0][0],z:r[0][1],r:.36};W.solidCircles.push(body);let walked=i*7,last=null,move=1;
     return t=>{const dt=last===null?0:Math.min(.1,t-last);last=t;const near=Math.hypot(n.position.x-W.mine.position.x,n.position.z-W.mine.position.z)<1.15;move+=((near?0:1)-move)*.25;if(!near)walked+=dt*1.25;
       let d=walked%total,j=0;while(d>len[j]){d-=len[j];j++;}const a=r[j],b=r[(j+1)%r.length],q=d/len[j],u=n.userData,sw=Math.sin(walked*4.8)*.55*move;n.position.set(a[0]+(b[0]-a[0])*q,0,a[1]+(b[1]-a[1])*q);body.x=n.position.x;body.z=n.position.z;n.rotation.y=near?Math.atan2(W.mine.position.x-n.position.x,W.mine.position.z-n.position.z):Math.atan2(b[0]-a[0],b[1]-a[1]);u.legL.rotation.x=sw;u.legR.rotation.x=-sw;u.armL.rotation.x=-sw;u.armR.rotation.x=sw;};});
-  W.walkers.push(t=>sparks.forEach((sp,i)=>{const a=i*2.4+t*.3,q=(t*.35+i/16)%1;sp.position.set(-25+Math.cos(a)*(.3+q*1.6),3.3-q*2.4+Math.sin(q*Math.PI)*.6,21+Math.sin(a)*(.3+q*1.6));sp.material.opacity=.9*Math.abs(Math.sin(t*4+i));}));
+  sparks.forEach((sp,i)=>{const a=i*Math.PI/8;sp.position.set(-25+Math.cos(a)*1.85,.85,21+Math.sin(a)*1.85);sp.material.opacity=.55;});
   // горка: огни, флажок и снежный фонтан при приземлении
   for(let i=0;i<=12;i++){const q=i/12;[-.68,.68].forEach(d=>bulb(-28+q*8.6,owSlideY(q)+.36,-15+d));}
   cyl(wood,-28.8,5.9,-15,.04,.04,1.2);box('#ffd257',-28.45,6.3,-15,.7,.4,.05);
@@ -4902,6 +4984,8 @@ function owTasks(){
   if(owOn('star')&&stState&&stState.s>0&&stState.s<7){const s=stState.s;const W=['','Ратуша справа от нашего дома: иди по дороге направо. Осмотри четыре места у арки.','Поговори с тремя жителями из списка.','Коробка у ёлки правее гостиницы. Подойди и нажми «Осмотреть».','Покажи находки Ане: она перед кафе, слева от дороги.','Старое хранилище за гостиницей: иди прямо за неё. Подбери звезду.','Вернись к Ане: она перед кафе, слева от дороги.'];
     const PL={hotelier:'у входа гостиницы, справа за площадью',kate:'слева, возле кафе',andrey:'левее большой ёлки'};
     out.push({title:'Старинная звезда',now:owStarText(),where:W[s],list:s===1?['Пустая подставка: слева от арки','Золотая пуговица: справа от арки','Красная ткань: правее, у края ратуши','Следы на снегу: на дороге перед аркой'].map((t,i)=>[t,has(stState.f,i)]):s===2?Object.entries(OW_ASK).map(([id,[bit]])=>[`${OW_NPC[id].name}: ${PL[id]}`,has(stState.f,bit)]):null});}
+  if(owCh2Active()){const s2=ch2.s,WH=['Аня гуляет перед кафе, слева от дороги.','Старая мастерская: справа от нашего дома, по дороге до конца.','Аня гуляет перед кафе.','Дядя Серёжа гуляет возле мастерской в дальнем правом углу.','Старая мастерская: справа от нашего дома, по дороге до конца.','Дядя Серёжа гуляет в дальнем правом углу городка.','Ледяной павильон: справа от нашего дома, рядом с дорогой.','Мира гуляет слева от дороги, недалеко от нашего дома.','Склад (хранилище) за гостиницей.','Мира гуляет слева от дороги, возле нашего дома.','Дядя Серёжа гуляет в дальнем правом углу городка.','Иди с Аней к большой ёлке на площади.'];
+    const need=CH2_ITEMS.filter(([st])=>st===s2);out.push({title:'Глава 2 · Старинная звезда',now:CH2[s2],where:WH[s2]||WH[0],list:need.length>1?need.map(([,bit,name])=>[name,!!(ch2.f>>bit&1)]):null});}
   return out;
 }
 const owCheck=list=>`<ul>${list.map(([t,ok])=>`<li class="${ok?'ok':''}"><i>${ok?'✓':'•'}</i><span>${t}</span></li>`).join('')}</ul>`;
@@ -5054,7 +5138,10 @@ function owStar(W){
    const gh=2.15,gr=1.12,gl=Math.hypot(gh,gr),ga=Math.atan2(gr,gh);[-1,1].forEach(q=>{B(rm,27+q*gh/2,3.12+gr/2,21.72,gl,.12,4.95).rotation.z=-q*ga;B(sm,27+q*gh*.3,3.12+gr*.7+.12,21.72,gl*.55,.08,5).rotation.z=-q*ga;});
    for(let i=0;i<17;i++)P(new THREE.SphereGeometry(.07,8,6),new THREE.MeshBasicMaterial({color:['#ffd66b','#ff6673','#74d9ff','#a6ff8c'][i%4]}),25.25+i*.219,2.74-Math.abs(Math.sin(i*.6))*.14,24.2);
    wall(22.4,31.6,14.4,18.75);wall(25.45,28.55,18.7,19.3);sign('РАТУША',27,3.55,24.35,2.4);}
-  box('#8a5333',23.9,.5,20.3,.7,1,.7);box('#b01f33',23.9,1.05,20.3,.85,.1,.85);wall(23.5,24.3,19.9,20.7);
+  {const tb=(geo,c,y,o)=>owMesh(g,geo,c,23.9,y,20.3,o),C=(a,b,h)=>new THREE.CylinderGeometry(a,b,h,28),gd={emissive:'#6a4a08',emissiveIntensity:.6};
+   tb(C(.34,.42,.07),'#5e3726',.11);tb(C(.07,.09,.72),'#7a4a2c',.5);tb(new THREE.SphereGeometry(.13,16,12),'#7a4a2c',.45);tb(C(.62,.62,.07),'#8a5a36',.9);
+   tb(C(.64,.72,.2),'#a8243a',.85);tb(C(.725,.725,.03),'#f5c542',.75,gd);tb(C(.58,.58,.02),'#fbf6ea',.95);tb(owRound(.5,.12,.5),'#c4223c',1.02);
+   [-1,1].forEach(a=>[-1,1].forEach(b=>owMesh(g,new THREE.SphereGeometry(.04,8,6),'#f5c542',23.9+a*.23,1.03,20.3+b*.23,gd)));}wall(23.5,24.3,19.9,20.7);
   {const hg=new THREE.Group();g.add(hg);hg.scale.set(1.8,1.8,1.8);hg.position.set(-10,0,17.4);const hwall=(a,b,c,d)=>wall(1.8*a-10,1.8*b-10,1.8*c+17.4,1.8*d+17.4);
    const mt=(c,k,rx,ry)=>new THREE.MeshLambertMaterial({color:c,map:owTex(k,rx||1,ry||1)}),log=mt('#8a5a36','wood'),dark=mt('#5a3822','wood'),stone=mt('#8b929e','stone',3,1),roof=mt('#4b3a63','shingle',3,2),snowm=mt('#f2f6ff','snow',3,1),iron=mt('#3a404c','grain'),gold=new THREE.MeshLambertMaterial({color:'#f5c542',emissive:'#8a6210'});
    const P=(geo,m,x,y,z)=>{const o=new THREE.Mesh(geo,m);o.position.set(x,y,z);o.castShadow=true;hg.add(o);return o;},B=(m,x,y,z,w,h,d)=>P(new THREE.BoxGeometry(w,h,d),m,x,y,z),Cy=(m,x,y,z,r,h)=>P(new THREE.CylinderGeometry(r,r,h,14),m,x,y,z);
@@ -5116,11 +5203,49 @@ function owCh2(W){
   const {scene,mine}=W,g=new THREE.Group();scene.add(g);
   const box=(c,x,y,z,w,h,d,p)=>owMesh(p||g,owRound(w,h,d),c,x,y,z),near=(x,z,r)=>Math.hypot(mine.position.x-x,mine.position.z-z)<r;
   const house=new THREE.Group();g.add(house);
-  box('#7a5236',34,1.3,31.6,5,2.6,.25,house);[31.6,36.4].forEach(x=>{box('#8a5f3f',x,.9,29.8,.22,1.8,3.6,house);W.solidRects.push({minX:x-.2,maxX:x+.2,minZ:28,maxZ:31.7});});W.solidRects.push({minX:31.6,maxX:36.4,minZ:31.4,maxZ:31.8});box('#eef4ff',34,2.75,31.2,5.4,.25,1.6,house);box('#5a3b26',34,.55,31.1,2.4,.12,.7,house);
-  const pav={transparent:true,opacity:.75,roughness:.08,metalness:.3,emissive:'#4f9fd0',emissiveIntensity:.35};
-  for(let i=0;i<6;i++){const a=i*Math.PI/3,x=12+Math.cos(a)*2.3,z=31+Math.sin(a)*2.3;owMesh(g,new THREE.CylinderGeometry(.18,.24,2.8,8),'#cdeeff',x,1.4,z,pav);owMesh(g,new THREE.ConeGeometry(.22,.6,6),'#e8f8ff',x,3.1,z,pav);W.solidCircles.push({x,z,r:.3});}
-  owMesh(g,new THREE.ConeGeometry(2.9,1.3,6),'#bfe6ff',12,3.5,31,pav).rotation.y=Math.PI/6;owMesh(g,new THREE.CylinderGeometry(.4,.55,.5,8),'#dff4ff',12,.25,31,pav);
-  [['СТАРАЯ МАСТЕРСКАЯ',34,3.3,31.2],['ЛЕДЯНОЙ ПАВИЛЬОН',12,4.6,31]].forEach(([t,x,y,z])=>{const l=labelSprite(t);l.position.set(x,y,z);l.scale.set(3.2,.8,1);g.add(l);});
+  const mt=(c,k,rx,ry,o)=>new THREE.MeshLambertMaterial(Object.assign({color:c,map:owTex(k,rx||1,ry||1)},o||{}));
+  const P=(par,geo,m,x,y,z)=>{const o=new THREE.Mesh(geo,m);o.position.set(x,y,z);o.castShadow=true;par.add(o);return o;},B=(par,m,x,y,z,w,h,d)=>P(par,new THREE.BoxGeometry(w,h,d),m,x,y,z);
+  const lamp=(x,y,z,c)=>{const h=owGlow(c||'#ffc766',1.6,.6);h.position.set(x,y,z);g.add(h);};
+  // ——— старая мастерская: x 31…37, z 27.4…32.2, открыта к дороге ———
+  {const plank=mt('#8a5c3b','wood',3,2),dark=mt('#4e3222','wood'),stone=mt('#83879a','stone',3,1),brick=mt('#96503f','brick',2,2),snowm=mt('#f2f6ff','snow',3,1),iron=mt('#3b404c','grain'),brass=new THREE.MeshLambertMaterial({color:'#c99a45',emissive:'#4a3408'});
+   const roofM=mt('#5b4152','shingle',4,2,{transparent:true}),capM=mt('#f2f6ff','snow',3,1,{transparent:true}),backM=mt('#80542f','wood',3,2,{transparent:true}),gearM=brass.clone();gearM.transparent=true;
+   B(house,stone,34,.03,29.8,6.2,.06,4.8);[31,37].forEach(x=>{B(house,stone,x,.3,29.8,.34,.6,4.8);B(house,plank,x,1.85,29.8,.24,2.5,4.6);[27.5,29.8,32.1].forEach(z=>B(house,dark,x,1.6,z,.36,3.1,.3));B(house,dark,x,3.05,29.8,.38,.2,4.9);
+     [28.65,30.95].forEach(z=>{const out=x<34?-1:1;B(house,dark,x+out*.14,1.8,z,.06,1.2,1.1);P(house,new THREE.PlaneGeometry(.92,1.02),new THREE.MeshBasicMaterial({map:owWindowTex(z<30?2:11)}),x+out*.18,1.8,z).rotation.y=out*Math.PI/2;B(house,snowm,x+out*.2,1.14,z,.28,.1,1.2);});});
+   const back=B(house,backM,31.9,1.55,27.5,1.8,3.1,.24);B(house,backM,36.1,1.55,27.5,1.8,3.1,.24);
+   back.onBeforeRender=()=>{const under=Math.abs(mine.position.x-34)<3.2&&mine.position.z>25.5&&mine.position.z<33;const a=under?.18:1;[roofM,capM,backM,gearM].forEach(m=>{m.opacity=a;m.depthWrite=!under;});};
+   const run=2.7,rise=1.7,len=Math.hypot(run,rise),ang=Math.atan2(rise,run);
+   [-1,1].forEach(q=>{B(house,roofM,34+q*run/2*1.14,3.15+rise/2-.1,29.8,len*1.14,.16,5.3).rotation.z=-q*ang;B(house,capM,34+q*run*.33,3.15+rise*.68+.13,29.8,len*.62,.1,5.36).rotation.z=-q*ang;});
+   const tri=new THREE.Shape();tri.moveTo(-3,0);tri.lineTo(3,0);tri.lineTo(0,1.85);tri.lineTo(-3,0);const gm=new THREE.ExtrudeGeometry(tri,{depth:.14,bevelEnabled:false});[27.45,32.02].forEach(z=>P(house,gm,backM,34,3.1,z));
+   // большая шестерня на фронтоне и труба
+   const gear=new THREE.Group();gear.position.set(34,3.85,32.28);house.add(gear);P(gear,new THREE.TorusGeometry(.44,.12,10,28),gearM,0,0,0);for(let i=0;i<10;i++){const a=i*Math.PI/5;B(gear,gearM,Math.cos(a)*.6,Math.sin(a)*.6,0,.2,.2,.14).rotation.z=a;}[0,1,2].forEach(i=>{B(gear,gearM,0,0,0,.82,.09,.08).rotation.z=i*Math.PI/3;});
+   B(house,brick,36,4.6,28.6,.7,2.6,.7);B(house,dark,36,5.98,28.6,.86,.18,.86);B(house,snowm,36,6.12,28.6,.8,.12,.8);[0,1,2].forEach(i=>{const s=owGlow('#e8e8f4',.9+i*.45,.4-i*.1);s.position.set(36+i*.25,6.6+i*.7,28.6);g.add(s);});
+   // приоткрытые двери
+   [-1,1].forEach(q=>{const hinge=new THREE.Group();hinge.position.set(34+q*2.85,0,32.15);hinge.rotation.y=q*1.95;house.add(hinge);B(hinge,dark,-q*.7,1.25,0,1.4,2.4,.12);[.55,1.95].forEach(y=>B(hinge,iron,-q*.7,y,0,1.42,.12,.15));B(hinge,plank,-q*.7,1.25,0,.16,2.3,.14).rotation.z=q*.55;});
+   // верстак, полки, инструменты
+   B(house,plank,31.95,.62,28,1.5,.14,.6);[31.4,32.5].forEach(x=>B(house,dark,x,.3,28,.14,.6,.5));[1.45,2.15].forEach(y=>B(house,dark,32,y,27.75,1.5,.09,.34));
+   ['#b0473a','#3f6f9a','#c99a45','#4f8a5c'].forEach((c,i)=>{B(house,mt(c,'grain'),31.45+i*.36,1.65,27.8,.24,.3,.24);P(house,new THREE.CylinderGeometry(.11,.11,.26,12),mt(c,'grain'),31.5+i*.36,2.32,27.8);});
+   [34.9,35.5,36.1].forEach((x,i)=>{x+=.3;B(house,dark,x,1.75,27.68,.08,.9,.06);B(house,iron,x,2.24,27.68,[.36,.16,.26][i],[.16,.34,.1][i],.08);});
+   [[36.3,31.3],[31.7,31.3]].forEach(([x,z])=>{P(house,new THREE.CylinderGeometry(.34,.3,.8,14),plank,x,.45,z);[.18,.72].forEach(y=>P(house,new THREE.CylinderGeometry(.36,.36,.07,14),iron,x,y,z));});
+   [31.05,36.95].forEach(x=>{B(house,iron,x,2.5,32.3,.24,.34,.2);B(house,new THREE.MeshBasicMaterial({color:'#ffd27a'}),x,2.5,32.42,.16,.24,.04);lamp(x,2.5,32.48);});
+   W.solidRects.push({minX:30.8,maxX:31.2,minZ:27.4,maxZ:32.3},{minX:36.8,maxX:37.2,minZ:27.4,maxZ:32.3},{minX:30.8,maxX:32.8,minZ:27.3,maxZ:27.7},{minX:35.2,maxX:37.2,minZ:27.3,maxZ:27.7});}
+  // ——— ледяной павильон: центр 12, 31 ———
+  {const ice=new THREE.MeshPhongMaterial({color:'#bfe8ff',emissive:'#2e6f9e',emissiveIntensity:.35,shininess:110,transparent:true,opacity:.92}),clear=new THREE.MeshPhongMaterial({color:'#d8f4ff',emissive:'#3f86b8',emissiveIntensity:.3,shininess:130,transparent:true,opacity:.42,depthWrite:false,side:THREE.DoubleSide}),white=new THREE.MeshPhongMaterial({color:'#f4fbff',emissive:'#6f9cc0',emissiveIntensity:.3,shininess:100}),glow=new THREE.MeshBasicMaterial({color:'#8ff0ff'});
+   const cx=12,cz=31,R=2.7,Cy=(m,x,y,z,a,b,h,n)=>P(g,new THREE.CylinderGeometry(a,b,h,n||8),m,x,y,z);
+   Cy(white,cx,.05,cz,3.3,3.45,.1,8).rotation.y=Math.PI/8;Cy(ice,cx,.11,cz,2.9,2.9,.04,8).rotation.y=Math.PI/8;
+   const pts=[...Array(8)].map((_,i)=>{const a=Math.PI/8+i*Math.PI/4;return [cx+Math.cos(a)*R,cz+Math.sin(a)*R];});
+   pts.forEach(([x,z],i)=>{Cy(white,x,.3,z,.3,.36,.4);Cy(ice,x,1.75,z,.15,.2,2.5,6);Cy(white,x,3.05,z,.32,.2,.22);P(g,new THREE.OctahedronGeometry(.22),ice,x,3.55,z).scale.y=1.8;W.solidCircles.push({x,z,r:.28});
+     const [x2,z2]=pts[(i+1)%8],mx=(x+x2)/2,mz=(z+z2)/2,span=Math.hypot(x2-x,z2-z),ry=-Math.atan2(z2-z,x2-x);
+     P(g,new THREE.TorusGeometry(span/2-.1,.07,8,24,Math.PI),white,mx,2.15,mz).rotation.y=ry;B(g,ice,mx,3.17,mz,span,.2,.18).rotation.y=ry;
+     for(let k=1;k<6;k++){const u=k/6,h=.2+(k%2)*.22;P(g,new THREE.ConeGeometry(.06,h,6),ice,x+(x2-x)*u,3.06-h/2,z+(z2-z)*u).rotation.x=Math.PI;}
+     const b=owGlow(i%2?'#9fe8ff':'#c9b8ff',.7,.75);b.position.set(mx,3.2,mz);g.add(b);});
+   const dome=Cy(clear,cx,3.8,cz,1.55,2.95,1.05);dome.rotation.y=Math.PI/8;const top=Cy(clear,cx,4.75,cz,.12,1.55,.9);top.rotation.y=Math.PI/8;
+   P(g,new THREE.TorusGeometry(1.55,.07,8,8),white,cx,4.32,cz).rotation.set(Math.PI/2,0,Math.PI/8);
+   pts.forEach(([x,z])=>{const rib=(r0,y0,r1,y1)=>{const ux=(x-cx)/R,uz=(z-cz)/R,a=new THREE.Vector3(cx+ux*r0,y0,cz+uz*r0),b=new THREE.Vector3(cx+ux*r1,y1,cz+uz*r1);P(g,new THREE.TubeGeometry(new THREE.LineCurve3(a,b),1,.05,6),white,0,0,0);};rib(2.95,3.27,1.55,4.32);rib(1.55,4.32,.12,5.2);});
+   Cy(white,cx,5.4,cz,.06,.1,.4);P(g,new THREE.OctahedronGeometry(.3),glow,cx,5.85,cz);lamp(cx,5.85,cz,'#9fe8ff');
+   Cy(white,cx,.2,cz,.5,.65,.18);Cy(ice,cx,.38,cz,.32,.4,.2);lamp(cx,2.6,cz,'#bfefff');
+   [[-1.7,.9],[1.7,.9]].forEach(([dx,dz])=>{B(g,white,cx+dx,.38,cz+dz,.5,.16,1.2);B(g,ice,cx+dx+Math.sign(dx)*.24,.7,cz+dz,.1,.55,1.2);});}
+  [['СТАРАЯ МАСТЕРСКАЯ',34,5.6,32.4],['ЛЕДЯНОЙ ПАВИЛЬОН',12,6.7,31]].forEach(([t,x,y,z])=>{const l=labelSprite(t);l.position.set(x,y,z);l.scale.set(4,1,1);g.add(l);});
+
   const items=CH2_ITEMS.map(([st,bit,name,x,z],i)=>{const m=new THREE.Group();m.position.set(x,0,z);scene.add(m);const put=(geo,c,y)=>owMesh(m,geo,c,0,y,0,{metalness:.5,roughness:.35});
     if(i===0){box('#a33',0,.3,0,.6,.3,.34,m);box('#9aa4b2',0,.55,0,.5,.07,.07,m);}else if(i===1||i===2){box(i===1?'#d9c29a':'#f4ead0',0,.25,0,.5,.04,.36,m).rotation.y=.4;box('#7a5236',0,.29,0,.3,.02,.2,m).rotation.y=.4;}
     else if(i===3){put(new THREE.TorusGeometry(.2,.07,6,10),'#b8924f',.3);}else if(i===4){put(new THREE.TorusGeometry(.24,.035,8,5),'#f5c542',.3);}else if(i===5){box('#cfd8e6',0,.3,0,.42,.1,.16,m);box('#cfd8e6',.18,.42,0,.08,.24,.16,m);}
@@ -5304,7 +5429,9 @@ function owStory(W){
     n.col.x=g.position.x;n.col.z=g.position.z;if(moving)n.step+=dt*6;const sw=moving?Math.sin(n.step)*.5:0;
     if(u.legL){u.legL.rotation.x=sw;u.legR.rotation.x=-sw;u.armL.rotation.x=-sw;u.armR.rotation.x=sw;}g.position.y=moving?Math.abs(Math.sin(n.step))*.04:0;};
   let prevT=null;
-  const toys=owToys(W.scene);if(parkOn)owPark(W);if(!owOn('aurora')){const au=W.scene.getObjectByName('aurora');au&&W.scene.remove(au);}
+  const toys=owToys(W.scene);if(parkOn){try{owPark(W);
+    const sg=(x,z)=>{owMesh(W.scene,new THREE.CylinderGeometry(.09,.11,2,8),'#8a5333',x,1,z);const l=labelSprite('◀ Ледяной городок');l.position.set(x,2.35,z);l.scale.set(3.4,.85,1);W.scene.add(l);};sg(-6.6,20.4);sg(-16.5,21);
+  }catch(e){console.error(e);toast('Ледяной городок не построился: '+e.message);}}if(!owOn('aurora')){const au=W.scene.getObjectByName('aurora');au&&W.scene.remove(au);}
   const gold=new THREE.Group();gold.position.set(-3.6,1.15,-.2);gold.userData.action='story';gold.userData.key='gold';gold.visible=false;W.scene.add(gold);
   owMesh(gold,new THREE.SphereGeometry(.34,32,24),'#f5c542',0,0,0,{metalness:.85,roughness:.2,emissive:'#8a6410',emissiveIntensity:.5});owMesh(gold,new THREE.TorusGeometry(.345,.02,8,32),'#fff2bd',0,0,0).rotation.x=Math.PI/2;
   owMesh(gold,new THREE.CylinderGeometry(.09,.09,.11,12),'#d9a93a',0,.37,0,{metalness:.9});gold.add(owGlow('#ffd35c',1.8,.55));let goldSpin=0;
@@ -5549,13 +5676,13 @@ RELEASES.push({v:'2026-12-25t',items:['⚙️ Настройки комнаты 
 RELEASES.push({v:'2026-12-25u',items:['👥 Выбор числа игроков и 1–5 мест в бункере','↩️ Исправлен возврат в игру']});
 RELEASES.push({v:'2026-12-25v',items:['🔧 Исправлен вход в комнату «Бункера»','🃏 Новые рисованные карточки и обложки катастроф']});
 RELEASES.push({ v: '2026-12-25w', items: ['🏛 Новая ратуша и хранилище', '🚶 Участники сюжета гуляют по городу', '📖 Понятный журнал заданий', '🔧 Мелкие исправления'] });
-RELEASES.push({v:'2026-12-26-health-2',f:'health',items:['🤍 Новый светлый раздел OUR WORLD HEALTH','🥗 Добавление продуктов, редактирование граммовки и расчёт калорий и БЖУ','📖 Дневник питания и поиск продуктов в Open Food Facts']});
+RELEASES.push({v:'2026-12-26-health-2',f:'health',items:['🤍 Новый раздел «Здоровье»','🥗 Добавление продуктов, редактирование граммовки и расчёт калорий и БЖУ','📖 Дневник питания и поиск продуктов в Open Food Facts']});
 RELEASES.push({ v: '2026-12-26-hall', items: ['🏛 Ратуша перестроена, к ней ведёт крытая арка', '📖 Журнал: одно нажатие — куда идти, второе — все задания', '🔧 Исправлены подошвы, брови Деда Мороза и коврик у отеля'] });
 owNewsFilter();
 </script>
 
 <script id="ow-health-stage1">
-/* OUR WORLD HEALTH — Stage 1: light UI, photo preview, editable ingredients, nutrition calculator */
+/* Здоровье — этап 1: light UI, photo preview, editable ingredients, nutrition calculator */
 const OWH_FOODS = [
   {name:'Куриная грудка, приготовленная', kcal:165, p:31, f:3.6, c:0},
   {name:'Рис белый, варёный', kcal:130, p:2.7, f:0.3, c:28.2},
@@ -5689,6 +5816,56 @@ RELEASES.push({v:'2026-12-26-map',items:['🗺 Мини-карта и больш
 RELEASES.push({v:'2026-12-26-lab',items:['🗺 Мини-карта и карта города теперь объёмные']});
 RELEASES.push({v:'2026-12-27-run',items:['🏃 Новая анимация бега','📖 Журнал переехал под кнопку закрытия']});
 RELEASES.push({v:'2026-12-27-run',f:'map',items:['🗺 Круглая карта без лагов показывает, куда идти']});
+/* ---------- «Здоровье»: главная раздела ---------- */
+const OWZ_ART = (() => {
+  const svg = (bg, body) => `<svg viewBox="0 0 200 160" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="200" height="160" fill="${bg}"/>${body}</svg>`;
+  const berry = (x, y, r) => `<circle cx="${x}" cy="${y}" r="${r}" fill="#46568c"/><circle cx="${x - r * .3}" cy="${y - r * .3}" r="${r * .28}" fill="#8c9ccf"/><path d="M${x - 3} ${y - r + 2}l3 3 3-3" stroke="#232f55" stroke-width="2" fill="none"/>`;
+  const straw = (x, y, s, a) => `<g transform="translate(${x} ${y}) rotate(${a}) scale(${s})"><path d="M0 18C-18 6-20-12-8-15C-3-16 0-11 0-11S3-16 8-15C20-12 18 6 0 18Z" fill="#d8394c"/><path d="M-10-13L0-9 10-13 3-19 0-14-3-19Z" fill="#4f8a3a"/>${[[-8, -4], [0, 0], [8, -4], [-4, 8], [4, 8]].map(([a, b]) => `<circle cx="${a}" cy="${b}" r="1.3" fill="#ffd9a0"/>`).join('')}</g>`;
+  return {
+    food: svg('#6d6470', `<ellipse cx="100" cy="140" rx="86" ry="16" fill="#0003"/>${straw(22, 52, 1.2, -30)}${straw(182, 112, 1.3, 25)}${straw(170, 34, .9, 40)}${berry(34, 122, 11)}${berry(176, 70, 9)}<path d="M36 72H164C162 122 134 142 100 142S38 122 36 72Z" fill="#eef1f4"/><path d="M40 92Q100 118 160 92" stroke="#b7c6d3" stroke-width="7" fill="none"/><ellipse cx="100" cy="72" rx="64" ry="24" fill="#fff"/><ellipse cx="100" cy="73" rx="56" ry="19" fill="#c98bb4"/><path d="M74 72Q82 44 100 50Q108 34 116 52Q134 56 124 72Q100 84 74 72Z" fill="#f0c3dd"/>${straw(84, 56, 1, -12)}${berry(122, 70, 9)}${berry(106, 80, 8)}${berry(72, 74, 8)}<path d="M104 40q14-10 22 2q-14 8-22-2Z" fill="#5da24a"/>`),
+    water: svg('#aebfa2', `<ellipse cx="112" cy="140" rx="70" ry="10" fill="#0002"/><rect x="62" y="48" width="48" height="92" rx="14" fill="#eef6f7"/><path d="M68 40h36l6 16H62Z" fill="#eef6f7"/><rect x="72" y="24" width="28" height="18" rx="5" fill="#fff"/><rect x="66" y="74" width="40" height="62" rx="10" fill="#d3e9ee"/><rect x="71" y="52" width="7" height="80" rx="3.5" fill="#fff" opacity=".8"/>${[[92, 90], [84, 112], [98, 122], [90, 66]].map(([a, b]) => `<circle cx="${a}" cy="${b}" r="2.4" fill="#fff"/>`).join('')}<path d="M122 92h38l-5 46q-14 6-28 0Z" fill="#f4fbfb" opacity=".85"/><path d="M125 108h32l-3 28q-13 5-26 0Z" fill="#cfe7ea"/><circle cx="159" cy="92" r="16" fill="#f4d35e"/><circle cx="159" cy="92" r="11" fill="#fff3b8"/>${[0, 1, 2, 3, 4, 5].map(i => `<path d="M159 92L${159 + 11 * Math.cos(i)} ${92 + 11 * Math.sin(i)}" stroke="#f4d35e" stroke-width="2"/>`).join('')}`),
+    move: svg('#d9d0c4', `<rect width="200" height="96" fill="#efe9df"/><ellipse cx="108" cy="134" rx="88" ry="12" fill="#0002"/>${[[52, 34, .82], [18, 58, 1]].map(([x, y, s]) => `<g transform="translate(${x} ${y}) scale(${s})"><path d="M6 46Q4 26 20 22L42 26Q56 4 74 8L88 30Q108 46 134 50Q152 54 152 68L10 70Z" fill="#f7f1ea"/><path d="M6 46Q28 40 40 58L10 64Z" fill="#dcb6ab"/><path d="M118 49Q146 52 152 66L122 66Z" fill="#dcb6ab"/><path d="M8 66H153Q154 82 134 82H20Q6 82 8 66Z" fill="#fff"/><path d="M10 76Q80 90 151 74Q148 84 134 84H22Q12 84 10 76Z" fill="#d8b98c"/><path d="M58 24l22 22M66 18l22 24M50 32l22 20" stroke="#cbb8a6" stroke-width="4" stroke-linecap="round"/></g>`).join('')}`),
+    sleep: svg('#9b86bd', `<ellipse cx="100" cy="136" rx="88" ry="20" fill="#6d5793"/><rect x="34" y="50" width="132" height="76" rx="22" fill="#7a63a6"/><path d="M14 126Q50 108 92 124T188 118V160H14Z" fill="#8a72b5"/><path d="M24 140Q70 126 104 142T180 136" stroke="#6d5793" stroke-width="5" fill="none"/><path d="M112 20C76 22 58 62 76 92C92 120 134 118 150 96C112 108 84 58 112 20Z" fill="#f6f0fb"/>${[[124, 62, 13], [150, 40, 6], [52, 68, 5], [160, 74, 4], [58, 100, 3], [140, 112, 4]].map(([x, y, r]) => `<path d="M${x} ${y - r}l${r * .3} ${r * .7} ${r * .7} ${r * .3}-${r * .7} ${r * .3}-${r * .3} ${r * .7}-${r * .3}-${r * .7}-${r * .7}-${r * .3} ${r * .7}-${r * .3}Z" fill="#fff"/>`).join('')}`)
+  };
+})();
+const owzDay = (d = new Date()) => new Date(d - d.getTimezoneOffset() * 6e4).toISOString().slice(0, 10);
+function owzData() { try { return JSON.parse(localStorage.getItem('ow-health-days-' + (me?.id || 'guest'))) || {}; } catch (e) { return {}; } }
+function owzSet(patch) { const all = owzData(), k = owzDay(); all[k] = Object.assign({}, all[k], patch); try { localStorage.setItem('ow-health-days-' + (me?.id || 'guest'), JSON.stringify(all)); } catch (e) {} owzDraw(); }
+function owzDraw() {
+  const page = document.querySelector('.owh-page'); if (!page) return;
+  let box = document.getElementById('owz'); if (!box) { box = document.createElement('div'); box.id = 'owz'; page.prepend(box); }
+  const all = owzData(), today = all[owzDay()] || {}, goal = +all.goal || 2000, n = v => Math.round(v).toLocaleString('ru-RU');
+  let rows = []; try { rows = JSON.parse(localStorage.getItem('ow-health-diary-' + (me?.id || 'guest'))) || []; } catch (e) {}
+  const t = rows.filter(r => owzDay(new Date(r.date)) === owzDay()).reduce((a, r) => { ['kcal', 'p', 'f', 'c'].forEach(k => a[k] += r.totals[k] || 0); return a; }, { kcal: 0, p: 0, f: 0, c: 0 });
+  const pct = Math.round(t.kcal / goal * 100), water = today.water || 0, steps = today.steps || 0, sleep = today.sleep || 0;
+  const mon = new Date(); mon.setDate(mon.getDate() - (mon.getDay() + 6) % 7);
+  const week = [...Array(7)].map((_, i) => { const d = new Date(mon); d.setDate(mon.getDate() + i); return (all[owzDay(d)] || {}).steps || 0; });
+  const max = Math.max(...week, 1), sum = week.reduce((a, b) => a + b, 0), todayI = (new Date().getDay() + 6) % 7;
+  const card = (cls, key, title, sub, action) => `<button type="button" class="owz-card ${cls}" data-z="${key}">${OWZ_ART[key]}<b>${title}</b><small>${sub}</small><span>${action}<i data-lucide="arrow-up-right"></i></span></button>`;
+  box.innerHTML = `<div class="owz-head"><button type="button" class="owz-back" data-z="back" aria-label="Назад"><i data-lucide="arrow-left"></i></button><span>OUR WORLD / ЗДОРОВЬЕ</span><h1>Твоё здоровье.<em>Твой баланс.</em></h1><p>${new Date().toLocaleDateString('ru-RU', { weekday: 'long', day: 'numeric', month: 'long' }).replace(/^./, c => c.toUpperCase())}</p><div class="owz-mark"><i data-lucide="heart-pulse"></i></div></div>
+    <section class="owz-balance"><div class="owz-top"><div><span>ТВОЙ ДНЕВНОЙ БАЛАНС</span><strong>${n(t.kcal)}</strong><button type="button" data-z="goal">ккал из ${n(goal)} ккал</button></div><div class="owz-ring" style="--p:${Math.min(100, pct)}"><i>${pct}%</i></div></div>
+      <div class="owz-macros"><span class="p">БЕЛКИ<b>${Math.round(t.p)} г</b></span><span class="f">ЖИРЫ<b>${Math.round(t.f)} г</b></span><span class="c">УГЛЕВ.<b>${Math.round(t.c)} г</b></span></div></section>
+    <h2 class="owz-h">Твоё пространство</h2>
+    <div class="owz-grid">${card('a', 'food', 'Питание', 'Твой дневник еды', 'Добавить блюдо')}${card('b', 'water', 'Вода', `${(water / 1000).toLocaleString('ru-RU')} из 2 литров`, '+ стакан 250 мл')}${card('c', 'move', 'Активность', steps ? `${n(steps)} шагов` : 'Шаги не записаны', 'Записать шаги')}${card('d', 'sleep', 'Сон', sleep ? `${Math.floor(sleep / 60)} ч ${sleep % 60} мин` : 'Сон не записан', 'Записать сон')}</div>
+    <section class="owz-week"><div class="owz-wh"><b>Твой прогресс</b><em>Эта неделя</em></div><strong>${n(sum)}</strong><p>Шагов за неделю</p><div class="owz-bars">${week.map((v, i) => `<div><i class="${i === todayI ? 'on' : ''}" style="height:${Math.round(14 + v / max * 70)}px"></i><span>${['Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб', 'Вс'][i]}</span></div>`).join('')}</div></section>
+    <section class="owz-smart"><span>УМНАЯ ЕДА</span><h3>Что ты сегодня ел?</h3><p>Добавь фото блюда и укажи продукты — посчитаем калории и состав.</p><button type="button" data-z="food"><i data-lucide="camera"></i> Добавить еду</button><small>Фото хранится только на этом устройстве, продукты указываются вручную</small></section>`;
+  box.querySelectorAll('[data-z]').forEach(b => b.onclick = () => {
+    const k = b.dataset.z, ask = (q, v) => { const x = prompt(q, v); return x === null ? null : parseFloat(String(x).replace(',', '.').replace(/\s/g, '')); };
+    if (k === 'back') go('activities');
+    if (k === 'food') { const tools = document.getElementById('owz-tools'); tools.hidden = false; tools.scrollIntoView({ behavior: 'smooth' }); }
+    if (k === 'water') owzSet({ water: Math.min(8000, water + 250) });
+    if (k === 'move') { const v = ask('Сколько шагов сегодня?', steps || ''); if (v >= 0) owzSet({ steps: Math.min(100000, Math.round(v)) }); }
+    if (k === 'sleep') { const v = ask('Сколько часов ты спал? Например 8,5', sleep ? sleep / 60 : ''); if (v >= 0 && v <= 24) owzSet({ sleep: Math.round(v * 60) }); }
+    if (k === 'goal') { const v = ask('Твоя дневная цель в ккал', goal); if (v >= 1200 && v <= 6000) { const d = owzData(); d.goal = Math.round(v); try { localStorage.setItem('ow-health-days-' + (me?.id || 'guest'), JSON.stringify(d)); } catch (e) {} owzDraw(); } }
+  });
+  if (window.lucide) lucide.createIcons();
+}
+{ const _rh = renderHealth; renderHealth = function () {
+  _rh(); const page = document.querySelector('.owh-page'); if (!page) return;
+  page.querySelectorAll('.owh-header,.owh-intro').forEach(e => e.remove());
+  const tools = document.createElement('div'); tools.id = 'owz-tools'; tools.hidden = true; tools.append(...page.children); page.append(tools); owzDraw();
+}; }
+{ const _sm = owhSaveMeal; owhSaveMeal = function () { _sm(); owzDraw(); }; }
 </script>
 <style id="ow-health-style">
 .owh-page{max-width:760px;margin:0 auto;padding:8px 0 34px;color:#382b29}
@@ -5821,7 +5998,51 @@ renderGames=function(){
 const _owRenderGame=renderGame;
 renderGame=function(){if(gameId==='spy'){spyOpenGame();return;}_owRenderGame();};
 RELEASES.push({v:'2026-12-27-spy',items:['🕵️ Добавлена новая многопользовательская игра «Шпион»: комнаты на 2–10 игроков, выбор одного или двух шпионов, секретные роли и голосование.']});
+RELEASES.push({ v: '2026-12-27-park', items: ['🛤 Ровные связанные дорожки с фонарями', '🧊 Указатель к ледяному городку, новый столик у ратуши'] });
+RELEASES.push({ v: '2026-12-27-park', f: 'health', items: ['🤍 Раздел «Здоровье» с новым дизайном'] });
+RELEASES.push({ v: '2026-12-27-park', f: 'ch2', items: ['🏚 Новая старая мастерская и ледяной павильон'] });
+RELEASES.push({ v: '2026-12-27-load', f: 'loader', items: ['🏠 Теперь вход в OUR WORLD начинается с уютной комнаты. Мы добавили новую загрузочную заставку с атмосферой нашего мира'] });
 </script>
 
+<style id="ow-toasts">#toasts{position:fixed;left:0;right:0;top:calc(14px + env(safe-area-inset-top,0px));display:flex;flex-direction:column;align-items:center;gap:8px;z-index:90;pointer-events:none;padding:0 10px}
+html body #toasts .toast{position:static;transform:none;left:auto;top:auto;max-width:100%;text-align:center}body:has(.w3.full) #toasts{top:calc(124px + env(safe-area-inset-top,0px))}body:has(.w3.full) #toasts .toast{font-size:13px;padding:8px 14px}</style>
+<style id="ow-zdorovie">
+.owh-page{background:#f3efe4!important;border-radius:28px;padding:14px!important;color:#38292a;font-family:'Nunito',system-ui,sans-serif}
+#owz button{font-family:inherit;color:inherit;cursor:pointer}
+.owz-head{position:relative;display:block;padding:2px 2px 14px}html body #owz h1,html body #owz h2{font-style:normal!important}.owz-back{border:0;background:#fdf9f1;width:36px;height:36px;border-radius:12px;display:grid;place-items:center;margin-bottom:8px}
+.owz-head>span{display:block;font-size:12px;font-weight:800;color:#8f7d70}.owz-head h1{margin:4px 0;font-size:27px;line-height:1.15;color:#38292a!important}.owz-head h1 em{display:block;font-style:normal;font-weight:500}.owz-head p{margin:0;font-size:13px;color:#8f7d70}
+.owz-mark{position:absolute;right:2px;top:44px;width:42px;height:42px;border-radius:14px;background:#fdf9f1;display:grid;place-items:center;color:#b9808c}
+.owz-balance,.owz-week{background:#fdf9f1;border-radius:22px;padding:14px}
+.owz-top{display:flex;justify-content:space-between;align-items:center;gap:10px;padding-bottom:12px;border-bottom:1px solid #e9e2d3}.owz-top span{display:block;font-size:11px;color:#8f7d70}.owz-top strong{display:block;font-size:32px}.owz-top button{border:0;background:none;padding:0;font-size:12px;color:#8f7d70!important;text-decoration:underline dotted}
+.owz-ring{--p:0;width:92px;height:92px;flex:none;border-radius:50%;background:conic-gradient(#c9919d calc(var(--p)*1%),#e8dbd6 0);display:grid;place-items:center}.owz-ring i{width:70px;height:70px;border-radius:50%;background:#fdf9f1;display:grid;place-items:center;font-style:normal;font-weight:800}
+.owz-macros{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}.owz-macros span{border-radius:14px;padding:8px;font-size:10px}.owz-macros b{display:block;font-size:18px;color:#38292a}.owz-macros .p{background:#f5e6e7;color:#a2707c}.owz-macros .f{background:#f3ebd6;color:#98804f}.owz-macros .c{background:#e7ebe2;color:#70816a}
+.owz-h{font-size:19px!important;margin:16px 2px 10px!important;color:#38292a!important}
+.owz-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#owz .owz-card{display:flex;flex-direction:column;align-items:stretch;text-align:left;border:0;border-radius:22px;padding:10px;min-width:0}.owz-card svg{width:100%;aspect-ratio:5/4;border-radius:14px;display:block}.owz-card b{font-size:17px;margin-top:8px}.owz-card small{font-size:12px;opacity:.65;margin:2px 0 8px}.owz-card span{display:flex;justify-content:space-between;align-items:center;font-size:12px;opacity:.75;margin-top:auto}.owz-card span svg{width:15px;height:15px;aspect-ratio:auto;border-radius:0;flex:none}
+.owz-card.a{background:#e7d9d3}.owz-card.b{background:#dfe8e7}.owz-card.c{background:#e9e2d5}.owz-card.d{background:#e6dfe9}
+.owz-week{margin-top:10px}.owz-wh{display:flex;justify-content:space-between;align-items:center}.owz-wh em{font-style:normal;font-size:11px;background:#dcefd8;color:#3f7d44;border-radius:99px;padding:3px 10px}.owz-week>strong{display:block;font-size:30px;margin-top:6px}.owz-week p{margin:0;font-size:12px;color:#8f7d70}
+.owz-bars{display:grid;grid-template-columns:repeat(7,1fr);gap:7px;align-items:end;margin-top:10px}.owz-bars div{display:flex;flex-direction:column;align-items:center;gap:6px}.owz-bars i{width:100%;border-radius:9px;background:#e6d6d2}.owz-bars i.on{background:#c28d99}.owz-bars span{font-size:11px;color:#8f7d70}
+.owz-smart{margin-top:10px;background:#372b2a;color:#f6efe4;border-radius:22px;padding:16px}.owz-smart>span{font-size:10px;font-weight:800;color:#e9cf9a}.owz-smart h3{margin:6px 0!important;font-size:21px;color:#fff!important}.owz-smart p{font-size:13px;opacity:.85;margin:0 0 10px}#owz .owz-smart button{width:100%;display:flex;justify-content:center;align-items:center;gap:8px;border:0;border-radius:16px;padding:13px;background:#f3eee3;color:#372b2a;font-weight:800;font-size:15px}.owz-smart small{display:block;text-align:center;font-size:10.5px;opacity:.6;margin-top:8px}
+#owz-tools{margin-top:12px}
+</style>
+<script id="ow-splash-wrap">
+/* заставка при первом входе в открытый мир и в дом */
+(() => {
+  const seen = {};
+  const remember = () => { try { if (me && Object.keys(profiles).length) localStorage.setItem('ow-loader', owOn('loader') ? '1' : '0'); } catch (e) {} };
+  const wrap = (orig, kind) => function (...args) {
+    remember();
+    if (seen[kind] || !owOn('loader') || document.getElementById('ows')) return orig.apply(this, args);
+    seen[kind] = true;
+    const done = owSplash.show(kind), before = tab;
+    setTimeout(() => { if (tab !== before) return done(); try { orig.apply(this, args); } finally { requestAnimationFrame(() => requestAnimationFrame(done)); setTimeout(done, 4000); } }, 120);
+  };
+  const iv = setInterval(() => { try { if (me && Object.keys(profiles).length) { remember(); clearInterval(iv); } } catch (e) {} }, 500);
+  renderWorld = wrap(renderWorld, 'room');
+  renderOutdoorWorld = wrap(renderOutdoorWorld, 'city');
+  const home = renderHome; renderHome = function (...a) { remember(); return home.apply(this, a); };
+  const save = owLabSave; owLabSave = async function (p) { const r = await save(p); remember(); return r; };
+})();
+</script>
 </body>
 </html>
