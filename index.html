@@ -3052,7 +3052,10 @@ function setSit(g, on) {
 }
 
 /* ---------- v7: games, wheel, themes, character v2, chat tools, update ---------- */
-const APP_VER = '2026-12-28-design';
+const APP_VER = '2026-12-28-liquid-glass-telegram-2';
+RELEASES.push({ v: APP_VER, f: 'liquid-glass', items: ['🫧 Полный Liquid Glass: прозрачные панели, кнопки, нижняя навигация, слайдеры и стеклянные окна во всех разделах'] });
+RELEASES.push({ v: APP_VER, f: 'telegram-chat', items: ['💬 Чаты переработаны под Telegram: список диалогов, поиск, фильтры, полноэкранный чат, пузыри сообщений и нижний composer'] });
+RELEASES.push({ v: APP_VER, f: 'updates-install', items: ['🔄 Обновление можно проверить и установить из Лаборатории обновлений без ручной очистки кеша'] });
 RELEASES.push({ v: APP_VER, f: 'photo-ai', items: ['📸 В «Здоровье» добавлено распознавание блюда по фото: продукты, примерный вес, калории и БЖУ'] });
 RELEASES.push({ v: APP_VER, f: 'covers', items: ['🎨 Обновлены обложки игр «Слово на букву» и «Шпион» без растягивания изображений'] });
 RELEASES.push({ v: APP_VER, f: 'spy-design', items: ['🕵️ Новый дизайн «Шпиона»: большая обложка, понятные комнаты и обновлённые кнопки'] });
@@ -4348,7 +4351,7 @@ function owLab() {
   if (!owAdmin()) return;
   const mine = profiles[me.id].look || {}, flags = mine.owFlags || {}, own = mine.owNotes || [];
   const box = document.createElement('div'); box.className = 'card owlab'; v.prepend(box);
-  box.innerHTML = `<b class="owlab-h"><i data-lucide="flask-conical"></i> Лаборатория</b><p class="muted">Видно только тебе. «Только я» — проверяешь сам, «Всем» — в игре у друзей.</p><button type="button" class="btn sm ghost" id="owlab-check" style="width:100%;margin:0 0 10px">🔄 Проверить обновления</button>
+  box.innerHTML = `<b class="owlab-h"><i data-lucide="flask-conical"></i> Лаборатория</b><p class="muted">Видно только тебе. «Только я» — проверяешь сам, «Всем» — в игре у друзей.</p><div class="owlab-actions"><button type="button" class="btn sm ghost" id="owlab-check">🔄 Проверить обновления</button><button type="button" class="btn sm" id="owlab-install">Установить текущую версию</button></div>
     ${OW_FEATURES.filter(f => owState(f.id) !== 'done').map(f => `<div class="owlab-f"><div><b>${f.title}</b><small>${f.desc}</small></div><div class="owseg">${OW_MODES.map(([k, n]) => `<button type="button" data-f="${f.id}" data-m="${k}" class="${(owDraft[f.id] ? 'live' : owState(f.id)) === k ? 'on ' + k : ''}">${n}</button>`).join('')}</div><button type="button" class="owdone" data-done="${f.id}">✓ Проверено: убрать из списка</button></div>`).join('')}
     <details class="owlab-d"><summary>Свои новости (${own.length})</summary>
     ${own.map((n, i) => `<div class="owlab-n"><span>${esc(n.t)}</span><button type="button" data-pub="${i}" class="${n.live ? 'on' : ''}">${n.live ? 'Опубликовано' : 'Черновик'}</button><button type="button" data-del="${i}" aria-label="Удалить">✕</button></div>`).join('')}
@@ -4362,6 +4365,7 @@ function owLab() {
   box.querySelectorAll('[data-del]').forEach(b => b.onclick = async () => { if (await owConfirm('Удалить новость?')) owLabSave({ owNotes: own.filter((_, i) => i !== +b.dataset.del) }); });
   box.querySelector('#owlab-add').onclick = () => { const t = box.querySelector('#owlab-t').value.trim(); if (t) owLabSave({ owNotes: own.concat({ t, live: false }) }); };
   box.querySelector('#owlab-check').onclick = () => checkUpdate(true);
+  box.querySelector('#owlab-install').onclick = async () => { try { const regs = await navigator.serviceWorker.getRegistrations(); await Promise.all(regs.map(r => r.unregister())); const keys = await caches.keys(); await Promise.all(keys.map(k => caches.delete(k))); } catch (e) {} toast('Обновление установлено. Перезагружаю…'); setTimeout(() => location.reload(), 350); };
   box.querySelector('#owlab-all').onclick = async () => {
     const ready = OW_FEATURES.filter(f => owDraft[f.id]);
     if (!ready.length) return toast('Сначала отметьте «Всем» у нужных функций');
@@ -6669,6 +6673,20 @@ header{border-radius:0 0 28px 28px!important;padding-top:calc(10px + env(safe-ar
 </style>
 <script id="ow-liquid-glass-final-js">
 (() => { let raf=0; document.addEventListener('pointermove',e=>{if(raf)return;raf=requestAnimationFrame(()=>{raf=0;document.documentElement.style.setProperty('--glass-x',`${Math.round(e.clientX / innerWidth * 100)}%`);document.documentElement.style.setProperty('--glass-y',`${Math.round(e.clientY / innerHeight * 100)}%`);});},{passive:true}); document.documentElement.classList.toggle('ow-calm',localStorage.getItem('ow-calm')==='1'); })();
+</script>
+<style id="ow-liquid-glass-system-fix">
+:root{--lg-fill:rgba(255,255,255,.34);--lg-fill-strong:rgba(255,255,255,.56);--lg-line:rgba(255,255,255,.72);--lg-shadow:0 14px 38px rgba(46,32,112,.17)}
+button,.btn,.link,.chip,.file,label.file,.owback,select,input,textarea{background:var(--lg-fill)!important;border:1px solid var(--lg-line)!important;box-shadow:inset 0 1px rgba(255,255,255,.82),0 7px 20px rgba(60,42,130,.1)!important;backdrop-filter:blur(18px) saturate(155%);-webkit-backdrop-filter:blur(18px) saturate(155%)}
+button:hover,.btn:hover,.link:hover,.chip:hover,.file:hover{background:var(--lg-fill-strong)!important;box-shadow:inset 0 1px #fff,0 10px 25px rgba(60,42,130,.16)!important}button:active,.btn:active,.link:active,.chip:active,.file:active{transform:scale(.96)}
+input[type=range]{appearance:none;height:30px;padding:0 2px;background:transparent!important;border:0!important;box-shadow:none!important;accent-color:#7655e8}input[type=range]::-webkit-slider-runnable-track{height:7px;border-radius:99px;background:linear-gradient(90deg,#9b7cf3,#7ad5df 58%,#fff);box-shadow:inset 0 1px 3px #4a328055}input[type=range]::-moz-range-track{height:7px;border-radius:99px;background:linear-gradient(90deg,#9b7cf3,#7ad5df 58%,#fff)}input[type=range]::-webkit-slider-thumb{appearance:none;width:28px;height:28px;margin-top:-10px;border-radius:50%;background:linear-gradient(145deg,#fff,#d9d0ff);border:2px solid #fff;box-shadow:0 4px 14px #4932a855,inset 0 1px #fff}input[type=range]::-moz-range-thumb{width:25px;height:25px;border-radius:50%;background:linear-gradient(145deg,#fff,#d9d0ff);border:2px solid #fff;box-shadow:0 4px 14px #4932a855}
+body.inchat{overflow:hidden!important}body.inchat .wrap{width:100%!important;max-width:none!important;padding:0!important}body.inchat header,body.inchat nav{display:none!important}body.inchat main#view{position:fixed!important;inset:0!important;z-index:100!important;width:100%!important;max-width:none!important;height:100dvh!important;min-height:100dvh!important;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)!important;display:flex!important;flex-direction:column!important;background:linear-gradient(180deg,#dcecf7,#eef5f7)!important}body.inchat .tg-chat-head,body.inchat .chead{flex:0 0 auto!important;border-radius:0 0 24px 24px!important;margin:0!important;padding:10px 12px!important}body.inchat #msgs{flex:1 1 auto!important;height:auto!important;min-height:0!important;overflow-y:auto!important;border-radius:0!important;padding:16px 10px 12px!important}body.inchat .composer{position:relative!important;flex:0 0 auto!important;margin:0!important;border-radius:24px 24px 0 0!important;padding:8px 8px calc(8px + env(safe-area-inset-bottom))!important}body.inchat .inchat .bubble,body.inchat .bubble{background:rgba(255,255,255,.68)!important;border:1px solid rgba(255,255,255,.86)!important;color:#282344!important}body.inchat .bubble.mine{background:rgba(218,250,224,.78)!important;color:#173d2a!important}.inchat .circle{background:linear-gradient(145deg,#dce9ff,#b8d9f2)!important;border:1px solid #fff!important;box-shadow:0 8px 20px #6c8fa544!important}.inchat audio{filter:hue-rotate(165deg) saturate(.7);max-width:220px}
+.owlab-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 10px}.owlab-actions button{width:100%!important;margin:0!important}.owlab{border:1px solid rgba(255,255,255,.8)!important;background:linear-gradient(135deg,rgba(255,255,255,.5),rgba(235,227,255,.42))!important}
+@media(max-width:520px){.owlab-actions{grid-template-columns:1fr}body.inchat .cmf{gap:5px!important}body.inchat .cmf .btn,body.inchat .cmf .file{width:36px!important;height:36px!important;min-width:36px!important;padding:0!important;display:grid!important;place-items:center!important;border-radius:50%!important}body.inchat #ct{font-size:16px!important}}
+</style>
+<script id="ow-liquid-glass-lab-features">
+if (typeof OW_FEATURES !== 'undefined') {
+  [['liquid-glass','Liquid Glass во всём приложении','Прозрачные кнопки, панели, навигация и слайдеры во всех разделах'],['telegram-chat','Telegram-подобные чаты','Полноэкранный список диалогов, поиск, фильтры и composer'],['updates-install','Установка обновлений','Проверка и установка новой версии прямо из лаборатории']].forEach(([id,title,desc])=>{if(!OW_FEATURES.some(f=>f.id===id))OW_FEATURES.push({id,title,desc,def:'test',re:new RegExp(title.split(' ')[0],'i')});});
+}
 </script>
 </body>
 </html>
