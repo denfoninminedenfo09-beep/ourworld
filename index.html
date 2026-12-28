@@ -2598,7 +2598,7 @@ function renderOutdoorWorld() {
   }
 
   // Снежинки: отдельная динамическая геометрия
-  const snowCount=quality==='low'?450:900;
+  const snowCount=0;
   const snowGeo=new THREE.BufferGeometry(), snowPos=new Float32Array(snowCount*3), snowVel=[];
   for(let i=0;i<snowCount;i++){
     snowPos[i*3]=(Math.random()-.5)*48;
@@ -6707,5 +6707,9 @@ body:not(.inchat){padding-bottom:calc(106px + env(safe-area-inset-bottom))!impor
 <style id="ow-readable-text">
 body{color:#241b3b!important;font-weight:500;line-height:1.45}h1,h2,h3,b,strong{color:#201733!important;font-weight:850!important}p,.muted,small{line-height:1.45}.muted{color:#554d70!important;opacity:1!important;font-weight:600}.tag,.owhead b,.tg-top h2,.tg-top small{color:#2d2252!important;text-shadow:0 1px #ffffffaa}.btn,.link,.chip,button,.file{font-weight:800!important;letter-spacing:.005em}.btn{color:#fff!important;text-shadow:0 1px 2px #28165a88}.btn.ghost,.link,.chip,.file{color:#332650!important;text-shadow:0 1px #fff9}.m,.m .mb,.m .who{font-size:16px!important;line-height:1.5!important}.m .who{font-weight:900!important;color:#5a3faa!important}.m .t,.m .t button{font-size:11px!important;font-weight:700!important}.m.mine .mb{font-weight:550}.tg-search input,.music-link-row input,input,textarea,select{color:#231b3d!important;font-weight:650!important}.tg-search input::placeholder,input::placeholder,textarea::placeholder{color:#625b78!important;opacity:1}.owtile b,.ownews b,.owstat b,.owuser b,.fcard b,.act-row b{font-weight:900!important;color:#241b45!important}.owtile small,.ownews small,.act-row small{color:#5c5374!important;font-weight:650}.music-hero h1,.music-hero p,.music-hero small{color:#fff!important;text-shadow:0 2px 10px #2b1b5c66}.music-track b{color:#2a2048!important;font-weight:900}.music-track small{color:#5c5374!important}.w3b{font-weight:900!important;letter-spacing:.02em}.owlab-h{font-weight:950!important;color:#2a1c52!important}.owlab p{color:#554d70!important;font-weight:650}.ow-ach b,.ow-ach small{color:inherit!important}.ow-ach-status{font-weight:950!important}
 </style>
+<style id="ow-no-open-world-snow">#ows .fl,#ows canvas.snow,#ows .snowflakes{display:none!important}</style><style id="ow-visible-music-entry-css">.ow-music-entry{width:100%;display:flex;align-items:center;gap:12px;text-align:left;margin:0 0 14px;padding:15px 16px!important;background:linear-gradient(135deg,rgba(124,91,225,.42),rgba(70,186,213,.36))!important;border-radius:24px!important}.ow-music-note{width:42px;height:42px;display:grid;place-items:center;border-radius:50%;background:#ffffff80;color:#5c3cb2;font-size:25px}.ow-music-entry span:nth-child(2){flex:1}.ow-music-entry b,.ow-music-entry small{display:block}.ow-music-entry small{color:#5d5375;font-weight:650;margin-top:3px}.ow-music-arrow{font-size:28px;color:#6542b7}</style>
+<script id="ow-visible-music-entry">
+(() => { const base=render; render=function(){base(); if(tab==='home')setTimeout(()=>{const v=$('#view');if(!v||$('#ow-music-entry'))return;const x=document.createElement('button');x.id='ow-music-entry';x.className='card ow-music-entry';x.type='button';x.innerHTML='<span class="ow-music-note">♪</span><span><b>Музыка</b><small>Яндекс Музыка и атмосфера OUR WORLD</small></span><span class="ow-music-arrow">›</span>';x.onclick=()=>go('music');v.prepend(x)},0)};})();
+</script>
 </body>
 </html>
