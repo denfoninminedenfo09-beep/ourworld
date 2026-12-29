@@ -6,7 +6,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#F5EFE4">
 <meta name="apple-mobile-web-app-title" content="OUR WORLD">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="icon" type="image/png" href="/icon-192.png">
@@ -6919,7 +6919,17 @@ RELEASES.push({v:'2026-12-29-homes',t:'Порядок в разделах',f:'ti
 RELEASES.push({v:'2026-12-29-homes',t:'Исправления',items:['📖 Журнал показывает главу 3 без «undefined»','🏮 Убраны двойные фонари']});
 </script>
 <style id="ow-h5-css">
-body.ow-h5{background:#6174c9!important;padding:0!important;min-height:100dvh}
+/* Full-bleed home screen: artwork continues behind the system status area. */
+html,body{min-height:100%;}
+body.ow-h5{background:#6174c9!important;padding:0!important;padding-top:0!important;min-height:100vh;min-height:100dvh;}
+body.ow-h5 #app,body.ow-h5 .wrap,body.ow-h5 #view{margin-top:0!important;padding-top:0!important;}
+body.ow-h5 .owpl5:not(.h5nav){padding-top:0!important;}
+body.ow-h5 .owpl5 .sofa{display:none!important;}
+body.ow-h5 .owpl5:not(.h5nav){padding-bottom:calc(min(11.6vw,56px) + env(safe-area-inset-bottom,0px))!important;}
+body.ow-h5 .owpl5.h5nav{padding-bottom:env(safe-area-inset-bottom,0px)!important;}
+body.ow-h5 .owpl5.h5nav>div{line-height:0;}
+body.ow-h5{overscroll-behavior-y:contain;}
+
 body.ow-h5 header,body.ow-h5 .owgar,body.ow-h5 nav,body.ow-h5 #ow-music-entry,body.ow-h5 #ow-home4,body.ow-h5::before,body.ow-h5::after{display:none!important}
 body.ow-h5 .wrap,body.ow-h5 #view{padding:0!important;margin:0 auto!important;max-width:480px!important;width:100%!important;background:none!important;animation:none!important;transform:none!important}
 .owpl5{container-type:inline-size;position:relative;font-family:'Nunito',system-ui,sans-serif}
