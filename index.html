@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="theme-color" content="#6174c9">
+<meta name="theme-color" content="#F5EFE4">
 <meta name="apple-mobile-web-app-title" content="OUR WORLD">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="/manifest.webmanifest">
@@ -913,248 +913,21 @@ html body #view .toybar{top:134px!important}
 </style>
 <style>html body #view .owhome .owtiles.ow-four{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:8px!important}html body #view .owhome .ow-four .owtile{min-width:0;min-height:0!important;padding:10px 2px!important;font-size:11px!important;background:linear-gradient(145deg,var(--a),var(--b))!important;color:#fff!important}html body #view .ow-four .owtile svg{width:24px;height:24px;color:#fff!important;fill:none!important}</style>
 
-<style id="ow-home-render-refresh">
-/* Главная OUR WORLD — широкие карточки и экранная компоновка */
-html[data-style="v3"] body[data-active-tab="home"]{height:100dvh;min-height:100dvh;overflow:hidden!important;overscroll-behavior:none}
-html[data-style="v3"] body[data-active-tab="home"] .wrap{height:100dvh;min-height:0;display:flex;flex-direction:column;overflow:hidden;padding-top:0;padding-bottom:calc(76px + env(safe-area-inset-bottom))}
-html[data-style="v3"] body[data-active-tab="home"] header{flex:0 0 auto;min-height:62px;padding:12px 0;margin-bottom:8px;gap:10px}
-html[data-style="v3"] body[data-active-tab="home"] header .logo{font-size:21px}
-html[data-style="v3"] body[data-active-tab="home"] header .hr .link{width:43px;height:43px}
-html[data-style="v3"] body[data-active-tab="home"] #view{flex:1;min-height:0;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-start;gap:8px;padding:2px 0 0}
-html[data-style="v3"] body[data-active-tab="home"] #view>.dash.owhome{display:flex;flex:1;min-height:0;flex-direction:column;gap:8px!important;overflow:hidden}
-html[data-style="v3"] body[data-active-tab="home"] .owuser{flex:0 0 auto;min-height:58px;padding:7px 12px!important;border-radius:20px!important;background:linear-gradient(135deg,#fff8ef,#f8e4df)!important;border-color:#ead2c6!important;color:#382b29!important;box-shadow:0 4px 12px #382b291c!important}
-html[data-style="v3"] body[data-active-tab="home"] .owuser .owtx b{font-size:17px;color:#382b29}
-html[data-style="v3"] body[data-active-tab="home"] .owuser small{color:#57966b}
-html[data-style="v3"] body[data-active-tab="home"] .owtiles.ow-wide-tiles{display:grid;grid-template-columns:1fr;grid-auto-rows:minmax(0,1fr);gap:7px!important;flex:1 1 auto;min-height:0}
-html[data-style="v3"] body[data-active-tab="home"] .owtiles.ow-wide-tiles .owtile{position:relative;display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:14px;width:100%;min-height:0;height:100%;padding:8px 14px!important;text-align:left;border:1.5px solid #e8cfc3!important;border-radius:21px!important;background:linear-gradient(110deg,#fff5eb,#f8e1d8)!important;color:#382b29!important;box-shadow:0 5px 13px #382b291c!important}
-html[data-style="v3"] body[data-active-tab="home"] .owtile-art{width:clamp(54px,15vw,78px);height:clamp(48px,12vw,68px);flex:0 0 clamp(54px,15vw,78px);display:grid;place-items:center;border-radius:17px;background:linear-gradient(145deg,#f4c4c0,#e9a0ad);box-shadow:inset 0 2px 4px #fff8,0 4px 9px #9e59602b}
-html[data-style="v3"] body[data-active-tab="home"] .owtile-art svg{width:clamp(27px,7vw,39px)!important;height:clamp(27px,7vw,39px)!important;color:#fff!important;fill:none!important;stroke-width:2.1}
-html[data-style="v3"] body[data-active-tab="home"] .owtile-copy{display:flex;flex:1;min-width:0;flex-direction:column;gap:2px}
-html[data-style="v3"] body[data-active-tab="home"] .owtile-copy b{font-size:clamp(16px,4.4vw,21px);font-weight:900;line-height:1.12;color:#382b29}
-html[data-style="v3"] body[data-active-tab="home"] .owtile-copy small{font-size:clamp(10px,2.9vw,13px);font-weight:600;line-height:1.15;color:#88756d;white-space:normal}
-html[data-style="v3"] body[data-active-tab="home"] .owtile-arrow{width:22px;height:22px;flex:none;color:#624a43}
-html[data-style="v3"] body[data-active-tab="home"] .owstat{flex:0 0 auto;padding:8px 10px!important;border-radius:18px!important;background:linear-gradient(135deg,#fff7e9,#fff)!important;border-color:#ead7c7!important;color:#382b29!important}
-html[data-style="v3"] body[data-active-tab="home"] .owstat>div{margin-top:5px;gap:6px}
-html[data-style="v3"] body[data-active-tab="home"] .owstat button{padding:6px 8px;min-height:38px;background:#fff;border-color:#efdfd1;color:#382b29}
-html[data-style="v3"] body[data-active-tab="home"] .ownews{flex:0 0 auto;min-height:48px;padding:7px 10px!important;border-radius:17px!important;background:linear-gradient(135deg,#fff0ee,#fff9ef)!important;border-color:#edcec8!important;color:#382b29!important}
-html[data-style="v3"] body[data-active-tab="home"] .ownews small{font-size:10px}
-html[data-style="v3"] body[data-active-tab="home"] .online3{display:none!important}
-html[data-style="v3"] body[data-active-tab="home"] nav{left:10px;right:10px;bottom:calc(7px + env(safe-area-inset-bottom));min-height:62px;padding:5px 7px calc(5px + env(safe-area-inset-bottom))!important;gap:7px;border:1.5px solid #ead4c8;border-radius:24px;background:rgba(255,246,237,.96);box-shadow:0 7px 22px #56382d24}
-html[data-style="v3"] body:not(.inchat) nav button{flex:1;max-width:none;min-width:0;padding:8px 2px!important;border-radius:17px;font-size:11px;color:#6c5149}
-html[data-style="v3"] body:not(.inchat) nav button svg.lucide{width:23px;height:23px;margin:0 auto 2px}
-html[data-style="v3"] body:not(.inchat) nav button.on{background:linear-gradient(135deg,#f48da8,#e66c91)!important;color:#fff!important}
-@media(max-height:740px){html[data-style="v3"] body[data-active-tab="home"] header{min-height:54px;padding:7px 0;margin-bottom:5px}html[data-style="v3"] body[data-active-tab="home"] .owuser{min-height:50px}html[data-style="v3"] body[data-active-tab="home"] .owtiles.ow-wide-tiles{gap:5px!important}html[data-style="v3"] body[data-active-tab="home"] .owtiles.ow-wide-tiles .owtile{padding:5px 10px!important}html[data-style="v3"] body[data-active-tab="home"] .owtile-art{height:43px}html[data-style="v3"] body[data-active-tab="home"] .owstat{padding:6px 8px!important}}
-@media(min-width:700px){html[data-style="v3"] body[data-active-tab="home"] .wrap{max-width:760px}html[data-style="v3"] body[data-active-tab="home"] #view{max-width:760px}}
+<style id="my27-style">
+.my27{--m27-ink:#382b29;--m27-muted:#8a7770;--m27-line:#eadbce;--m27-card:#fffaf3;max-width:760px;margin:0 auto;padding-bottom:28px;color:var(--m27-ink)}
+.my27-hero{position:relative;overflow:hidden;border-radius:30px;padding:25px 22px 23px;background:linear-gradient(135deg,#f4e8d9 0%,#f1d8d7 58%,#ead8b8 100%);box-shadow:0 14px 34px #6e51451a;margin-bottom:16px}
+.my27-hero:after{content:'2027';position:absolute;right:-5px;bottom:-29px;font:600 92px/1 'Playfair Display',serif;color:#fff7;letter-spacing:-.07em;pointer-events:none}
+.my27-kicker{font-size:10px;letter-spacing:.2em;text-transform:uppercase;font-weight:850;color:#8e6e64;margin-bottom:9px}.my27-hero h1{font:600 36px/1.05 'Playfair Display',serif;margin:0 0 8px;color:#382b29!important}.my27-hero p{font-size:13px;max-width:245px;color:#725d56;font-weight:650}.my27-yearline{display:flex;align-items:center;gap:7px;margin-top:19px;font-size:11px;font-weight:850;color:#725d56}
+.my27-progress{height:7px;background:#fff9;border-radius:20px;overflow:hidden;margin-top:9px}.my27-progress i{display:block;height:100%;background:linear-gradient(90deg,#b98570,#d59d9e);border-radius:20px;transition:width .25s}
+.my27-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:0 0 16px}.my27-stat{background:var(--m27-card);border:1px solid var(--m27-line);border-radius:19px;padding:13px 11px;min-width:0}.my27-stat b{display:block;font:600 23px/1.1 'Playfair Display',serif;color:#60483f!important}.my27-stat span{display:block;font-size:10px;color:var(--m27-muted);font-weight:800;margin-top:5px}
+.my27-tabs{display:flex;gap:7px;overflow:auto;padding:2px 1px 10px;margin-bottom:8px;scrollbar-width:none}.my27-tabs::-webkit-scrollbar{display:none}.my27-tab{flex:none;border:1px solid var(--m27-line);background:#fffaf3;color:#806d64;border-radius:999px;padding:9px 13px;font:800 11px Inter,sans-serif;cursor:pointer}.my27-tab.on{background:#4b3833;color:#fff;border-color:#4b3833}
+.my27-section{background:var(--m27-card);border:1px solid var(--m27-line);border-radius:23px;padding:17px;margin:0 0 12px;box-shadow:0 6px 18px #6e51450b}.my27-section h2{font:600 20px 'Playfair Display',serif;margin:0 0 5px;color:#49372f!important}.my27-sub{font-size:11px;color:var(--m27-muted);font-weight:650;margin-bottom:13px}.my27-goal{display:flex;gap:12px;align-items:flex-start;padding:13px 0;border-top:1px solid #efe4da}.my27-goal:first-of-type{border-top:0}.my27-goal-ico{width:39px;height:39px;display:grid;place-items:center;border-radius:14px;background:#f2e3dc;color:#8e6259;flex:none}.my27-goal-main{flex:1;min-width:0}.my27-goal-main b{display:block;font-size:13px;color:#47352f!important}.my27-goal-main small{display:block;font-size:11px;color:#8b7970;margin-top:3px;line-height:1.4}.my27-status{margin-top:7px;border:0;border-radius:999px;padding:6px 10px;background:#f1e5da;color:#80675a;font:800 10px Inter,sans-serif;cursor:pointer}.my27-status.active{background:#e8d9b7;color:#6f542d}.my27-status.done{background:#dce9dc;color:#46634c}
+.my27-inputrow{display:flex;gap:7px;margin-top:11px}.my27-inputrow input,.my27-inputrow select{min-width:0;flex:1;border:1px solid var(--m27-line);border-radius:13px;background:#fff;padding:11px 12px;font:600 13px Inter,sans-serif;color:#382b29}.my27-add{border:0;border-radius:13px;background:#4b3833;color:#fff;padding:0 15px;font-size:18px;font-weight:800;cursor:pointer}.my27-task{display:flex;align-items:center;gap:9px;padding:10px 0;border-bottom:1px solid #f0e7de;font-size:12px;font-weight:700}.my27-task:last-child{border-bottom:0}.my27-task input{width:18px;height:18px;accent-color:#9b7567}.my27-task.done span{text-decoration:line-through;color:#9d9087}.my27-delete{margin-left:auto;border:0;background:none;color:#aa9184;font-size:16px;padding:3px 6px;cursor:pointer}
+.my27-habits{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.my27-habit{border:1px solid var(--m27-line);border-radius:17px;background:#fff;padding:13px 10px;text-align:left;cursor:pointer;color:#4b3833}.my27-habit i{display:block;font-style:normal;font-size:20px;margin-bottom:7px}.my27-habit b{display:block;font-size:11px}.my27-habit small{display:block;color:#95847b;font-size:10px;margin-top:3px}.my27-habit.on{background:#edf1e8;border-color:#cbd8c3}.my27-habit.on small{color:#59704f}
+.my27-finance-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.my27-money{border-radius:17px;padding:13px;background:#f1e9df}.my27-money.income{background:#e8eee3}.my27-money span{display:block;font-size:10px;color:#827268;font-weight:800}.my27-money b{display:block;font:600 21px 'Playfair Display',serif;margin-top:5px;color:#49372f!important}.my27-entry{display:flex;gap:8px;align-items:center;padding:10px 0;border-top:1px solid #efe4da;font-size:11px}.my27-entry b{margin-left:auto;white-space:nowrap}.my27-entry .plus{color:#58764e}.my27-entry .minus{color:#a45d5b}
+.my27-note{width:100%;min-height:135px!important;border:1px solid var(--m27-line)!important;border-radius:15px!important;background:#fff!important;padding:13px!important;font:500 13px/1.55 Inter,sans-serif!important;color:#49372f!important}.my27-save{width:100%;margin-top:9px;border:0;border-radius:14px;padding:12px;background:#4b3833;color:white;font:800 12px Inter,sans-serif;cursor:pointer}.my27-empty{padding:15px 4px;color:#9a887e;font-size:12px;text-align:center}.my27-foot{font-size:10px;color:#9a887e;text-align:center;padding:8px 10px 0;line-height:1.5}
+@media(max-width:420px){.my27-hero{padding:22px 18px}.my27-hero h1{font-size:32px}.my27-stat{padding:11px 8px}.my27-stat b{font-size:20px}.my27-section{padding:14px}}
 </style>
-
-
-<style id="ow-home-layout-v2">
-/* Главная: четыре одинаковые широкие кнопки + две большие нижние карточки */
-@media (max-width: 699px) {
-  html[data-style="v3"] body[data-active-tab="home"] .wrap {
-    padding-bottom: calc(112px + env(safe-area-inset-bottom)) !important;
-  }
-  html[data-style="v3"] body[data-active-tab="home"] #view > .dash.owhome {
-    display: grid !important;
-    grid-template-columns: minmax(0,1fr) minmax(0,1fr) !important;
-    grid-template-rows: auto repeat(4,minmax(58px,1fr)) minmax(132px,1.45fr) !important;
-    align-content: stretch !important;
-    gap: 8px !important;
-    overflow: hidden !important;
-  }
-  html[data-style="v3"] body[data-active-tab="home"] .owhome > .owuser {
-    grid-column: 1 / -1 !important;
-    grid-row: 1 !important;
-  }
-  html[data-style="v3"] body[data-active-tab="home"] .owhome > .owtiles {
-    display: contents !important;
-  }
-  html[data-style="v3"] body[data-active-tab="home"] .owhome > .owtiles > .owtile {
-    grid-column: 1 / -1 !important;
-    width: 100% !important;
-    min-height: 0 !important;
-    height: 100% !important;
-    padding: 8px 14px !important;
-    border-radius: 22px !important;
-  }
-  html[data-style="v3"] body[data-active-tab="home"] .owhome > .owstat {
-    grid-column: 1 !important;
-    grid-row: 6 !important;
-    display: flex !important;
-    flex-direction: column !important;
-    justify-content: space-between !important;
-    min-width: 0 !important;
-    min-height: 0 !important;
-    height: 100% !important;
-    padding: 12px !important;
-    border-radius: 22px !important;
-    overflow: hidden !important;
-  }
-  html[data-style="v3"] body[data-active-tab="home"] .owhome > .owstat > .owt {
-    display: flex !important;
-    align-items: center !important;
-    gap: 6px !important;
-    font-size: clamp(12px,3.2vw,16px) !important;
-    line-height: 1.15 !important;
-  }
-  html[data-style="v3"] body[data-active-tab="home"] .owhome > .owstat > div {
-    display: flex !important;
-    flex: 1 1 auto !important;
-    min-height: 0 !important;
-    flex-direction: column !important;
-    justify-content: space-evenly !important;
-    gap: 7px !important;
-    margin-top: 8px !important;
-  }
-  html[data-style="v3"] body[data-active-tab="home"] .owhome > .owstat button {
-    display: flex !important;
-    align-items: center !important;
-    gap: 7px !important;
-    flex: 1 1 0 !important;
-    min-height: 0 !important;
-    width: 100% !important;
-    padding: 7px !important;
-    border-radius: 14px !important;
-    font-size: 12px !important;
-  }
-  html[data-style="v3"] body[data-active-tab="home"] .owhome > .owstat button > span {
-    min-width: 0 !important;
-    display: flex !important;
-    flex-direction: column !important;
-    text-align: left !important;
-    line-height: 1.15 !important;
-  }
-  html[data-style="v3"] body[data-active-tab="home"] .owhome > .owstat button > i {
-    width: 22px !important;
-    height: 22px !important;
-    flex: 0 0 22px !important;
-  }
-  html[data-style="v3"] body[data-active-tab="home"] .owhome > .ownews {
-    grid-column: 2 !important;
-    grid-row: 6 !important;
-    display: flex !important;
-    align-items: flex-start !important;
-    gap: 8px !important;
-    min-width: 0 !important;
-    min-height: 0 !important;
-    height: 100% !important;
-    padding: 12px !important;
-    border-radius: 22px !important;
-    overflow: hidden !important;
-  }
-  html[data-style="v3"] body[data-active-tab="home"] .owhome > .ownews > span {
-    display: flex !important;
-    flex: 1 !important;
-    min-width: 0 !important;
-    flex-direction: column !important;
-    gap: 9px !important;
-  }
-  html[data-style="v3"] body[data-active-tab="home"] .owhome > .ownews b {
-    font-size: clamp(12px,3.2vw,16px) !important;
-    line-height: 1.15 !important;
-  }
-  html[data-style="v3"] body[data-active-tab="home"] .owhome > .ownews small {
-    display: block !important;
-    font-size: clamp(10px,2.8vw,13px) !important;
-    line-height: 1.3 !important;
-    white-space: normal !important;
-    overflow-wrap: anywhere !important;
-  }
-  html[data-style="v3"] body[data-active-tab="home"] .owhome > .ownews > svg:last-child {
-    flex: 0 0 18px !important;
-    width: 18px !important;
-  }
-
-  /* Нижняя панель как на референсе: пять одинаковых крупных вкладок */
-  html[data-style="v3"] body[data-active-tab="home"] nav,
-  body:not(.inchat) nav {
-    left: 12px !important;
-    right: 12px !important;
-    bottom: calc(8px + env(safe-area-inset-bottom)) !important;
-    transform: none !important;
-    width: auto !important;
-    min-height: 88px !important;
-    height: 88px !important;
-    display: flex !important;
-    align-items: stretch !important;
-    justify-content: space-between !important;
-    gap: 7px !important;
-    padding: 6px 7px !important;
-    border: 1px solid rgba(255,255,255,.88) !important;
-    border-radius: 30px !important;
-    background: rgba(255,250,255,.86) !important;
-    box-shadow: 0 8px 28px rgba(63,45,125,.16), inset 0 1px 0 #fff !important;
-    backdrop-filter: blur(22px) saturate(145%) !important;
-    -webkit-backdrop-filter: blur(22px) saturate(145%) !important;
-  }
-  body:not(.inchat) nav::after {
-    display: none !important;
-    content: none !important;
-  }
-  html[data-style="v3"] body[data-active-tab="home"] nav .sbh,
-  html[data-style="v3"] body[data-active-tab="home"] nav .sbo,
-  html[data-style="v3"] body[data-active-tab="home"] nav .sbf {
-    display: none !important;
-  }
-  html[data-style="v3"] body:not(.inchat) nav button {
-    display: flex !important;
-    flex: 1 1 0 !important;
-    width: 0 !important;
-    max-width: none !important;
-    min-width: 0 !important;
-    height: 100% !important;
-    flex-direction: column !important;
-    align-items: center !important;
-    justify-content: center !important;
-    gap: 3px !important;
-    padding: 5px 1px !important;
-    border: 1px solid rgba(255,255,255,.8) !important;
-    border-radius: 23px !important;
-    background: rgba(255,255,255,.72) !important;
-    color: #33284e !important;
-    font-size: clamp(10px,2.8vw,13px) !important;
-    line-height: 1.1 !important;
-    font-weight: 800 !important;
-    white-space: nowrap !important;
-  }
-  html[data-style="v3"] body:not(.inchat) nav button svg.lucide {
-    display: block !important;
-    width: 25px !important;
-    height: 25px !important;
-    margin: 0 auto !important;
-    stroke-width: 2 !important;
-  }
-  html[data-style="v3"] body:not(.inchat) nav button.on {
-    background: linear-gradient(145deg,#f6a0b7,#e77aa4) !important;
-    border-color: rgba(255,255,255,.9) !important;
-    color: #fff !important;
-    box-shadow: 0 5px 13px rgba(218,104,151,.25), inset 0 1px 0 #fff8 !important;
-  }
-}
-@media (max-width: 699px) and (max-height: 740px) {
-  html[data-style="v3"] body[data-active-tab="home"] #view > .dash.owhome {
-    grid-template-rows: auto repeat(4,minmax(48px,1fr)) minmax(112px,1.25fr) !important;
-    gap: 6px !important;
-  }
-  html[data-style="v3"] body[data-active-tab="home"] .owhome > .owstat,
-  html[data-style="v3"] body[data-active-tab="home"] .owhome > .ownews {
-    padding: 8px !important;
-  }
-  html[data-style="v3"] body[data-active-tab="home"] nav {
-    min-height: 80px !important;
-    height: 80px !important;
-  }
-}
-</style>
-<script id="ow-home-layout-release">
-if (typeof RELEASES !== 'undefined') RELEASES.push({
-  v: '2026-12-29-home2',
-  items: ['🏠 Карточки главной выровнены по размеру; «Что нового» и «Твой прогресс» увеличены', '🧭 Нижняя панель получила пять одинаковых крупных вкладок; нижняя декоративная полоска убрана']
-});
-if (typeof OW_FEATURES !== 'undefined' && !OW_FEATURES.some(f => f.id === 'home-layout-hotbar')) {
-  OW_FEATURES.push({id:'home-layout-hotbar',title:'Главная и нижняя панель 2.0',desc:'Равные широкие карточки разделов, увеличенные блоки новостей и прогресса, крупная нижняя навигация без декоративной полоски',def:'test',re:/нижн|главн|панел/i});
-}
-</script>
 
 </head>
 <body>
@@ -1354,7 +1127,7 @@ function render() {
   document.body.dataset.activeTab = tab;
   document.querySelectorAll('nav button').forEach(b => b.classList.toggle('on', b.dataset.t === (['world', 'games', 'game', 'rating'].includes(tab) ? 'activities' : tab)));
   stopWorld(); document.body.classList.remove('inchat'); window.scrollTo(0, 0);
-  ({ bank: renderBank, game: renderGame, activities: renderActivities, rating: renderRating, quests: renderQuests, updates: renderUpdates, games: renderGames, notifs: renderNotifs, world: renderWorld, home: renderHome, user: renderUser, calendar: renderCalendar, ideas: () => renderMoments('ideas'), feed: renderFeed, chat: renderChat, moments: renderMoments, memories: () => renderMoments('memories'), friends: renderFriends, profile: renderProfile, wardrobe: renderWardrobe, clothing_shop: renderClothingShop, health: () => renderHealth() })[tab]();
+  ({ bank: renderBank, game: renderGame, activities: renderActivities, my2027: renderMy2027, rating: renderRating, quests: renderQuests, updates: renderUpdates, games: renderGames, notifs: renderNotifs, world: renderWorld, home: renderHome, user: renderUser, calendar: renderCalendar, ideas: () => renderMoments('ideas'), feed: renderFeed, chat: renderChat, moments: renderMoments, memories: () => renderMoments('memories'), friends: renderFriends, profile: renderProfile, wardrobe: renderWardrobe, clothing_shop: renderClothingShop, health: () => renderHealth() })[tab]();
   updateOWMusic();
 }
 
@@ -3508,9 +3281,56 @@ function renderActivities() {
   const card = (to, icon, title, text) => `<button class="card act-row" onclick="go('${to}')"><i data-lucide="${icon}"></i><span><b>${title}</b><small>${text}</small></span><i data-lucide="chevron-right"></i></button>`;
   $('#view').innerHTML = `${owHead('gamepad-2', 'Активности')}<div class="act-wrap">
     <div class="card act-world"><img class="cov" src="${IMG_WORLD}" alt="OUR WORLD"><button class="btn" onclick="go('world')">▶ Играть</button></div>
-    ${card('wardrobe', 'shirt', 'Гардероб', 'Твоя купленная одежда и образы')}${card('clothing_shop', 'shopping-bag', 'Магазин одежды', 'Одежда, обувь и аксессуары за искорки ⭐')}${card('games', 'dices', 'Игры', 'Многопользовательские игры с друзьями')}${owOn('health') ? card('health', 'heart-pulse', 'Здоровье', 'Анализ еды, калории и дневник питания') : ''}${card('rating', 'trophy', 'Рейтинг', 'Очки и места всех игроков')}</div>`;
+    ${card('wardrobe', 'shirt', 'Гардероб', 'Твоя купленная одежда и образы')}${card('clothing_shop', 'shopping-bag', 'Магазин одежды', 'Одежда, обувь и аксессуары за искорки ⭐')}${card('games', 'dices', 'Игры', 'Многопользовательские игры с друзьями')}${owOn('health') ? card('health', 'heart-pulse', 'Здоровье', 'Анализ еды, калории и дневник питания') : ''}${card('rating', 'trophy', 'Рейтинг', 'Очки и места всех игроков')}${card('my2027', 'calendar-heart', 'MY 2027', 'Твои цели, привычки, финансы и достижения')}</div>`;
   if (window.lucide) lucide.createIcons();
 }
+
+/* ---------- MY 2027: личный планировщик ---------- */
+const MY27_HABITS = [
+  ['📚','Узнать что-то новое'],['💻','Продвинуть OUR WORLD'],['🚶','Больше двигаться'],['🌙','Соблюдать режим сна'],['💬','Пообщаться с близкими'],['📝','Запланировать день']
+];
+let my27Tab = 'overview';
+function my27Key(){ return 'ow-my2027-v1-' + (me?.id || 'guest'); }
+function my27Load(){
+  const base={goals:[
+    {id:'project',title:'Завершить OUR WORLD',desc:'Полноценная платформа с работающими функциями и запуском для друзей.',status:1,icon:'🚀'},
+    {id:'money',title:'Первый собственный заработок',desc:'Освоить цифровой навык, найти безопасную подработку с учётом возраста и начать копить.',status:0,icon:'💼'},
+    {id:'love',title:'Развивать личную жизнь',desc:'Больше знакомиться, общаться и строить взаимные отношения без спешки.',status:0,icon:'♡'},
+    {id:'habits',title:'Стать продуктивнее',desc:'Лучше планировать дела, развивать полезные привычки и оставлять время на отдых.',status:0,icon:'✦'}
+  ],tasks:{},habits:{},transactions:[],journal:{},monthly:{}};
+  try{const raw=localStorage.getItem(my27Key());if(!raw)return base;const d=JSON.parse(raw);return {...base,...d,goals:Array.isArray(d.goals)&&d.goals.length?d.goals:base.goals};}catch(e){return base;}
+}
+function my27Save(d){try{localStorage.setItem(my27Key(),JSON.stringify(d));}catch(e){toast('Не удалось сохранить данные на устройстве');}}
+function my27Date(){return today();}
+function my27Money(n){return (Number(n)||0).toLocaleString('ru-RU',{maximumFractionDigits:2})+' ₽';}
+function my27RenderTab(){renderMy2027();}
+function my27CycleGoal(id){const d=my27Load();const g=d.goals.find(x=>x.id===id);if(!g)return;g.status=(g.status+1)%3;my27Save(d);renderMy2027();}
+function my27AddTask(){const input=$('#my27-task-input'),v=input?.value.trim();if(!v)return;const d=my27Load(),day=my27Date();d.tasks[day]=d.tasks[day]||[];d.tasks[day].push({id:Date.now().toString(),text:v,done:false});my27Save(d);renderMy2027();}
+function my27ToggleTask(id){const d=my27Load(),a=d.tasks[my27Date()]||[],t=a.find(x=>x.id===id);if(t)t.done=!t.done;my27Save(d);renderMy2027();}
+function my27DeleteTask(id){const d=my27Load();d.tasks[my27Date()]=(d.tasks[my27Date()]||[]).filter(x=>x.id!==id);my27Save(d);renderMy2027();}
+function my27ToggleHabit(i){const d=my27Load(),day=my27Date();d.habits[day]=d.habits[day]||[];const a=d.habits[day];d.habits[day]=a.includes(i)?a.filter(x=>x!==i):[...a,i];my27Save(d);renderMy2027();}
+function my27AddTransaction(){const amount=Number($('#my27-amount')?.value),kind=$('#my27-kind')?.value,note=$('#my27-money-note')?.value.trim()||'Без описания';if(!Number.isFinite(amount)||amount<=0){toast('Укажи сумму больше нуля');return;}const d=my27Load();d.transactions.unshift({id:Date.now().toString(),amount,kind,note,date:my27Date()});my27Save(d);renderMy2027();}
+function my27SaveJournal(){const d=my27Load();d.journal[my27Date()]=$('#my27-journal')?.value||'';my27Save(d);toast('Запись сохранена');}
+function my27SaveMonth(){const d=my27Load(),m=$('#my27-month')?.value||'2027-01';d.monthly[m]=$('#my27-month-note')?.value||'';my27Save(d);toast('Итоги месяца сохранены');}
+function renderMy2027(){
+  const d=my27Load(),day=my27Date(),tasks=d.tasks[day]||[],habits=d.habits[day]||[],done=tasks.filter(x=>x.done).length,goalDone=d.goals.filter(x=>x.status===2).length,inc=d.transactions.filter(x=>x.kind==='income').reduce((a,x)=>a+x.amount,0),out=d.transactions.filter(x=>x.kind==='expense').reduce((a,x)=>a+x.amount,0);
+  const names=['В планах','В процессе','Выполнено'],statuses=['','active','done'];
+  const goalHtml=()=>d.goals.map(g=>`<div class="my27-goal"><div class="my27-goal-ico">${esc(g.icon||'✦')}</div><div class="my27-goal-main"><b>${esc(g.title)}</b><small>${esc(g.desc||'')}</small><button class="my27-status ${statuses[g.status]||''}" onclick="my27CycleGoal('${esc(g.id)}')">${names[g.status]||names[0]} · изменить</button></div></div>`).join('');
+  const taskHtml=tasks.length?tasks.map(t=>`<div class="my27-task ${t.done?'done':''}"><input type="checkbox" ${t.done?'checked':''} onchange="my27ToggleTask('${esc(t.id)}')"><span>${esc(t.text)}</span><button class="my27-delete" onclick="my27DeleteTask('${esc(t.id)}')" aria-label="Удалить">×</button></div>`).join(''):'<div class="my27-empty">Пока нет задач. Добавь первое важное дело на сегодня.</div>';
+  const habitHtml=MY27_HABITS.map((h,i)=>`<button class="my27-habit ${habits.includes(i)?'on':''}" onclick="my27ToggleHabit(${i})"><i>${h[0]}</i><b>${h[1]}</b><small>${habits.includes(i)?'✓ Выполнено':'Отметить'}</small></button>`).join('');
+  const txHtml=d.transactions.slice(0,12).map(t=>`<div class="my27-entry"><span>${t.kind==='income'?'↗':'↘'}</span><span>${esc(t.note)} · ${esc(t.date)}</span><b class="${t.kind==='income'?'plus':'minus'}">${t.kind==='income'?'+':'−'}${my27Money(t.amount)}</b></div>`).join('')||'<div class="my27-empty">Записей пока нет.</div>';
+  let body='';
+  if(my27Tab==='overview') body=`<section class="my27-section"><h2>Главные цели</h2><div class="my27-sub">Три больших направления и личное развитие</div>${goalHtml()}</section><section class="my27-section"><h2>Сегодня</h2><div class="my27-sub">Твои небольшие шаги складываются в большой результат</div><div class="my27-progress"><i style="width:${tasks.length?done/tasks.length*100:0}%"></i></div><div class="my27-sub" style="margin:7px 0 0">Выполнено ${done} из ${tasks.length} задач · Привычки ${habits.length} из ${MY27_HABITS.length}</div>${taskHtml()}<div class="my27-inputrow"><input id="my27-task-input" placeholder="Добавить важное дело…" maxlength="100"><button class="my27-add" onclick="my27AddTask()">+</button></div></section><section class="my27-section"><h2>Финансовый ориентир</h2><div class="my27-sub">Личный учёт поступлений и расходов</div><div class="my27-finance-grid"><div class="my27-money income"><span>Поступления</span><b>${my27Money(inc)}</b></div><div class="my27-money"><span>Расходы</span><b>${my27Money(out)}</b></div></div><button class="my27-save" onclick="my27Tab='finance';renderMy2027()">Открыть финансы</button></section>`;
+  if(my27Tab==='goals') body=`<section class="my27-section"><h2>Мои цели на 2027</h2><div class="my27-sub">Нажимай на статус, чтобы менять этап каждой цели.</div>${goalHtml()}<div class="my27-foot">Статусы: в планах → в процессе → выполнено.</div></section>`;
+  if(my27Tab==='habits') body=`<section class="my27-section"><h2>Привычки на сегодня</h2><div class="my27-sub">Отмечай только то, что действительно сделал. Новый день начнётся с чистого списка.</div><div class="my27-habits">${habitHtml}</div><div class="my27-foot">Отметки сохраняются отдельно для каждого дня.</div></section><section class="my27-section"><h2>Задачи на сегодня</h2>${taskHtml}<div class="my27-inputrow"><input id="my27-task-input" placeholder="Добавить важное дело…" maxlength="100"><button class="my27-add" onclick="my27AddTask()">+</button></div></section>`;
+  if(my27Tab==='finance') body=`<section class="my27-section"><h2>Мои финансы</h2><div class="my27-sub">Записывай поступления и расходы, чтобы понимать движение денег.</div><div class="my27-finance-grid"><div class="my27-money income"><span>Поступления</span><b>${my27Money(inc)}</b></div><div class="my27-money"><span>Расходы</span><b>${my27Money(out)}</b></div></div><div class="my27-money" style="margin-top:9px"><span>Разница</span><b>${my27Money(inc-out)}</b></div><div class="my27-inputrow"><select id="my27-kind"><option value="income">Поступление</option><option value="expense">Расход</option></select><input id="my27-amount" type="number" min="0.01" step="0.01" placeholder="Сумма"></div><div class="my27-inputrow"><input id="my27-money-note" placeholder="Описание" maxlength="80"><button class="my27-add" onclick="my27AddTransaction()">+</button></div><h2 style="margin-top:18px">История</h2>${txHtml}<div class="my27-foot">Это личный дневник учёта, а не банковский счёт. Не записывай сюда пароли и платёжные данные.</div></section>`;
+  if(my27Tab==='journal') body=`<section class="my27-section"><h2>Мой дневник</h2><div class="my27-sub">Что сегодня получилось? Что запомнилось? Что хочется изменить?</div><textarea id="my27-journal" class="my27-note" placeholder="Сегодня я…">${esc(d.journal[day]||'')}</textarea><button class="my27-save" onclick="my27SaveJournal()">Сохранить запись</button></section>`;
+  if(my27Tab==='months') body=`<section class="my27-section"><h2>Итоги месяца</h2><div class="my27-sub">В конце каждого месяца запиши, что получилось, чему научился и что хочешь улучшить дальше.</div><div class="my27-inputrow"><select id="my27-month">${Array.from({length:12},(_,i)=>{const v='2027-'+String(i+1).padStart(2,'0');return `<option value="${v}" ${v==='2027-01'?'selected':''}>${['Январь','Февраль','Март','Апрель','Май','Июнь','Июль','Август','Сентябрь','Октябрь','Ноябрь','Декабрь'][i]} 2027</option>`}).join('')}</select></div><textarea id="my27-month-note" class="my27-note" style="margin-top:10px" placeholder="Мои достижения месяца…">${esc(d.monthly['2027-01']||'')}</textarea><button class="my27-save" onclick="my27SaveMonth()">Сохранить итоги</button><div class="my27-foot">Можно возвращаться к итогам и дополнять их в течение месяца.</div></section>`;
+  $('#view').innerHTML=`<div class="my27"><div class="my27-hero"><div class="my27-kicker">PERSONAL YEAR PLANNER</div><h1>MY 2027</h1><p>Твой год. Твои решения. Твои достижения.</p><div class="my27-yearline"><span>МОЙ ПРОГРЕСС</span><span style="margin-left:auto">${goalDone} / ${d.goals.length} целей</span></div><div class="my27-progress"><i style="width:${d.goals.length?goalDone/d.goals.length*100:0}%"></i></div></div><div class="my27-stats"><div class="my27-stat"><b>${goalDone}/${d.goals.length}</b><span>ЦЕЛИ ЗАКРЫТЫ</span></div><div class="my27-stat"><b>${done}/${tasks.length}</b><span>ЗАДАЧИ СЕГОДНЯ</span></div><div class="my27-stat"><b>${habits.length}/${MY27_HABITS.length}</b><span>ПРИВЫЧКИ</span></div></div><div class="my27-tabs">${[['overview','Обзор'],['goals','Цели'],['habits','Привычки'],['finance','Финансы'],['journal','Дневник'],['months','Итоги']].map(([id,label])=>`<button class="my27-tab ${my27Tab===id?'on':''}" onclick="my27Tab='${id}';renderMy2027()">${label}</button>`).join('')}</div>${body}<div class="my27-foot">MY 2027 · Двигайся в своём темпе. Маленькие шаги тоже считаются.</div></div>`;
+  const monthSelect=$('#my27-month');if(monthSelect)monthSelect.onchange=()=>{const data=my27Load();$('#my27-month-note').value=data.monthly[monthSelect.value]||'';};
+  if(window.lucide)lucide.createIcons();
+}
+
 function renderRating() {
   $('#view').innerHTML = `${actHead('trophy', 'Рейтинг')}<div class="act-wrap"><div id="lb"><p class="muted">Загрузка…</p></div></div>`;
   loadLb(); if (window.lucide) lucide.createIcons();
@@ -4130,26 +3950,21 @@ RELEASES.push({ v: '2026-12-24h', items: ['🖼 Миниатюрные карт�
 RELEASES.push({ v: '2026-12-24i', items: ['🎮 Новый раздел «Активности»: открытый мир, игры и рейтинг в одном месте', '🎡 Колесо фортуны теперь в «Заданиях»', '🏆 Таблица лидеров переехала в «Рейтинг»'] });
 RELEASES.push({ v: '2026-12-24j', items: ['🕹 Каталог игр: у каждой своя обложка, правила и кнопка «Играть»', '📷 Вернулась игра «Угадай, чьё фото»'] });
 
-RELEASES.push({ v: '2026-12-29-home', items: ['🏠 Главная обновлена: широкие карточки разделов, увеличенная верхняя панель и компоновка без прокрутки страницы'] });
-
 /* ---------- интерфейс 4.0 по макетам ---------- */
 const OW_PLANET = '<svg class="owpl" viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="owg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a99bff"/><stop offset="1" stop-color="#4a2fc4"/></linearGradient></defs><circle cx="24" cy="24" r="14" fill="url(#owg)"/><ellipse cx="24" cy="25" rx="22" ry="7" fill="none" stroke="#6a52e0" stroke-width="3.5" transform="rotate(-20 24 24)" stroke-dasharray="78 20" stroke-linecap="round"/></svg>';
 const OW_HOUSE = '<svg class="owhs" viewBox="0 0 120 90" aria-hidden="true"><path d="M0 90Q40 66 70 78T120 70V90Z" fill="#dfe6ff"/><path d="M12 78l12-34 12 34zM100 76l10-30 10 30z" fill="#8fa0e8"/><path d="M42 74V46h52v28z" fill="#6b4a58"/><path d="M36 48L68 20l32 28z" fill="#eef2ff"/><path d="M80 30V18h9v20z" fill="#6b4a58"/><g fill="#ffd36b"><path d="M50 52h11v11H50zM75 52h11v11H75z"/><path d="M63 58h10v16H63z"/></g></svg>';
 const owHead = (icon, title) => `<div class="owhead"><button class="owback" onclick="go('home')" aria-label="Назад"><i data-lucide="chevron-left"></i></button><i data-lucide="${icon}"></i><b>${title}</b></div>`;
 function homeV3() {
   const v = $('#view'); if (!v) return; const my = profiles[me.id], last = RELEASES[RELEASES.length - 1];
-  const tile = (ic, t, sub, g, cls) => `<button class="owtile ${cls || ''}" onclick="go('${g}')"><span class="owtile-art"><i data-lucide="${ic}"></i></span><span class="owtile-copy"><b>${t}</b><small>${sub}</small></span><i class="owtile-arrow" data-lucide="chevron-right"></i></button>`;
+  const tile = (ic, t, g) => `<button class="owtile" onclick="go('${g}')"><i data-lucide="${ic}"></i><span>${t}</span></button>`;
   v.insertAdjacentHTML('afterbegin', `<div class="dash owhome">
-    <button class="owuser" onclick="go('profile')">${avatar(my, 56)}<span class="owtx"><b>${nm(my || { display_name: '' })}</b><small>● Онлайн</small></span><i data-lucide="chevron-right"></i></button>
-    <div class="owtiles ow-wide-tiles">
-      ${tile('map-pin', 'Открытый мир', 'Исследуй город и выполняй задания', 'world', 'world-tile')}
-      ${tile('gamepad-2', 'Игры', 'Соревнуйся и развлекайся', 'games', 'games-tile')}
-      ${tile('shirt', 'Активности', 'Магазины, одежда и многое другое', 'activities', 'activities-tile')}
-      ${tile('heart-pulse', 'Здоровье', 'Следи за собой и получай советы', 'health', 'health-tile')}
-    </div>
-    <div class="owstat"><b class="owt"><i data-lucide="trophy"></i> Твой прогресс</b><div><button onclick="go('rating')"><i data-lucide="medal"></i><span>Рейтинг<b id="ow-rank">…</b></span></button><button onclick="go('quests')"><i data-lucide="star"></i><span>Задания<b id="ow-quests">…</b></span></button></div></div>
-    <button class="ownews" onclick="go('updates')"><i data-lucide="sparkles"></i><span><b>Что нового?</b><small>${esc(last.items[0].replace(/^[^\p{L}\p{N}]+/u, ''))}</small></span><i data-lucide="chevron-right"></i></button>
+    <button class="owuser" onclick="go('profile')">${avatar(my, 52)}<span class="owtx"><b>${nm(my || { display_name: '' })}</b><small>Онлайн</small></span><i data-lucide="chevron-right"></i></button>
+    <div class="owtiles">${tile('calendar-days', 'Календарь', 'calendar')}${tile('image', 'Моменты', 'moments')}${tile('users', 'Участники', 'friends')}${tile('gamepad-2', 'Активности', 'activities')}${owOn('bank') ? tile('landmark', 'Банк', 'bank') : ''}${tile('lightbulb', 'Доска идей', 'ideas')}${tile('bell', 'Уведомления', 'notifs')}</div>
+    <div class="owstat"><b class="owt"><i data-lucide="star"></i> Статистика</b><div><button onclick="go('rating')"><i data-lucide="star"></i><span>Рейтинг<b id="ow-rank">…</b></span></button><button onclick="go('quests')"><i data-lucide="trophy"></i><span>Задания дня<b id="ow-quests">…</b></span></button></div></div>
+    <button class="ownews" onclick="go('updates')"><i data-lucide="megaphone"></i><span><b>Что нового?</b><small>${esc(last.items[0].replace(/^[^\p{L}\p{N}]+/u, ''))}</small></span><i data-lucide="chevron-right"></i></button>
     <aside class="card online3"><div class="oh"><b>Друзья онлайн</b><span class="cnt" id="on3c"></span></div><div id="on3"></div></aside></div>`);
+  const ny = v.querySelector('.ny-card');
+  if (ny) { ny.style.margin = '0'; ny.insertAdjacentHTML('beforeend', OW_HOUSE); v.querySelector('.owtiles').after(ny); }
   drawOnline();
   Promise.all([sb.from('leaderboard').select('*').order('points', { ascending: false }), questState('daily').catch(() => [])]).then(([lb, qs]) => {
     const r = $('#ow-rank'), q = $('#ow-quests'); if (!r || !q) return;
@@ -7168,12 +6983,22 @@ RELEASES.push({v:'2026-12-29-homes',t:'Порядок в разделах',f:'ti
 RELEASES.push({v:'2026-12-29-homes',t:'Исправления',items:['📖 Журнал показывает главу 3 без «undefined»','🏮 Убраны двойные фонари']});
 </script>
 <style id="ow-h5-css">
-body.ow-h5{background:linear-gradient(180deg,#c9957d 0%,#c18a72 48%,#b9826d 100%)!important;padding:0!important;padding-top:0!important;min-height:100vh;min-height:100dvh}
+/* Full-bleed home screen: artwork continues behind the system status area. */
+html,body{min-height:100%;}
+body.ow-h5{background:#6174c9!important;padding:0!important;padding-top:0!important;min-height:100vh;min-height:100dvh;}
+body.ow-h5 #app,body.ow-h5 .wrap,body.ow-h5 #view{margin-top:0!important;padding-top:0!important;}
+body.ow-h5 .owpl5:not(.h5nav){padding-top:0!important;}
+body.ow-h5 .owpl5 .sofa{display:none!important;}
+body.ow-h5 .owpl5:not(.h5nav){padding-bottom:calc(min(11.6vw,56px) + env(safe-area-inset-bottom,0px))!important;}
+body.ow-h5 .owpl5.h5nav{padding-bottom:env(safe-area-inset-bottom,0px)!important;}
+body.ow-h5 .owpl5.h5nav>div{line-height:0;}
+body.ow-h5{overscroll-behavior-y:contain;}
+
 body.ow-h5 header,body.ow-h5 .owgar,body.ow-h5 nav,body.ow-h5 #ow-music-entry,body.ow-h5 #ow-home4,body.ow-h5::before,body.ow-h5::after{display:none!important}
 body.ow-h5 .wrap,body.ow-h5 #view{padding:0!important;margin:0 auto!important;max-width:480px!important;width:100%!important;background:none!important;animation:none!important;transform:none!important}
 .owpl5{container-type:inline-size;position:relative;font-family:'Nunito',system-ui,sans-serif}
-.owpl5:not(.h5nav){min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;box-sizing:border-box;padding-top:0;padding-bottom:calc(min(11.6vw,56px) + env(safe-area-inset-bottom,0px) * .35);background:linear-gradient(180deg,#c9957d 0%,#c18a72 48%,#b9826d 100%)}
-.owpl5 .sofa{display:none!important}
+.owpl5:not(.h5nav){min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:calc(min(11.6vw,56px) + env(safe-area-inset-bottom,0px) * .35);background:#b37c68}
+.owpl5 .sofa{flex:1 0 24px;background-size:100% 100%}
 .owpl5 .art{flex:none}
 .owpl5 .art,.owpl5 .h5nav>div{position:relative;line-height:0}
 .owpl5 img.bg{width:100%;height:auto;display:block}
@@ -7218,7 +7043,7 @@ function draw(){
   ${txt('h5lvl',137,174,42,26,'1','text-align:center')}
   ${txt('h5bal',590,99,80,27,'0')}
   ${hit('me',35,68,362,135,'Профиль')}${hit('quests',527,82,195,68,'Искорки')}${hit('notifs',755,83,73,70,'Уведомления')}${hit('profile',843,83,70,70,'Настройки')}
-  </div><div class="art low"><img class="bg" src="${LOW}" alt="">
+  </div><div class="sofa" style="background-image:url(${SOFA})"></div><div class="art low"><img class="bg" src="${LOW}" alt="">
   ${txt('',40,1530,400,26,title,'white-space:nowrap')}
   ${txt('',40,1572,400,19,body,'white-space:normal;max-height:5.6%;font-weight:700!important')}
   ${txt('',40,1622,200,17,'Новое','color:#d9546f!important')}
@@ -7228,7 +7053,7 @@ function draw(){
   ${txt('h5pts',694,1611,195,22,'0 Искорок')}
   ${hit('world',29,918,884,162,'Открытый мир')}${hit('games',29,1095,884,136,'Игры')}${hit('activities',29,1244,884,119,'Активности')}${hit('health',29,1375,884,95,'Здоровье')}
   ${hit('news',25,1479,433,168,'Что нового')}${hit('achievements',479,1479,437,168,'Твой прогресс')}
-  </div></div><div class="owpl5 h5nav"><div><img class="bg" src="${NAV}" alt="">${['home','friends','chat','moments','feed'].map((t,i)=>`<button type="button" data-h5-nav="${t}" aria-label="${['Главная','Друзья','Чат','Мои фото','Дневник'][i]}" title="${['Главная','Друзья','Чат','Мои фото','Дневник'][i]}" style="left:${[2.7,22.5,42.3,61.4,84][i]}%;top:4%;width:${[17,16.5,16,16.5,13.5][i]}%;height:92%"></button>`).join('')}</div></div>`;
+  </div></div><div class="owpl5 h5nav"><div><img class="bg" src="${NAV}" alt="">${['home','friends','chat','moments','feed'].map((t,i)=>`<button data-go="${t}" aria-label="${['Главная','Друзья','Чат','Мои фото','Дневник'][i]}" style="left:${[2.7,22.5,42.3,61.4,84][i]}%;top:4%;width:${[17,16.5,16,16.5,13.5][i]}%;height:92%"></button>`).join('')}</div></div>`;
   $('#view').querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{const t=b.dataset.go;
     if(t==='home')return window.scrollTo({top:0,behavior:'smooth'});if(t==='news')return allNews();if(t==='me')return openUser(me.id);
     if(t==='health'&&!owOn('health'))return toast('Раздел скоро откроется');
@@ -7247,99 +7072,6 @@ RELEASES.push({v:'2026-12-29-home',t:'Новая главная',f:'home5',items
 
 
 
-
-
-<style id="ow-home-reference-fix">
-/* Главная OUR WORLD: цельный фон и минимальные зазоры */
-body.ow-h5, body.ow-h5 #app, body.ow-h5 .wrap, body.ow-h5 main#view {
-  background: #b9826d !important;
-}
-body.ow-h5 main#view {
-  padding: 0 0 calc(0px + env(safe-area-inset-bottom,0px)) !important;
-  margin: 0 auto !important;
-  overflow: visible !important;
-}
-body.ow-h5 .owpl5:not(.h5nav) {
-  background: #b9826d !important;
-  padding: 0 0 calc(0px + env(safe-area-inset-bottom,0px)) !important;
-  gap: 0 !important;
-}
-body.ow-h5 .owpl5 .art {
-  margin: 0 !important;
-  padding: 0 !important;
-  line-height: 0 !important;
-}
-body.ow-h5 .owpl5 .art + .art { margin-top: 0 !important; }
-body.ow-h5 .owpl5.h5nav {
-  background: #b9826d !important;
-  padding: 0 0 env(safe-area-inset-bottom,0px) !important;
-  border: 0 !important;
-  box-shadow: none !important;
-}
-body.ow-h5 .owpl5.h5nav > div {
-  position: relative !important;
-  width: 100% !important;
-  line-height: 0 !important;
-}
-body.ow-h5 .owpl5.h5nav button[data-h5-nav] {
-  position: absolute !important;
-  z-index: 5 !important;
-  display: block !important;
-  pointer-events: auto !important;
-  touch-action: manipulation !important;
-  cursor: pointer !important;
-  background: transparent !important;
-  border: 0 !important;
-  box-shadow: none !important;
-  -webkit-tap-highlight-color: rgba(220,105,135,.22) !important;
-}
-body.ow-h5 .owpl5.h5nav button[data-h5-nav]:focus-visible {
-  outline: 2px solid #a74768 !important;
-  outline-offset: -5px !important;
-  border-radius: 18px !important;
-}
-body.ow-h5 .owpl5.h5nav button[data-h5-nav]:active {
-  background: rgba(255,255,255,.22) !important;
-}
-</style>
-<script id="ow-home-reference-nav-fix">
-(() => {
-  const bindHomeReferenceNav = () => {
-    const nav = document.querySelector('#view .owpl5.h5nav');
-    if (!nav || nav.dataset.bound === '1') return;
-    nav.dataset.bound = '1';
-    const routes = {
-      home: 'home',
-      friends: 'friends',
-      chat: 'chat',
-      moments: 'moments',
-      feed: 'feed'
-    };
-    nav.querySelectorAll('button[data-h5-nav]').forEach(button => {
-      button.addEventListener('click', event => {
-        event.preventDefault();
-        event.stopPropagation();
-        const route = routes[button.dataset.h5Nav];
-        if (!route) return;
-        if (route === 'chat') chatOpen = false;
-        go(route);
-      }, { passive: false });
-    });
-  };
-  const originalRender = render;
-  render = function (...args) {
-    const result = originalRender.apply(this, args);
-    if (tab === 'home' && owOn('home5')) requestAnimationFrame(bindHomeReferenceNav);
-    return result;
-  };
-  const originalHome = renderHome;
-  renderHome = function (...args) {
-    const result = originalHome.apply(this, args);
-    if (tab === 'home' && owOn('home5')) requestAnimationFrame(bindHomeReferenceNav);
-    return result;
-  };
-})();
-</script>
 
 </body>
 </html>
