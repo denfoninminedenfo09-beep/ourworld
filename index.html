@@ -6979,7 +6979,7 @@ function draw(){
   ${txt('h5pts',694,1611,195,22,'0 Искорок')}
   ${hit('world',29,918,884,162,'Открытый мир')}${hit('games',29,1095,884,136,'Игры')}${hit('activities',29,1244,884,119,'Активности')}${hit('health',29,1375,884,95,'Здоровье')}
   ${hit('news',25,1479,433,168,'Что нового')}${hit('achievements',479,1479,437,168,'Твой прогресс')}
-  </div></div><div class="owpl5 h5nav"><div><img class="bg" src="${NAV}" alt="">${['home','friends','chat','moments','feed'].map((t,i)=>`<button data-go="${t}" aria-label="${['Главная','Друзья','Чат','Мои фото','Дневник'][i]}" style="left:${[2.7,22.5,42.3,61.4,84][i]}%;top:4%;width:${[17,16.5,16,16.5,13.5][i]}%;height:92%"></button>`).join('')}</div></div>`;
+  </div></div><div class="owpl5 h5nav"><div><img class="bg" src="${NAV}" alt="">${['home','friends','chat','moments','feed'].map((t,i)=>`<button type="button" data-h5-nav="${t}" aria-label="${['Главная','Друзья','Чат','Мои фото','Дневник'][i]}" title="${['Главная','Друзья','Чат','Мои фото','Дневник'][i]}" style="left:${[2.7,22.5,42.3,61.4,84][i]}%;top:4%;width:${[17,16.5,16,16.5,13.5][i]}%;height:92%"></button>`).join('')}</div></div>`;
   $('#view').querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{const t=b.dataset.go;
     if(t==='home')return window.scrollTo({top:0,behavior:'smooth'});if(t==='news')return allNews();if(t==='me')return openUser(me.id);
     if(t==='health'&&!owOn('health'))return toast('Раздел скоро откроется');
@@ -6998,6 +6998,99 @@ RELEASES.push({v:'2026-12-29-home',t:'Новая главная',f:'home5',items
 
 
 
+
+
+<style id="ow-home-reference-fix">
+/* Главная OUR WORLD: цельный фон и минимальные зазоры */
+body.ow-h5, body.ow-h5 #app, body.ow-h5 .wrap, body.ow-h5 main#view {
+  background: #b9826d !important;
+}
+body.ow-h5 main#view {
+  padding: 0 0 calc(0px + env(safe-area-inset-bottom,0px)) !important;
+  margin: 0 auto !important;
+  overflow: visible !important;
+}
+body.ow-h5 .owpl5:not(.h5nav) {
+  background: #b9826d !important;
+  padding: 0 0 calc(0px + env(safe-area-inset-bottom,0px)) !important;
+  gap: 0 !important;
+}
+body.ow-h5 .owpl5 .art {
+  margin: 0 !important;
+  padding: 0 !important;
+  line-height: 0 !important;
+}
+body.ow-h5 .owpl5 .art + .art { margin-top: 0 !important; }
+body.ow-h5 .owpl5.h5nav {
+  background: #b9826d !important;
+  padding: 0 0 env(safe-area-inset-bottom,0px) !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+body.ow-h5 .owpl5.h5nav > div {
+  position: relative !important;
+  width: 100% !important;
+  line-height: 0 !important;
+}
+body.ow-h5 .owpl5.h5nav button[data-h5-nav] {
+  position: absolute !important;
+  z-index: 5 !important;
+  display: block !important;
+  pointer-events: auto !important;
+  touch-action: manipulation !important;
+  cursor: pointer !important;
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  -webkit-tap-highlight-color: rgba(220,105,135,.22) !important;
+}
+body.ow-h5 .owpl5.h5nav button[data-h5-nav]:focus-visible {
+  outline: 2px solid #a74768 !important;
+  outline-offset: -5px !important;
+  border-radius: 18px !important;
+}
+body.ow-h5 .owpl5.h5nav button[data-h5-nav]:active {
+  background: rgba(255,255,255,.22) !important;
+}
+</style>
+<script id="ow-home-reference-nav-fix">
+(() => {
+  const bindHomeReferenceNav = () => {
+    const nav = document.querySelector('#view .owpl5.h5nav');
+    if (!nav || nav.dataset.bound === '1') return;
+    nav.dataset.bound = '1';
+    const routes = {
+      home: 'home',
+      friends: 'friends',
+      chat: 'chat',
+      moments: 'moments',
+      feed: 'feed'
+    };
+    nav.querySelectorAll('button[data-h5-nav]').forEach(button => {
+      button.addEventListener('click', event => {
+        event.preventDefault();
+        event.stopPropagation();
+        const route = routes[button.dataset.h5Nav];
+        if (!route) return;
+        if (route === 'chat') chatOpen = false;
+        go(route);
+      }, { passive: false });
+    });
+  };
+  const originalRender = render;
+  render = function (...args) {
+    const result = originalRender.apply(this, args);
+    if (tab === 'home' && owOn('home5')) requestAnimationFrame(bindHomeReferenceNav);
+    return result;
+  };
+  const originalHome = renderHome;
+  renderHome = function (...args) {
+    const result = originalHome.apply(this, args);
+    if (tab === 'home' && owOn('home5')) requestAnimationFrame(bindHomeReferenceNav);
+    return result;
+  };
+})();
+</script>
 
 </body>
 </html>
