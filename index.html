@@ -7864,5 +7864,148 @@ const r=render;render=function(){const k=tab==='clothing_shop'&&owOn('ui6');docu
 RELEASES.push({v:'2026-12-30-ui6',t:'Новый «Магазин одежды»',f:'ui6',items:['Магазин по новому макету, гардероб без наложений']});
 })();
 </script>
+<style id="ow-chat-ref">
+#view .owr-list,body.inchat #view{--p:#ee7891;--ink:#46282a;--card:#fdebe4;font-family:-apple-system,BlinkMacSystemFont,sans-serif;color:var(--ink)}
+html body #view .owr-list{background:rgba(253,232,226,.94)!important;border:0!important;border-radius:28px!important;padding:14px 12px!important}
+.owr-list .tg-top{gap:10px;padding:0 2px 12px}.owr-star{font-size:40px;width:46px}.owr-list .tg-top h2{flex:1;text-align:center;font-size:30px;font-weight:800;margin:0}
+html body #view .owr-sq{width:44px!important;height:44px!important;min-width:44px;padding:0!important;border-radius:15px!important;background:var(--card)!important;border:2px solid #efb3b4!important;color:var(--ink)!important;display:grid;place-items:center;font-size:20px}
+html body #view #newchat.owr-sq{background:#f49aab!important}
+.owr-list .tg-search{display:none;background:#fff8!important;margin-bottom:10px}.owr-list .tg-search.on{display:flex}.owr-list .tg-search input{font-size:16px;background:none!important;border:0!important;box-shadow:none!important}
+.owr-list .tg-filters{padding:0 0 10px}
+html body #view .owr-list .tg-filters button{flex:1;background:#f5d5d0!important;color:var(--ink)!important;border:0!important;border-radius:99px!important;padding:11px;font-size:15px;font-weight:600}
+html body #view .owr-list .tg-filters button.on{background:var(--p)!important;color:#fff!important}
+.owr-list .crow{background:var(--card);border:2px solid #f6d9d2;border-radius:22px;padding:8px 12px;margin-bottom:7px;min-height:78px}.owr-list .crow[hidden]{display:none}
+.owr-list .crow:first-child{border-color:var(--p)}.owr-list .crow .av{width:62px!important;height:62px!important;flex:none;border-radius:50%}
+.owr-list .crow b{font-size:17px}.owr-list .crow .muted{color:#7d5d5c}.owr-list .ub{background:var(--p)!important;min-width:24px;text-align:center;font-size:13px;line-height:20px}.owr-list .crow.muted-chat .ub{display:none}
+html body.inchat main#view{background:linear-gradient(#f3d6e455,#f7dcd655),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 390 844' preserveAspectRatio='xMidYMid slice'%3E%3ClinearGradient id='s' x2='0' y2='1'%3E%3Cstop stop-color='%23a9a6cf'/%3E%3Cstop offset='.55' stop-color='%23f0c4c6'/%3E%3Cstop offset='1' stop-color='%23f6e6ee'/%3E%3C/linearGradient%3E%3Cpath fill='url(%23s)' d='M0 0h390v844H0z'/%3E%3Cpath fill='%23a98493' d='M220 560V330h25v-60l25-60 25 60v60h30v-45l30-40 35 40v275zM0 570V420l45-40 45 40v150z'/%3E%3Cpath fill='%23fff' d='M245 270l25-60 25 60zM325 285l30-40 35 40zM0 420l45-40 45 40z'/%3E%3Cpath fill='%23ffd58a' d='M262 300h16v30h-16zM340 320h14v24h-14zM350 380h14v24h-14zM238 390h14v24h-14zM35 450h18v28H35z'/%3E%3Cpath fill='%23667887' d='M40 600l45-190 45 190zM135 590l30-120 30 120z'/%3E%3Cpath fill='%23f8edf3' d='M0 560q100-60 210 0t180-20v304H0z'/%3E%3C/svg%3E") center/cover!important}
+body.inchat #msgs{background:transparent}
+html body.inchat #view .chead.tg-chat-head{background:rgba(250,225,226,.92)!important;gap:10px}
+html body.inchat #view .chead button{background:var(--card)!important;border:0!important;color:var(--ink)!important;width:44px;height:44px;border-radius:15px!important;font-size:24px;flex:none}
+html body.inchat #view #cth,html body.inchat #view #cclr,body.inchat #view .cmf>.owr-off{display:none!important}
+.owr-row{display:flex;gap:8px;align-items:flex-start;margin:5px 0;flex:none}.owr-row.mine{justify-content:flex-end}.owr-row>.av{flex:none;border:2px solid #fff;border-radius:50%}
+html body.inchat #view #msgs .m{background:var(--card)!important;color:var(--ink)!important;border:0!important;border-radius:6px 18px 18px 18px!important;margin:0!important;max-width:76%;padding:8px 12px;box-shadow:0 3px 8px #8a4a5a22}
+html body.inchat #view #msgs .m.mine{background:#f8b9c2!important;border-radius:18px 6px 18px 18px!important}
+html body.inchat #view #msgs .m .t,html body.inchat #view #msgs .m .t button{color:#8d6a6b!important}#msgs .m .who{font-weight:700;color:#c4527a}#msgs .m .t{display:block;text-align:right}#msgs .m img{border-radius:14px;max-width:100%}
+html body.inchat #view .composer{background:rgba(250,225,226,.94)!important}
+html body.inchat #view .cmf .owr-sq,html body.inchat #view #cs{width:46px!important;height:46px!important;min-width:46px;border-radius:16px!important;background:#f8c4c6!important;border:2px solid #ee9ba6!important;color:var(--ink)!important;font-size:28px}
+html body.inchat #view #cs{background:var(--p)!important;color:#fff!important;font-size:20px}
+html body.inchat #view #ct{flex:1;min-width:0;height:46px;font-size:16px;background:var(--card)!important;border-radius:99px!important}
+.owr-sheet{width:min(400px,100%);max-height:85dvh;overflow:auto;background:#fdebe4;color:#46282a;border-radius:28px;padding:18px}
+.owr-sheet .h{display:flex;align-items:center;gap:12px;margin-bottom:12px}.owr-sheet .h b{flex:1;font-size:20px}
+html body .owr-sheet button{width:100%;display:flex;align-items:center;gap:14px;text-align:left;margin:7px 0;padding:13px 16px;border-radius:20px!important;background:#fff6f2!important;border:2px solid #f3cfc9!important;color:#46282a!important;font-size:16px;font-weight:600}
+html body .owr-sheet .h button{width:44px;margin:0;justify-content:center;padding:10px}
+html body .owr-sheet button.hi{background:#f8c0c8!important;border-color:#ee8fa0!important}html body .owr-sheet button.exit{background:#ee7891!important;color:#fff!important;justify-content:center}
+.owr-sheet small{display:block;font-weight:400;opacity:.65}.owr-sheet span.r{margin-left:auto}
+</style>
+<script id="ow-chat-ref-js">
+(() => {
+let filter = 'all', query = '';
+const $v = s => document.querySelector(s);
+const muted = k => lsGet('ow-mute-' + k) === '1';
+const others = () => Object.values(profiles).filter(p => p.id !== me.id);
+function sheet(title, items, head = '') {
+  const o = document.createElement('div'); o.className = 'vw'; o.style.cssText = 'align-items:center;justify-content:center;padding:18px;z-index:200';
+  o.innerHTML = `<div class="owr-sheet"><div class="h">${head}<b>${title}</b><button data-x aria-label="Закрыть">✕</button></div></div>`;
+  items.forEach(([icon, name, sub, fn, cls, right]) => { const b = document.createElement('button'); b.className = cls || '';
+    b.innerHTML = `<i>${icon}</i><div>${esc(name)}${sub ? `<small>${esc(sub)}</small>` : ''}</div>${right ? `<span class="r">${right}</span>` : ''}`;
+    b.onclick = () => { o.remove(); fn && fn(); }; o.firstChild.appendChild(b); });
+  o.onclick = e => { if (e.target === o || e.target.closest('[data-x]')) o.remove(); };
+  document.body.appendChild(o);
+}
+const openChat = cw => { chatWith = cw; chatOpen = true; renderChat(); };
+function newSheet() {
+  sheet('Новый чат', [
+    ['👥', 'Создать группу', 'Добавьте друзей', newChatDialog, 'hi'],
+    ['👤', 'Написать другу', 'Выберите человека', () => sheet('Кому написать', others().map(p => ['👤', p.display_name, '', () => openChat(p.id)]))],
+    ['🔗', 'По ссылке', 'Пригласите в OUR WORLD', async () => { const url = location.origin + location.pathname;
+      try { if (navigator.share) await navigator.share({ title: 'OUR WORLD', url }); else { await navigator.clipboard.writeText(url); toast('Ссылка скопирована'); } } catch (e) {} }]
+  ]);
+}
+const baseList = renderChatList;
+renderChatList = async function () {
+  await baseList();
+  const shell = $v('#view .tg-shell'); if (!shell) return;
+  shell.classList.add('owr-list');
+  const top = shell.querySelector('.tg-top'), add = $v('#newchat'), box = shell.querySelector('.tg-search'), input = $v('#chat-search');
+  top.innerHTML = '<span class="owr-star">⭐</span><h2>Чаты</h2><button class="owr-sq" aria-label="Поиск">🔍</button>';
+  add.className = 'owr-sq'; add.textContent = '✏️'; add.onclick = newSheet; top.appendChild(add);
+  let msgs = []; try { msgs = (await sb.from('messages').select('chat_id,recipient_id,sender_id,body,created_at').order('created_at', { ascending: false }).limit(1000)).data || []; } catch (e) {}
+  const text = {}, last = {};
+  msgs.forEach(m => { const k = m.chat_id ? 'g:' + m.chat_id : m.recipient_id === null ? 'general' : 'dm:' + [m.sender_id, m.recipient_id].sort().join(':'); last[k] = last[k] || m; text[k] = (text[k] || '') + ' ' + (m.body || '').toLowerCase(); });
+  const rows = [...shell.querySelectorAll('#cl .crow')];
+  rows.forEach(row => {
+    const t = row.querySelector('b').textContent, g = groups.find(x => x.title === t), p = others().find(x => x.display_name === t);
+    const cw = g ? 'g:' + g.id : p ? p.id : t === 'Общий чат' ? null : me.id, k = keyFor(cw);
+    row.dataset.type = g || cw === null ? 'group' : 'dm'; row.dataset.text = t.toLowerCase() + ' ' + (text[k] || '');
+    row.classList.toggle('muted-chat', muted(k));
+    const m = last[k], line = row.querySelector('span.muted');
+    if (row.dataset.type === 'group' && m && m.sender_id !== me.id && line) line.textContent = (profiles[m.sender_id]?.display_name || 'Участник') + ': ' + line.textContent;
+  });
+  const apply = () => rows.forEach(r => r.hidden = (filter !== 'all' && r.dataset.type !== filter) || !r.dataset.text.includes(query));
+  const names = [['all', 'Все'], ['dm', 'Личные'], ['group', 'Групповые']];
+  const bar = shell.querySelector('.tg-filters');
+  bar.innerHTML = names.map(([k, n]) => `<button data-f="${k}" class="${filter === k ? 'on' : ''}">${n}</button>`).join('');
+  bar.querySelectorAll('button').forEach(b => b.onclick = () => { filter = b.dataset.f; bar.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); apply(); });
+  input.placeholder = 'Имя чата или текст сообщения'; input.value = query; box.classList.toggle('on', !!query);
+  input.oninput = () => { query = input.value.trim().toLowerCase(); apply(); };
+  top.querySelector('[aria-label="Поиск"]').onclick = () => { if (box.classList.toggle('on')) input.focus(); else { query = input.value = ''; apply(); } };
+  apply();
+};
+async function info() {
+  const cw = chatWith, key = keyFor(cw), title = $v('.chead b').textContent;
+  let q = sb.from('messages').select('id', { count: 'exact', head: true }).not('media_path', 'is', null);
+  q = cw === null ? q.is('recipient_id', null).is('chat_id', null) : isG() ? q.eq('chat_id', cw.slice(2)) : q.or(`and(sender_id.eq.${me.id},recipient_id.eq.${cw}),and(sender_id.eq.${cw},recipient_id.eq.${me.id})`);
+  let ids = cw === null ? Object.keys(profiles) : [...new Set([me.id, cw])];
+  if (isG()) ids = ((await sb.from('chat_members').select('user_id').eq('chat_id', cw.slice(2))).data || []).map(x => x.user_id);
+  const count = (await q).count || 0; if (chatWith !== cw || !chatOpen) return;
+  const items = [
+    ['👥', 'Участники', '', () => sheet('Участники', ids.map(i => ['👤', allProfiles[i]?.display_name || 'Участник'])), '', ids.length + ' ›'],
+    ['🖼️', 'Общие медиа', 'Из загруженной переписки', () => { const el = $v('#msgs .media-shell'); if (el) el.scrollIntoView(); else toast('Медиа пока нет'); }, '', count + ' ›'],
+    ['📌', 'Закреплённое сообщение', '', () => { if (!$v('#pin').textContent.trim()) toast('Ничего не закреплено'); }, '', '›'],
+    ['🔔', 'Уведомления', 'Счётчик в списке чатов', () => { try { localStorage.setItem('ow-mute-' + key, muted(key) ? '0' : '1'); } catch (e) {} info(); }, '', muted(key) ? 'Выкл' : 'Вкл'],
+    ['🎨', 'Тема чата', '', () => $v('#cth').click()],
+    ['🗑️', 'Очистить у себя', '', () => $v('#cclr').click()]
+  ];
+  if (isG()) items.push(['↪', 'Выйти из чата', '', async () => {
+    if (!await owConfirm('Выйти из этого чата?')) return;
+    const { data, error } = await sb.from('chat_members').delete().eq('chat_id', cw.slice(2)).eq('user_id', me.id).select();
+    if (error || !data?.length) return toast(error?.message || 'Не получилось выйти из чата');
+    chatOpen = false; renderChat(); }, 'exit']);
+  sheet(esc(title), items);
+}
+const baseChat = renderChat;
+renderChat = async function () {
+  const done = baseChat();
+  const decorate = () => {
+    const head = $v('#view .chead'), cmf = $v('#view .composer .cmf');
+    if (!chatOpen || !head || !cmf || head.dataset.owr) return;
+    head.dataset.owr = 1;
+    const more = document.createElement('button'); more.textContent = '•••'; more.setAttribute('aria-label', 'О чате'); more.onclick = info; head.appendChild(more);
+    head.querySelector('b').parentElement.onclick = info;
+    const file = $v('#cf').parentElement, old = [file, $v('#ce'), $v('#cv'), $v('#cc')];
+    old.forEach(x => x.classList.add('owr-off'));
+    const plus = document.createElement('button'); plus.className = 'owr-sq'; plus.textContent = '+'; plus.setAttribute('aria-label', 'Добавить'); cmf.prepend(plus);
+    plus.onclick = () => sheet('Добавить', [['📎', 'Фото или файл', '', () => $v('#cf').click()], ['😊', 'Эмодзи и стикеры', '', () => $v('#ce').click()], ['🎤', 'Голосовое', '', () => $v('#cv').click()], ['⭕', 'Кружок', '', () => $v('#cc').click()]]);
+    $v('#cs').textContent = '➤'; $v('#ct').placeholder = 'Написать сообщение…';
+  };
+  queueMicrotask(decorate); setTimeout(decorate, 250);
+  await done; decorate();
+};
+const baseDraw = drawMsgs;
+drawMsgs = function (scroll) {
+  baseDraw(scroll);
+  const box = $v('#msgs'); if (!box) return;
+  box.querySelectorAll(':scope > .m').forEach(el => {
+    const id = el.querySelector('[data-mm]')?.dataset.mm, m = chatMsgs.find(x => String(x.id) === id); if (!m) return;
+    const mine = m.sender_id === me.id, row = document.createElement('div'); row.className = 'owr-row' + (mine ? ' mine' : '');
+    el.before(row);
+    if (!mine) row.innerHTML = avatar(allProfiles[m.sender_id] || profiles[m.sender_id], 40);
+    else el.querySelector('.t').insertAdjacentHTML('beforeend', ' <span title="Отправлено">✓</span>');
+    row.appendChild(el);
+  });
+  if (scroll) box.scrollTop = box.scrollHeight;
+};
+})();
+</script>
 </body>
 </html>
