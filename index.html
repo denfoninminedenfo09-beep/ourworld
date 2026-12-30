@@ -600,8 +600,8 @@ html[data-style="v3"] .m.mine :is(.muted,small,button,.link){color:var(--minet,#
 .vw .card.mn .owi{width:22px;height:22px;margin:0}
 .vw .card.mn #ma{color:#e0364f;background:#fff0f2!important}
 html[data-style="v3"] nav{padding-bottom:8px!important}
-
-@media(min-width:700px){}
+html[data-style="v3"] body:not(.inchat){padding-bottom:calc(92px + env(safe-area-inset-bottom))}
+@media(min-width:700px){html[data-style="v3"] body:not(.inchat){padding-bottom:30px}}
 .owhome{gap:9px!important}
 .owuser{padding:8px 12px!important;border-radius:18px!important}.owuser>:is(img,.av){width:42px!important;height:42px!important}
 .owtiles{grid-template-columns:repeat(3,1fr)!important;gap:8px!important}
@@ -726,7 +726,6 @@ html[data-style="v3"] .owhome .owstat{min-width:0}
 #view.wg-screen .wg-letter{display:inline-grid;place-items:center;min-width:76px;height:76px;padding:0 12px;border-radius:18px;background:linear-gradient(145deg,#8c45ff,#4c20ae);border:1px solid #c09aff;color:white;font-size:54px;box-shadow:0 0 22px #8a4bff77}
 #view.wg-screen .wg-category{color:#caaaff;font-size:12px;letter-spacing:1.3px;font-weight:900;text-transform:uppercase}
 #view.wg-screen .wg-timer{color:#c99aff;text-shadow:0 0 20px #974fff88}
-#view.wg-screen .wg-turn .row{gap:10px}
 #view.wg-screen .wg-turn .row button{min-height:56px}
 #view.wg-screen .wg-player-strip{display:flex;justify-content:center;gap:clamp(7px,2vw,16px);flex-wrap:wrap;margin:0 0 18px}
 #view.wg-screen .wg-player-mini{display:grid;justify-items:center;gap:4px;min-width:48px;font-size:11px;color:#e7dcf8}
@@ -940,9 +939,9 @@ html[data-style="v3"] body[data-active-tab="home"] .ownews{flex:0 0 auto;min-hei
 html[data-style="v3"] body[data-active-tab="home"] .ownews small{font-size:10px}
 html[data-style="v3"] body[data-active-tab="home"] .online3{display:none!important}
 html[data-style="v3"] body[data-active-tab="home"] nav{left:10px;right:10px;bottom:calc(7px + env(safe-area-inset-bottom));min-height:62px;padding:5px 7px calc(5px + env(safe-area-inset-bottom))!important;gap:7px;border:1.5px solid #ead4c8;border-radius:24px;background:rgba(255,246,237,.96);box-shadow:0 7px 22px #56382d24}
-
-
-
+html[data-style="v3"] body:not(.inchat) nav button{flex:1;max-width:none;min-width:0;padding:8px 2px!important;border-radius:17px;font-size:11px;color:#6c5149}
+html[data-style="v3"] body:not(.inchat) nav button svg.lucide{width:23px;height:23px;margin:0 auto 2px}
+html[data-style="v3"] body:not(.inchat) nav button.on{background:linear-gradient(135deg,#f48da8,#e66c91)!important;color:#fff!important}
 @media(max-height:740px){html[data-style="v3"] body[data-active-tab="home"] header{min-height:54px;padding:7px 0;margin-bottom:5px}html[data-style="v3"] body[data-active-tab="home"] .owuser{min-height:50px}html[data-style="v3"] body[data-active-tab="home"] .owtiles.ow-wide-tiles{gap:5px!important}html[data-style="v3"] body[data-active-tab="home"] .owtiles.ow-wide-tiles .owtile{padding:5px 10px!important}html[data-style="v3"] body[data-active-tab="home"] .owtile-art{height:43px}html[data-style="v3"] body[data-active-tab="home"] .owstat{padding:6px 8px!important}}
 @media(min-width:700px){html[data-style="v3"] body[data-active-tab="home"] .wrap{max-width:760px}html[data-style="v3"] body[data-active-tab="home"] #view{max-width:760px}}
 </style>
@@ -1066,7 +1065,8 @@ html[data-style="v3"] body[data-active-tab="home"] nav{left:10px;right:10px;bott
   }
 
   /* Нижняя панель как на референсе: пять одинаковых крупных вкладок */
-  html[data-style="v3"] body[data-active-tab="home"] nav{
+  html[data-style="v3"] body[data-active-tab="home"] nav,
+  body:not(.inchat) nav {
     left: 12px !important;
     right: 12px !important;
     bottom: calc(8px + env(safe-area-inset-bottom)) !important;
@@ -1086,15 +1086,49 @@ html[data-style="v3"] body[data-active-tab="home"] nav{left:10px;right:10px;bott
     backdrop-filter: blur(22px) saturate(145%) !important;
     -webkit-backdrop-filter: blur(22px) saturate(145%) !important;
   }
-  
+  body:not(.inchat) nav::after {
+    display: none !important;
+    content: none !important;
+  }
   html[data-style="v3"] body[data-active-tab="home"] nav .sbh,
   html[data-style="v3"] body[data-active-tab="home"] nav .sbo,
   html[data-style="v3"] body[data-active-tab="home"] nav .sbf {
     display: none !important;
   }
-  
-  
-  
+  html[data-style="v3"] body:not(.inchat) nav button {
+    display: flex !important;
+    flex: 1 1 0 !important;
+    width: 0 !important;
+    max-width: none !important;
+    min-width: 0 !important;
+    height: 100% !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 3px !important;
+    padding: 5px 1px !important;
+    border: 1px solid rgba(255,255,255,.8) !important;
+    border-radius: 23px !important;
+    background: rgba(255,255,255,.72) !important;
+    color: #33284e !important;
+    font-size: clamp(10px,2.8vw,13px) !important;
+    line-height: 1.1 !important;
+    font-weight: 800 !important;
+    white-space: nowrap !important;
+  }
+  html[data-style="v3"] body:not(.inchat) nav button svg.lucide {
+    display: block !important;
+    width: 25px !important;
+    height: 25px !important;
+    margin: 0 auto !important;
+    stroke-width: 2 !important;
+  }
+  html[data-style="v3"] body:not(.inchat) nav button.on {
+    background: linear-gradient(145deg,#f6a0b7,#e77aa4) !important;
+    border-color: rgba(255,255,255,.9) !important;
+    color: #fff !important;
+    box-shadow: 0 5px 13px rgba(218,104,151,.25), inset 0 1px 0 #fff8 !important;
+  }
 }
 @media (max-width: 699px) and (max-height: 740px) {
   html[data-style="v3"] body[data-active-tab="home"] #view > .dash.owhome {
@@ -1272,12 +1306,7 @@ async function uploadFile(file, prefix) {
   if (error) throw error;
   return path;
 }
-async function loadProfiles() {
-  const { data, error } = await sb.from('profiles').select('*').order('created_at');
-  if (error) throw error;
-  profiles = {}; (data || []).forEach(p => profiles[p.id] = p);
-  await sign(Object.values(profiles).map(p => p.avatar_url));
-}
+
 
 /* ---------- auth screen ---------- */
 function showAuth() {
@@ -1466,11 +1495,7 @@ async function loadPosts() {
 }
 
 /* ---------- friends ---------- */
-function renderFriends() {
-  $('#view').innerHTML = `<h2>Участники</h2><div class="grid">${Object.values(profiles).map(p => `
-    <div class="fcard" onclick="openUser('${p.id}')" style="cursor:pointer">${avatar(p, 72)}<b>${nm(p)}</b>
-    <div class="muted">${p.role === 'admin' ? 'Администратор' : 'Участник'}</div><div class="muted" style="font-size:12px">${p.id === me.id || online.has(p.id) ? '🟢 онлайн' : (!p.hide_seen && p.last_seen ? 'был(а) ' + ago(p.last_seen) : '')}</div></div>`).join('')}</div>`;
-}
+
 
 /* ---------- chat ---------- */
 let chatWith = null, chatMsgs = [], replyTo = null, unread = 0, chan = null;
@@ -1479,10 +1504,7 @@ const fmtT = d => {
   const t = d.toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' });
   return d.toDateString() === new Date().toDateString() ? t : d.toLocaleDateString('ru-RU', { day: 'numeric', month: 'short' }) + ', ' + t;
 };
-function setBadge() {
-  const b = document.querySelector('nav [data-t="chat"]');
-  if (b) b.textContent = unread ? `Чат (${unread})` : 'Чат';
-}
+
 function inOpenChat(m) {
   if (tab !== 'chat' || !chatOpen) return false;
   if (isG()) return m.chat_id === chatWith.slice(2);
@@ -1511,33 +1533,7 @@ function showReply() {
   r.innerHTML = `<span class="quote" style="border:0;margin:0;padding:0">↩ ${esc((profiles[replyTo.sender_id]?.display_name || '') + ': ' + (replyTo.body || '📷'))}</span><button class="link tiny" id="rx">✕</button>`;
   $('#rx').onclick = () => { replyTo = null; showReply(); };
 }
-function drawMsgs(scroll) {
-  const box = $('#msgs'); if (!box) return;
-  if (!chatMsgs.length) { box.innerHTML = '<p class="muted" style="text-align:center">Пока пусто. Напишите первым!</p>'; return; }
-  box.innerHTML = chatMsgs.map(m => {
-    const mine = m.sender_id === me.id, who = profiles[m.sender_id];
-    const r = m.reply_to && chatMsgs.find(x => x.id === m.reply_to);
-    const u = m.media_path && urls[m.media_path];
-    const media = u ? (m.kind === 'circle' ? `<video class="circle" src="${esc(u)}" playsinline loop preload="metadata" onclick="this.paused?this.play():this.pause()"></video>` : m.kind === 'voice' ? `<audio controls preload="metadata" src="${esc(u)}"></audio>` : isVideo(m.media_path) ? `<video src="${esc(u)}" controls playsinline preload="metadata"></video>` : `<img src="${esc(u)}" loading="lazy" alt="">`) : '';
-    return `<div class="m ${mine ? 'mine' : ''}">
-      ${!mine && (chatWith === null || isG()) ? `<small class="who">${esc(who?.display_name || 'Участник')}</small>` : ''}
-      ${r ? `<div class="quote">${esc((profiles[r.sender_id]?.display_name || '') + ': ' + (r.body || '📷'))}</div>` : ''}
-      ${media}${m.body ? (m.kind === 'sticker' ? `<div class="stk">${esc(m.body)}</div>` : `<div class="mb">${linkify(m.body)}</div>`) : ''}
-      <small class="t">${fmtT(m.created_at)} <button class="link tiny" data-rp="${m.id}">↩</button>${mine ? `<button class="link tiny" data-dm="${m.id}">×</button>` : ''}</small></div>`;
-  }).join('');
-  box.querySelectorAll('[data-rp]').forEach(b => b.onclick = () => {
-    replyTo = chatMsgs.find(x => x.id === b.dataset.rp); showReply(); $('#ct').focus();
-  });
-  box.querySelectorAll('[data-dm]').forEach(b => b.onclick = async () => {
-    if (!await owConfirm('Удалить сообщение?')) return;
-    const m = chatMsgs.find(x => x.id === b.dataset.dm);
-    const { error } = await sb.from('messages').delete().eq('id', m.id);
-    if (error) return alert('Не получилось: ' + error.message);
-    if (m.media_path) sb.storage.from('media').remove([m.media_path]);
-    chatMsgs = chatMsgs.filter(x => x.id !== m.id); drawMsgs(false);
-  });
-  if (scroll) window.scrollTo(0, document.body.scrollHeight);
-}
+
 async function sendMsg(rec) {
   const t = rec ? (rec.text || '') : $('#ct').value.trim(), f = rec ? rec.file : $('#cf').files[0];
   if (!t && !f) return;
@@ -1555,44 +1551,7 @@ async function sendMsg(rec) {
   } catch (e) { msg.className = 'msg'; msg.textContent = 'Не отправилось: ' + (e.message || e); }
   btn.disabled = false;
 }
-async function renderChat() {
-  unread = 0; setBadge(); replyTo = null;
-  try { const { data: gl } = await sb.from('chats').select('*'); groups = gl || []; } catch (e) { groups = []; }
-  const others = Object.values(profiles).filter(p => p.id !== me.id);
-  $('#view').innerHTML = `
-  <h2>Чат</h2>
-  <div class="chips">
-    <button class="chip ${chatWith === null ? 'on' : ''}" data-c="">Общий</button>
-    <button class="chip ${chatWith === me.id ? 'on' : ''}" data-c="${me.id}">⭐ Избранное</button>
-    ${others.map(p => `<button class="chip ${chatWith === p.id ? 'on' : ''}" data-c="${p.id}">${esc(p.display_name)}</button>`).join('')}
-    ${groups.map(g => `<button class="chip ${chatWith === 'g:' + g.id ? 'on' : ''}" data-c="g:${g.id}">👥 ${esc(g.title)}</button>`).join('')}
-    <button class="chip" id="newchat">＋ Чат</button>
-  </div>
-  <div id="pin"></div><button class="btn sm ghost" id="cth" style="margin-bottom:10px">🎨 Тема чата</button> <button class="btn sm ghost" id="cclr" style="margin-bottom:10px">🗑 Очистить у себя</button>
-  <div id="msgs" class="msgs"><p class="muted">Загрузка…</p></div>
-  <div class="composer">
-    <div id="rep" class="reply" hidden></div><div id="emo" class="emo" hidden></div>
-    <div class="cmf">
-      <label class="file" style="padding:8px">📎<input type="file" id="cf" hidden></label>
-      <button class="btn sm ghost" id="ce" style="padding:10px 12px">😊</button><button class="btn sm ghost" id="cv" style="padding:10px 12px">🎤</button><button class="btn sm ghost" id="cc" style="padding:10px 12px">⭕</button>
-      <input type="text" id="ct" placeholder="Сообщение…" enterkeyhint="send">
-      <button class="btn sm" id="cs">→</button>
-    </div>
-    <div id="cmsg" class="msg ok"></div>
-  </div>`;
-  document.querySelectorAll('.chip[data-c]').forEach(b => b.onclick = () => { chatWith = b.dataset.c || null; renderChat(); });
-  $('#cs').onclick = () => sendMsg(); $('#cv').onclick = () => recordMsg('voice'); $('#cc').onclick = () => recordMsg('circle'); $('#newchat').onclick = newChatDialog; initChatExtras();
-  $('#ct').onkeydown = e => { if (e.key === 'Enter') sendMsg(); };
-  $('#cf').onchange = e => { const f = e.target.files[0]; $('#cmsg').className = 'msg ok'; $('#cmsg').textContent = f ? 'Прикреплён файл: ' + f.name : ''; };
-  let q = sb.from('messages').select('*').order('created_at', { ascending: false }).limit(100);
-  q = chatWith === null ? q.is('recipient_id', null).is('chat_id', null) : isG() ? q.eq('chat_id', chatWith.slice(2))
-    : q.or(`and(sender_id.eq.${me.id},recipient_id.eq.${chatWith}),and(sender_id.eq.${chatWith},recipient_id.eq.${me.id})`);
-  const { data, error } = await q;
-  if (error) { const b = $('#msgs'); if (b) b.innerHTML = `<p class="msg">Чат не загрузился: ${esc(error.message)}</p>`; return; }
-  chatMsgs = data.reverse();
-  await sign(chatMsgs.map(m => m.media_path));
-  await loadChatExtras(); drawMsgs(true);
-}
+
 
 /* ---------- theme ---------- */
 function applyTheme(t) {
@@ -1602,23 +1561,7 @@ function applyTheme(t) {
 }
 function setTheme(t) { try { localStorage.setItem('ow-theme', t); } catch (e) {} applyTheme(t); if (tab === 'profile') renderProfile(); }
 let snowOn = false;
-function snow(on) {
-  let c = document.getElementById('snow');
-  if (!on) { snowOn = false; if (c) c.remove(); return; }
-  if (c || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  c = document.createElement('canvas'); c.id = 'snow';
-  c.style.cssText = 'position:fixed;inset:0;pointer-events:none;z-index:5;width:100%;height:100%';
-  document.body.appendChild(c); const x = c.getContext('2d'); snowOn = true;
-  let W, H; const fl = [];
-  const rs = () => { W = c.width = innerWidth; H = c.height = innerHeight; }; rs(); addEventListener('resize', rs);
-  for (let i = 0; i < 70; i++) fl.push({ x: Math.random() * innerWidth, y: Math.random() * innerHeight, r: 1 + Math.random() * 3, v: .4 + Math.random() * 1.2, d: Math.random() * 6 });
-  (function f() {
-    if (!snowOn) return;
-    x.clearRect(0, 0, W, H); x.fillStyle = '#fff'; x.shadowColor = 'rgba(23,53,42,.3)'; x.shadowBlur = 3;
-    fl.forEach(p => { p.y += p.v; p.d += .02; p.x += Math.sin(p.d) * .5; if (p.y > H) { p.y = -5; p.x = Math.random() * W; } x.beginPath(); x.arc(p.x, p.y, p.r, 0, 7); x.fill(); });
-    requestAnimationFrame(f);
-  })();
-}
+
 { let t = 'ny'; try { t = localStorage.getItem('ow-theme') || 'ny'; } catch (e) {} applyTheme(t); }
 
 /* ---------- viewer ---------- */
@@ -1800,14 +1743,7 @@ const ago = t => { if (!t) return ''; const m = Math.round((Date.now() - new Dat
 let go = t => { tab = t; render(); updateOWMusic(true); };
 let online = new Set(), viewUser = null;
 
-function showNews() {
-  let seen; try { seen = localStorage.getItem('ow-seen'); } catch (e) {}
-  if (seen === VERSION) return;
-  const o = document.createElement('div'); o.className = 'vw'; o.style.cssText = 'align-items:center;justify-content:center;padding:20px';
-  o.innerHTML = `<div class="card" style="max-width:420px;width:100%;margin:0"><h2>Что нового ✨</h2>${NEWS.map(n => `<p style="margin:8px 0;line-height:1.4">${n}</p>`).join('')}<button class="btn" id="nk" style="margin-top:12px;width:100%">Понятно</button></div>`;
-  document.body.appendChild(o);
-  o.querySelector('#nk').onclick = () => { try { localStorage.setItem('ow-seen', VERSION); } catch (e) {} o.remove(); };
-}
+
 function startPresence() {
   const beat = () => { if (!profiles[me.id]?.hide_seen) sb.from('profiles').update({ last_seen: new Date().toISOString() }).eq('id', me.id); };
   beat(); setInterval(beat, 60000);
@@ -1815,13 +1751,7 @@ function startPresence() {
   pc.on('presence', { event: 'sync' }, () => { online = new Set(Object.keys(pc.presenceState())); if (tab === 'home') drawOnline(); })
     .subscribe(async s => { if (s === 'SUBSCRIBED' && !profiles[me.id]?.hide_seen) await pc.track({ t: Date.now() }); });
 }
-function drawOnline() {
-  const h = $('#hm'); if (!h) return;
-  h.innerHTML = Object.values(profiles).map(p => {
-    const on = (p.id === me.id) || online.has(p.id);
-    return `<div class="fr" onclick="openUser('${p.id}')" style="cursor:pointer;position:relative">${avatar(p, 52)}${on ? '<i class="dot"></i>' : ''}<span>${esc(p.display_name)}</span>${!on && !p.hide_seen && p.last_seen ? `<small class="muted" style="font-size:10px">${ago(p.last_seen)}</small>` : ''}</div>`;
-  }).join('');
-}
+
 async function renderHome() {
   const my = profiles[me.id], n = Math.floor(Date.now() / 864e5), pick = a => a[n % a.length];
   $('#view').innerHTML = `
@@ -2131,39 +2061,7 @@ function newChatDialog() {
     o.remove(); chatWith = 'g:' + data.id; chatOpen = true; renderChat();
   };
 }
-async function recordMsg(kind) {
-  if (!navigator.mediaDevices?.getUserMedia || !window.MediaRecorder) return alert('Запись не поддерживается в этом браузере');
-  let st, face = 'user';
-  const getS = f => navigator.mediaDevices.getUserMedia(kind === 'circle' ? { video: { facingMode: f, width: 480, height: 480 }, audio: true } : { audio: true });
-  try { st = await getS(face); }
-  catch (e) { return alert('Нет доступа к камере или микрофону. Разрешите его в настройках браузера.'); }
-  const o = document.createElement('div'); o.className = 'vw'; o.style.cssText = 'align-items:center;justify-content:center;gap:18px';
-  o.innerHTML = `${kind === 'circle' ? '<video id="rv" class="circle big" muted playsinline autoplay></video>' : '<div style="font-size:64px">🎤</div>'}<div id="rt" style="color:#fff;font-size:22px">0:00</div>
-    <div class="row" style="gap:10px"><button class="btn ghost" id="rc" style="color:#fff;border-color:#fff">Отмена</button><button class="btn ghost" id="rf" style="color:#fff;border-color:#fff;${kind === 'circle' ? '' : 'display:none'}">🔄</button><button class="btn" id="rs">⏺ Запись</button></div>`;
-  document.body.appendChild(o);
-  if (kind === 'circle') o.querySelector('#rv').srcObject = st;
-  o.querySelector('#rf').onclick = async () => {
-    if (mr) return; const nf = face === 'user' ? 'environment' : 'user';
-    try { const n = await getS(nf); st.getTracks().forEach(t => t.stop()); st = n; face = nf; const v = o.querySelector('#rv'); v.srcObject = n; v.style.transform = nf === 'user' ? 'scaleX(-1)' : 'none'; } catch (e) {}
-  };
-  let mr, chunks = [], tmr, sec = 0, cancel = false;
-  const stopAll = () => { clearInterval(tmr); st.getTracks().forEach(t => t.stop()); o.remove(); };
-  o.querySelector('#rc').onclick = () => { cancel = true; if (mr && mr.state === 'recording') mr.stop(); else stopAll(); };
-  o.querySelector('#rs').onclick = () => {
-    if (mr && mr.state === 'recording') { mr.stop(); return; }
-    const want = kind === 'circle' ? 'video/mp4' : 'audio/mp4', mt = MediaRecorder.isTypeSupported(want) ? want : '';
-    mr = new MediaRecorder(st, mt ? { mimeType: mt } : undefined);
-    mr.ondataavailable = e => { if (e.data.size) chunks.push(e.data); };
-    mr.onstop = async () => {
-      const type = (mr.mimeType || mt || (kind === 'circle' ? 'video/webm' : 'audio/webm')).split(';')[0]; stopAll();
-      if (cancel || !chunks.length) return;
-      const ext = type.includes('mp4') ? (kind === 'circle' ? 'mp4' : 'm4a') : (kind === 'circle' ? 'webm' : 'weba');
-      await sendMsg({ file: new File(chunks, `${kind}.${ext}`, { type }), kind });
-    };
-    mr.start(); o.querySelector('#rs').textContent = '⏹ Отправить';
-    tmr = setInterval(() => { sec++; o.querySelector('#rt').textContent = Math.floor(sec / 60) + ':' + String(sec % 60).padStart(2, '0'); if (sec >= (kind === 'circle' ? 45 : 120)) mr.stop(); }, 1000);
-  };
-}
+
 
 let wch = null, wpos = {}, wme = { x: 50, y: 80 }, fire = true, lights = true;
 function drawAvatars() {
@@ -2216,48 +2114,7 @@ function labelSprite(text) {
   x.font = '800 60px system-ui, sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.lineJoin = 'round'; x.lineWidth = 10; x.strokeStyle = 'rgba(20,24,44,.75)'; x.strokeText(s, 256, 64, 490); x.fillStyle = '#fff'; x.fillText(s, 256, 64, 490);
   const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(c), transparent: true, depthWrite: false })); sp.scale.set(1.6, .4, 1); return sp;
 }
-function buildChar(look, name) {
-  const L=Object.assign({},DEFLOOK,look||{}),g=new THREE.Group();
-  const mat=(c,tex=true)=>new THREE.MeshLambertMaterial({color:c,...(tex&&typeof owTex==='function'?{map:owTex('fabric',2,2)}:{})});
-  const add=(geo,m,x=0,y=0,z=0)=>{const o=new THREE.Mesh(geo,m);o.position.set(x,y,z);o.castShadow=true;o.receiveShadow=true;g.add(o);return o;};
-  const box=(w,h,d,c,x,y,z,tex=true)=>add(new THREE.BoxGeometry(w,h,d),mat(c,tex),x,y,z);
-  const pants=mat(L.pants),shirt=mat(L.shirt);
-  let legL=add(new THREE.BoxGeometry(.17,.5,.2),pants,-.12,.25,0),legR=add(new THREE.BoxGeometry(.17,.5,.2),pants,.12,.25,0);
-  const bottom=L.bottom||'pants';
-  if(['skirt','pleated','dress'].includes(bottom)){
-    g.remove(legL);g.remove(legR);
-    const skirt=add(new THREE.CylinderGeometry(.31,.47,.48,16),mat(L.pants),0,.49,0);skirt.scale.z=.72;
-    if(bottom==='pleated')for(let i=0;i<12;i++){const a=i*Math.PI/6;const seam=box(.012,.42,.012,'#f6e8df',Math.sin(a)*.34,.49,Math.cos(a)*.24,false);seam.rotation.y=a;}
-    if(bottom==='dress')box(.47,.36,.28,L.shirt,0,.91,0);
-  } else if(bottom==='shorts'){
-    g.remove(legL);g.remove(legR);box(.48,.25,.27,L.pants,0,.65,0);
-    legL=add(new THREE.CylinderGeometry(.085,.085,.38,8),pants,-.12,.29,0);
-    legR=add(new THREE.CylinderGeometry(.085,.085,.38,8),pants,.12,.29,0);
-  }
-  box(.46,.52,.27,L.shirt,0,.79,0);
-  const armL=add(new THREE.BoxGeometry(.13,.48,.14),shirt,-.33,.78,0),armR=add(new THREE.BoxGeometry(.13,.48,.14),shirt,.33,.78,0);
-  const top=L.top||'basic';
-  if(top==='hoodie'){add(new THREE.SphereGeometry(.16,12,8,0,Math.PI*2,0,Math.PI/2),mat(L.shirt),0,1.04,-.11);box(.24,.09,.025,L.shirt,0,.58,.15);[-.055,.055].forEach(x=>add(new THREE.CylinderGeometry(.006,.006,.16,6),mat('#f2e8df',false),x,.65,.153));}
-  if(top==='sweater'){box(.49,.035,.285,'#fff0d4',0,.95,0,false);for(let y=.64;y<.96;y+=.12)box(.475,.018,.282,'#fff0d4',0,y,0,false);}
-  if(top==='jacket'||top==='coat'){box(.5,.55,.3,L.shirt,0,.79,.015);box(.025,.52,.012,'#f3e5d4',0,.79,.17,false);for(let y=.62;y<1.01;y+=.11)add(new THREE.SphereGeometry(.014,6,6),mat('#e8c879',false),.035,y,.185);if(top==='coat'){box(.52,.22,.035,L.shirt,0,.48,-.13);add(new THREE.ConeGeometry(.09,.18,4),mat('#f0e6d9',false),-.12,1.06,.12);add(new THREE.ConeGeometry(.09,.18,4),mat('#f0e6d9',false),.12,1.06,.12);}}
-  if(top==='cardigan'){box(.18,.52,.035,'#f5e9dd',0,.79,.16,false);for(let y=.62;y<1.02;y+=.12)add(new THREE.SphereGeometry(.018,6,6),mat('#e5c783',false),.025,y,.19);}
-  if(top==='vest'){box(.5,.55,.3,L.shirt,0,.79,.015);box(.14,.55,.018,'#f1e8dc',0,.79,.18,false);for(let y=.65;y<.98;y+=.14)box(.49,.012,.305,'#fff',0,y,.015,false);}
-  if(top==='blouse'){add(new THREE.ConeGeometry(.09,.16,4),mat('#fff5e9',false),-.1,1.04,.12);add(new THREE.ConeGeometry(.09,.16,4),mat('#fff5e9',false),.1,1.04,.12);}
-  [-.33,.33].forEach(x=>box(.135,.025,.145,'#e9dfd4',x,.57,.005,false));
-  add(new THREE.SphereGeometry(.24,18,14),mat(L.skin,false),0,1.28,0);
-  add(new THREE.SphereGeometry(.26,18,12,0,Math.PI*2,0,Math.PI/2),mat(L.hair,false),0,1.31,-.03);
-  [-.09,.09].forEach(x=>add(new THREE.SphereGeometry(.03,8,8),mat('#222',false),x,1.29,.23));
-  const shoeColor=L.bootColor||'#4b5265',soleColor=L.soleColor||'#242938';
-  [-.12,.12].forEach(x=>{add(new THREE.BoxGeometry(.19,.12,.31),mat(shoeColor),x,.055,.055);add(new THREE.BoxGeometry(.195,.035,.32),mat(soleColor,false),x,.015,.055);});
-  const acc=L.acc;
-  if(acc==='scarf'){add(new THREE.TorusGeometry(.19,.045,8,18),mat(L.accColor||'#c94755'),0,1.08,.015);box(.075,.28,.045,L.accColor||'#c94755',.1,.91,.16);}
-  if(acc==='beanie'||acc==='beret'){add(new THREE.SphereGeometry(.25,14,9,0,Math.PI*2,0,Math.PI/2),mat(L.accColor||'#e8eff8'),0,1.48,-.015);box(.49,.055,.27,L.accColor||'#91afd9',0,1.37,0);if(acc==='beanie')add(new THREE.SphereGeometry(.06,8,8),mat('#fff',false),0,1.69,0);}
-  if(acc==='earmuffs'){add(new THREE.TorusGeometry(.245,.025,8,24,Math.PI),mat(L.accColor||'#e99abd'),0,1.34,-.02).rotation.x=Math.PI/2;[-.235,.235].forEach(x=>add(new THREE.SphereGeometry(.075,10,8),mat(L.accColor||'#e99abd'),x,1.24,.02));}
-  if(acc==='glasses'){[-.09,.09].forEach(x=>add(new THREE.TorusGeometry(.055,.01,6,16),mat('#222',false),x,1.29,.24));box(.1,.012,.012,'#222',0,1.29,.24,false);}
-  if(acc==='bow'){[-.07,.07].forEach(x=>{const wing=add(new THREE.SphereGeometry(.08,10,8),mat(L.accColor||'#e9bd57'),x,1.51,.1);wing.scale.set(1.3,.7,.5);});}
-  if(acc==='backpack'){const pack=add(new THREE.BoxGeometry(.3,.38,.14),mat(L.accColor||'#65bca5'),0,.79,-.19);pack.rotation.x=-.08;}
-  const sp=labelSprite(name);sp.position.y=2.1;g.add(sp);g.userData={legL,legR,armL,armR};return g;
-}
+
 /* ---------- текстуры и модели мира ---------- */
 const TEXC = {};
 function owCanvas(w, h, draw) { const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'), w, h); const t = new THREE.CanvasTexture(c); t.anisotropy = 4; return t; }
@@ -3212,14 +3069,7 @@ const RELEASES = [
   { v: '2026-12-22b', items: ['🌍 3D-мир: комната с ёлкой и камином, друзья ходят в реальном времени', '🔔 Уведомления', '🔄 Переключение камеры в кружках'] },
   { v: '2026-12-22c', items: ['🎂 Дни рождения: напоминание за неделю, идеи подарков и секретный чат для сюрприза', '⭐ «Избранное» в чатах: заметки и ссылки для себя', '😊 Эмодзи, стикеры и 🎨 темы для каждого чата', '🌙 Тёмная тема и выбор шрифта', '🛋 В 3D-мире можно сидеть на диване, предметы больше не проходятся насквозь', '🎄 Отсчёт до Нового года на главной'] }
 ];
-function showNews() {
-  const seen = lsGet('ow-seen'), last = RELEASES[RELEASES.length - 1]; if (seen === last.v) return;
-  const i = RELEASES.findIndex(r => r.v === seen), items = [...new Set((i >= 0 ? RELEASES.slice(i + 1) : [last]).flatMap(r => r.items))];
-  const o = document.createElement('div'); o.className = 'vw'; o.style.cssText = 'align-items:center;justify-content:center;padding:20px';
-  o.innerHTML = `<div class="card" style="max-width:420px;width:100%;margin:0;max-height:85vh;overflow:auto"><h2>Что нового ✨</h2>${items.map(n => `<p style="margin:8px 0;line-height:1.4">${n}</p>`).join('')}<button class="btn" id="nk" style="margin-top:12px;width:100%">Понятно</button></div>`;
-  document.body.appendChild(o);
-  o.querySelector('#nk').onclick = () => { try { localStorage.setItem('ow-seen', last.v); } catch (e) {} o.remove(); };
-}
+
 
 function daysToBday(s) { const [, m, d] = s.split('-').map(Number), t = new Date(); t.setHours(0, 0, 0, 0); let n = new Date(t.getFullYear(), m - 1, d); if (n < t) n = new Date(t.getFullYear() + 1, m - 1, d); return Math.round((n - t) / 864e5); }
 function drawBirthdays() {
@@ -3262,28 +3112,8 @@ async function secretChat(uid) {
 const CTH = { none: ['Без темы', 'linear-gradient(160deg,#dcecf6,#eef5f7)'], pink: ['Лавандовая', 'linear-gradient(160deg,#e9ddff,#dcecff)'], mint: ['Мятная', 'linear-gradient(160deg,#cfeedd,#e8f7ee)'], sky: ['Небо', 'linear-gradient(160deg,#cfe7ff,#eef6ff)'], night: ['Ночь', 'linear-gradient(160deg,#182650,#334b86)'], ny: ['Северное сияние', 'linear-gradient(160deg,#cdebdc,#d7d6ff)'] };
 const EMOJI = '😀😁😂🤣😊😍🥰😘😎🤩🥳😜🤔😅😭😡😴🤯🥺👍👎👏🙏💪🙌👀🔥✨💖💔🎉🎂🎁🎄⭐☕🍕🍿🎮🎵📸';
 const STICKERS = ['🥳', '😂', '😍', '😭', '🤯', '😎', '🥰', '🙈', '🤝', '💃', '🕺', '🎄', '🎅', '⛄', '🎁', '🍾', '🔥', '💯', '👑', '🦄', '🐱', '🐶', '🍕', '☕', '🎂', '❤️', '👍', '🙏'];
-function initChatExtras() {
-  const key = 'ow-ct-' + String(chatWith), sel = $('#cth'), box = $('#msgs');
-  sel.innerHTML = Object.entries(CTH).map(([k, [l]]) => `<option value="${k}">🎨 Тема чата: ${l}</option>`).join('');
-  const cur = CTH[lsGet(key)] ? lsGet(key) : 'none'; sel.value = cur; box.style.background = CTH[cur][1];
-  sel.onchange = () => { try { localStorage.setItem(key, sel.value); } catch (e) {} box.style.background = CTH[sel.value][1]; };
-  const emo = $('#emo');
-  $('#ce').onclick = () => {
-    if (!emo.hidden) { emo.hidden = true; return; } emo.hidden = false;
-    emo.innerHTML = `<div class="row" style="gap:6px;margin-bottom:6px"><button class="chip on" id="te">Эмодзи</button><button class="chip" id="ts">Стикеры</button></div><div id="eg" class="eg"></div>`;
-    const show = m => {
-      $('#te').classList.toggle('on', m === 'e'); $('#ts').classList.toggle('on', m === 's');
-      $('#eg').innerHTML = (m === 'e' ? Array.from(EMOJI) : STICKERS).map(x => `<button class="eb ${m === 's' ? 'big' : ''}" data-x="${x}">${x}</button>`).join('');
-      $('#eg').querySelectorAll('.eb').forEach(b => b.onclick = () => { if (m === 'e') { $('#ct').value += b.dataset.x; $('#ct').focus(); } else { emo.hidden = true; sendMsg({ text: b.dataset.x, kind: 'sticker' }); } });
-    };
-    $('#te').onclick = () => show('e'); $('#ts').onclick = () => show('s'); show('e');
-  };
-}
-function setSit(g, on) {
-  const u = g.userData;
-  if (on) { u.legL.position.set(-.12, .45, .25); u.legR.position.set(.12, .45, .25); u.legL.rotation.x = u.legR.rotation.x = -Math.PI / 2; u.armL.rotation.x = u.armR.rotation.x = -.5; }
-  else { u.legL.position.set(-.12, .25, 0); u.legR.position.set(.12, .25, 0); u.legL.rotation.x = u.legR.rotation.x = 0; u.armL.rotation.x = u.armR.rotation.x = 0; }
-}
+
+
 
 /* ---------- v7: games, wheel, themes, character v2, chat tools, update ---------- */
 const APP_VER = '2026-12-30-mk';
@@ -3440,30 +3270,7 @@ function drawMsgs(scroll) {
 
 /* character v2 */
 function setSit(g, on) { const u = g.userData; u.legL.rotation.x = u.legR.rotation.x = on ? -Math.PI / 2 : 0; u.armL.rotation.x = u.armR.rotation.x = on ? -.5 : 0; }
-function buildChar(look, name) {
-  const L = Object.assign({ gender: 'm' }, DEFLOOK, look || {}), f = L.gender === 'f', g = new THREE.Group(), sk = L.skin;
-  const top = L.top || 'tshirt', bot = L.bottom || (f ? 'skirt' : 'pants'), hs = L.hairStyle || (f ? 'long' : 'short');
-  const M = c => new THREE.MeshLambertMaterial({ color: c, map: owTex('fabric', 2, 2) }), shade = (c, k) => '#' + new THREE.Color(c).multiplyScalar(k).getHexString();
-  const put = (par, geo, c, x, y, z) => { const m = new THREE.Mesh(geo, M(c)); m.position.set(x, y, z); m.castShadow = true; par.add(m); return m; };
-  const cyl = (a, b, h) => new THREE.CylinderGeometry(a, b, h, 12), sph = (r, ...a) => new THREE.SphereGeometry(r, 16, 12, ...a);
-  const limb = (x, y, len, r, c1, c2, t) => { const p = new THREE.Group(); p.position.set(x, y, 0); if (t > 0) put(p, cyl(r, r, t), c1, 0, -t / 2, 0); if (len - t > 0) put(p, cyl(r, r * .9, len - t), c2, 0, -t - (len - t) / 2, 0); put(p, sph(r * 1.05), c2, 0, -len, 0); g.add(p); return p; };
-  const lt = bot === 'pants' ? .5 : bot === 'shorts' ? .24 : 0;
-  const legL = limb(-.1, .5, .5, .075, L.pants, sk, lt), legR = limb(.1, .5, .5, .075, L.pants, sk, lt);
-  [-.1, .1].forEach(x => put(g, new THREE.BoxGeometry(.13, .07, .22), '#2a2a2a', x, .035, .04));
-  if (bot === 'skirt') put(g, cyl(.22, .34, .3), L.pants, 0, .52, 0);
-  const tw = f ? .19 : .22; put(g, cyl(tw, tw + .03, .55), L.shirt, 0, .78, 0); put(g, cyl(tw * .5, tw * .5, .08), sk, 0, 1.11, 0);
-  const sl = top === 'tshirt' ? .2 : .46, armL = limb(-.3, 1.02, .5, .062, L.shirt, sk, sl), armR = limb(.3, 1.02, .5, .062, L.shirt, sk, sl);
-  [-.3, .3].forEach(x => put(g, sph(.09), L.shirt, x, 1.02, 0));
-  if (top === 'hoodie') { put(g, sph(.2, 0, Math.PI * 2, 0, Math.PI * .7), shade(L.shirt, .85), 0, 1.1, -.12); put(g, new THREE.BoxGeometry(.26, .12, .05), shade(L.shirt, .8), 0, .62, tw + .03); [-.05, .05].forEach(x => put(g, cyl(.012, .012, .14), '#fff', x, .96, tw + .01)); }
-  if (top === 'sweater') { [.64, .86].forEach(y => put(g, cyl(tw + .04, tw + .04, .05), '#fff8e8', 0, y, 0)); put(g, cyl(.1, .1, .1), L.shirt, 0, 1.1, 0); }
-  put(g, sph(.24), sk, 0, 1.28, 0); put(g, sph(.03), shade(sk, .92), 0, 1.25, .235); [-.085, .085].forEach(x => put(g, sph(.028), '#222', x, 1.29, .225));
-  if (f) [-.14, .14].forEach(x => put(g, sph(.035), '#f4a3b0', x, 1.22, .2));
-  put(g, sph(.262, 0, Math.PI * 2, 0, Math.PI / 2.15), L.hair, 0, 1.31, -.03);
-  if (hs === 'long') { put(g, new THREE.BoxGeometry(.5, .5, .13), L.hair, 0, 1.08, -.2); [-.24, .24].forEach(x => put(g, cyl(.04, .035, .36), L.hair, x, 1.14, -.02)); }
-  if (hs === 'ponytail') { put(g, sph(.1), L.hair, 0, 1.32, -.28); put(g, cyl(.05, .02, .4), L.hair, 0, 1.1, -.31); }
-  if (L.crown) { put(g, cyl(.2, .17, .1), '#f1c232', 0, 1.6, 0); for (let i = 0; i < 5; i++) { const a = i * Math.PI * 2 / 5; put(g, new THREE.ConeGeometry(.04, .1, 6), '#f1c232', Math.cos(a) * .17, 1.7, Math.sin(a) * .17); } }
-  const sp = labelSprite(name); sp.position.y = 2.15; g.add(sp); g.userData = { legL, legR, armL, armR }; return g;
-}
+
 function buildSanta() {
   const g = buildChar({ gender: 'm', skin: '#f4c3a0', shirt: '#c4223c', pants: '#c4223c', hair: '#ffffff', hairStyle: 'buzz', top: 'coat', bottom: 'pants', bootColor: '#1d1a1f', soleColor: '#0d0b0e' }, 'Дед Мороз');
   const p = (geo, c, x, y, z, sx = 1, sy = 1, sz = 1) => { const m = new THREE.Mesh(geo, new THREE.MeshLambertMaterial({ color: c })); m.position.set(x, y, z); m.scale.set(sx, sy, sz); g.add(m); return m; }, o = (c, x, y, z, r, sx, sy, sz) => p(new THREE.SphereGeometry(r, 16, 12), c, x, y, z, sx, sy, sz), W = '#fbfbff';
@@ -3484,10 +3291,7 @@ function getBd() { const d = $('#bd-d').value, m = $('#bd-m').value, y = $('#bd-
 
 /* wheel and games */
 const WHEEL = [10, 20, 30, 50, 75, 100, 150, 250], WCOL = ['#E9A8B5', '#F4D77B', '#CDEBDD', '#CFE2F7', '#E3D8F4', '#F3D5D9', '#F1C45A', '#E8837A'];
-function drawWheel(c) {
-  const x = c.getContext('2d'); x.translate(150, 150);
-  WHEEL.forEach((v, i) => { const a0 = (i * 45 - 90) * Math.PI / 180; x.beginPath(); x.moveTo(0, 0); x.arc(0, 0, 148, a0, a0 + Math.PI / 4); x.closePath(); x.fillStyle = WCOL[i]; x.fill(); x.strokeStyle = '#fff'; x.lineWidth = 3; x.stroke(); x.save(); x.rotate(a0 + Math.PI / 8); x.fillStyle = '#382B29'; x.font = 'bold 20px sans-serif'; x.textAlign = 'right'; x.fillText('+' + v, 134, 7); x.restore(); });
-}
+
 async function wheelHint() {
   const { data } = await sb.from('wheel_spins').select('prize').eq('user_id', me.id).eq('day', today()), b = $('#cd');
   if (b && !(data && data.length)) b.insertAdjacentHTML('afterbegin', `<div class="card" style="text-align:center"><div class="tag">🎡 Колесо фортуны</div><p>Сегодняшняя попытка ещё ждёт вас!</p><button class="btn sm" onclick="go('quests')">Крутить</button></div>`);
@@ -3967,6 +3771,7 @@ async function renderChatList() {
   $('#newchat').onclick = newChatDialog;
   try { const r = await sb.from('chats').select('*'); groups = r.data || []; } catch (e) { groups = []; }
   const { data } = await sb.from('messages').select('*').order('created_at', { ascending: false }).limit(300), last = {}, unr = {};
+  window.owMsgs = data || [];
   (data || []).forEach(m => { const k = m.chat_id ? 'g:' + m.chat_id : m.recipient_id === null ? 'general' : 'dm:' + [m.sender_id, m.recipient_id].sort().join(':'); if (!last[k]) last[k] = m; if (m.sender_id !== me.id && new Date(m.created_at) > new Date(lsGet('ow-read-' + k) || 0)) unr[k] = (unr[k] || 0) + 1; });
   const rows = [{ cw: null, t: 'Общий чат', av: '💬' }, { cw: me.id, t: '⭐ Избранное', av: '⭐' }, ...Object.values(profiles).filter(p => p.id !== me.id).map(p => ({ cw: p.id, t: p.display_name, p })), ...groups.map(g => ({ cw: 'g:' + g.id, t: g.title, av: '👥' }))];
   rows.sort((a, b) => +new Date(last[keyFor(b.cw)]?.created_at || 0) - +new Date(last[keyFor(a.cw)]?.created_at || 0));
@@ -7047,7 +6852,7 @@ body{background:radial-gradient(circle at var(--glass-x,50%) var(--glass-y,8%),r
 body:before{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(circle at 12% 14%,#ffffffa8 0 3px,transparent 4px),radial-gradient(circle at 82% 32%,#ffffff8f 0 4px,transparent 5px),radial-gradient(circle at 45% 78%,#cdbbff44 0 110px,transparent 230px);filter:blur(1px)}
 .wrap,header,nav,.card,.hero,.owtile,.owuser,.ownews,.owstat,.online3,.chead,.composer,.vw>.card,.sheet,.modal,.owhead,.bkbox,.bhero,.hzcards>div,.hzcard,.ow-settings-hub .ow-set-card{background:var(--glass-bg)!important;border:1px solid var(--glass-border)!important;box-shadow:var(--glass-shadow),inset 0 1px 0 #ffffffb5!important;backdrop-filter:blur(24px) saturate(145%);-webkit-backdrop-filter:blur(24px) saturate(145%)}
 header{border-radius:0 0 28px 28px!important;padding-top:calc(10px + env(safe-area-inset-top))!important}.wrap{background:transparent!important;box-shadow:none!important;border:0!important}nav{border-radius:30px 30px 0 0!important;padding-bottom:calc(8px + env(safe-area-inset-bottom))!important}nav button{border-radius:20px!important;transition:transform .2s,background .2s,box-shadow .2s}nav button.on{background:#ffffff8c!important;box-shadow:0 8px 20px #5b3fb52b,inset 0 1px #fff}.btn,.link,.owtile,.ownews,.owuser{border:1px solid #ffffffad!important;box-shadow:0 8px 20px #5a3c9620,inset 0 1px #fff8!important;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);transition:transform .18s,box-shadow .18s,background .18s}.btn:active,.link:active,.owtile:active,.ownews:active,.owuser:active,nav button:active{transform:scale(.96)}
-.ub{background:#7247d2!important;color:#fff!important;border-radius:999px;padding:2px 7px;font-size:11px}
+.ub{background:var(--ow-accent)!important;color:#fff!important;border-radius:999px;padding:2px 7px;font-size:11px}
 
 .ow-calm *, .ow-calm *:before,.ow-calm *:after{animation-duration:.01ms!important;transition-duration:.01ms!important}
 @media(max-width:600px){main#view{padding:10px 10px 110px!important}.card,.hero,.owtile,.ownews,.owstat,.online3{border-radius:24px!important}.spill{max-width:45vw!important}.owhead{border-radius:22px!important}}
@@ -7060,7 +6865,7 @@ header{border-radius:0 0 28px 28px!important;padding-top:calc(10px + env(safe-ar
 :root{--lg-fill:rgba(255,255,255,.34);--lg-fill-strong:rgba(255,255,255,.56);--lg-line:rgba(255,255,255,.72);--lg-shadow:0 14px 38px rgba(46,32,112,.17);--lg-purple:rgba(125,91,225,.38);--lg-blue:rgba(76,165,232,.34);--lg-pink:rgba(235,112,158,.34);--lg-mint:rgba(72,195,164,.32)}
 button,.btn,.link,.chip,.file,label.file,.owback,select,input,textarea{background:var(--lg-fill)!important;border:1px solid var(--lg-line)!important;box-shadow:inset 0 1px rgba(255,255,255,.82),0 7px 20px rgba(60,42,130,.1)!important;backdrop-filter:blur(18px) saturate(155%);-webkit-backdrop-filter:blur(18px) saturate(155%)}
 button:hover,.btn:hover,.link:hover,.chip:hover,.file:hover{background:var(--lg-fill-strong)!important;box-shadow:inset 0 1px #fff,0 10px 25px rgba(60,42,130,.16)!important}button:active,.btn:active,.link:active,.chip:active,.file:active{transform:scale(.96)}button,.btn,.link,.chip,.file{color:#332650!important;text-shadow:0 1px 0 #ffffff88}.btn{background:linear-gradient(135deg,var(--lg-purple),var(--lg-blue))!important}.btn.ghost,.link{background:rgba(255,255,255,.28)!important}.chip.on,nav button.on{background:linear-gradient(135deg,var(--lg-purple),var(--lg-pink))!important;color:#fff!important;text-shadow:0 1px 3px #2b1a5566}.owtile:nth-child(4n+1){background:linear-gradient(145deg,var(--lg-purple),rgba(219,184,255,.3))!important}.owtile:nth-child(4n+2){background:linear-gradient(145deg,var(--lg-blue),rgba(187,235,255,.3))!important}.owtile:nth-child(4n+3){background:linear-gradient(145deg,var(--lg-mint),rgba(198,255,228,.3))!important}.owtile:nth-child(4n){background:linear-gradient(145deg,var(--lg-pink),rgba(255,223,236,.3))!important}.w3b{background:linear-gradient(145deg,rgba(72,195,164,.4),rgba(76,165,232,.32))!important;color:#fff!important;border-color:#ffffffb8!important;text-shadow:0 1px 4px #17324c99!important}.w3act .w3b:nth-child(2){background:linear-gradient(145deg,rgba(235,112,158,.45),rgba(125,91,225,.4))!important}
-input[type=range]{appearance:none;height:30px;padding:0 2px;background:transparent!important;border:0!important;box-shadow:none!important;accent-color:#7655e8}input[type=range]::-webkit-slider-runnable-track{height:7px;border-radius:99px;background:linear-gradient(90deg,#9b7cf3,#7ad5df 58%,#fff);box-shadow:inset 0 1px 3px #4a328055}input[type=range]::-moz-range-track{height:7px;border-radius:99px;background:linear-gradient(90deg,#9b7cf3,#7ad5df 58%,#fff)}input[type=range]::-webkit-slider-thumb{appearance:none;width:28px;height:28px;margin-top:-10px;border-radius:50%;background:linear-gradient(145deg,#fff,#d9d0ff);border:2px solid #fff;box-shadow:0 4px 14px #4932a855,inset 0 1px #fff}input[type=range]::-moz-range-thumb{width:25px;height:25px;border-radius:50%;background:linear-gradient(145deg,#fff,#d9d0ff);border:2px solid #fff;box-shadow:0 4px 14px #4932a855}
+input[type=range]{appearance:none;height:30px;padding:0 2px;background:transparent!important;border:0!important;box-shadow:none!important;accent-color:var(--ow-accent)}input[type=range]::-webkit-slider-runnable-track{height:7px;border-radius:99px;background:linear-gradient(90deg,var(--ow-accent),#7ad5df 58%,#fff);box-shadow:inset 0 1px 3px #4a328055}input[type=range]::-moz-range-track{height:7px;border-radius:99px;background:linear-gradient(90deg,var(--ow-accent),#7ad5df 58%,#fff)}input[type=range]::-webkit-slider-thumb{appearance:none;width:28px;height:28px;margin-top:-10px;border-radius:50%;background:linear-gradient(145deg,#fff,#d9d0ff);border:2px solid #fff;box-shadow:0 4px 14px #4932a855,inset 0 1px #fff}input[type=range]::-moz-range-thumb{width:25px;height:25px;border-radius:50%;background:linear-gradient(145deg,#fff,#d9d0ff);border:2px solid #fff;box-shadow:0 4px 14px #4932a855}
 
 .owlab-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 10px}.owlab-actions button{width:100%!important;margin:0!important}.owlab{border:1px solid rgba(255,255,255,.8)!important;background:linear-gradient(135deg,rgba(255,255,255,.5),rgba(235,227,255,.42))!important}
 @media(max-width:520px){.owlab-actions{grid-template-columns:1fr}}
@@ -7071,7 +6876,7 @@ if (typeof OW_FEATURES !== 'undefined') {
 }
 </script>
 <style id="ow-music-hotbar-and-focus">
-.owlab .owseg button.on{background:linear-gradient(135deg,rgba(118,78,211,.85),rgba(49,165,213,.72))!important;color:#fff!important;box-shadow:0 6px 18px #6042b855,inset 0 1px #fff!important;border:1px solid #ffffffc7!important}.owlab .owseg button{color:#34264d!important;background:rgba(255,255,255,.32)!important}.owcal-g button.on{background:linear-gradient(145deg,rgba(113,78,214,.9),rgba(74,170,228,.78))!important;color:#fff!important;box-shadow:0 0 0 4px #ffffffb5,0 8px 20px #6042b855!important;font-weight:1000!important}.owcal-g button.ev:after{background:#f08ab2!important}.music-page{max-width:760px;margin:0 auto;padding-bottom:24px}.music-hero{padding:20px;border-radius:30px;background:linear-gradient(135deg,rgba(112,77,210,.72),rgba(54,173,205,.54),rgba(237,123,174,.52));color:#fff;box-shadow:0 18px 40px #5f43a244}.music-hero h1{margin:4px 0 6px}.music-card{padding:16px;border-radius:25px;margin-top:12px}.music-card iframe{width:100%;height:180px;border:0;border-radius:20px;background:#ffffff44}.music-link-row{display:flex;gap:8px;align-items:center}.music-link-row input{flex:1;min-width:0}.music-track{display:flex;align-items:center;gap:12px;padding:12px;border-radius:18px;background:rgba(255,255,255,.35);margin-top:8px}.music-track .play{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,rgba(124,91,225,.8),rgba(70,186,213,.7));color:#fff}
+body:not(.inchat){padding-bottom:calc(106px + env(safe-area-inset-bottom))!important}body:not(.inchat) nav{position:fixed!important;left:50%!important;bottom:0!important;transform:translateX(-50%)!important;width:min(760px,calc(100% - 18px))!important;min-height:70px!important;border-radius:28px 28px 0 0!important;background:rgba(255,255,255,.24)!important;border:1px solid rgba(255,255,255,.7)!important;box-shadow:0 -10px 35px rgba(46,32,112,.15),inset 0 1px #ffffffb8!important;backdrop-filter:blur(28px) saturate(165%);-webkit-backdrop-filter:blur(28px) saturate(165%);z-index:200;padding-left:8px!important;padding-right:8px!important}body:not(.inchat) nav:after{content:'';position:absolute;left:50%;bottom:4px;width:105px;height:4px;transform:translateX(-50%);border-radius:99px;background:#ffffffaa;pointer-events:none}.owlab .owseg button.on{background:linear-gradient(135deg,rgba(118,78,211,.85),rgba(49,165,213,.72))!important;color:#fff!important;box-shadow:0 6px 18px #6042b855,inset 0 1px #fff!important;border:1px solid #ffffffc7!important}.owlab .owseg button{color:#34264d!important;background:rgba(255,255,255,.32)!important}.owcal-g button.on{background:linear-gradient(145deg,rgba(113,78,214,.9),rgba(74,170,228,.78))!important;color:#fff!important;box-shadow:0 0 0 4px #ffffffb5,0 8px 20px #6042b855!important;font-weight:1000!important}.owcal-g button.ev:after{background:#f08ab2!important}.music-page{max-width:760px;margin:0 auto;padding-bottom:24px}.music-hero{padding:20px;border-radius:30px;background:linear-gradient(135deg,rgba(112,77,210,.72),rgba(54,173,205,.54),rgba(237,123,174,.52));color:#fff;box-shadow:0 18px 40px #5f43a244}.music-hero h1{margin:4px 0 6px}.music-card{padding:16px;border-radius:25px;margin-top:12px}.music-card iframe{width:100%;height:180px;border:0;border-radius:20px;background:#ffffff44}.music-link-row{display:flex;gap:8px;align-items:center}.music-link-row input{flex:1;min-width:0}.music-track{display:flex;align-items:center;gap:12px;padding:12px;border-radius:18px;background:rgba(255,255,255,.35);margin-top:8px}.music-track .play{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,rgba(124,91,225,.8),rgba(70,186,213,.7));color:#fff}
 </style>
 <script id="ow-music-section">
 (() => {
@@ -7199,17 +7004,16 @@ html body .owpl5.h5nav svg{width:5cqw;height:5cqw;fill:currentColor;fill-rule:ev
 .owpl5:not(.h5nav) .art.low{height:calc(min(100vw,480px) * .783);max-height:calc(min(100vw,480px) * .9)}
 .owpl5:not(.h5nav) .art img.bg{height:100%}
 html body .owpl5.h5nav{display:none!important}
-
+html body.ow-h5nav:not(.inchat) .owpl5.h5nav{display:grid!important}
 html body .owpl5.h5nav button{text-shadow:none!important;transform:none}
 html body.ow-h5nav nav:not(#_){display:none!important}
-html body.ow-h5.ow-h5:not(#_){padding:0!important}
 html body.ow-h5.ow-h5 #app .wrap:not(#_),html body.ow-h5.ow-h5 #view:not(#_){height:auto!important;max-height:none!important;min-height:0!important;overflow:visible!important;padding:0!important;margin-top:0!important;margin-bottom:0!important}
 html body .owpl5.h5nav{grid-template-columns:repeat(4,1fr)!important;gap:3.2cqw!important;background:rgba(206,150,135,.94)!important;padding:5px 2.8cqw calc(7px + env(safe-area-inset-bottom,0px))!important}
 html body .owpl5.h5nav button{height:max(50px,12cqw)!important;max-height:60px;font-size:max(11px,2.6cqw)!important}
 html body .owpl5.h5nav svg{width:max(22px,6cqw)!important;height:max(22px,6cqw)!important;max-width:28px;max-height:28px}
 html body.ow-act2 .owpl5.h5nav{background:transparent!important}
 html body.g-full .owpl5.h5nav,html body:has(.w3.full) .owpl5.h5nav{display:none!important}
-
+html body.ow-h5nav:not(.inchat):not(#_){padding-left:0!important;padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))!important}
 html body.ow-h5.ow-h5:not(#_){padding:0!important}
 </style>
 <script id="ow-h5">
@@ -7461,8 +7265,8 @@ RELEASES.push({v:'2026-12-30-ui4',t:'Новые «Банк» и «Моменты
 </script>
 <style id="ow-cozy-main">
 .cz-bal{font-weight:900}
-
-
+html body.ow-cz:not(.inchat){padding-bottom:calc(74px + env(safe-area-inset-bottom))!important}
+html body.ow-cz:not(.inchat) nav{left:0!important;right:0!important;bottom:0!important;transform:none!important;width:100%!important;max-width:760px;margin:0 auto;min-height:0!important;display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;padding:6px 8px calc(6px + env(safe-area-inset-bottom))!important;background:transparent!important;border:0!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;border-radius:0!important}
 html body.ow-cz nav::before,html body.ow-cz nav::after{display:none!important}html body.ow-cz nav .cz-off,html body.ow-cz nav .sbo,html body.ow-cz nav .sbh,html body.ow-cz nav .sbf{display:none!important}
 html body.ow-cz nav button{display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-width:0;max-width:none!important;height:60px;padding:4px!important;border-radius:20px!important;background:#fbe1d4!important;border:0!important;color:#3d2a28!important;font-size:12px!important;font-weight:800;box-shadow:0 4px 10px #3d2a2840!important}
 html body.ow-cz nav button.on{background:#e8798f!important;color:#fff!important}
@@ -7911,7 +7715,7 @@ renderChatList = async function () {
   shell.classList.add('owr-list');
   const top = shell.querySelector('.tg-top'), add = $v('#newchat'), box = shell.querySelector('.tg-search'), input = $v('#chat-search');
   add.onclick = newSheet; add.innerHTML = ic('pen'); $v('#owr-find').innerHTML = ic('search');
-  let msgs = []; try { msgs = (await sb.from('messages').select('chat_id,recipient_id,sender_id,body,created_at').order('created_at', { ascending: false }).limit(1000)).data || []; } catch (e) {}
+  const msgs = window.owMsgs || [];
   const text = {}, last = {};
   msgs.forEach(m => { const k = m.chat_id ? 'g:' + m.chat_id : m.recipient_id === null ? 'general' : 'dm:' + [m.sender_id, m.recipient_id].sort().join(':'); last[k] = last[k] || m; text[k] = (text[k] || '') + ' ' + (m.body || '').toLowerCase(); });
   const rows = [...shell.querySelectorAll('#cl .crow')];
@@ -7995,6 +7799,27 @@ drawMsgs = function (scroll) {
   if (scroll) box.scrollTop = box.scrollHeight;
 };
 })();
+</script>
+<style id="ow-core">
+:root{--ow-accent:#e8718f;--ow-accent2:#f49aab;--ow-r:22px;--ow-r-s:16px;--ow-shadow:0 6px 18px rgba(120,60,90,.13);--ow-font:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+html body,html body button,html body input,html body select,html body textarea{font-family:var(--ow-font)!important}
+html body #view :is(.card,.hero,.owtile,.ownews,.owstat){border-radius:var(--ow-r)!important;box-shadow:var(--ow-shadow)!important}
+html body #view :is(.btn,.chip),html body .vw .btn{border-radius:var(--ow-r-s)!important;transition:transform .15s,opacity .15s!important}
+html body #view .btn:not(.ghost):not(.sm),html body #view .chip.on,html body .vw .btn:not(.ghost){background:linear-gradient(135deg,var(--ow-accent2),var(--ow-accent))!important;color:#fff!important}
+html body #view :is(input:not([type=range],[type=checkbox],[type=radio]),select,textarea){border-radius:var(--ow-r-s)!important;font-size:16px}
+html body *:not(#_){-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+</style>
+<style id="ow-system">
+:root{--lg-fill:rgba(255,246,242,.82);--lg-fill-strong:rgba(255,246,242,.96);--lg-line:#f3cfc9;--lg-shadow:var(--ow-shadow);--lg-purple:rgba(232,113,143,.3);--lg-blue:rgba(244,154,171,.26);--lg-pink:rgba(232,113,143,.34);--glass-bg:var(--lg-fill);--glass-border:var(--lg-line);--glass-shadow:var(--ow-shadow);--ow-surface:#fdf0ea;--ow-ink:#46282a;--ow-line:#f3cfc9}
+html[data-theme="dark"],html[data-theme="nydark"]{--lg-fill:rgba(255,255,255,.08);--lg-fill-strong:rgba(255,255,255,.14);--lg-line:rgba(255,255,255,.14);--ow-surface:var(--cream);--ow-ink:var(--brown);--ow-line:rgba(255,255,255,.14)}
+html body #view :is(.card,.owtile,.ownews,.owstat),html body .vw :is(.card,.sheet){background:var(--ow-surface)!important;color:var(--ow-ink)!important;border:1px solid var(--ow-line)!important}
+html body .vw :is(.card,.sheet){border-radius:28px!important;box-shadow:var(--ow-shadow)!important}
+html body #view :is(h1,h2,h3){color:var(--brown);font-weight:800;letter-spacing:0;line-height:1.2}
+html body #view h2{font-size:24px;margin:8px 0 12px}
+@media(prefers-reduced-motion:reduce){html body *{animation:none!important;transition:none!important}}
+</style>
+<script id="ow-core-js">
+{ const base = render; render = function () { if (tab !== 'chat') document.body.classList.remove('inchat'); return base.apply(this, arguments); }; }
 </script>
 </body>
 </html>
