@@ -3786,7 +3786,7 @@ async function renderChatList() {
 async function renderChat() {
   if (!chatOpen) return renderChatList();
   document.body.classList.add('inchat'); unread = 0; setBadge(); replyTo = null;
-  try { const { data: gl } = await sb.from('chats').select('*'); groups = gl || []; } catch (e) { groups = []; }
+  if (isG() && !groups.some(x => 'g:' + x.id === chatWith)) { try { const { data: gl } = await sb.from('chats').select('*'); groups = gl || []; } catch (e) {} }
   const g = isG() ? groups.find(x => 'g:' + x.id === chatWith) : null, p = chatWith && !isG() && chatWith !== me.id ? allProfiles[chatWith] : null;
   const title = chatWith === null ? 'Общий чат' : chatWith === me.id ? '⭐ Избранное' : g ? g.title : (p?.display_name || '?');
   const sub = chatWith === null ? 'вся компания' : chatWith === me.id ? 'заметки и ссылки для себя' : g ? 'групповой чат' : (online.has(chatWith) ? 'в сети' : (p && !p.hide_seen && p.last_seen ? 'был(а) ' + ago(p.last_seen) : ''));
@@ -3800,11 +3800,14 @@ async function renderChat() {
   $('#ct').onkeydown = e => { if (e.key === 'Enter') sendMsg(); };
   $('#cf').onchange = e => { const f = e.target.files[0]; $('#cmsg').className = 'msg ok'; $('#cmsg').textContent = f ? 'Прикреплён файл: ' + f.name : ''; };
   initChatExtras();
+  const opened = chatWith, cache = window.owCache || (window.owCache = {});
+  chatMsgs = (cache[keyFor(opened)] || []).slice(); if (chatMsgs.length) drawMsgs(true);
   let q = sb.from('messages').select('*').order('created_at', { ascending: false }).limit(100);
   q = chatWith === null ? q.is('recipient_id', null).is('chat_id', null) : isG() ? q.eq('chat_id', chatWith.slice(2)) : q.or(`and(sender_id.eq.${me.id},recipient_id.eq.${chatWith}),and(sender_id.eq.${chatWith},recipient_id.eq.${me.id})`);
   const { data, error } = await q;
   if (error) { const b = $('#msgs'); if (b) b.innerHTML = `<p class="msg">Чат не загрузился: ${esc(error.message)}</p>`; return; }
-  chatMsgs = data.reverse(); await sign(chatMsgs.map(m => m.media_path)); await loadChatExtras(); drawMsgs(true);
+  if (chatWith !== opened) return;
+  chatMsgs = data.reverse(); cache[keyFor(opened)] = chatMsgs; await sign(chatMsgs.map(m => m.media_path)); if (chatWith !== opened) return; await loadChatExtras(); drawMsgs(true);
 }
 document.addEventListener('click', e => { const b = e.target.closest('[data-cm]'); if (b) openComments(b.dataset.cm); });
 async function openComments(pid) {
@@ -4007,6 +4010,7 @@ async function owCalGrid() {
 const OW_ICONS = { '😊': ['smile', '#f59e0b'], '🎤': ['mic', '#ef4f7a'], '⭕': ['aperture', '#0ea5e9'], '📎': ['paperclip', '#10a37f'], '→': ['send-horizontal', ''], '←': ['arrow-left', ''], '🎨': ['palette', '#a855f7'], '🗑': ['trash-2', '#ef4444'], '↩': ['reply', '#3b82f6'], '📌': ['pin', '#f97316'], '📋': ['copy', '#10a37f'], '⬇': ['download', '#0ea5e9'], '🎲': ['shuffle', '#f97316'], '▶': ['play', '#10a37f'], '🎭': ['laugh', '#a855f7'], '♥': ['heart', '#ef4f7a'], '💬': ['message-circle', '#3b82f6'], '🌟': ['star', '#f59e0b'], '🔥': ['flame', '#f97316'], '📸': ['camera', '#ef4f7a'], '🎞': ['film', '#a855f7'], '✉': ['mail', '#10a37f'], '🔄': ['refresh-cw', '#3b82f6'], '💇': ['scissors', '#ef4f7a'] };
 const OW_ICON_AT = '#view .cmf button,#view .cmf label.file,#view .chead button,#view .chead .av,.mn>button:not(.eb),#view .btn,#view label.btn,#view .chip,#view .ach,#view .badge';
 function owIcons() {
+  if (document.body.classList.contains('inchat')) return;
   let changed = false;
   document.querySelectorAll(OW_ICON_AT).forEach(el => {
     const n = [...el.childNodes].find(c => c.nodeType === 3 && c.nodeValue.trim()); if (!n) return;
@@ -4032,6 +4036,7 @@ const OW_KEEP = 'script,style,textarea,input,select,canvas,svg,.owe,.mb,.stk,.qu
 let owPicWait = false;
 function owPictures() {
   owPicWait = false;
+  if (document.body.classList.contains('inchat')) return;
   document.querySelectorAll('option').forEach(o => { OW_EMO.lastIndex = 0; if (OW_EMO.test(o.textContent)) { if (!o.hasAttribute('value')) o.value = o.textContent; o.textContent = o.textContent.replace(OW_EMO, '').trim(); } });
   const walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT), found = [];
   for (let n = walk.nextNode(); n; n = walk.nextNode()) { OW_EMO.lastIndex = 0; if (OW_EMO.test(n.nodeValue) && n.parentElement && !n.parentElement.closest(OW_KEEP)) found.push(n); }
@@ -6859,7 +6864,7 @@ header{border-radius:0 0 28px 28px!important;padding-top:calc(10px + env(safe-ar
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style>
 <script id="ow-liquid-glass-final-js">
-(() => { let raf=0; document.addEventListener('pointermove',e=>{if(raf)return;raf=requestAnimationFrame(()=>{raf=0;document.documentElement.style.setProperty('--glass-x',`${Math.round(e.clientX / innerWidth * 100)}%`);document.documentElement.style.setProperty('--glass-y',`${Math.round(e.clientY / innerHeight * 100)}%`);});},{passive:true}); document.documentElement.classList.toggle('ow-calm',localStorage.getItem('ow-calm')==='1'); })();
+(() => { let raf=0;  document.documentElement.classList.toggle('ow-calm',localStorage.getItem('ow-calm')==='1'); })();
 </script>
 <style id="ow-liquid-glass-system-fix">
 :root{--lg-fill:rgba(255,255,255,.34);--lg-fill-strong:rgba(255,255,255,.56);--lg-line:rgba(255,255,255,.72);--lg-shadow:0 14px 38px rgba(46,32,112,.17);--lg-purple:rgba(125,91,225,.38);--lg-blue:rgba(76,165,232,.34);--lg-pink:rgba(235,112,158,.34);--lg-mint:rgba(72,195,164,.32)}
@@ -7818,6 +7823,19 @@ html body #view :is(h1,h2,h3){color:var(--brown);font-weight:800;letter-spacing:
 html body #view h2{font-size:24px;margin:8px 0 12px}
 @media(prefers-reduced-motion:reduce){html body *{animation:none!important;transition:none!important}}
 </style>
+<style id="ow-unify">
+.owr-row{content-visibility:auto;contain-intrinsic-size:auto 70px}
+body.inchat *{animation:none!important}body.inchat .owgar{display:none!important}
+#ow-bg{position:fixed;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(#f3d6e455,#f7dcd655),url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120' opacity='${o}'><g stroke='${f}' stroke-width='1.6' stroke-linecap='round'><path d='M22 12v20M12 22h20M15 15l14 14M29 15L15 29M94 76v12M88 82h12M90 78l8 8M98 78l-8 8'/></g><path fill='${t}' d='M78 18l12 18h-7l11 16H62l11-16h-7zM30 74l9 13h-5l8 12H18l8-12h-5z'/><circle cx='60' cy='66' r='2' fill='${f}'/><circle cx='108' cy='40' r='2.5' fill='${f}'/></svg>`)}") center/cover}
+html[data-theme*="dark"] #ow-bg{display:none}
+html:not([data-theme*="dark"]) body:not(.inchat){background:transparent!important}
+html:not([data-theme*="dark"]) body:not(.inchat) header{background:#fae1e2f2!important;color:#46282a!important;border:0!important;box-shadow:0 4px 14px #8a4a5a26!important}
+html:not([data-theme*="dark"]) body #view :is(.card,.hero,.owtile,.ownews,.owstat,.online3){background:#fdebe4f2!important;color:#46282a!important;border:2px solid #f6d9d2!important;border-radius:24px!important;box-shadow:0 3px 8px #8a4a5a1c!important}
+html:not([data-theme*="dark"]) body #view .chip:not(.on){background:#f5d5d0!important;color:#46282a!important;border:0!important;border-radius:99px!important}
+html:not([data-theme*="dark"]) body #view .btn.ghost{background:#fdebe4!important;color:#46282a!important;border:2px solid #efb3b4!important}
+html:not([data-theme*="dark"]) body #view :is(input:not([type=range],[type=checkbox],[type=radio]),select,textarea){background:#fff6f2!important;color:#46282a!important;border:2px solid #f3cfc9!important}
+</style>
+<script id="ow-bg-js">document.body.insertAdjacentHTML('afterbegin', '<div id="ow-bg" aria-hidden="true"></div>');</script>
 <script id="ow-core-js">
 { const base = render; render = function () { if (tab !== 'chat') document.body.classList.remove('inchat'); return base.apply(this, arguments); }; }
 </script>
