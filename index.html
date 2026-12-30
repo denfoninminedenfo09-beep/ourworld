@@ -7066,6 +7066,7 @@ body:has(.w3.full) canvas#snow{display:none!important}
     ['🏆','Своя планка','Набери 100 искорок',() => Number(localStorage.getItem('ow-ach-points') || 0) >= 100,false]
   ];
   function achieved(item){try{return typeof item[3] === 'function' ? Boolean(item[3]()) : item[3]}catch{return false}}
+window.OW_ACH=ACH; window.owAchieved=achieved;
   window.renderAchievements = function(){
     const unlocked=ACH.filter(achieved).length;
     $('#view').innerHTML=`<div class="owhead"><button class="owback" onclick="go('profile')" aria-label="Назад">‹</button><b>Достижения</b></div><div class="card"><div class="tag">Твоя коллекция</div><h2 style="margin:6px 0">${unlocked} из ${ACH.length} открыто</h2><p class="muted">Часть достижений видна сразу, а часть специально спрятана</p><div class="bar2"><i style="width:${unlocked / ACH.length * 100}%"></i></div></div><div class="ow-ach-grid">${ACH.map(a=>{const ok=achieved(a);return `<article class="ow-ach ${a[4]?'secret':''} ${ok?'':'locked'}"><div class="ow-ach-icon">${ok?a[0]:(a[4]?'❔':'🔒')}</div><b>${ok?a[1]:(a[4]?'Секретное достижение':a[1])}</b><small>${ok?a[2]:(a[4]?'Условия открываются только в игре':'Продолжай пользоваться OUR WORLD')}</small><span class="ow-ach-status">${ok?'Открыто':'Ещё впереди'}</span></article>`}).join('')}</div>`;
@@ -8061,6 +8062,120 @@ async function owNewsBoard() {
 { const base = render; let checked = false; render = function () {
   if (!checked && me) { checked = true; sb.from('ow_updates').select('id').order('created_at', {ascending:false}).limit(1).then(({data}) => { if (data?.[0] && String(data[0].id) !== lsGet('ow-upd')) owNewsBoard(); }); }
   return base.apply(this, arguments); }; }
+</script>
+<style id="ow-ach-ref">
+.ach{--ink:#6b3f3c;--pk:#e9708c;color:var(--ink);margin:-4px -4px 0;padding:10px 4px 20px;border-radius:26px;background:linear-gradient(#b98b9a,#d9aea4)}
+.ach-tabs{display:flex;gap:8px;overflow-x:auto;padding:2px 4px 14px}
+html body .ach button{border:2px solid #eec9bc!important;background:#fdeee4!important;color:#6b3f3c!important;border-radius:16px!important;font-weight:800;box-shadow:0 4px 0 #c99a90!important}
+html body .ach .ach-tabs button{flex:none;margin:0;padding:10px 13px;font-size:14px}html body .ach .ach-tabs button.on{background:var(--pk, #e9708c)!important;border-color:#c9536f!important;color:#fff!important}
+.ach-rib{position:relative;z-index:1;width:78%;margin:0 auto -18px;padding:12px;text-align:center;font-size:24px;font-weight:900;color:#fff;background:#ea7891;border-radius:12px;box-shadow:0 5px 0 #bd5570}
+.ach-rib:before,.ach-rib:after{content:"";position:absolute;top:12px;width:30px;height:100%;background:#d96480;z-index:-1;clip-path:polygon(0 0,100% 0,100% 100%,0 100%,45% 50%)}.ach-rib:before{left:-20px}.ach-rib:after{right:-20px;transform:scaleX(-1)}
+.ach-panel{background:#fdeee4;border:3px solid #fff7f1;border-radius:30px;padding:32px 10px 12px;box-shadow:0 8px 22px #6b3f3c40}
+.ach-sum{display:flex;align-items:center;gap:10px;background:#f5ddd3;border-radius:20px;padding:12px;margin-bottom:10px;font-weight:800}.ach-sum>i{font-style:normal;font-size:38px}.ach-sum b{font-size:22px}.ach-sum small{display:block}
+.ach-bar{flex:1;height:18px;border-radius:99px;background:#e5c6bd;overflow:hidden}.ach-bar u{display:block;height:100%;border-radius:99px;background:#e9708c}
+.ach-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ach-card{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;padding:14px 8px 10px;background:#fff3ea;border:2px solid #f0cdbb;border-radius:22px;box-shadow:0 4px 8px #6b3f3c1f}
+.ach-card i{font-style:normal;font-size:56px;line-height:1.15}.ach-card b{font-size:15px}.ach-card small{font-size:12px;line-height:1.35;flex:1}
+.ach-card span{background:#f8c9ce;border-radius:99px;padding:4px 16px;font-size:13px;font-weight:800}
+.ach-card.off{background:#e6d3cd;border-color:#d5bdb6;color:#8b6c68}.ach-card.off i{filter:grayscale(1);opacity:.7}.ach-card.off span{background:#d9c4be}
+.ach-card.on:after{content:"✓";position:absolute;top:8px;right:8px;width:28px;height:28px;border-radius:50%;background:#e9708c;color:#fff;font-weight:900;line-height:28px}
+.achpop{position:fixed;inset:0;z-index:400;display:flex;align-items:center;justify-content:center;padding:20px;background:#3a1f2a99}
+.achpop>div{position:relative;width:min(360px,100%);margin-top:50px;padding:62px 18px 40px;text-align:center;color:#6b3f3c;background:#fdeee4;border:4px solid #a96a60;border-radius:34px;animation:achin .4s ease-out}
+.achpop em{position:absolute;top:-70px;left:50%;transform:translateX(-50%);width:126px;height:126px;display:grid;place-items:center;font-style:normal;filter:drop-shadow(0 0 18px #ffd75e)}
+.achpop em:before{content:"";position:absolute;inset:0;background:linear-gradient(#ffe58a,#f5b32e);clip-path:polygon(50% 0,64% 30%,98% 35%,74% 59%,80% 94%,50% 77%,20% 94%,26% 59%,2% 35%,36% 30%)}
+.achpop em span{position:relative;font-size:48px;margin-top:8px}.achpop .ach-rib{width:100%;margin:0 0 14px;font-size:20px}
+.achpop h2{margin:6px 0;color:#4f2a28;font-size:26px}.achpop p{margin:8px 0}.achpop .pill{display:inline-block;background:#f5ddd3;border-radius:99px;padding:9px 22px;font-weight:800}
+html body .achpop button{position:absolute;left:50%;bottom:-24px;transform:translateX(-50%);width:66%;padding:13px;font-size:20px;font-weight:900;color:#fff!important;background:#e9708c!important;border:3px solid #b9506a!important;border-radius:22px!important}
+@keyframes achin{from{transform:scale(.6);opacity:0}}
+</style>
+<script id="ow-ach-ref-js">
+(() => {
+if (!window.OW_ACH) return;
+const key = () => 'ow-ach-seen-' + me.id;
+const seen = () => { try { return JSON.parse(lsGet(key())); } catch (e) { return null; } };
+const save = a => { try { localStorage.setItem(key(), JSON.stringify(a)); } catch (e) {} };
+const queue = [];
+function popup() {
+  if (!queue.length || document.querySelector('.achpop')) return;
+  const [icon, title, text] = queue.shift(), o = document.createElement('div'); o.className = 'achpop';
+  o.innerHTML = `<div><em><span>${icon}</span></em><div class="ach-rib">Достижение получено!</div><h2>${esc(title)}</h2><p>${esc(text)}</p><div class="pill">✦ Открыто ${(seen() || []).length} из ${OW_ACH.length}</div><button>Отлично!</button></div>`;
+  o.querySelector('button').onclick = () => { o.remove(); popup(); };
+  document.body.appendChild(o);
+}
+function check() {
+  if (!me || !profiles?.[me.id]) return;
+  const old = seen(), now = OW_ACH.filter(x => x[1] !== 'Первый шаг' && owAchieved(x));
+  if (!old) return save(['Первый шаг', ...now.map(x => x[1])]);
+  const fresh = now.filter(x => !old.includes(x[1])); if (!fresh.length) return;
+  save([...old, ...fresh.map(x => x[1])]); queue.push(...fresh); popup();
+}
+setInterval(check, 4000);
+window.renderAchievements = function () {
+  check();
+  const had = seen() || [], open = x => had.includes(x[1]) || owAchieved(x), n = OW_ACH.filter(open).length, pc = Math.round(n / OW_ACH.length * 100);
+  const tabs = [['profile', '🏠 Профиль'], ['achievements', '🏆 Достижения'], ['wardrobe', '👚 Гардероб'], ['clothing_shop', '👜 Магазин'], ['games', '🎮 Игры'], ['friends', '🤎 Друзья'], ['quests', '📒 Задания']];
+  $('#view').innerHTML = `<div class="ach"><div class="ach-tabs">${tabs.map(([k, t]) => `<button class="${k === 'achievements' ? 'on' : ''}" onclick="go('${k}')">${t}</button>`).join('')}</div>
+  <div class="ach-rib">✦ Достижения ✦</div><div class="ach-panel"><div class="ach-sum"><i>🏆</i><div><b>${n}</b> / ${OW_ACH.length}<small>Открыто</small></div><div class="ach-bar"><u style="width:${pc}%"></u></div>${pc}%</div>
+  <div class="ach-grid">${OW_ACH.map(x => { const on = open(x), hid = !on && x[4]; return `<div class="ach-card ${on ? 'on' : 'off'}"><i>${on ? x[0] : '🔒'}</i><b>${hid ? 'Секрет' : esc(x[1])}</b><small>${hid ? 'Откроется, когда найдёшь' : esc(x[2])}</small><span>${on ? '★ Получено' : '☆ ? ? ?'}</span></div>`; }).join('')}</div></div></div>`;
+};
+})();
+</script>
+<style id="ow-quest-ref">
+.qst{color:#6b3f3c;margin:-4px -4px 0;padding:10px 4px 18px;border-radius:26px;background:linear-gradient(#b98b9a,#d9aea4)}
+.qst-top{display:flex;align-items:center;gap:8px;margin-bottom:14px}.qst-top>.av{flex:none;border:3px solid #fdeee4;border-radius:50%}
+.qst-pill{background:#fdeee4;border-radius:18px;padding:7px 12px;font-weight:900}.qst-me{flex:1;min-width:0}
+.qst-bar{height:12px;border-radius:99px;background:#e5c6bd;overflow:hidden;margin-top:4px}.qst-bar u{display:block;height:100%;background:#e9708c;border-radius:99px}
+.qst-rib{position:relative;z-index:1;width:76%;margin:0 auto -18px;padding:12px;text-align:center;font-size:25px;font-weight:900;color:#fff;background:#ea7891;border-radius:12px;box-shadow:0 5px 0 #bd5570}
+.qst-box{background:#fdeee4;border:3px solid #fff7f1;border-radius:28px;padding:10px;margin-bottom:10px;box-shadow:0 6px 16px #6b3f3c33}
+.qst-tabs{display:flex;gap:6px;padding-top:20px}
+html body .qst .qst-tabs button{position:relative;flex:1;margin:0;padding:10px 2px;font-size:13px;font-weight:900;background:#fdeee4!important;color:#6b3f3c!important;border:2px solid #eec9bc!important;border-radius:16px!important}
+html body .qst .qst-tabs button.on{background:#e9708c!important;border-color:#c9536f!important;color:#fff!important}
+.qst-tabs em{position:absolute;top:-9px;right:-3px;min-width:22px;line-height:22px;border-radius:50%;background:#e9708c;color:#fff;font-style:normal;font-size:12px;border:2px solid #fff}
+.qst-wheel{text-align:center;background:#f9ddd6}.qst-wheel .qst-rib{margin:0 auto 10px;font-size:19px}
+.qst-wheel .wheelbox{margin:0 auto;max-width:270px}.qst-wheel canvas{max-width:100%;height:auto;border-radius:50%;border:8px solid #f5bd45;box-shadow:0 0 22px #ffd76a}.qst-wheel .pointer{color:#f5bd45;font-size:28px}
+html body .qst #spin{width:70%;margin:6px auto;padding:13px;font-size:19px;font-weight:900;background:#e9708c!important;color:#fff!important;border:3px solid #c9536f!important;border-radius:22px!important}
+html body .qst #spin:disabled{opacity:.6}
+.qst-head{display:flex;justify-content:space-between;gap:8px;align-items:center;background:#f5ddd3;border-radius:18px;padding:10px 12px;font-weight:900}.qst-head small{font-weight:700}
+.qst-row{display:flex;align-items:center;gap:8px;background:#fff3ea;border:2px solid #f0cdbb;border-radius:20px;padding:10px 8px;margin-top:8px}
+.qst-row>i{font-style:normal;font-size:36px}.qst-row>b{flex:1;min-width:0;font-size:14px;line-height:1.3}
+.qst-rew{width:92px;text-align:center;font-weight:900}.qst-rew span{display:block;background:#f8c9ce;border-radius:99px;font-size:13px;padding:2px}
+html body .qst .qst-go{flex:none;width:44px;height:44px;padding:0;margin:0;border-radius:15px!important;background:#e9708c!important;color:#fff!important;border:2px solid #c9536f!important;font-size:24px;font-weight:900}
+html body .qst .qst-go.claim{width:auto;padding:0 9px;font-size:13px}html body .qst .qst-go:disabled{background:#d9c4be!important;border-color:#c9b0aa!important}
+html body .qst .qst-foot{width:100%;padding:15px;font-weight:900;background:#f2a0ae!important;color:#6b3f3c!important;border:2px solid #fff!important;border-radius:22px!important}
+</style>
+<script id="ow-quest-ref-js">
+(() => {
+let per = 'daily';
+const INFO = { daily: ['Дневные', '📅'], weekly: ['Недельные', '🗓️'], monthly: ['Месячные', '👑'] };
+const DEST = { msg3: ['💬', 'chat'], msg25: ['💬', 'chat'], msg100: ['💬', 'chat'], mem1: ['📸', 'memories'], mem5: ['📸', 'memories'], mem20: ['📸', 'memories'], spin: ['🎡', ''], cm1: ['💗', 'feed'], post3: ['📝', 'feed'], post10: ['📝', 'feed'], quiz3: ['🎮', 'games'] };
+const left = p => { const n = new Date(), e = new Date(n.getFullYear(), n.getMonth(), n.getDate() + 1);
+  if (p === 'weekly') e.setDate(e.getDate() + (7 - ((n.getDay() + 6) % 7)) - 1);
+  if (p === 'monthly') e.setFullYear(n.getFullYear(), n.getMonth() + 1, 1);
+  const m = Math.floor((e - n) / 6e4), d = Math.floor(m / 1440), h = Math.floor(m / 60) % 24; return d ? `${d} д. ${h} ч.` : `${h} ч. ${m % 60} мин.`; };
+async function head() {
+  const { data } = await sb.from('leaderboard').select('user_id,points').eq('user_id', me.id);
+  const pts = data?.[0]?.points || 0, el = $('#qst-top'); if (!el) return;
+  el.innerHTML = `${avatar(profiles[me.id], 58)}<div class="qst-me"><span class="qst-pill">${esc(profiles[me.id]?.display_name || '')} 👑</span><div style="display:flex;gap:6px;align-items:center;margin-top:8px"><b style="color:#fff">⭐${1 + Math.floor(pts / 100)}</b><div class="qst-bar" style="flex:1;margin:0"><u style="width:${pts % 100}%"></u></div></div></div><span class="qst-pill">⭐ ${pts}</span>`;
+}
+renderQuests = async function () {
+  $('#view').innerHTML = `<div class="qst"><div class="qst-top" id="qst-top"></div><div class="qst-rib">✦ Задания ✦</div>
+  <div class="qst-box"><div class="qst-tabs" id="qst-tabs">${Object.entries(INFO).map(([k, [n, i]]) => `<button data-per="${k}" class="${k === per ? 'on' : ''}">${i} ${n}</button>`).join('')}</div></div>
+  <div class="qst-box qst-wheel"><div class="qst-rib">Колесо фортуны ✦</div><p><b>Крути колесо и получай Искорки и другие награды!</b><br>⭐ Бесплатно: 1 раз в день</p><div class="wheelbox"><div class="pointer">▼</div><canvas id="wh" width="300" height="300"></canvas></div><div id="wm" style="margin:8px 0"></div><button class="btn" id="spin">Крутить</button></div>
+  <div id="ql"><p>Загрузка…</p></div><button class="qst-foot" onclick="go('rating')">🏆 Выполняй задания и открывай новые награды ›</button></div>`;
+  $('#qst-tabs').querySelectorAll('button').forEach(b => b.onclick = () => { per = b.dataset.per; $('#qst-tabs').querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); loadQuests(); });
+  head(); mountWheel(); await loadQuests();
+};
+loadQuests = async function () {
+  const keys = Object.keys(INFO), all = await Promise.all(keys.map(questState));
+  if (tab !== 'quests' || !$('#ql')) return;
+  $('#qst-tabs').querySelectorAll('button').forEach((b, i) => { b.querySelector('em')?.remove(); const n = all[i].filter(q => !q.claimed).length; if (n) b.insertAdjacentHTML('beforeend', `<em>${n}</em>`); });
+  $('#ql').innerHTML = (per === 'daily' ? ['daily', 'weekly'] : [per]).map(p => `<div class="qst-box"><div class="qst-head"><span>${INFO[p][1]} ${INFO[p][0]} задания</span><small>🕒 ${left(p)}</small></div>${all[keys.indexOf(p)].map(q => {
+    const ready = !q.claimed && q.have >= q.need;
+    return `<div class="qst-row"><i>${DEST[q.id]?.[0] || '🎯'}</i><b>${q.t}</b><div class="qst-rew">⭐ +${q.pts}<span>${Math.min(q.have, q.need)} / ${q.need}</span></div>${q.claimed ? '<button class="qst-go" disabled>✓</button>' : ready ? `<button class="qst-go claim" data-q="${q.id}" data-p="${q.k}" data-pts="${q.pts}">Забрать</button>` : `<button class="qst-go" data-go="${q.id}" aria-label="Перейти">›</button>`}</div>`; }).join('')}</div>`).join('');
+  $('#ql').querySelectorAll('[data-go]').forEach(b => b.onclick = () => { const to = DEST[b.dataset.go]?.[1]; if (to) go(to); else $('.qst-wheel').scrollIntoView({ behavior: 'smooth' }); });
+  $('#ql').querySelectorAll('[data-q]').forEach(b => b.onclick = async () => { b.disabled = true; const { error } = await sb.rpc('claim_quest', { q: b.dataset.q, p: b.dataset.p, pts: +b.dataset.pts }); if (error) toast(error.message.includes('duplicate') ? 'Уже получено' : error.message); else { toast('+' + b.dataset.pts + ' искорок!'); loadLeader(); head(); loadQuests(); } });
+};
+})();
 </script>
 </body>
 </html>
