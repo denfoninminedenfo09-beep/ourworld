@@ -3008,7 +3008,7 @@ function renderOutdoorWorld() {
     }
     const len=Math.hypot(dx,dz),moving=len>.05;
     if(moving){
-      const radius=.34, nx=clamp(mine.position.x+dx/len*4.1*(owRun||keys.shift?1.4:1)*dt,-39.3,39.3), nz=clamp(mine.position.z+dz/len*4.1*(owRun||keys.shift?1.4:1)*dt,(mine.position.z>100?122:-57.3),(mine.position.z>100?(owOn('cafehome')?136:134):35));
+      const radius=.34, nx=clamp(mine.position.x+dx/len*4.1*(owRun||keys.shift?1.75:1)*dt,-39.3,39.3), nz=clamp(mine.position.z+dz/len*4.1*(owRun||keys.shift?1.75:1)*dt,(mine.position.z>100?122:-57.3),(mine.position.z>100?(owOn('cafehome')?136:134):35));
       if(!blocked(nx,mine.position.z,radius))mine.position.x=nx;
       if(!blocked(mine.position.x,nz,radius))mine.position.z=nz;
       mine.rotation.y=Math.atan2(dx,dz);
@@ -6122,7 +6122,8 @@ function owCh3(W){
 function owStory(W){
   owMiraLoad().then(owStoryHint);
   const storyOn=owOn('story'),miraOn=storyOn&&owOn('mira'),parkOn=owOn('park'),npcOn=id=>id==='mira'?miraOn:id==='mirag'?owOn('ch2'):id==='archivist'?owOn('ch3'):storyOn;
-  const fun=parkOn&&owOn('fun')?owFun(W):{offer:()=>null,tick(){},skate(){},slide(){}};
+  const fun0=parkOn&&owOn('fun')?owFun(W):{offer:()=>null,tick(){},skate(){},slide(){}};
+  const deco=owDeco(W), fun={offer:()=>deco.offer()||fun0.offer(),tick(t){fun0.tick(t);deco.tick(t);},skate(){fun0.skate();},slide(){fun0.slide();}};
   const runB=document.createElement('button');runB.className='w3b'+(owRun?' on':'');runB.textContent='🏃';runB.title='Бег';runB.onclick=()=>{owRun=!owRun;runB.classList.toggle('on',owRun);};(W.box.querySelector('#ow-dance')?.parentNode||W.box).appendChild(runB);
   const dog=owOn('dog')?owDog(W):{pet(){},close:()=>false,tick(){}}, chap=owCh2(W), c3=owCh3(W), map=owOn('map')?owMap(W):{tick(){}}, vis=owOn('vis')?owVis(W):{tick(){}}, star=owOn('star')?owStar(W):{use:()=>false,offer:()=>null,tick(){},anya(){}};
   const {scene,box,mine}=W;
@@ -6196,6 +6197,7 @@ function owStory(W){
     if(c3.use(key))return;
     if(chap.use(key))return;
     if(star.use(key))return;
+    if(key.startsWith('play:')){deco.play(key.slice(5));return;}
     if(key==='skate'){fun.skate();return;}
     if(key==='slide'){fun.slide();return;}
     if(key==='gold'){if(mrState&&mrState.s>1){goldSpin=lastT+2;owSfx([784,988,1319,1568],'triangle',.12,.14);toast('🟡 Твой эксклюзивный золотой рождественский шар');}return;}
@@ -7878,7 +7880,7 @@ html body .ow4 button.go{background:#e8718f!important;color:#fff!important;width
 const CH4 = ['Отправься в заснеженный лес', 'Восстанови фонари на тропе', 'Пройди лесной лабиринт', 'Собери старую фотографию', 'Открой тайник в секретной комнате', 'Изучи находки'];
 const CH4_MAZE = ['S..#.....', '.#.#.###.', '.#...#A..', '.###.#.#.', '...#...#.', '##.#####.', 'B..#C....', '.###.###.', '.......#E'];
 let ch4s = 0;
-const ch4Open = () => owOn('ch3') && !!ch3 && ch3.s > 9;
+const ch4Open = () => true;
 const ch4Key = () => 'ow-ch4-' + me.id;
 async function ch4Load() {
   let n = +lsGet(ch4Key()) || 0;
@@ -7956,8 +7958,73 @@ async function ch4Play() {
   const show = () => games[Math.min(step, 6)]();
   show();
 }
-document.addEventListener('click', e => { if (e.target.closest('[data-ch4]')) ch4Play(); });
+document.addEventListener('click', e => { if (e.target.closest('[data-ch4]')) ch4Play(); }, true);
 RELEASES.push({ v: '2026-12-30-ch4', f: 'ch3', items: ['Глава 4 «Секрет заснеженного леса» с четырьмя мини-играми: открой журнал заданий после главы 3'] });
+</script>
+<script id="ow-deco-js">
+function owDeco(W){
+  const {scene,mine}=W, g=new THREE.Group(); scene.add(g);
+  const box=(c,x,y,z,w,h,d,p)=>owMesh(p||g,new THREE.BoxGeometry(w,h,d),c,x,y,z);
+  const cyl=(c,x,y,z,r,h,p)=>owMesh(p||g,new THREE.CylinderGeometry(r,r,h,10),c,x,y,z);
+  const sign=(text,x,y,z,p)=>{const l=labelSprite(text);l.position.set(x,y,z);l.scale.set(3,.75,1);(p||g).add(l);};
+  // дорожки: от каждого здания до ближайшей дороги
+  [...OW_MAP.filter(m=>!['Горка','Фонтан'].includes(m[0])).map(m=>[m[1],m[2]]),[-18,-27.5],[-12,-46],[4,-47.5]].forEach(([x,z])=>{
+    let best; OW_ROADS.forEach(([a,b,w,d])=>{const px=Math.max(a-w/2,Math.min(a+w/2,x)),pz=Math.max(b-d/2,Math.min(b+d/2,z)),l=Math.hypot(px-x,pz-z);if(!best||l<best[0])best=[l,px,pz];});
+    const [,px,pz]=best;
+    if(Math.abs(pz-z)>.3)box('#b9b4cc',x,.03,(z+pz)/2,1.8,.04,Math.abs(pz-z)+1.8);
+    if(Math.abs(px-x)>.3)box('#b9b4cc',(x+px)/2,.032,pz,Math.abs(px-x)+1.8,.04,1.8);
+  });
+  // фасады (прячутся, когда игрок внутри)
+  const fronts=[], facade=(x,z,w,d)=>{const f=new THREE.Group();g.add(f);fronts.push({f,x,z,w,d});return f;};
+  { const x=-18,zf=-27.6,f=facade(x,-32,14,8);
+    [-6,-3,3,6].forEach(q=>{cyl('#f4efe6',x+q,1.6,zf,.28,3.2,f);box('#d9d2c5',x+q,3.25,zf,.8,.2,.8,f);});
+    box('#3d5a99',x,3.55,zf,13,.4,.5,f);
+    [-1,1].forEach(k=>{const b=box('#fff8e8',x+k*.75,4.3,zf+.1,1.5,1,.12,f);b.rotation.y=-k*.35;});
+    ['#c94755','#3f7a5c','#e8c15a','#4f6fa8'].forEach((c,i)=>box(c,x-4.6+(i%2)*.1,.15+i*.25,zf+.5,1,.22,.7,f));
+    sign('📚 Читальный зал',x,2.75,zf+.5,f); }
+  { const x=-12,zf=-46.1,f=facade(x,-50,10,7);
+    [-1,1].forEach(k=>[0,1,2,3,4,5].forEach(i=>{cyl(i%2?'#8a5a36':'#a06c42',x+k*3.3,.25+i*.45,zf,.22,3,f).rotation.z=Math.PI/2;}));
+    [0,1,2,3,4,5].forEach(i=>{cyl('#c89a6a',x+4+(i%3)*.45,.22+(i>2?.4:0),zf+.8,.2,.9,f).rotation.x=Math.PI/2;});
+    box('#c8374f',x-3.8,.35,zf+.9,1.4,.12,.6,f);box('#5a3b26',x-3.8,.15,zf+.9,1.6,.1,.7,f);
+    cyl('#3b2a20',x-1.9,.6,zf+1,.07,1.2,f);box('#c8374f',x-1.9,1.3,zf+1,.6,.45,.4,f);
+    sign('🏠 Иван',x-1.9,1.9,zf+1,f); }
+  { const x=4,zf=-47.7,f=facade(x,-50,4.6,4);
+    [-1,1].forEach(k=>{box('#55536b',x+k*1.9,1.4,zf,.7,2.8,.7,f);owMesh(f,new THREE.OctahedronGeometry(.4),'#8fd4ff',x+k*1.9,3.25,zf,{emissive:'#3aa0e0',emissiveIntensity:.9});});
+    for(let i=0;i<9;i++){const a=Math.PI*i/8;owMesh(f,new THREE.DodecahedronGeometry(.28),i%2?'#77748f':'#8f8ba6',x-Math.cos(a)*1.25,1.9+Math.sin(a)*1.1,zf);}
+    sign('🔒 Тайный ход',x,3.6,zf+.2,f); }
+  // интерьер тайной комнаты
+  { for(let i=0;i<5;i++)for(let j=0;j<4;j++)box((i+j)%2?'#3b3853':'#4a4766',2.3+i*.85,.17,-51.5+j*.9,.83,.02,.88);
+    owMesh(g,new THREE.TorusGeometry(1.05,.05,8,40),'#b58cff',4,.2,-50.2,{emissive:'#8a4dff',emissiveIntensity:1}).rotation.x=Math.PI/2;
+    const gear=(x,y,r)=>{const o=new THREE.Group();o.position.set(x,y,-51.75);g.add(o);owMesh(o,new THREE.TorusGeometry(r,.09,8,24),'#d9a93a',0,0,0,{metalness:.8});for(let i=0;i<8;i++){const a=i*Math.PI/4;box('#d9a93a',Math.cos(a)*r/2,Math.sin(a)*r/2,0,r,.08,.08,o).rotation.z=a;}return o;};
+    var gears=[gear(3.3,1.9,.55),gear(4.45,2.25,.35),gear(5.05,1.65,.45)];
+    [.7,1.4,2.1].forEach(y=>{box('#5a3b26',2.05,y,-50.6,.4,.1,1.4);[-.45,0,.45].forEach(q=>cyl('#f4ead0',2.05,y+.2,-50.6+q,.12,.34).rotation.z=Math.PI/2);});
+    [[5.9,-51.4],[5.9,-49.3],[2.1,-49]].forEach(([x,z])=>[0,1,2].forEach(i=>owMesh(g,new THREE.ConeGeometry(.14,.7-i*.15,6),'#c79bff',x+i*.18-.18,.5-i*.07,z,{emissive:'#7b3fe0',emissiveIntensity:.8})));
+  }
+  // площадка: качели, турник, качалка
+  const S={swing:{x:-35,z:-23,label:'🌳 Покачаться на качелях'},bar:{x:-31,z:-23,label:'💪 Подтянуться на турнике'},saw:{x:-27,z:-23,label:'⚖️ Покачаться на качалке'}};
+  box('#e8d9c0',-31,.025,-23,12,.04,5);sign('🛝 Площадка',-31,4,-24.5);
+  [-1.3,1.3].forEach(q=>{cyl('#c8374f',S.swing.x+q,1.5,S.swing.z,.1,3);cyl('#3d5a99',S.bar.x+q*.7,1.25,S.bar.z,.09,2.5);});
+  cyl('#c8374f',S.swing.x,3,S.swing.z,.1,2.8).rotation.z=Math.PI/2; cyl('#d9d9e3',S.bar.x,2.45,S.bar.z,.06,1.9).rotation.z=Math.PI/2;
+  const seat=new THREE.Group();seat.position.set(S.swing.x,3,S.swing.z);g.add(seat);
+  [-.45,.45].forEach(q=>cyl('#8f8ba6',q,-1.2,0,.03,2.4,seat));box('#8a5333',0,-2.4,0,1.1,.12,.5,seat);
+  box('#55536b',S.saw.x,.3,S.saw.z,.5,.6,.7);const plank=box('#f5c542',S.saw.x,.65,S.saw.z,3.2,.14,.5);
+  let act=null,t0=null;
+  const stop=()=>{const u=mine.userData,S0=S[act];mine.position.set(S0.x,0,S0.z+1.2);mine.rotation.x=0;['legL','legR','armL','armR'].forEach(k=>u[k]&&(u[k].rotation.x=0));seat.rotation.x=0;plank.rotation.z=0;act=null;};
+  return {
+    offer(){ if(act)return null; const k=Object.keys(S).find(k=>Math.hypot(mine.position.x-S[k].x,mine.position.z-S[k].z)<1.8); return k?['play:'+k,S[k].label]:null; },
+    play(k){ if(!act&&S[k]){W.stop();act=k;t0=null;} },
+    tick(t){
+      fronts.forEach(o=>o.f.visible=!(Math.abs(mine.position.x-o.x)<o.w/2+.3&&mine.position.z<o.z+o.d/2+.2&&mine.position.z>o.z-o.d/2-.5));
+      gears.forEach((o,i)=>o.rotation.z=t*.5*(i%2?-1:1));
+      if(!act)return; if(t0===null)t0=t; const k=t-t0,u=mine.userData,P0=S[act],leg=a=>{u.legL.rotation.x=u.legR.rotation.x=a;},arm=a=>{u.armL.rotation.x=u.armR.rotation.x=a;};
+      W.stop();mine.rotation.y=0;
+      if(act==='swing'){const a=Math.sin(k*2.6)*.6*Math.min(1,k);seat.rotation.x=a;mine.position.set(P0.x,3-Math.cos(a)*2.4-.45,P0.z-Math.sin(a)*2.4);mine.rotation.x=a;leg(-1.3);arm(-1.2);}
+      else if(act==='bar'){mine.position.set(P0.x,.35+Math.abs(Math.sin(k*2.2))*.7,P0.z);arm(Math.PI);leg(.1);}
+      else{const a=Math.sin(k*3)*.25;plank.rotation.z=a;mine.position.set(P0.x-1.3,.35-Math.sin(a)*1.3,P0.z);leg(-1.4);arm(-.8);}
+      if(k>7){stop();toast('Отлично! 🎉');}
+    }
+  };
+}
 </script>
 </body>
 </html>
