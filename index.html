@@ -8926,5 +8926,223 @@ const open = renderChat;
 renderChat = function () { document.body.classList.toggle('chat3', owOn('chat3')); fit(); return open.apply(this, arguments); };
 })();
 </script>
+<style id="ow-c4w">
+.c4{position:fixed;inset:0;z-index:2500;overflow:auto;background:linear-gradient(#24223f,#5a3f5e);display:grid;place-items:center;padding:calc(12px + env(safe-area-inset-top,0px)) 12px 12px;color:#43202a;touch-action:manipulation}
+.c4>div{width:min(100%,440px);background:#fbeae0;border:3px solid #fff5ee;border-radius:28px;padding:16px;text-align:center;animation:c4in .35s}@keyframes c4in{from{opacity:0;transform:scale(.9)}}
+html body .c4 button{background:#f9bdc4;color:#43202a;border:2px solid #fff5ee;border-radius:18px;padding:11px 16px;font:700 16px inherit;margin:4px}
+.c4 svg{width:100%;touch-action:none;background:#35304f;border-radius:18px}.c4 .no{animation:c4no .3s}@keyframes c4no{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.c4-ph{position:relative;width:300px;height:300px;margin:auto;background:#e3c9bd;border-radius:10px;touch-action:none}.c4-ph i{position:absolute;width:100px;height:150px;background-size:300px 300px;touch-action:none;cursor:grab;clip-path:polygon(2% 3%,35% 0,60% 4%,98% 1%,96% 40%,100% 72%,97% 98%,60% 96%,30% 100%,3% 97%,0 60%,4% 30%)}
+</style>
+<script id="ow-c4w-js">
+(() => {
+OW_FEATURES.push({ id: 'ch4w', title: 'Глава 4 в открытом мире', desc: 'Лес, поиски и 4 мини-игры', def: 'test', re: /^$^/ });
+RELEASES.push({ v: '2026-12-31-ch4w', t: 'Секрет заснеженного леса', f: 'ch4w', items: ['🌲 Глава 4 теперь проходится прямо в лесу', '🧩 Провода, следы, часы станции и разорванное фото'] });
+const STEPS = ['Найди Аню у лесной тропы', 'Верни свет фонарям', 'Пройди по следам', 'Запусти часы станции', 'Найди три воспоминания', 'Открой секретную комнату', 'Изучи книгу Николаса'];
+let step = 0, found = 0, loaded = false;
+const on = () => owOn('ch4w') && typeof ch3 !== 'undefined' && ch3 && ch3.s > 9;
+const key = () => 'ow-c4w-' + me.id;
+async function load() {
+  let a = {}, b = {};
+  try { a = JSON.parse(lsGet(key())) || {}; } catch (e) {}
+  try { const m = (await sb.auth.getUser()).data.user.user_metadata; b = m.ow_ch4w || { s: m.ow_ch4?.s || 0 }; } catch (e) {}
+  step = Math.max(a.s || 0, b.s || 0); found = (a.f || 0) | (b.f || 0); loaded = true;
+}
+async function save() {
+  const v = { s: step, f: found };
+  try { localStorage.setItem(key(), JSON.stringify(v)); } catch (e) {}
+  const { error } = await sb.auth.updateUser({ data: { ow_ch4w: v } });
+  if (error) toast('Прогресс пока сохранён только на этом устройстве');
+}
+function panel(title, text) {
+  document.querySelector('.c4')?.remove();
+  const o = document.createElement('div'); o.className = 'c4';
+  o.innerHTML = `<div><h3>${title}</h3><p>${text}</p><section></section><p><b></b></p><button data-x>Выйти</button></div>`;
+  document.body.appendChild(o); o.querySelector('[data-x]').onclick = () => o.remove();
+  const box = o.querySelector('section');
+  box.say = t => o.querySelector('b').textContent = t;
+  box.btn = (t, fn) => { const b = document.createElement('button'); b.textContent = t; b.onclick = fn; box.appendChild(b); return b; };
+  box.bad = t => { owSfx([180, 140], 'sawtooth', .1, .08); box.classList.remove('no'); void box.offsetWidth; box.classList.add('no'); box.say(t); };
+  return box;
+}
+function talk(title, text, label, done) { const b = panel(title, text); b.btn(label, () => { b.closest('.c4').remove(); done?.(); }); }
+function advance(title, text) { step++; save(); owSfx([523, 659, 784, 1047], 'triangle', .12, .15); talk(title, text, 'Вернуться в лес'); }
+async function reward(n, title, text) {
+  advance(title, text);
+  const { data, error } = await sb.rpc('claim_ch4_reward', { game: n });
+  toast(error ? 'Искорки за игру пока не начислены' : data ? '✨ +' + data + ' искорок' : 'Награда за эту игру уже получена');
+}
+function wires() {
+  const box = panel('Верни свет', 'Нажми на провод слева, потом на гнездо того же цвета справа.');
+  const C = ['#ff5d6c', '#4aa8ff', '#5ed07a', '#ffd14a', '#c98bff'], R = [2, 4, 0, 1, 3]; let pick = null, n = 0;
+  box.innerHTML = `<svg viewBox="0 0 300 260">${C.map((c, i) => `<circle data-l="${i}" cx="30" cy="${30 + i * 50}" r="20" fill="${c}"/><circle data-r="${R[i]}" cx="270" cy="${30 + i * 50}" r="20" fill="none" stroke="${C[R[i]]}" stroke-width="7" pointer-events="all"/>`).join('')}</svg>`;
+  const svg = box.firstChild;
+  svg.onclick = e => {
+    const t = e.target.dataset;
+    if (t.l) { pick = +t.l; owSfx([500], 'sine', .05, .08); return box.say('Провод в руке'); }
+    if (!t.r || pick === null) return;
+    if (+t.r !== pick) return box.bad('Искрит! Другое гнездо.');
+    if (svg.querySelector(`[data-w="${pick}"]`)) return;
+    const y = 30 + pick * 50;
+    svg.insertAdjacentHTML('afterbegin', `<path data-w="${pick}" d="M30 ${y}C160 ${y} 140 ${+e.target.getAttribute('cy')} 270 ${e.target.getAttribute('cy')}" fill="none" stroke="${C[pick]}" stroke-width="9"/>`);
+    owSfx([660, 880], 'triangle', .08, .1); box.say('💡'); pick = null;
+    if (++n === 5) reward(1, 'Свет вернулся', 'Фонари загорелись, и на снегу стали видны чьи-то следы.');
+  };
+}
+function tracks() {
+  const box = panel('Следопыт', 'Запомни, куда ведут следы, и повтори путь. Три участка тропы.');
+  let round = 0, seq = [], pos = 0, busy = true;
+  box.innerHTML = '<div style="font-size:72px;height:100px">👣</div><div></div>';
+  const view = box.firstChild, D = ['⬅️', '⬆️', '➡️'];
+  const play = async () => {
+    busy = true; pos = 0; seq = Array.from({ length: 3 + round }, () => Math.random() * 3 | 0); box.say('Смотри внимательно…');
+    for (const d of seq) { await new Promise(r => setTimeout(r, 250)); view.textContent = D[d]; owSfx([300 + d * 120], 'sine', .1, .1); await new Promise(r => setTimeout(r, 650)); view.textContent = '❄️'; if (!box.isConnected) return; }
+    view.textContent = '👣'; busy = false; box.say('Твой ход');
+  };
+  D.forEach((t, i) => { const b = document.createElement('button'); b.textContent = t; box.lastChild.appendChild(b); b.onclick = () => {
+    if (busy) return;
+    if (seq[pos] !== i) { busy = true; box.bad('Это ложный след. Смотри ещё раз.'); return setTimeout(play, 900); }
+    view.textContent = D[i]; owSfx([300 + i * 120], 'sine', .1, .1);
+    if (++pos < seq.length) return;
+    busy = true; if (++round === 3) return reward(2, 'Следы привели к станции', 'Среди елей стоит старая праздничная станция. Её часы остановились.');
+    box.say('Верно! Дальше…'); setTimeout(play, 900);
+  }; });
+  play();
+}
+function clock() {
+  const box = panel('Часы станции', 'Выбери шестерёнку и поставь на ось. Соседние зубцы должны касаться. Потом запусти механизм.');
+  const X = [30, 90, 144, 190, 240], need = [36, 18, 28], put = [0, 0, 0]; let pick = 0;
+  const gear = (x, r, c, spin) => `<g><circle cx="${x}" cy="70" r="${r - 3}" fill="${c}" stroke="#ffe3a3" stroke-width="6" stroke-dasharray="5 4"/><path d="M${x} 70v-${r - 8}" stroke="#43202a" stroke-width="4"/>${spin ? `<animateTransform attributeName="transform" type="rotate" from="0 ${x} 70" to="${spin * 360} ${x} 70" dur="2s" repeatCount="indefinite"/>` : ''}</g>`;
+  box.innerHTML = '<svg viewBox="0 0 280 140"></svg><div></div>';
+  const [svg, row] = box.children;
+  const draw = (run = 0) => svg.innerHTML = gear(X[0], 24, '#c98a5a', run ? 1 : 0) + put.map((r, i) => r ? gear(X[i + 1], r, '#d8a45f', i < run ? (i % 2 ? 1 : -1) : 0) : `<circle data-s="${i}" cx="${X[i + 1]}" cy="70" r="13" fill="#777"/>`).join('') + gear(X[4], 22, '#e8c15a', run > 3 ? 1 : 0) + put.map((r, i) => `<circle data-s="${i}" cx="${X[i + 1]}" cy="70" r="12" fill="transparent"/>`).join('');
+  [28, 18, 36, 44].forEach(r => { const b = document.createElement('button'); b.textContent = '⚙️ ' + (r === 18 ? 'малая' : r === 28 ? 'средняя' : r === 36 ? 'большая' : 'огромная'); row.appendChild(b); b.onclick = () => { pick = r; box.say('Теперь нажми на ось'); }; });
+  svg.onclick = e => { const i = e.target.dataset.s; if (i === undefined || !pick) return; put[i] = pick; owSfx([220, 330], 'square', .05, .06); draw(); };
+  const go = document.createElement('button'); go.textContent = '▶ Запустить'; row.appendChild(go);
+  go.onclick = () => {
+    let k = 0; while (k < 3 && put[k] === need[k]) k++;
+    draw(k === 3 ? 4 : k);
+    if (k < 3) return box.bad(`Движение останавливается на оси ${k + 1}`);
+    go.disabled = true; setTimeout(() => { if (box.isConnected) reward(3, 'Часы пошли!', 'Открылся ящик с письмом Николаса: «Собери три моих воспоминания: игрушку, фотографию и письмо».'); }, 1800);
+  };
+  draw();
+}
+function photo() {
+  const box = panel('Забытое воспоминание', 'Перетащи обрывки на место. Короткое касание поворачивает кусок.');
+  const img = 'url("data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300"><path fill="#c9b08f" d="M0 0h300v300H0z"/><path fill="#f4ead8" d="M0 230q80-30 150 0t150-10v80H0z"/><path fill="#5d6b4a" d="M225 40l60 180H165z"/><circle cx="100" cy="90" r="34" fill="#e8b996"/><path fill="#4b2f27" d="M62 70h76L120 40H80zM60 230l20-110h40l25 110z"/><circle cx="175" cy="170" r="24" fill="#ffd45c"/><path stroke="#4b2f27" stroke-width="6" d="M122 150l35 18"/><text x="20" y="278" font-size="22" fill="#4b2f27">Николас и первый огонь</text></svg>') + '")';
+  const area = document.createElement('div'); area.className = 'c4-ph'; box.appendChild(area); let left = 6;
+  [4, 0, 5, 2, 1, 3].forEach((n, k) => {
+    const p = document.createElement('i'), tx = n % 3 * 100, ty = (n / 3 | 0) * 150; let rot = [90, 180, 270][k % 3];
+    p.style.cssText = `left:${k % 3 * 100}px;top:${(k / 3 | 0) * 150}px;background-image:${img};background-position:-${tx}px -${ty}px;transform:rotate(${rot}deg) scale(.6)`;
+    area.appendChild(p);
+    p.onpointerdown = e => {
+      const sx = e.clientX - p.offsetLeft, sy = e.clientY - p.offsetTop, x0 = e.clientX, y0 = e.clientY; let moved = false;
+      p.setPointerCapture(e.pointerId); p.style.zIndex = 2;
+      p.onpointermove = m => { if (Math.hypot(m.clientX - x0, m.clientY - y0) > 7) moved = true; if (moved) { p.style.left = m.clientX - sx + 'px'; p.style.top = m.clientY - sy + 'px'; } };
+      p.onpointerup = () => {
+        p.onpointermove = p.onpointerup = null; p.style.zIndex = '';
+        if (!moved) rot = (rot + 90) % 360;
+        const fit = !rot && Math.hypot(p.offsetLeft - tx, p.offsetTop - ty) < 35;
+        p.style.transform = `rotate(${rot}deg) scale(${fit ? 1 : .6})`;
+        if (!fit) return;
+        p.style.left = tx + 'px'; p.style.top = ty + 'px'; p.style.pointerEvents = 'none'; p.style.zIndex = 0; owSfx([700, 940], 'triangle', .07, .1);
+        if (!--left) setTimeout(() => reward(4, 'Воспоминание вернулось', 'На снимке Николас зажигает необычный фонарь. Дверь секретной комнаты открылась.'), 700);
+      };
+    };
+  });
+}
+const SPOTS = [[22, -44, 0, '💬 Поговорить с Аней'], [25, -47, 1, '💡 Осмотреть фонари'], [28, -49, 2, '👣 Изучить следы'], [31, -53, 3, '🕰️ Осмотреть часы'], [34.5, -53, 5, '🚪 Секретная комната'], [37, -53, 6, '📖 Открыть книгу']];
+const ITEMS = [[24, -55, '🧸 Праздничная игрушка'], [37, -45, '🖼 Старая фотография в обрывках'], [20, -51, '✉️ Письмо Николаса']];
+const ACT = [
+  () => talk('Аня', '«Карта из прошлой главы ведёт сюда. Фонари погасли, а без света тропу не найти. Начнём с них».', 'Идём', () => { step = 1; save(); }),
+  wires, tracks, clock, null, photo,
+  () => talk('Тайна Николаса', 'В книге лежит чертёж особого источника света: фонаря, который хранит праздничное настроение всего городка.', 'Показать Ане', () =>
+    talk('Аня', '«Так вот зачем этот механизм… Смотри, на полях: ищи там, где время стоит над городом. Это старая часовая башня!»', 'Завершить главу', () => { step = 7; save(); toast('🕰️ Глава 4 пройдена. Дальше: старая часовая башня'); }))
+];
+const base = owCh3;
+owCh3 = function (W) {
+  const r = base(W); if (!owOn('ch4w')) return r;
+  load();
+  const root = new THREE.Group(); W.scene.add(root);
+  const box = (c, x, y, z, w, h, d) => owMesh(root, owRound(w, h, d), c, x, y, z);
+  const sign = (t, x, y, z) => { const l = labelSprite(t); l.position.set(x, y, z); l.scale.set(2.6, .65, 1); root.add(l); };
+  [[19,-43],[19,-56],[23,-50],[29,-45],[33,-42],[39,-50],[27,-56],[39,-56]].forEach(([x, z]) => [[2.2, 1.2], [1.6, 2.2], [1, 3.1]].forEach(([w, y]) => { box('#2f5b4c', x, y, z, w, .9, w); box('#f2f5ff', x, y + .5, z, w * .7, .16, w * .7); }));
+  const lamps = [[23, -46], [26.5, -48.5], [30, -51]].map(([x, z]) => { box('#3b3340', x, 1.2, z, .14, 2.4, .14); return box('#777', x, 2.5, z, .45, .45, .45); });
+  for (let i = 0; i < 9; i++) box('#8fa0bd', 26 + i * .55, .04, -48 - i * .5 + (i % 2) * .3, .18, .03, .3);
+  box('#8a5e4a', 31.5, 1.4, -55, 5, 2.8, 1); box('#f2f5ff', 31.5, 3, -55, 5.6, .35, 1.5); box('#fff3c4', 31, 2.1, -54.45, .9, .9, .08); box('#5a3b26', 34.5, 1.1, -54.4, 1.2, 2.2, .2);
+  sign('СТАРАЯ СТАНЦИЯ', 31.5, 4, -55);
+  const anna = sign('Аня', 22, 2.2, -44); box('#c9485b', 22, .7, -44.6, .6, 1.4, .4); box('#f0c3a2', 22, 1.65, -44.6, .45, .45, .45);
+  const things = ITEMS.map(([x, z], i) => box(['#b9774a', '#e9dcc0', '#fff1ea'][i], x, .25, z, .5, .4, .35));
+  const near = (x, z, d = 1.6) => Math.hypot(W.mine.position.x - x, W.mine.position.z - z) < d;
+  const offer = () => {
+    if (!loaded || !on()) return null;
+    if (step === 4) { const i = ITEMS.findIndex(([x, z], i) => !(found >> i & 1) && near(x, z)); return i < 0 ? null : ['c4i' + i, '🔎 Осмотреть']; }
+    const p = SPOTS.find(([x, z, s]) => s === step && near(x, z, 2)); return p ? ['c4s', p[3]] : null;
+  };
+  lamps.forEach(m => m.material = m.material.clone());
+  return {
+    ...r,
+    offer: () => offer() || r.offer(),
+    use(k) {
+      if (k === 'c4s') { if (offer()?.[0] === 'c4s') ACT[step](); return true; }
+      if (k.startsWith('c4i')) {
+        const i = +k[3]; if (step !== 4 || found >> i & 1) return true;
+        found |= 1 << i; owSfx([660, 880, 1175], 'triangle', .09, .14); toast(ITEMS[i][2] + ' найдено');
+        if (found === 7) { step = 5; toast('🚪 Секретную комнату у станции можно открыть'); }
+        save(); return true;
+      }
+      return r.use(k);
+    },
+    tick(t, npc) {
+      root.visible = owOn('ch4w') && on();
+      things.forEach((m, i) => m.visible = step === 4 && !(found >> i & 1));
+      lamps.forEach(m => m.material.color?.set(step > 1 ? '#ffd56b' : '#666'));
+      return r.tick(t, npc);
+    }
+  };
+};
+const oldPlay = ch4Play, oldLog = owCh4Log;
+ch4Play = function () {
+  if (!owOn('ch4w')) return oldPlay.apply(this, arguments);
+  toast(on() ? (step > 6 ? 'Глава 4 уже пройдена' : '🌲 Лесная тропа: дальний правый край городка') : 'Сначала заверши главу 3');
+};
+owCh4Log = function () {
+  if (!owOn('ch4w')) return oldLog();
+  return `<h4>${step > 6 ? '✓ ' : ''}Глава 4. Секрет заснеженного леса</h4>${!on() ? '<p>Откроется после главы 3.</p>' : `<ul>${STEPS.slice(0, step + 1).map((t, i) => `<li class="${i < step ? 'ok' : 'now'}"><i>${i < step ? '✓' : '➤'}</i><span>${t}${i === 4 && step === 4 ? ` (${[0, 1, 2].filter(n => found >> n & 1).length}/3)` : ''}</span></li>`).join('')}</ul>${step > 6 ? '<p>🕰️ Следующее место: старая часовая башня.</p>' : '<p>📍 Лес в дальнем правом краю городка.</p>'}`}`;
+};
+})();
+</script>
+<script id="ow-ny-js">
+(() => {
+OW_FEATURES.push({ id: 'nysalute', title: 'Новогодний салют', desc: 'Поздравление и салют при входе', def: 'test', re: /^$^/ });
+RELEASES.push({ v: '2027-01-01-ny', t: 'С Новым годом!', f: 'nysalute', items: ['🎆 Салют и поздравление при входе'] });
+function show() {
+  const o = document.createElement('div');
+  o.style.cssText = 'position:fixed;inset:0;z-index:4000;background:#15122bdd;display:grid;place-items:center;text-align:center;color:#fff';
+  o.innerHTML = '<canvas style="position:absolute;inset:0;width:100%;height:100%"></canvas><div style="position:relative;padding:24px"><h1 style="font-size:36px;color:#ffd56b;margin:0 0 10px">С Новым 2027 годом!</h1><p style="font-size:18px">Пусть в нашем мире будет тепло, весело и много искорок ✨</p><button class="btn">Ура! 🎉</button></div>';
+  document.body.appendChild(o);
+  const c = o.firstChild, x = c.getContext('2d'), W = c.width = innerWidth, H = c.height = innerHeight;
+  let p = [], n = 0;
+  (function frame() {
+    if (!o.isConnected) return;
+    if (n++ % 30 === 0) {
+      const cx = W * (.15 + Math.random() * .7), cy = H * (.1 + Math.random() * .4), col = `hsl(${Math.random() * 360},95%,68%)`;
+      for (let i = 0; i < 50; i++) { const a = i / 50 * 6.283, v = 1.5 + Math.random() * 3; p.push({ x: cx, y: cy, dx: Math.cos(a) * v, dy: Math.sin(a) * v, t: 70, col }); }
+    }
+    x.clearRect(0, 0, W, H);
+    p = p.filter(q => q.t-- > 0);
+    for (const q of p) { q.x += q.dx *= .97; q.y += q.dy = q.dy * .97 + .04; x.globalAlpha = q.t / 70; x.fillStyle = q.col; x.fillRect(q.x, q.y, 3, 3); }
+    requestAnimationFrame(frame);
+  })();
+  const close = () => o.remove();
+  o.querySelector('button').onclick = close;
+  setTimeout(close, 12000);
+}
+let done = false;
+const timer = setInterval(() => {
+  if (done || typeof me === 'undefined' || !me || !owOn('nysalute')) return;
+  done = true; clearInterval(timer); setTimeout(show, 2000);
+}, 1000);
+})();
+</script>
 </body>
 </html>
