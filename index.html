@@ -7101,7 +7101,7 @@ window.OW_ACH=ACH; window.owAchieved=achieved;
     if(window.lucide)lucide.createIcons();
   };
   const baseRender=render;
-  render=function(){if(tab==='achievements'){renderAchievements();updateOWMusic();return}baseRender();};
+  render=function(){if(tab==='achievements'){document.body.dataset.activeTab=tab;renderAchievements();updateOWMusic();return}baseRender();};
   const baseProfile=renderProfile;
   renderProfile=function(){const result=baseProfile();Promise.resolve(result).then(()=>{const host=$('#view');if(!host||$('#ow-settings-hub'))return;const hub=document.createElement('section');hub.id='ow-settings-hub';hub.className='ow-settings-hub';hub.innerHTML=`<div class="ow-set-card"><span style="font-size:25px">⚙️</span><div><b>Настройки приложения</b><small>Тема, шрифт, движение и приватность</small></div></div><div class="ow-set-card"><span style="font-size:25px">🏆</span><div><b>Достижения и секреты</b><small>Открытое и то, что ещё предстоит найти</small></div><div class="ow-set-action"><button id="ow-ach-open">Открыть</button></div></div><div class="ow-set-card"><span style="font-size:25px">🎨</span><div><b>Размер текста</b><small>Удобно читать на любом экране</small></div><div class="ow-set-action"><select id="ow-font-choice"><option value="s">Обычный</option><option value="l">Крупный</option><option value="xl">Очень крупный</option></select></div></div><div class="ow-set-card"><span style="font-size:25px">✨</span><div><b>Спокойный режим</b><small>Меньше анимаций и визуального шума</small></div><div class="ow-set-action"><button id="ow-calm">${localStorage.getItem('ow-calm')==='1'?'Вкл':'Выкл'}</button></div></div><div class="ow-set-card"><span style="font-size:25px">🔔</span><div><b>Уведомления</b><small>Все новые сообщения и события в одном месте</small></div><div class="ow-set-action"><button id="ow-notif-open">Открыть</button></div></div>`;host.appendChild(hub);$('#ow-ach-open').onclick=()=>go('achievements');$('#ow-notif-open').onclick=()=>go('notifs');const fc=$('#ow-font-choice');fc.value=localStorage.getItem('ow-font')||'s';fc.onchange=()=>setFont(fc.value);$('#ow-calm').onclick=()=>{const on=localStorage.getItem('ow-calm')==='1';localStorage.setItem('ow-calm',on?'0':'1');document.documentElement.classList.toggle('ow-calm',!on);$('#ow-calm').textContent=!on?'Вкл':'Выкл'};});return result;};
   document.documentElement.classList.toggle('ow-calm',localStorage.getItem('ow-calm')==='1');
@@ -7402,7 +7402,7 @@ function draw(){
 const row=(to,ic,t,d)=>`<button type="button" class="row" data-a="${to}">${(I[ic]||ic.startsWith('data:'))?`<img src="${I[ic]||ic}" alt="">`:`<em>${ic}</em>`}<span><b>${t}</b><small>${d}</small></span><i>›</i></button>`;
 $('#view').innerHTML=`<div class="a2">${window.owA2Top()}
 <div class="head"><button class="back" data-a="home" aria-label="Назад">‹</button><div class="title"><img src="${I.pad}" alt=""><span><h1>Активности</h1><small>Проводи время с пользой ♡</small></span></div></div>
-<div class="list">${row('rating','rating','Рейтинг','Соревнуйся с друзьями и поднимайся в топ')}${row('clothing_shop','shop','Магазин','Покупай одежду, обувь и аксессуары')}${row('wardrobe','wardrobe','Гардероб','Меняй стиль своего персонажа')}${row('quests','quests','Задания','Выполняй задания и получай награды')}
+<div class="list">${owOn('friends3')?'':row('rating','rating','Рейтинг','Соревнуйся с друзьями и поднимайся в топ')}${row('clothing_shop','shop','Магазин','Покупай одежду, обувь и аксессуары')}${row('wardrobe','wardrobe','Гардероб','Меняй стиль своего персонажа')}${row('quests','quests','Задания','Выполняй задания и получай награды')}
 <div class="soon"><img src="${I.gift}" alt=""><span><b>Подарки</b><small>Скоро откроется</small></span></div>${row('achievements','achievements','Достижения','Открывай достижения и получай звёзды')}${row('calendar','calendar','События','Участвуй в событиях и мероприятиях')}
 <button type="button" class="row news" data-a="updates"><img src="${I.horn}" alt=""><span><b>Скоро: новые активности!</b><small>Следи за обновлениями ♡</small></span><i>›</i></button>
 <h2>Ещё в нашем мире</h2>${row('world',I.calendar,'Открытый мир','Гуляй по городу')}${row('games',I.pad,'Игры','Играй вместе с друзьями')}${owOn('health')?row('health',I.achievements,'Здоровье','Еда, калории и дневник питания'):''}${owOn('bank')?row('bank',I.shop,'Банк','Твои Искорки'):''}${row('feed',I.quests,'Дневник','Записи и новости друзей')}${row('ideas',I.horn,'Доска идей','Предлагай и голосуй')}${row('music',I.gift,'Музыка','Фоновая музыка и звук')}</div></div>`;
@@ -8675,6 +8675,82 @@ owLab = function () {
   bar.onclick = e => { const b = e.target.closest('button'); if (b) t.setRangeText(b.textContent + ' ', t.selectionStart, t.selectionEnd, 'end'); };
   t.parentElement.before(bar);
 };
+})();
+</script>
+<style id="ow-fr3">
+body:has(.fr3),body:has(.fr3)::before{background:linear-gradient(#d9b3a6,#f6ded2 45%,#f3d5c8) fixed!important}
+.fr3{color:#43202a;max-width:520px;margin:0 auto;font-family:'PT Serif',Georgia,serif;padding-bottom:12px}
+html body #view .fr3 button{font-family:inherit;color:#43202a;background:#fbe9de;border:2px solid #fff5ee;border-radius:99px;box-shadow:0 3px 8px #6b2f4022;font-weight:700;margin:0;transition:transform .15s}
+html body #view .fr3 button:active{transform:scale(.97)}
+.fr3-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.fr3-h h2{margin:0;font-size:22px;background:#fbe9de;border:2px solid #fff5ee;border-radius:99px;padding:10px 20px}
+html body #view .fr3 .fr3-i{width:44px;height:44px;padding:0;font-size:22px}
+.fr3-t{display:flex;background:#fbe9de;border-radius:99px;padding:4px;margin:0 6% 8px}
+html body #view .fr3 .fr3-t button{flex:1;border:0;box-shadow:none;background:transparent;padding:11px}
+html body #view .fr3 .fr3-t button.on{background:#f8b4bb}
+.fr3-pod{display:grid;grid-template-columns:1fr 1.1fr 1fr;align-items:end;padding:8px 8px 0;border-bottom:12px solid #f3d3c2;border-radius:8px;margin-bottom:10px}
+html body #view .fr3 .fr3-p{display:flex;flex-direction:column;align-items:center;padding:0;border:0;border-radius:0;background:none;box-shadow:none;min-width:0}
+.fr3-p svg{width:40px;height:28px;margin-bottom:-4px;z-index:1}
+.fr3-f{background:#fff6ef;padding:5px;border-radius:10px;box-shadow:0 4px 10px #6b2f4033}.p1 .fr3-f{background:#f6cd6c}.p2 .fr3-f{transform:rotate(-4deg)}.p3 .fr3-f{transform:rotate(4deg)}
+.fr3 .fr3-f>*{display:grid;place-items:center;width:78px!important;height:78px!important;border-radius:6px!important;object-fit:cover}.fr3 .p1 .fr3-f>*{width:96px!important;height:96px!important}
+.fr3-s{width:100%;background:#fbe2d3;border-radius:10px 10px 0 0;padding:8px 0;font-size:14px;white-space:nowrap}.fr3-s b{display:block;font-size:30px}.p1 .fr3-s{padding:18px 0}
+.fr3-c{background:#fbeae0;border:2px solid #fff5ee;border-radius:24px;padding:12px}.fr3-c header{all:unset;display:flex;justify-content:space-between;align-items:center;margin:2px 6px 10px;font-size:20px;font-weight:700}.fr3-c header small{font-size:14px;opacity:.7;font-weight:400}
+html body #view .fr3 .fr3-r{display:flex;width:100%;align-items:center;gap:12px;text-align:left;border-radius:18px;padding:8px 14px 8px 10px;margin-bottom:8px}
+html body #view .fr3 .fr3-r.me{background:#fbd3d5;border-color:#f19ca5}
+.fr3 .fr3-r>.a>*{display:grid;place-items:center;width:52px!important;height:52px!important;border-radius:14px!important;object-fit:cover}
+.fr3-r .n{flex:1;min-width:0;font:600 16px system-ui,sans-serif;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.fr3-r small{display:block;font-weight:400;font-size:12px;opacity:.65}
+html body #view .fr3 .fr3-add{display:block;margin:4px auto 0;padding:11px 40px;border:2px solid #9a6a62}
+</style>
+<script id="ow-fr3-js">
+(() => {
+OW_FEATURES.push({ id: 'friends3', title: 'Друзья и рейтинг по новому макету', desc: 'Пьедестал, список, живое обновление', def: 'test', re: /^$^/ });
+RELEASES.push({ v: '2026-12-31-friends3', f: 'friends3', items: ['🏆 «Друзья и рейтинг»: новый пьедестал, искорки друзей обновляются сами'] });
+const prevF = renderFriends, prevR = renderRating;
+let part = 'list', pts = null, info = false, gone = false, busy = false;
+const crown = c => `<svg viewBox="0 0 40 28" aria-hidden="true"><path fill="${c}" stroke="#fff3" d="M4 26 2 7l10 8 8-13 8 13 10-8-2 19z"/></svg>`;
+const num = n => Number(n).toLocaleString('ru-RU');
+const who = id => profiles[id] || allProfiles[id];
+const status = p => p.id === me.id || online.has(p.id) ? '🟢 В сети' : (!p.hide_seen && p.last_seen ? '⚪ Был(а) ' + ago(p.last_seen) : '⚪ Не в сети');
+function draw() {
+  const el = $('#view .fr3'); if (!el) return;
+  const points = pts || {};
+  const ids = part === 'list' ? Object.keys(profiles).filter(id => id === me.id || !hiddenF.has(id)) : Object.keys(points).filter(who);
+  const rows = ids.map(id => ({ p: who(id), n: points[id] || 0 })).sort((a, b) => b.n - a.n);
+  const pod = i => { const r = rows[i]; return r ? `<button class="fr3-p p${i + 1}" data-u="${r.p.id}" aria-label="${esc(r.p.display_name)}">${crown(['#f2bd3d', '#b9bcc4', '#c9824f'][i])}<span class="fr3-f">${avatar(r.p, i ? 78 : 96)}</span><span class="fr3-s"><b>${i + 1}</b>⭐ ${num(r.n)}</span></button>` : '<span></span>'; };
+  const H = [...hiddenF].map(id => allProfiles[id]).filter(Boolean);
+  el.innerHTML = `<div class="fr3-h"><h2>👥 Друзья и рейтинг</h2><button class="fr3-i" data-a="info" aria-label="Информация">i</button></div>
+  ${info ? '<p class="fr3-c">Места распределяются по количеству искорок ⭐. Нажми на участника, чтобы открыть профиль.</p>' : ''}
+  <div class="fr3-t">${[['list', '👥 Друзья'], ['rating', '🏆 Рейтинг']].map(([k, t]) => `<button data-p="${k}" class="${part === k ? 'on' : ''}">${t}</button>`).join('')}</div>
+  ${!pts ? '<p class="fr3-c">Загрузка…</p>' : `<div class="fr3-pod">${pod(1)}${pod(0)}${pod(2)}</div>
+  <div class="fr3-c"><header>${part === 'list' ? 'Мои друзья' : 'Рейтинг'}<small>Всего: ${rows.length}</small></header>
+  ${rows.map((r, i) => `<button class="fr3-r ${r.p.id === me.id ? 'me' : ''}" data-u="${r.p.id}">${part === 'rating' ? `<b>${i + 1}</b>` : ''}<span class="a">${avatar(r.p, 52)}</span><span class="n">${esc(r.p.display_name)}<small>${status(r.p)}</small></span><b>⭐ ${num(r.n)}</b></button>`).join('')}
+  ${part === 'list' ? '<button class="fr3-add" data-a="invite">👤+ Добавить друга</button>' : ''}</div>
+  ${part === 'list' && H.length ? `<p style="text-align:center"><button data-a="gone">Удалённые (${H.length})</button></p>${gone ? H.map(p => `<button class="fr3-r" data-back="${p.id}"><span class="n">${esc(p.display_name)}</span>Вернуть</button>`).join('') : ''}` : ''}`}`;
+}
+async function load() {
+  if (busy) return; busy = true;
+  try {
+    const { data, error } = await sb.from('leaderboard').select('user_id,points');
+    if (!error) { const next = Object.fromEntries(data.map(r => [r.user_id, r.points])); if (JSON.stringify(next) !== JSON.stringify(pts)) { pts = next; draw(); } }
+    else if (!pts) toast('Не удалось загрузить рейтинг');
+  } finally { busy = false; }
+}
+renderFriends = function () {
+  if (!owOn('friends3')) return prevF.apply(this, arguments);
+  $('#view').innerHTML = '<div class="fr3"></div>'; draw(); load();
+  $('#view .fr3').onclick = async e => {
+    const t = e.target.closest('button'); if (!t) return; const d = t.dataset;
+    if (d.u) return openUser(d.u);
+    if (d.back) return restoreFriend(d.back);
+    if (d.p) part = d.p;
+    if (d.a === 'info') info = !info;
+    if (d.a === 'gone') gone = !gone;
+    if (d.a === 'invite') { const url = location.origin + location.pathname; try { if (navigator.share) await navigator.share({ url }); else { await navigator.clipboard.writeText(url); toast('Ссылка скопирована'); } } catch (x) {} return; }
+    draw();
+  };
+};
+renderRating = function () { if (!owOn('friends3')) return prevR.apply(this, arguments); part = 'rating'; renderFriends(); };
+setInterval(() => { if (!document.hidden && $('#view .fr3')) load(); }, 10000);
+document.addEventListener('visibilitychange', () => { if (!document.hidden && $('#view .fr3')) load(); });
 })();
 </script>
 <style id="ow-nostrip">
