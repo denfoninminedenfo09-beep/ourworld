@@ -1349,8 +1349,7 @@ function showAuth() {
     <div class="logo">OUR WORLD</div>
     <div class="sub">Your people. Your memories. Your world.</div>
     <div class="card">
-      <input type="text" id="name" placeholder="Имя (только при регистрации)" autocomplete="nickname">
-      <input type="email" id="email" placeholder="Почта" autocomplete="email">
+      <input type="text" id="name" placeholder="Имя" autocomplete="username" autocapitalize="none" autocorrect="off">
       <input type="password" id="pass" placeholder="Пароль (минимум 6 символов)" autocomplete="current-password">
       <input type="text" id="invite" placeholder="Код приглашения (только при регистрации)" inputmode="numeric" maxlength="4" autocomplete="off">
       <div id="amsg" class="msg"></div>
@@ -1361,15 +1360,27 @@ function showAuth() {
     </div>
   </div>`;
   const say = (t, ok) => { const m = $('#amsg'); m.textContent = t; m.className = 'msg' + (ok ? ' ok' : ''); };
+  const authText = e => {
+    const m = e?.message || '';
+    if (/invalid login credentials/i.test(m)) return 'Неверное имя или пароль';
+    if (/not confirmed/i.test(m)) return 'Почта ещё не подтверждена. Напишите хозяину OUR WORLD';
+    if (/not authorized|error sending|email rate limit/i.test(m)) return 'Сервер не смог отправить письмо подтверждения. Напишите хозяину OUR WORLD';
+    if (/rate limit|too many/i.test(m)) return 'Слишком много попыток. Подождите несколько минут';
+    if (/fetch|network|load failed/i.test(m)) return 'Нет связи с сервером. Проверьте интернет или VPN';
+    return m;
+  };
+  // Почты нет: из имени делаем служебный адрес. Старые аккаунты входят, вписав почту в поле «Имя».
+  const loginEmail = v => v.includes('@') ? v : 'u' + [...new TextEncoder().encode(v.toLowerCase().normalize('NFC').replace(/\s+/g, ' '))].map(b => b.toString(16).padStart(2, '0')).join('') + '@ourworld-amber.vercel.app';
   $('#login').onclick = async () => {
-    const { error } = await sb.auth.signInWithPassword({ email: $('#email').value.trim(), password: $('#pass').value });
-    if (error) return say(error.message === 'Invalid login credentials' ? 'Неверная почта или пароль' : error.message);
+    const { error } = await sb.auth.signInWithPassword({ email: loginEmail($('#name').value.trim()), password: $('#pass').value });
+    if (error) return say(authText(error));
     location.reload();
   };
   $('#signup').onclick = async () => {
-    const name = $('#name').value.trim(), email = $('#email').value.trim(), pass = $('#pass').value;
+    const name = $('#name').value.trim(), email = loginEmail(name), pass = $('#pass').value;
     if (!name) return say('Введите имя');
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return say('Введите настоящую почту, например name@gmail.com');
+    if (name.includes('@')) return say('Введите имя, а не почту');
+    if (email.indexOf('@') > 64) return say('Имя слишком длинное, сделайте покороче');
     if (pass.length < 6) return say('Пароль должен быть не короче 6 символов');
     const code = $('#invite').value.trim();
     if (code !== '2771') return say('Неверный код приглашения');
@@ -1378,11 +1389,11 @@ function showAuth() {
     });
     if (error) {
       const message = error.message || '';
-      if (/already registered|already exists/i.test(message)) return say('Такая почта уже зарегистрирована. Попробуйте войти');
-      if (/rate limit|too many/i.test(message)) return say('Слишком много попыток. Подождите несколько минут и попробуйте снова');
-      if (/email/i.test(message) && /invalid/i.test(message)) return say('Проверьте адрес почты — он выглядит неправильно');
-      return say(message);
+      if (/already registered|already exists/i.test(message)) return say('Это имя уже занято. Попробуйте войти');
+      if (/email/i.test(message) && /invalid/i.test(message)) return say('Сервер не принял это имя. Напишите хозяину OUR WORLD');
+      return say(authText(error));
     }
+    if (data.user && data.user.identities && !data.user.identities.length) return say('Это имя уже занято. Нажмите «Войти» или выберите другое');
     if (data.session) location.reload();
     else say('Регистрация создана. Проверьте почту и подтвердите адрес, затем войдите.', true);
   };
@@ -4739,7 +4750,7 @@ function renderProfile() {
   </div>
   <div class="card"><b>Безопасность</b><input type="password" id="np" placeholder="Новый пароль (от 6 символов)" style="margin:10px 0" autocomplete="new-password"><button class="btn sm" onclick="changePass()">Сменить пароль</button><div id="pwm" class="msg"></div></div>
   <div id="stats"></div>
-  <p class="muted" style="text-align:center">${esc(me.email)}</p>`;
+  <p class="muted" style="text-align:center">${me.email.endsWith('@ourworld-amber.vercel.app') ? '' : esc(me.email)}</p>`;
   const say = (t, ok) => { const m = $('#prm'); m.textContent = t; m.className = 'msg' + (ok ? ' ok' : ''); };
   const musicEnabled = $('#music-enabled'), musicVolume = $('#music-volume'), sfxVolume = $('#sfx-volume');
   const updMusicLabels = () => { $('#music-vol-label').textContent = musicVolume.value + '%'; $('#sfx-vol-label').textContent = sfxVolume.value + '%'; };
@@ -6261,8 +6272,39 @@ function owStory(W){
     if(p<.65)W.winMats.forEach(m=>m.emissiveIntensity=.02); else if(p<1.6)W.winMats.forEach(m=>m.emissiveIntensity=.9);
     const big=p>1; W.tree.lights.forEach((b,i)=>b.visible=big&&(p>1.4||i<(p-1)*2.5*W.tree.lights.length)); if(!big)W.treeGlow.intensity=0;
     if(treeDark===big){treeDark=!big;darkMats.forEach(([m,c])=>m.color.setHex(big?c:0x3b4252));} };
+  // Ксюша: изредка подбегает к игроку, выкрикивает фразу и убегает
+  const ksyusha=(()=>{
+    const g=buildChar({gender:'f',skin:'#f7c9a8',hair:'#e0b25a',hairStyle:'ponytail',top:'sweater',shirt:'#8a5cf6',bottom:'pants',pants:'#2f3550'},'Ксюша');
+    g.visible=false;scene.add(g);
+    const c=document.createElement('canvas');c.width=512;c.height=160;const x=c.getContext('2d');
+    x.fillStyle='#fff';x.strokeStyle='#8a5cf6';x.lineWidth=8;x.beginPath();x.moveTo(44,8);x.arcTo(504,8,504,128,36);x.arcTo(504,128,8,128,36);x.lineTo(286,128);x.lineTo(256,154);x.lineTo(226,128);x.arcTo(8,128,8,8,36);x.arcTo(8,8,504,8,36);x.closePath();x.fill();x.stroke();
+    x.fillStyle='#241b50';x.font='bold 46px sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText('Ебать, я в ахуе!',256,70);
+    const say=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(c),depthTest:false,transparent:true}));
+    say.scale.set(3.2,1,1);say.position.y=3;say.renderOrder=999;say.visible=false;g.add(say);
+    let mode='wait',timer=5,step=0,dirX=1,dirZ=0;
+    const hide=next=>{g.visible=say.visible=false;mode='wait';timer=next;};
+    const move=(dx,dz,dist)=>{for(const a of [0,.7,-.7,1.4,-1.4]){const cs=Math.cos(a),sn=Math.sin(a),vx=dx*cs-dz*sn,vz=dx*sn+dz*cs,nx=g.position.x+vx*dist,nz=g.position.z+vz*dist;
+      if(!blockedFor(nx,nz)){g.position.x=nx;g.position.z=nz;g.rotation.y=Math.atan2(vx,vz);return true;}}return false;};
+    return {tick(dt){
+      if(box.querySelector('.stp')){if(mode!=='wait')hide(20);return;}
+      if(mode==='wait'){if((timer-=dt)>0)return;
+        for(let i=0;i<16;i++){const a=Math.random()*6.28,px=mine.position.x+Math.cos(a)*7,pz=mine.position.z+Math.sin(a)*7;
+          if(!blockedFor(px,pz)&&!blockedFor((px+mine.position.x)/2,(pz+mine.position.z)/2)){g.position.set(px,0,pz);g.visible=true;mode='come';timer=6;return;}}
+        timer=3;return;}
+      timer-=dt;let moving=false;
+      const dx=mine.position.x-g.position.x,dz=mine.position.z-g.position.z,d=Math.hypot(dx,dz)||1;
+      if(mode==='come'){
+        if(d>1.7){moving=move(dx/d,dz/d,Math.min(5.5*dt,d-1.6));if(timer<=0)hide(15);}
+        else{mode='say';timer=3.5;say.visible=true;g.rotation.y=Math.atan2(dx,dz);}}
+      else if(mode==='say'){g.rotation.y=Math.atan2(dx,dz);if(timer<=0){mode='leave';timer=2.5;say.visible=false;dirX=-dx/d;dirZ=-dz/d;}}
+      else{moving=move(dirX,dirZ,5.5*dt);if(timer<=0)hide(45+Math.random()*45);}
+      if(mode==='wait')return;
+      const u=g.userData;step+=dt*11;const sw=moving?Math.sin(step)*.8:0,up=mode==='say';
+      if(u.legL){u.legL.rotation.x=sw;u.legR.rotation.x=-sw;u.armL.rotation.x=up?-2.4+Math.sin(step)*.3:-sw;u.armR.rotation.x=up?-2.4-Math.sin(step)*.3:sw;}
+      g.position.y=moving?Math.abs(Math.sin(step))*.1:0;}};
+  })();
   return {use,talk:()=>use('elena'),tick(t){
-    lastT=t; const dt=prevT===null?0:Math.min(.1,Math.max(0,t-prevT));prevT=t;Object.entries(npc).forEach(([id,n])=>stroll(id,n,dt)); if(stStep===null)return;
+    lastT=t; const dt=prevT===null?0:Math.min(.1,Math.max(0,t-prevT));prevT=t;Object.entries(npc).forEach(([id,n])=>stroll(id,n,dt)); ksyusha.tick(dt); if(stStep===null)return;
     fun.tick(t);dog.tick(t);star.tick(t,npc);chap.tick(t,npc);c3.tick(t,npc);map.tick(t);vis.tick(t);toys.forEach((g,i)=>{if(miraOn)owToyTick(g,i,t);else g.visible=false;});gold.visible=false;gold.rotation.y=t*(t<goldSpin?7:.8);gold.position.y=1.15+Math.sin(t*1.6)*.06;
     if(storyOn&&stStep===1&&mine.position.z<14){owStorySave(2);toast('Главная ёлка погасла… Рядом стоит кто-то встревоженный.');}
     if(storyOn)lights(t);
