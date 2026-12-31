@@ -1352,6 +1352,7 @@ function showAuth() {
       <input type="text" id="name" placeholder="Имя (только при регистрации)" autocomplete="nickname">
       <input type="email" id="email" placeholder="Почта" autocomplete="email">
       <input type="password" id="pass" placeholder="Пароль (минимум 6 символов)" autocomplete="current-password">
+      <input type="text" id="invite" placeholder="Код приглашения (только при регистрации)" inputmode="numeric" maxlength="4" autocomplete="off">
       <div id="amsg" class="msg"></div>
       <div class="row" style="gap:10px">
         <button class="btn" id="login">Войти</button>
@@ -1370,8 +1371,10 @@ function showAuth() {
     if (!name) return say('Введите имя');
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return say('Введите настоящую почту, например name@gmail.com');
     if (pass.length < 6) return say('Пароль должен быть не короче 6 символов');
+    const code = $('#invite').value.trim();
+    if (code !== '2771') return say('Неверный код приглашения');
     const { data, error } = await sb.auth.signUp({
-      email, password: pass, options: { data: { display_name: name } }
+      email, password: pass, options: { data: { display_name: name, invite_code: code } }
     });
     if (error) {
       const message = error.message || '';
@@ -8857,5 +8860,6 @@ renderGames = function () {
 html body #view .g3 .g3-txt button[data-game]{box-sizing:border-box!important;flex:none!important;width:128px!important;height:44px!important;min-height:44px!important;padding:0!important;font-size:15px!important;border-width:2px!important;border-radius:99px!important}
 </style>
 <script>RELEASES.push({ v: '2026-12-31-spy', t: 'Шпион и шапка', items: ['🕵️ Новая картинка «Шпиона»', '🎵 Кнопка музыки убрана из верхней панели: музыка живёт в своём разделе'] });</script>
+<script>RELEASES.push({ v: '2026-12-31-invite', t: 'Регистрация', items: ['🔑 Регистрация по коду приглашения'] });</script>
 </body>
 </html>
