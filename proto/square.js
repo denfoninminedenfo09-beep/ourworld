@@ -24,13 +24,13 @@ window.owSquare = ({ scene, solids, solidRects, solidCircles }) => {
     const t = new T.CanvasTexture(c); t.wrapS = t.wrapT = T.RepeatWrapping; t.repeat.set(rx, ry); t.anisotropy = 4; return t;
   };
   const cache = {}, M = (color, o = {}) => o.map ? new T.MeshStandardMaterial({ color, roughness: .85, ...o }) : (cache[color + JSON.stringify(o)] ||= new T.MeshStandardMaterial({ color, roughness: .85, ...o }));
-  const TM = (kind, base, rx, ry, o) => M('#ffffff', { map: tex(kind, base, rx, ry), ...o });
+  const tms = {}, TM = (kind, base, rx = 1, ry = 1, o) => (tms[[kind, base, Math.round(rx), Math.round(ry), JSON.stringify(o)]] ||= M('#ffffff', { map: tex(kind, base, Math.max(.45, Math.round(rx)), Math.max(.45, Math.round(ry))), ...o }));
   const snow = TM('snow', '#eef4fd', 2, 2), iron = M('#2d3340', { metalness: .7, roughness: .35 }), trim = TM('wood', '#e9dcc4', 1, 1), gold = M('#ffcf52', { metalness: .8, roughness: .25, emissive: '#5a3a00' });
   const lit = c => { const m = M(c, { emissive: c, emissiveIntensity: .8 }); glows.push(m); return m; };
   const add = (geo, m, x, y, z, p = root) => { const o = new T.Mesh(geo, m); o.position.set(x, y, z); o.castShadow = o.receiveShadow = true; p.add(o); return o; };
   const box = (w, h, d, m, x, y, z, p) => add(new T.BoxGeometry(w, h, d), m, x, y, z, p);
   const cyl = (a, b, h, m, x, y, z, p, n = 12) => add(new T.CylinderGeometry(a, b, h, n), m, x, y, z, p);
-  const bulbGeo = new T.SphereGeometry(.09, 8, 6), bulbs = ['#ffd36b', '#ff5f6d', '#66d4ff', '#8dffa0'].map(lit);
+  const bulbGeo = new T.OctahedronGeometry(.11, 0), bulbs = ['#ffd36b', '#ff5f6d', '#66d4ff', '#8dffa0'].map(lit);
   const wire = (n, at, p) => { for (let i = 0; i < n; i++) { const [x, y, z] = at(i / (n - 1), i); add(bulbGeo, bulbs[i % 4], x, y, z, p).castShadow = false; } };
   const round = (x, z, r) => solidCircles.push({ x, z, r });
   // модели Kenney (цвета запечены в вершины)
@@ -60,7 +60,7 @@ window.owSquare = ({ scene, solids, solidRects, solidCircles }) => {
     const r = 3.4 - i * .33, y = 1.7 + i * .8, g = new T.ConeGeometry(r, 1.7, 28, 2, true), a = g.attributes.position;
     for (let v = 0; v < a.count; v++) if (a.getY(v) < -.8) { const s = v % 2 ? 1.14 : .88; a.setXYZ(v, a.getX(v) * s, a.getY(v) - (v % 2) * .2, a.getZ(v) * s); }
     g.computeVertexNormals(); needles[i % 2].side = T.DoubleSide; add(g, needles[i % 2], 0, y, 0, tree);
-    for (let k = 0; k < 7 - i / 2; k++) { const q = k * 2.4 + i, s = add(new T.SphereGeometry(.18, 12, 10), M(['#d7263d', '#f5b82e', '#2a7de1', '#c9d6e8', '#9b4fd0'][(i + k) % 5], { metalness: .6, roughness: .2 }), Math.sin(q) * r * .86, y - .62, Math.cos(q) * r * .86, tree);
+    for (let k = 0; k < 7 - i / 2; k++) { const q = k * 2.4 + i, s = add(new T.SphereGeometry(.18, 8, 6), M(['#d7263d', '#f5b82e', '#2a7de1', '#c9d6e8', '#9b4fd0'][(i + k) % 5], { metalness: .6, roughness: .2 }), Math.sin(q) * r * .86, y - .62, Math.cos(q) * r * .86, tree);
       s.castShadow = false; add(new T.SphereGeometry(.22, 8, 6), snow, Math.sin(q + 1.2) * r * .7, y - .35, Math.cos(q + 1.2) * r * .7, tree).scale.set(1.5, .4, 1); }
   }
   wire(150, (k, i) => { const a = i * .55, r = 3.5 * (1 - k * .93); return [Math.sin(a) * r, 1.15 + k * 7.5, Math.cos(a) * r]; }, tree);
@@ -112,14 +112,8 @@ window.owSquare = ({ scene, solids, solidRects, solidCircles }) => {
     for (const s of [-1, 1]) { cyl(.3, .24, .5, TM('wood', '#8a5a35'), s * 1.2, .25, f + .45, g); kit('tree-snow-a', s * 1.2, f + .45, .85, 0, g).position.y += .45; }
     return g;
   };
-  house(-10, -13, 7, 6, 4.6, { name: 'Магазин', kind: 'brick', wall: '#a95a45', roof: '#3f5d6e', door: '#2f6b55', awning: '#2f7b66', rise: 2.4 });
-  house(-11, 8, 7, 6, 4.4, { name: 'Кафе «Снежинка»', ry: Math.PI / 2, kind: 'wood', wall: '#b0754a', roof: '#8c3444', door: '#7a2f3a', awning: '#c8374f', rise: 2.8, cafe: 1, balcony: 1 });
-  house(11, 9, 7, 6, 5, { name: 'Пекарня', ry: -Math.PI / 2, kind: 'plaster', wall: '#d9b7c9', roof: '#554a7c', door: '#5b3f7a', awning: '#7a58b5', rise: 2.2, balcony: 1 });
-  for (const [x, z, o] of [[19.5, 1.5, { name: 'Подарки', ry: -Math.PI / 2, kind: 'plaster', wall: '#9dc2b4', roof: '#9a4b36', door: '#8a5a35', awning: '#d8892e', rise: 2.6 }], [-21.5, -13, { name: 'Книги', ry: Math.PI / 2, kind: 'brick', wall: '#c49a62', roof: '#465a44', door: '#33526e', awning: '#3f6ea8', rise: 2.1 }]]) {
-    house(x, z, 4.6, 4.4, 4.2, o); solidRects.push({ minX: x - 2.6, maxX: x + 2.6, minZ: z - 2.5, maxZ: z + 2.5 }); }
-
-  [[12.5, -13, 9, 7, 7.2, 'Отель «Снежный»', 'brick', '#b9705a'], [-18, -32, 12, 8, 5.2, 'Библиотека', 'brick', '#8f5560'], [-12, -50, 9, 6, 4.2, 'Дом Ивана', 'wood', '#8a6040'], [4, -50, 8, 6, 4, 'Тайная комната', 'plaster', '#7d799c'], [27, 20, 8, 6, 5, 'Ратуша', 'plaster', '#e3cd96'], [26, -46, 6, 4.5, 3.8, 'Мастерская', 'wood', '#a9906a'], [12.5, -23.8, 9, 6, 3.8, 'Склад', 'wood', '#94653f'], [34, 30, 5, 4, 3.4, 'Сарай', 'wood', '#806048']]
-    .forEach(([x, z, w, d, h, name, kind, wall], i) => house(x, z, w, d, h, { name, kind, wall, roof: ['#8c3444', '#3f5d6e', '#465a44', '#554a7c'][i % 4], door: '#5a3a2a', awning: '#9a3a4a', rise: 2.3, balcony: h > 6 }));
+  const ROOF = ['#8c3444', '#3f5d6e', '#465a44', '#554a7c'], AWN = ['#c8374f', '#2f7b66', '#7a58b5', '#d8892e'];
+  OW_TOWN.forEach(([name, x, z, w, d, h, ry, kind, wall], i) => house(x, z, w, d, h, { name, ry, kind, wall, roof: ROOF[i % 4], door: ['#5a3a2a', '#2f6b55', '#33526e', '#7a2f3a'][i % 4], awning: AWN[i % 4], rise: 2 + (i % 3) * .35, balcony: h > 4.8, cafe: i === 0 }));
 
   // мерцание и вечерний свет
   const tick = add(new T.BoxGeometry(.01, .01, .01), iron, 0, -1, -3); tick.frustumCulled = false;

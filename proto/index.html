@@ -34,7 +34,7 @@ addEventListener('error',function(e){say('Ошибка: '+(e.message||'не за
 addEventListener('unhandledrejection',function(e){say('Ошибка: '+((e.reason&&e.reason.message)||e.reason))});
 setTimeout(function(){if(document.getElementById('info').textContent==='Загрузка…')say('Не запустилось за 15 секунд: проверьте интернет или обновите браузер')},15000);
 </script>
-<script src="/proto/square.js?v=3"></script>
+<script src="/proto/square.js?v=4"></script>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js"}}</script>
 <script type="module">
 const $ = s => document.querySelector(s);
@@ -45,7 +45,17 @@ catch (e) { $('#info').textContent = 'Не загрузился Three.js. Про
 
 /* ---------- services: сюда позже подключается Supabase ---------- */
 const localServices = {
-  async loadAppearance() { return { skin: '#f1c29c', hair: '#5a3322', top: '#d94f62', pants: '#34456e', boots: '#f3eee6', scarf: '#ffd257' }; },
+  async loadAppearance() {
+    const base = { skin: '#f1c29c', hair: '#5a3322', top: '#d94f62', pants: '#34456e', boots: '#f3eee6', scarf: '#ffd257' };
+    try {
+      const { createClient } = await import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/+esm');
+      const sb = createClient('https://ipsjqltiioszdqbtelcw.supabase.co', 'sb_publishable_y_fifckKopytDf7y3WMmTg_nMXzCpAn');
+      const { data: { session } } = await sb.auth.getSession(); if (!session) return base;
+      const { data } = await sb.from('profiles').select('look').eq('id', session.user.id).single();
+      const l = typeof data?.look === 'string' ? JSON.parse(data.look) : data?.look; if (!l) return base;
+      return { ...base, ...l, top: l.shirt || base.top, boots: l.bootColor || base.boots, scarf: l.neckColor || l.shirt || base.scarf };
+    } catch (e) { console.warn(e); return base; }
+  },
   sendState(state) {}   // позже: Broadcast
 };
 
@@ -89,6 +99,11 @@ function createCharacter(a) {
     mesh(capsule(.1, .11), a.boots, knee, 0, -.34, .06).rotation.x = Math.PI / 2;
     return { s, arm, elbow, leg, knee };
   });
+  const style = a.hairStyle || '';
+  if (style === 'long') mesh(capsule(.2, .3), a.hair, head, 0, -.18, -.18).scale.z = .55;
+  if (style === 'ponytail') mesh(capsule(.09, .34), a.hair, head, 0, -.14, -.36).rotation.x = .45;
+  if (style === 'bun') mesh(ball(.14), a.hair, head, 0, .3, -.14);
+  if (a.bottom === 'skirt') mesh(new THREE.CylinderGeometry(.24, .4, .36, 18), a.pants, hips, 0, -.1);
   let phase = 0, time = 0;
   function update(dt, speed) {
     time += dt; phase += speed * dt * 2.6;
@@ -108,12 +123,15 @@ function createCharacter(a) {
 
 /* ---------- карта (данные из index.html) ---------- */
 const DATA={"roads":[[0,0,9,58],[0,-3,19,19],[-10.5,0,11,3.4],[-15.5,-7,3.4,18],[22,-8,33,3.4],[0,-39,74,4],[28,-24,3.4,32],[26,-42,7,6],[-8,12.6,9,2.4],[8,13.4,9,2.4],[-8.5,-8.4,10,2.4],[5.8,-22.7,3,2.6],[16,25.2,25,2.6],[-25,9.8,3.2,3.4],[-25,21,3,22],[-16,21,21,3],[31.4,25.2,7,2.6],[34,27.4,3,4.6],[12,27.6,2.6,4.6],[9,-21,9,2.4],[22,-12.6,2.4,9],[13,-9,3,3],[-31,-22,14,8],[-19.5,-22,10,2.8],[-15.5,-19,3.4,8],[-18,-24.8,3,5.8],[0,-26,6,28],[0,-72,3,26],[42,-49,3,24],[42,-72,3,26],[0,-84,75,3],[0,22,9,40],[0,-39,118,4],[0,-3,118,3.4],[0,44,118,3.4],[-45,2,3,85],[45,2,3,85],[-33,-31,3,40],[-33,-62,3,16],[-31,-22,16,10],[-19,-19,14,2.6],[4,-43,3,10],[-13,-43,2.6,7],[-5,21,5,3]],"map":[["Отель",12.5,-13,10,8,"#d98b7a"],["Магазин",-10,-13,7,6,"#e0b07a"],["Кафе",-11,8,7,6,"#7fb0d0"],["Домик",11,9,7,6,"#b79bd8"],["Мастерская",26,-46,6,4.5,"#a9977c"],["Ратуша",27,20,8,6,"#e8d29a"],["Хранилище",12.5,-23.8,9,6.5,"#9a6a48"],["Старая мастерская",34,30,5,4,"#8a6a50"],["Павильон",12,31,5,5,"#bfe6ff"],["Горка",-26,-15,14,2,"#e8548a"],["Беседка",22,-17,5,5,"#c9c0e8"],["Фонтан",-25,21,5,5,"#8fd8f5"]],"lamps":[[-12,-2.5],[-17.9,-4],[-17.9,-13],[20,-5.6],[31,-5.6],[37.5,-10.4],[-32,-36.4],[-20,-36.4],[-10,-36.4],[10,-36.4],[20,-36.4],[34,-41.6],[30.4,-17],[30.4,-30],[-12,14.4],[11.5,15.3],[-12,-10.2],[18,27.1],[23,23.2],[32,23.2],[35.9,28],[10,27.6],[-27.2,14],[-27.2,29],[-19,23.1],[24,-13]]};
-DATA.roads = [[0,-3,22,22],[0,28,6,40],[0,-36,6,44],[0,-84,4,44],[23,-3,24,4.5],[-18,-3,14,4.5],[-6,8,6,2.4],[6,9,6,2.4],[-10,-8.5,2.4,4],[12.5,-8,2.4,4],[16,1.5,2.4,6],[-18,-13,2.4,16],[-9,-24,18,3],[14,-18.5,24,2.6],[24,8,3,22],[0,21,44,3],[-16,10,3,22],[-25,21,14,3],[0,-45,30,3],[15,-45,26,3],[-33,-36,3,40],[-17,-18,32,2.4],[42,-36,3,40],[0,-72,84,3]];
+DATA.roads = [[0,-3,22,22],[0,28,6,40],[0,34,20,3],[0,-58,5,92],[28,-3,34,5],[-18,-3,14,3.6],[0,-38,18,3],[5,-50,10,3],[0,-76,16,3],[5,-90,10,3],[-25,10,3,22],[-31,-3,12,3],[-33,-13,3,20]];
 const BRIDGES = [[-33, -52.5], [0, -60], [42, -60]];
 const riverPts = (() => { const k=[[-64,-52.5],[-27,-52.5],[-23,-54.5],[-20,-58.5],[-17,-60],[64,-60]], o=[];
   for (let i=0;i<k.length-1;i++) { const [ax,az]=k[i],[bx,bz]=k[i+1], n=Math.round(Math.hypot(bx-ax,bz-az)/1.2); for (let j=0;j<n;j++) o.push([ax+(bx-ax)*j/n, az+(bz-az)*j/n]); }
   o.push(k[k.length-1]); return o; })();
-const PLACES = [['Отель',12.5,-13,9,7,'#b9705a'],['Магазин',-10,-13,7,6,'#a95a45'],['Кафе',-11,8,6,7,'#b0754a'],['Пекарня',11,9,6,7,'#d9b7c9'],['Подарки',19.5,1.5,4.4,4.6,'#9dc2b4'],['Книги',-21.5,-13,4.4,4.6,'#c49a62'],['Наш дом',0,30,10,8,'#e8b98c'],['Библиотека',-18,-32,12,8,'#8f5560'],['Дом Ивана',-12,-50,9,6,'#8a6040'],['Тайная комната',4,-50,8,6,'#7d799c'],['Ратуша',27,20,8,6,'#e3cd96'],['Мастерская',26,-46,6,4.5,'#a9906a'],['Склад',12.5,-23.8,9,6,'#94653f'],['Сарай',34,30,5,4,'#806048'],...DATA.map.filter(m => ['Павильон','Горка','Беседка','Фонтан'].includes(m[0]))];
+window.OW_TOWN = [["Кафе «Снежинка»",-15,6,7,6,4.4,1.5708,"wood","#b0754a"],["Отель «Снежный»",15,-13,9,7,7.2,-1.5708,"brick","#b9705a"],["Ратуша",-15,-13,8,6,5,1.5708,"plaster","#e3cd96"],["Магазин",23,-10,7,6,4.6,0,"brick","#a95a45"],["Подарки",32,-10,6,5,4.2,0,"plaster","#9dc2b4"],["Пекарня",23,4,7,6,5,3.1416,"plaster","#d9b7c9"],["Книги",32,4,6,5,4.2,3.1416,"brick","#c49a62"],["Дом с рябиной",-12,28,6,5,4,1.5708,"wood","#a8683f"],["Синий дом",-12,40,6,5,4.4,1.5708,"plaster","#8fb0d0"],["Мятный дом",12,28,6,5,4.2,-1.5708,"plaster","#a8cdb4"],["Тёплый дом",12,40,6,5,3.8,-1.5708,"brick","#b96a50"],["Библиотека",-15,-38,12,8,5.2,1.5708,"brick","#8f5560"],["Тайная комната",14,-38,8,6,4,-1.5708,"plaster","#7d799c"],["Дом Ивана",14,-50,9,6,4.2,-1.5708,"wood","#8a6040"],["Мастерская",12,-76,6,5,3.8,-1.5708,"wood","#a9906a"],["Склад",-12,-76,9,6,3.8,1.5708,"wood","#94653f"],["Сарай",12,-90,5,4,3.4,-1.5708,"wood","#806048"]];
+const DISTRICTS = [["Площадь",0,8],["Торговая улица",28,-3],["Жилой квартал",0,46],["Книжный квартал",0,-44],["Мастерские",0,-83],["Зимний парк",-34,8]];
+const PLACES = [...OW_TOWN.map(([n,x,z,w,d,,ry,,c]) => { const side = Math.abs(Math.sin(ry)) > .5; return [n,x,z,side?d:w,side?w:d,c]; }), ['Наш дом',0,30,10,8,'#e8b98c'], ...DATA.map.filter(m => ['Павильон','Горка','Беседка','Фонтан'].includes(m[0])).map(m => m[0]==='Павильон' ? ['Павильон',-38,30,5,5,m[5]] : m[0]==='Беседка' ? ['Беседка',-42,8,5,5,m[5]] : m)];
+const inside = (x,z,pad) => PLACES.some(([,px,pz,w,d]) => Math.abs(x-px)<w/2+pad && Math.abs(z-pz)<d/2+pad);
 const OPEN = ['Горка','Фонтан','Беседка'];
 
 function createWorld(scene) {
@@ -154,12 +172,12 @@ function createWorld(scene) {
   scene.add(new THREE.Mesh(river, new THREE.MeshStandardMaterial({ color:'#2f7fb5', roughness:.2, metalness:.3, side:THREE.DoubleSide })));
   for (const [x,z] of BRIDGES) { put('box','#9a6a45',x,.07,z,3.4,.1,5.6); for (const s of [-1,1]) { put('box','#6e4b39',x+s*1.75,.8,z,.14,.14,5.6); for (let k=-2.6;k<=2.6;k+=1.3) put('box','#6e4b39',x+s*1.75,.4,z+k,.16,.8,.16); solid(x+s*1.75,z,.16,5.6,1); } }
 
-  const lamp = (x,z) => { put('cyl','#33364f',x,1.4,z,.16,2.8,.16); put('ball','#fff0b8',x,2.95,z,.44,.44,.44); round(x,z,.2); };
+  const lamp = (x,z) => { if (inside(x,z,1)) return; put('cyl','#33364f',x,1.4,z,.16,2.8,.16); put('ball','#fff0b8',x,2.95,z,.44,.44,.44); round(x,z,.2); };
   DATA.lamps.forEach(([x,z]) => lamp(x,z));
   for (const x of [-5.8,5.8]) for (const z of [-19,-10,0,10,19]) lamp(x,z);
   for (const [x,z] of [[-5.45,3],[5.45,3],[-5.45,16],[5.45,16],[-29.5,19],[-29.5,23],[-20.5,19],[-20.5,23]]) { put('box','#a86a40',x,.55,z,.7,.1,2.1); put('box','#a86a40',x+(x<-25||(x<0&&x>-10)?-.35:.35),1,z,.1,.6,2.1); solid(x,z,.8,2.1,1.1); }
 
-  const fir = (x,z,s=1) => { put('cyl','#6e4b39',x,.6*s,z,.4*s,1.2*s,.4*s); [[2.5,1.7,1.8,'#2f7a62'],[1.9,1.5,2.6,'#3c9276'],[1.2,1.1,3.35,'#eef6ff']].forEach(([w,h,y,c]) => put('cone',c,x,y*s,z,w*s,h*s,w*s)); round(x,z,.35*s); };
+  const fir = (x,z,s=1) => { if (inside(x,z,2) || (Math.abs(x)<5 && z>-105 && z<50)) return; put('cyl','#6e4b39',x,.6*s,z,.4*s,1.2*s,.4*s); [[2.5,1.7,1.8,'#2f7a62'],[1.9,1.5,2.6,'#3c9276'],[1.2,1.1,3.35,'#eef6ff']].forEach(([w,h,y,c]) => put('cone',c,x,y*s,z,w*s,h*s,w*s)); round(x,z,.35*s); };
   
   for (let z=-24;z<=33;z+=2.4) { fir(59.5,z); fir(-59.5,z); }
   for (let x=-57;x<=57;x+=2.6) fir(x,-102-(Math.abs(x)%2));
@@ -168,7 +186,7 @@ function createWorld(scene) {
   put('box','#bfe9ff',-25,.03,0,12,.04,14);
   for (const s of [-1,1]) { put('box','#8a5333',-25+s*6,.5,0,.15,1,14); solid(-25+s*6,0,.15,14,1); }
   put('cyl','#b9b4cc',-25,.35,21,4.4,.7,4.4); put('cyl','#5fb4d6',-25,.72,21,3.8,.08,3.8); put('cyl','#b9b4cc',-25,1.3,21,.6,1.4,.6); round(-25,21,2.3);
-  put('cyl','#d8d2ea',22,.1,-17,5,.2,5); for (let i=0;i<6;i++) { const x=22+Math.cos(i*1.047)*2.2, z=-17+Math.sin(i*1.047)*2.2; put('cyl','#f7f1e6',x,1.5,z,.22,3,.22); round(x,z,.15); } put('cone','#6b5a9e',22,3.8,-17,5.8,1.6,5.8);
+  put('cyl','#d8d2ea',-42,.1,8,5,.2,5); for (let i=0;i<6;i++) { const x=-42+Math.cos(i*1.047)*2.2, z=8+Math.sin(i*1.047)*2.2; put('cyl','#f7f1e6',x,1.5,z,.22,3,.22); round(x,z,.15); } put('cone','#6b5a9e',-42,3.8,8,5.8,1.6,5.8);
   for (let i=0;i<14;i++) put('box','#e8548a',-32+i,2.4-i*.16,-15,1.05,.2,1.6); solid(-26,-15,14,1.8,2.6);
   put('box','#c9a27a',-31,.015,-22,14,.03,8);
   for (const x of [-34,-31]) { put('box','#d9554f',x,2.4,-22,2.4,.16,.16); for (const s of [-1,1]) { put('box','#d9554f',x+s*1.2,1.2,-22,.16,2.4,.16); round(x+s*1.2,-22,.15); } put('box','#ffd257',x,.6,-22,.8,.1,.4); for (const s of [-.35,.35]) put('box','#445',x+s,1.5,-22,.04,1.8,.04); }
@@ -301,7 +319,7 @@ async function mountWorld(container, services) {
     BRIDGES.forEach(([x,z]) => rect(x,z,3.4,5.6,'#9a6a45'));
     PLACES.forEach(([n,x,z,w,d,c]) => rect(x,z,w,d,c));
     if (big) { m.font = '700 17px system-ui'; m.textAlign = 'center'; m.lineWidth = 4; m.strokeStyle = '#fff'; m.fillStyle = '#2b2050';
-      [...PLACES, ['Ёлка',0,-3], ['Каток',-25,0], ['Площадка',-31,-22]].forEach(([n,x,z]) => { m.strokeText(n,...P(x,z)); m.fillText(n,...P(x,z)); }); }
+      [...PLACES, ...DISTRICTS, ['Ёлка',0,-3], ['Каток',-25,0], ['Площадка',-31,-22]].forEach(([n,x,z]) => { m.strokeText(n,...P(x,z)); m.fillText(n,...P(x,z)); }); }
     m.translate(px,py); m.rotate(Math.PI - hero.root.rotation.y); m.fillStyle = '#ff3553'; m.beginPath(); m.moveTo(0,-14); m.lineTo(9,10); m.lineTo(-9,10); m.fill(); m.restore();
   }
   let mapAt = 0;
