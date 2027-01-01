@@ -1,1 +1,36 @@
+/* OUR WORLD Design System 2.0 — этап 1: токены.
+   Всё действует только при html[data-ds="2"]. Старые переменные не меняются. */
+html[data-ds="2"]{
+  --ds-bg:#F7F3EC; --ds-surface:#FFFDF9; --ds-surface-2:#EFE9E0;
+  --ds-text:#2F2A25; --ds-text-muted:#6B625A;
+  --ds-border:#E5DDD1; --ds-wood:#B08968;
 
+  --ds-accent-home:#A4553A; --ds-accent-town:#55704F;
+  --ds-accent-wardrobe:#7A5370; --ds-accent-journal:#41657F;
+  --ds-accent:var(--ds-accent-home); --ds-on-accent:#FFFFFF;
+
+  --ds-space-1:4px; --ds-space-2:8px; --ds-space-3:12px;
+  --ds-space-4:16px; --ds-space-5:24px; --ds-space-6:32px;
+  --ds-radius-s:10px; --ds-radius-m:16px; --ds-radius-l:24px; --ds-radius-pill:999px;
+  --ds-border-width:1px;
+  --ds-shadow-1:0 1px 3px rgba(47,42,37,.08);
+  --ds-shadow-2:0 8px 24px rgba(47,42,37,.12);
+  --ds-tap:44px; --ds-icon:24px; --ds-icon-stroke:1.75;
+
+  /* системный запасной шрифт: новые файлы шрифтов не загружаются */
+  --ds-font:Manrope,system-ui,-apple-system,sans-serif;
+  --ds-text-s:13px; --ds-text-m:15px; --ds-text-l:20px; --ds-text-xl:28px;
+}
+
+/* Индикатор в шапке Лаборатории: видно, что токены подключились */
+html[data-ds="2"] .lab-h::after{
+  content:"✓ DS 2.0 включена";
+  display:inline-block;
+  margin-top:var(--ds-space-2);
+  padding:var(--ds-space-1) var(--ds-space-3);
+  background:var(--ds-surface);
+  color:var(--ds-accent-town);
+  border:var(--ds-border-width) solid var(--ds-border);
+  border-radius:var(--ds-radius-pill);
+  font:600 var(--ds-text-s) var(--ds-font);
+}
