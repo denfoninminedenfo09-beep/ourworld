@@ -4648,7 +4648,7 @@ const owHash = v => [...String(v || '').toLowerCase()].reduce((a, c) => (Math.im
 const owAdmin = () => profiles[me?.id]?.role === 'admin' || owHash(me?.email) === OW_OWNER;
 const owShared = key => Object.values(profiles).filter(p => p.role === 'admin' || p.look?.owOwner === OW_OWNER).map(p => p.look?.[key]).filter(Boolean);
 const owState = id => Object.assign({}, ...owShared('owFlags'))[id] || OW_FEATURES.find(f => f.id === id)?.def || 'test';
-const owOn = id => { const s = owState(id); return s === 'live' || s === 'done' || (s === 'test' && owAdmin()); };
+const owOn = id => { if (id === 'chat2' || id === 'chat3') return true; const s = owState(id); return s === 'live' || s === 'done' || (s === 'test' && owAdmin()); };
 const owNotes = () => [].concat(...owShared('owNotes'));
 function owNewsFilter() {
   RELEASES.forEach(r => {
@@ -6272,36 +6272,40 @@ function owStory(W){
     if(p<.65)W.winMats.forEach(m=>m.emissiveIntensity=.02); else if(p<1.6)W.winMats.forEach(m=>m.emissiveIntensity=.9);
     const big=p>1; W.tree.lights.forEach((b,i)=>b.visible=big&&(p>1.4||i<(p-1)*2.5*W.tree.lights.length)); if(!big)W.treeGlow.intensity=0;
     if(treeDark===big){treeDark=!big;darkMats.forEach(([m,c])=>m.color.setHex(big?c:0x3b4252));} };
-  // Ксюша: изредка подбегает к игроку, выкрикивает фразу и убегает
+  // Раиса Михайловна и маленькая Ксюша: изредка подбегают вместе и говорят по очереди
   const ksyusha=(()=>{
-    const g=buildChar({gender:'f',skin:'#f7c9a8',hair:'#e0b25a',hairStyle:'ponytail',top:'sweater',shirt:'#8a5cf6',bottom:'pants',pants:'#2f3550'},'Ксюша');
-    g.visible=false;scene.add(g);
-    const c=document.createElement('canvas');c.width=512;c.height=160;const x=c.getContext('2d');
-    x.fillStyle='#fff';x.strokeStyle='#8a5cf6';x.lineWidth=8;x.beginPath();x.moveTo(44,8);x.arcTo(504,8,504,128,36);x.arcTo(504,128,8,128,36);x.lineTo(286,128);x.lineTo(256,154);x.lineTo(226,128);x.arcTo(8,128,8,8,36);x.arcTo(8,8,504,8,36);x.closePath();x.fill();x.stroke();
-    x.fillStyle='#241b50';x.font='bold 46px sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText('Ебать, я в ахуе!',256,70);
-    const say=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(c),depthTest:false,transparent:true}));
-    say.scale.set(3.2,1,1);say.position.y=3;say.renderOrder=999;say.visible=false;g.add(say);
+    const bubble=(text,k)=>{const c=document.createElement('canvas');c.width=512;c.height=160;const x=c.getContext('2d');
+      x.fillStyle='#fff';x.strokeStyle='#8a5cf6';x.lineWidth=8;x.beginPath();x.moveTo(44,8);x.arcTo(504,8,504,128,36);x.arcTo(504,128,8,128,36);x.lineTo(286,128);x.lineTo(256,154);x.lineTo(226,128);x.arcTo(8,128,8,8,36);x.arcTo(8,8,504,8,36);x.closePath();x.fill();x.stroke();
+      x.fillStyle='#241b50';x.font='bold 46px sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText(text,256,70,470);
+      const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(c),depthTest:false,transparent:true}));
+      sp.scale.set(3.2/k,1/k,1);sp.position.y=3;sp.renderOrder=999;sp.visible=false;return sp;};
+    const make=(look,name,k,text)=>{const g=buildChar(look,name);g.scale.setScalar(k);g.visible=false;scene.add(g);const say=bubble(text,k);g.add(say);return {g,say};};
+    const raisa=make({gender:'f',skin:'#f1c4a0',hair:'#9a8f8a',hairStyle:'bun',eyes:'glasses',top:'cardigan',shirt:'#6b4a8f',bottom:'skirt',pants:'#3a2f45'},'Раиса Михайловна',1,'Хрен!');
+    const kid=make({gender:'f',skin:'#f7c9a8',hair:'#e0b25a',hairStyle:'ponytail',top:'tshirt',shirt:'#ff7fb0',bottom:'dress',pants:'#ff7fb0'},'Ксюша',.62,'Офигеть, я в шоке!');
+    const both=[raisa,kid];
     let mode='wait',timer=5,step=0,dirX=1,dirZ=0;
-    const hide=next=>{g.visible=say.visible=false;mode='wait';timer=next;};
-    const move=(dx,dz,dist)=>{for(const a of [0,.7,-.7,1.4,-1.4]){const cs=Math.cos(a),sn=Math.sin(a),vx=dx*cs-dz*sn,vz=dx*sn+dz*cs,nx=g.position.x+vx*dist,nz=g.position.z+vz*dist;
+    const hide=next=>{both.forEach(q=>q.g.visible=q.say.visible=false);mode='wait';timer=next;};
+    const move=(g,dx,dz,dist)=>{for(const a of [0,.7,-.7,1.4,-1.4]){const cs=Math.cos(a),sn=Math.sin(a),vx=dx*cs-dz*sn,vz=dx*sn+dz*cs,nx=g.position.x+vx*dist,nz=g.position.z+vz*dist;
       if(!blockedFor(nx,nz)){g.position.x=nx;g.position.z=nz;g.rotation.y=Math.atan2(vx,vz);return true;}}return false;};
     return {tick(dt){
       if(box.querySelector('.stp')){if(mode!=='wait')hide(20);return;}
       if(mode==='wait'){if((timer-=dt)>0)return;
         for(let i=0;i<16;i++){const a=Math.random()*6.28,px=mine.position.x+Math.cos(a)*7,pz=mine.position.z+Math.sin(a)*7;
-          if(!blockedFor(px,pz)&&!blockedFor((px+mine.position.x)/2,(pz+mine.position.z)/2)){g.position.set(px,0,pz);g.visible=true;mode='come';timer=6;return;}}
+          if(!blockedFor(px,pz)&&!blockedFor((px+mine.position.x)/2,(pz+mine.position.z)/2)){raisa.g.position.set(px,0,pz);kid.g.position.set(px+.9,0,pz+.5);both.forEach(q=>q.g.visible=true);mode='come';timer=6;return;}}
         timer=3;return;}
-      timer-=dt;let moving=false;
-      const dx=mine.position.x-g.position.x,dz=mine.position.z-g.position.z,d=Math.hypot(dx,dz)||1;
-      if(mode==='come'){
-        if(d>1.7){moving=move(dx/d,dz/d,Math.min(5.5*dt,d-1.6));if(timer<=0)hide(15);}
-        else{mode='say';timer=3.5;say.visible=true;g.rotation.y=Math.atan2(dx,dz);}}
-      else if(mode==='say'){g.rotation.y=Math.atan2(dx,dz);if(timer<=0){mode='leave';timer=2.5;say.visible=false;dirX=-dx/d;dirZ=-dz/d;}}
-      else{moving=move(dirX,dirZ,5.5*dt);if(timer<=0)hide(45+Math.random()*45);}
-      if(mode==='wait')return;
-      const u=g.userData;step+=dt*11;const sw=moving?Math.sin(step)*.8:0,up=mode==='say';
-      if(u.legL){u.legL.rotation.x=sw;u.legR.rotation.x=-sw;u.armL.rotation.x=up?-2.4+Math.sin(step)*.3:-sw;u.armR.rotation.x=up?-2.4-Math.sin(step)*.3:sw;}
-      g.position.y=moving?Math.abs(Math.sin(step))*.1:0;}};
+      timer-=dt;step+=dt*11;
+      both.forEach((q,n)=>{const g=q.g,dx=mine.position.x+(n?1.1:-.4)-g.position.x,dz=mine.position.z+(n?1:1.6)-g.position.z,d=Math.hypot(dx,dz);let moving=false;
+        if(mode==='come'&&d>.25)moving=move(g,dx/d,dz/d,Math.min(5.5*dt,d));
+        else if(mode==='leave')moving=move(g,dirX,dirZ,5.5*dt);
+        else g.rotation.y=Math.atan2(mine.position.x-g.position.x,mine.position.z-g.position.z);
+        q.moving=moving;const u=g.userData,sw=moving?Math.sin(step+n)*.8:0,up=q.say.visible;
+        if(u.legL){u.legL.rotation.x=sw;u.legR.rotation.x=-sw;u.armL.rotation.x=up?-2.4+Math.sin(step)*.3:-sw;u.armR.rotation.x=up?-2.4-Math.sin(step)*.3:sw;}
+        g.position.y=moving?Math.abs(Math.sin(step+n))*.1:0;});
+      if(mode==='come'){if(!raisa.moving&&!kid.moving){mode='first';timer=2;raisa.say.visible=true;}else if(timer<=0)hide(15);}
+      else if(mode==='first'){if(timer<=0){mode='second';timer=3.2;raisa.say.visible=false;kid.say.visible=true;}}
+      else if(mode==='second'){if(timer<=0){mode='leave';timer=2.5;kid.say.visible=false;const dx=raisa.g.position.x-mine.position.x,dz=raisa.g.position.z-mine.position.z,d=Math.hypot(dx,dz)||1;dirX=dx/d;dirZ=dz/d;}}
+      else if(timer<=0)hide(45+Math.random()*45);
+    }};
   })();
   return {use,talk:()=>use('elena'),tick(t){
     lastT=t; const dt=prevT===null?0:Math.min(.1,Math.max(0,t-prevT));prevT=t;Object.entries(npc).forEach(([id,n])=>stroll(id,n,dt)); ksyusha.tick(dt); if(stStep===null)return;
@@ -7349,7 +7353,7 @@ async function refresh(){
   const col={posts:'author_id',comments:'author_id',memories:'owner_id',messages:'sender_id'};
   Promise.all(Object.keys(col).map(t=>sb.from(t).select('*',{count:'exact',head:true}).eq(col[t],me.id))).then(r=>{if(r.some(x=>x.error))return;const [a,b,c,d]=r.map(x=>x.count||0),p=a*5+b*2+c*3+d,l=1+Math.floor(Math.sqrt(p/5)),lo=5*(l-1)**2;put({l,pc:Math.round((p-lo)/(5*l**2-lo)*100)});}).catch(()=>{});
 }
-const NAVI=[['home','Главная','M12 3 2 11.5h3V21h5v-6h4v6h5v-9.500h3z'],['friends','Друзья','M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zm0 2c-4 0-7 2-7 5v2h14v-2c0-3-3-5-7-5zm8-2a3 3 0 1 0-1-5.800a6 6 0 0 1 0 5.600zm0 2c2 1 3 2.800 3 5v2h3v-2c0-3-2.500-4.800-6-5z'],['chat','Чат','M12 3C6.500 3 2 6.600 2 11c0 2.200 1.100 4.200 3 5.600L4 21l5-2.300c1 .200 2 .300 3 .300 5.500 0 10-3.600 10-8S17.500 3 12 3zM6.500 12.500a1.500 1.500 0 1 1 0-3 1.500 1.500 0 0 1 0 3zm5.500 0a1.500 1.500 0 1 1 0-3 1.500 1.500 0 0 1 0 3zm5.500 0a1.500 1.500 0 1 1 0-3 1.500 1.500 0 0 1 0 3z'],['moments','Мои фото','M3 4h18v16H3zm2 2v12h14V6zm1 11 4-5 3 3.500 2-2.500 3 4zM16 8a1.500 1.500 0 1 0 0 3 1.500 1.500 0 0 0 0-3z']];
+const NAVI=[['home','Главная','M12 3 2 11.5h3V21h5v-6h4v6h5v-9.500h3z'],['chat','Чат','M12 3C6.500 3 2 6.600 2 11c0 2.200 1.100 4.200 3 5.600L4 21l5-2.300c1 .200 2 .300 3 .300 5.500 0 10-3.600 10-8S17.500 3 12 3zM6.500 12.500a1.500 1.500 0 1 1 0-3 1.500 1.500 0 0 1 0 3zm5.500 0a1.500 1.500 0 1 1 0-3 1.500 1.500 0 0 1 0 3zm5.500 0a1.500 1.500 0 1 1 0-3 1.500 1.500 0 0 1 0 3z'],['moments','Мои фото','M3 4h18v16H3zm2 2v12h14V6zm1 11 4-5 3 3.500 2-2.500 3 4zM16 8a1.500 1.500 0 1 0 0 3 1.500 1.500 0 0 0 0-3z']];
 const TABS=NAVI.map(n=>n[0]);
 const bar=document.createElement('nav-h5');bar.className='owpl5 h5nav';
 bar.innerHTML=NAVI.map(([t,n,d])=>`<button type="button" data-h5-nav="${t}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg><span>${n}</span></button>`).join('');
@@ -7654,8 +7658,8 @@ function czSection([,title,,re]){
 }
 function czNav(){
   const nav=document.querySelector('nav');if(!nav||nav.dataset.cz)return;nav.dataset.cz='1';
-  const list=[['home','house','Главная'],['friends','users','Друзья'],['chat','message-circle','Чат'],['moments','image','Мои фото']];
-  [...nav.querySelectorAll(':scope>button[data-t]:not(.sbo)')].forEach((b,i)=>{if(i>3){b.classList.add('cz-off');return;}const [t,ic,n]=list[i];b.dataset.t=t;b.innerHTML=`<i data-lucide="${ic}"></i><span>${n}</span>`;});
+  const list=[['home','house','Главная'],['chat','message-circle','Чат'],['moments','image','Мои фото']];
+  [...nav.querySelectorAll(':scope>button[data-t]:not(.sbo)')].forEach((b,i)=>{if(i>2){b.classList.add('cz-off');return;}const [t,ic,n]=list[i];b.dataset.t=t;b.innerHTML=`<i data-lucide="${ic}"></i><span>${n}</span>`;});
   if(window.lucide)lucide.createIcons();
 }
 function czActivities(){
@@ -8568,6 +8572,9 @@ function newSheet() {
 }
 const baseList = renderChatList;
 renderChatList = async function () {
+  const view = $v('#view'); view.style.visibility = 'hidden';
+  const safety = setTimeout(() => view.style.visibility = '', 4000);
+  try {
   await baseList();
   if (!(owOn('chat2') || owOn('chat3'))) return;
   const shell = $v('#view .tg-shell'); if (!shell) return;
@@ -8596,6 +8603,7 @@ renderChatList = async function () {
   input.oninput = () => { query = input.value.trim().toLowerCase(); apply(); };
   top.querySelector('[aria-label="Поиск"]').onclick = () => { if (box.classList.toggle('on')) input.focus(); else { query = input.value = ''; apply(); } };
   apply();
+  } finally { clearTimeout(safety); view.style.visibility = ''; }
 };
 async function info() {
   const cw = chatWith, key = keyFor(cw), title = $v('.chead b').textContent;
@@ -9184,6 +9192,44 @@ const timer = setInterval(() => {
   if (done || typeof me === 'undefined' || !me || !owOn('nysalute')) return;
   done = true; clearInterval(timer); setTimeout(show, 2000);
 }, 1000);
+})();
+</script>
+<style id="ow-prof2">
+html body [data-t="friends"],html body [data-g="friends"],html body [data-a="friends"],html body [data-go="friends"],html body [data-t="rating"],html body [data-g="rating"],html body [data-a="rating"],html body [onclick="go('friends')"],html body [onclick="go('rating')"],html body .owtile[data-g="friends"]{display:none!important}
+html body .owpl5.h5nav,html body.ow-cz:not(.inchat) nav{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+.p2w{color:#43202a;max-width:520px;margin:0 auto}
+.p2c{background:#fdeee2;border:2px solid #5a3430;border-radius:26px;padding:18px;margin:0 0 14px;box-shadow:0 6px 16px #6b2f4030}
+.p2top{display:flex;gap:16px;align-items:center}.p2av{position:relative;flex:none}.p2av .av{border:4px solid #fff;box-shadow:0 0 0 2px #e8a3ad}
+.p2av i{position:absolute;right:-4px;bottom:-4px;font-style:normal;background:#f9bdc4;border-radius:50%;width:32px;height:32px;display:grid;place-items:center}
+html body #view .p2c h2{margin:0 0 6px;color:#43202a;font:800 28px/1.1 inherit;overflow-wrap:anywhere}
+.p2pill{display:inline-block;margin:4px 6px 0 0;padding:5px 12px;border-radius:99px;background:#fff6ef;border:1px solid #edd3c6;font-size:13px;font-weight:700}.p2pill.adm{background:#f9bdc4}
+html body #view .p2row{display:flex;align-items:center;gap:12px;width:100%;margin:8px 0 0;padding:12px 14px;border-radius:18px!important;background:#fff6ef!important;border:1px solid #edd3c6!important;color:#43202a!important;font:700 15px inherit;text-align:left}
+.p2row span{flex:1}.p2row.off{opacity:.55}
+html body #view .p2btn{margin:12px 8px 0 0;padding:11px 18px;border:0;border-radius:99px!important;background:#f9bdc4!important;color:#43202a!important;font:800 15px inherit}
+</style>
+<script id="ow-prof2-js">
+(() => {
+loadStats = async function (uid, sel) {
+  const col = { posts: 'author_id', comments: 'author_id', memories: 'owner_id', messages: 'sender_id' };
+  const [r, w] = await Promise.all([Promise.all(Object.keys(col).map(t => sb.from(t).select('*', { count: 'exact', head: true }).eq(col[t], uid))), sb.from('wallets').select('balance').eq('user_id', uid).maybeSingle()]);
+  const [po, co, mem, ms] = r.map(x => x.count || 0), pts = po * 5 + co * 2 + mem * 3 + ms, lvl = 1 + Math.floor(Math.sqrt(pts / 5));
+  const rank = ['Новичок', 'Свой человек', 'Душа компании', 'Легенда'][Math.min(3, Math.floor((lvl - 1) / 3))];
+  const list = [[po >= 1, '⭐', 'Первая публикация', 'feed'], [po >= 10, '🔥', '10 публикаций', 'feed'], [co >= 1, '💬', 'Первый комментарий', 'feed'], [mem >= 1, '📸', 'Первое воспоминание', 'moments'], [mem >= 10, '🎞', '10 воспоминаний', 'moments'], [ms >= 10, '✉️', '10 сообщений', 'chat']];
+  const el = $(sel); if (!el) return;
+  el.innerHTML = `<div class="p2w"><div class="p2c"><b>⭐ Уровень ${lvl} • ${rank}</b>${w.data ? `<div style="margin-top:6px">Искорки: ${Number(w.data.balance).toLocaleString('ru-RU')} ✨</div>` : ''}
+    ${list.map(([ok, ic, t, to]) => `<button type="button" class="p2row ${ok ? '' : 'off'}" data-p2="${to}">${ic}<span>${t}</span>${ok ? '✓' : '›'}</button>`).join('')}</div></div>`;
+  el.querySelectorAll('[data-p2]').forEach(b => b.onclick = () => { if (b.dataset.p2 === 'chat') chatOpen = false; go(b.dataset.p2); });
+};
+renderUser = function () {
+  const p = profiles[viewUser]; if (!p) return go('home');
+  const mine = p.id === me.id, on = mine || online.has(p.id);
+  $('#view').innerHTML = `<div class="p2w"><div class="p2c"><div class="p2top"><div class="p2av">${avatar(p, 104)}${p.id === leaderId ? '<i>👑</i>' : ''}</div>
+    <div style="min-width:0"><h2>${nm(p)}</h2>${p.song ? `<div>🎵 ${esc(p.song)}</div>` : ''}${p.role === 'admin' ? '<span class="p2pill adm">🛡 АДМИНИСТРАТОР</span>' : ''}<span class="p2pill">${on ? '🟢 онлайн' : (!p.hide_seen && p.last_seen ? 'был(а) ' + ago(p.last_seen) : 'не в сети')}</span></div></div>
+    ${p.status ? `<p>${esc(p.status)}</p>` : ''}${p.bio ? `<p style="white-space:pre-wrap">${esc(p.bio)}</p>` : ''}
+    ${mine ? '' : '<button type="button" class="p2btn" id="p2msg">Написать</button>'}</div></div><div id="stats"></div>`;
+  if (!mine) $('#p2msg').onclick = () => { chatWith = p.id; chatOpen = true; go('chat'); };
+  loadStats(p.id, '#stats');
+};
 })();
 </script>
 </body>
