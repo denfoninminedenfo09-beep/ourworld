@@ -24,6 +24,12 @@ button{font:inherit;border:2px solid #fff;background:#5b3fd1cc;color:#fff;border
 <button id="q" class="hud">Качество: авто</button>
 <div id="joy" class="hud"><div id="knob"></div></div>
 <button id="run" class="hud">Бег</button>
+<script>
+var say=function(t){document.getElementById('info').textContent=t};
+addEventListener('error',function(e){say('Ошибка: '+(e.message||'не загрузился файл'))},true);
+addEventListener('unhandledrejection',function(e){say('Ошибка: '+((e.reason&&e.reason.message)||e.reason))});
+setTimeout(function(){if(document.getElementById('info').textContent==='Загрузка…')say('Не запустилось за 15 секунд: проверьте интернет или обновите браузер')},15000);
+</script>
 <script type="module">
 const $ = s => document.querySelector(s);
 let THREE;
@@ -162,7 +168,7 @@ async function mountWorld(container, services) {
   scene.add(new THREE.HemisphereLight('#cfe0ff', '#7a6a70', 1.5));
   const sun = new THREE.DirectionalLight('#ffd3a1', 2.4);
   Object.assign(sun.shadow.camera, { left: -14, right: 14, top: 14, bottom: -14, far: 50 });
-  sun.shadow.bias = -.0004; sun.shadow.normalBias = .03;
+  sun.shadow.camera.updateProjectionMatrix(); sun.shadow.bias = -.0004; sun.shadow.normalBias = .03;
   scene.add(sun, sun.target);
   const world = createWorld(scene);
   const hero = createCharacter(await services.loadAppearance());
