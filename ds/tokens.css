@@ -25,6 +25,8 @@ html[data-ds="2"]{
 /* Индикатор в шапке Лаборатории: видно, что токены подключились */
 html[data-ds="2"] .lab-h::after{
   content:"✓ DS 2.0 включена";
+  width:fit-content;
+  margin-inline:auto;
   display:inline-block;
   margin-top:var(--ds-space-2);
   padding:var(--ds-space-1) var(--ds-space-3);
