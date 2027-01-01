@@ -10,9 +10,9 @@
       <img class="ds-hero" src="${img('friends')}" alt="OUR WORLD">
       <div class="ds-top">
         <button type="button" class="ds-card ds-who" data-to="me"><b data-from=".h5name span"></b><small>Уровень <span data-from="#h5lvl"></span></small></button>
-        <button type="button" class="ds-btn" data-to="quests" aria-label="Искорки"><i data-lucide="star"></i><span data-from="#h5bal"></span></button>
-        <button type="button" class="ds-btn" data-to="notifs" aria-label="Уведомления"><i data-lucide="mail"></i></button>
-        <button type="button" class="ds-btn" data-to="profile" aria-label="Настройки"><i data-lucide="settings"></i></button>
+        <button type="button" class="ds-btn ds-ico" data-to="quests" aria-label="Искорки"><svg class="ds-star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 5.9 6.5 .9-4.7 4.6 1.1 6.5L12 17.3l-5.8 3.1 1.1-6.5L2.6 9.3l6.5-.9z"/></svg><span data-from="#h5bal"></span></button>
+        <button type="button" class="ds-btn ds-ico" data-to="notifs" aria-label="Уведомления"><svg class="ds-line-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></button>
+        <button type="button" class="ds-btn ds-ico" data-to="profile" aria-label="Настройки"><svg class="ds-line-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><circle cx="12" cy="12" r="7"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9L7 7M17 17l2.1 2.1M19.1 4.9L17 7M7 17l-2.1 2.1"/></svg></button>
       </div>
     </div>
     <div class="ds-list">
