@@ -1,0 +1,72 @@
+/* OUR WORLD DS 2.0 — этап 2: темы и акценты разделов.
+   Действует только при html[data-ds="2"]. Мир и игры (world, game) не затрагиваются.
+   Новая тема = один блок с переменными ниже + строка в theme.js. */
+html[data-ds="2"][data-ds-theme="stone"]{
+  --ds-bg:#F1F0EE; --ds-surface:#FCFCFB; --ds-surface-2:#E6E4E1;
+  --ds-text:#282828; --ds-text-muted:#626262; --ds-border:#DAD8D4; --ds-wood:#96918A;
+}
+html[data-ds="2"][data-ds-theme="wood"]{
+  --ds-bg:#EFE5D8; --ds-surface:#FBF6EE; --ds-surface-2:#E4D5C2;
+  --ds-text:#33271D; --ds-text-muted:#6A5848; --ds-border:#D9C7B0; --ds-wood:#8F6A48;
+}
+
+/* Акценты разделов и связь со старыми переменными.
+   Объявлено на body, поэтому сохранённый старый акцент не стирается, а лишь не действует. */
+html[data-ds="2"] body:not([data-active-tab="world"],[data-active-tab="game"]){
+  --ds-accent:var(--ds-accent-home);
+}
+html[data-ds="2"] body:is([data-active-tab="chat"],[data-active-tab="friends"],[data-active-tab="rating"]){--ds-accent:var(--ds-accent-town)}
+html[data-ds="2"] body:is([data-active-tab="wardrobe"],[data-active-tab="clothing_shop"],[data-active-tab="moments"]){--ds-accent:var(--ds-accent-wardrobe)}
+html[data-ds="2"] body:is([data-active-tab="updates"],[data-active-tab="quests"],[data-active-tab="calendar"]){--ds-accent:var(--ds-accent-journal)}
+html[data-ds="2"] body:not([data-active-tab="world"],[data-active-tab="game"]){
+  --bg:var(--ds-bg); --cream:var(--ds-surface); --brown:var(--ds-text); --muted:var(--ds-text-muted);
+  --sand:var(--ds-border); --pink:var(--ds-accent); --pink-l:var(--ds-surface-2); --yellow:var(--ds-surface-2);
+  --p:var(--ds-accent); --ink:var(--ds-text); --card:var(--ds-surface);
+}
+
+/* Фон. Главная и гардероб сохраняют свои картины до переноса экранов. */
+html[data-ds="2"]:not(#_):not(#__) body:not([data-active-tab="world"],[data-active-tab="game"],[data-active-tab="home"],[data-active-tab="wardrobe"]){
+  background:var(--ds-bg)!important; color:var(--ds-text)!important;
+}
+html[data-ds="2"]:not(#_):not(#__) body:not([data-active-tab="world"],[data-active-tab="game"],[data-active-tab="home"])::before{display:none!important}
+html[data-ds="2"]:not(#_):not(#__) body:not([data-active-tab="world"],[data-active-tab="game"],[data-active-tab="home"],[data-active-tab="wardrobe"])::after{display:none!important}
+html[data-ds="2"]:not(#_):not(#__) body:not([data-active-tab="world"],[data-active-tab="game"],[data-active-tab="home"]) :is(#view,#snow){background:transparent!important}
+html[data-ds="2"]:not(#_):not(#__) body:not([data-active-tab="world"],[data-active-tab="game"]) #snow{display:none!important}
+
+/* Карточки и кнопки интерфейса */
+html[data-ds="2"]:not(#_):not(#__) body:not([data-active-tab="world"],[data-active-tab="game"],[data-active-tab="home"])
+  :is(.card,.a2 .top>button,.a2 .head>button,.a2 .title,.a2 .row,.a2 .soon,.a2 .box,.a2 .tabs>button,.a2 .side .tb>button,.a2 .side .grid,.a2 .side .it,.a2 .looks,.a2 .slots>button,
+      header .hr>button,.lab-h,.owlab-f,.lab-tabs>button,.btn.ghost,.owr-list,.owr-list .tg-top,.owr-sq,.tg-search,.tg-filters,.tg-filters>button,.crow,.fr3>h2,.fr3-h>h2,.fr3-h>button,.fr3-t,.fr3-t>button,.fr3-p,.fr3-c,.fr3-r,.fr3-add,.fr3-s){
+  background:var(--ds-surface)!important; color:var(--ds-text)!important;
+  border-color:var(--ds-border)!important; box-shadow:var(--ds-shadow-1)!important; text-shadow:none!important;
+}
+html[data-ds="2"]:not(#_):not(#__) body:not([data-active-tab="world"],[data-active-tab="game"],[data-active-tab="home"])
+  :is(.a2,.fr3,.card,.lab-h,.owr-list) :is(h1,h2,h3,b,p,small,.muted){color:var(--ds-text)!important;text-shadow:none!important}
+
+/* Выбранное и главное действие — акцент раздела */
+html[data-ds="2"]:not(#_):not(#__):not(#___) body:not([data-active-tab="world"],[data-active-tab="game"],[data-active-tab="home"])
+  :is(.a2 .tabs>button.pink,.a2 .fab,.a2 .out,.a2 .save,.a2 .side .tb>button.on,.tg-filters>button.on,#newchat,.lab-tabs>button.on,.fr3-t>button.on,.lab-sw.on,.btn:not(.ghost)){
+  background:var(--ds-accent)!important; color:var(--ds-on-accent)!important; border-color:var(--ds-accent)!important;
+}
+html[data-ds="2"]:not(#_):not(#__):not(#___) body:not([data-active-tab="world"],[data-active-tab="game"],[data-active-tab="home"])
+  :is(.a2 .tabs>button.pink,.a2 .out,.a2 .save,.lab-tabs>button.on) *{color:var(--ds-on-accent)!important}
+
+/* Нижняя панель */
+html[data-ds="2"]:not(#_):not(#__) body:not([data-active-tab="world"],[data-active-tab="game"]) .h5nav{
+  background:var(--ds-surface-2)!important; border-color:var(--ds-border)!important;
+}
+html[data-ds="2"]:not(#_):not(#__) body:not([data-active-tab="world"],[data-active-tab="game"]) .h5nav>button{
+  background:var(--ds-surface)!important; color:var(--ds-text)!important; border-color:var(--ds-border)!important; box-shadow:var(--ds-shadow-1)!important;
+}
+html[data-ds="2"]:not(#_):not(#__):not(#___) body:not([data-active-tab="world"],[data-active-tab="game"]) .h5nav>button:is(.on,[aria-current="page"]){
+  background:var(--ds-accent)!important; color:var(--ds-on-accent)!important;
+}
+
+/* Выбор темы в Лаборатории */
+html[data-ds="2"] .ds-themes{display:flex;flex-wrap:wrap;justify-content:center;gap:var(--ds-space-2);margin-top:var(--ds-space-3)}
+html[data-ds="2"]:not(#_):not(#__) .ds-themes button{
+  min-height:var(--ds-tap);padding:0 var(--ds-space-4);border-radius:var(--ds-radius-pill);
+  border:2px solid var(--ds-border);background:var(--ds-surface);color:var(--ds-text);font:600 var(--ds-text-s) var(--ds-font);
+}
+html[data-ds="2"]:not(#_):not(#__) .ds-themes button[aria-pressed="true"]{border-color:var(--ds-accent)}
+html[data-ds="2"]:not(#_):not(#__):not(#___) body:not([data-active-tab="world"],[data-active-tab="game"]) .h5nav>button[aria-current="page"] *{color:var(--ds-on-accent)!important}
