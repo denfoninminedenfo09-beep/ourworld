@@ -4683,11 +4683,11 @@ function owDsOn() {
 function owDsSync() {
   try {
     if (owHash(me?.email) === OW_OWNER && !OW_FEATURES.some(f => f.id === 'ds2'))
-      OW_FEATURES.push({ id: 'ds2', title: 'Дизайн-система 2.0', desc: 'Этап 3: темы, акценты и UI Kit', def: 'off', re: /^$^/ });
+      OW_FEATURES.push({ id: 'ds2', title: 'Дизайн-система 2.0', desc: 'Этап 4: новая Главная, темы и UI Kit', def: 'off', re: /^$^/ });
     const on = window.owDsWanted = owDsOn();
     if (window.owDS) window.owDS.apply(on);
     else if (on && !document.getElementById('ow-ds-js')) {
-      const s = document.createElement('script'); s.id = 'ow-ds-js'; s.src = '/ds/theme.js?v=3';
+      const s = document.createElement('script'); s.id = 'ow-ds-js'; s.src = '/ds/theme.js?v=5';
       s.onerror = () => s.remove();
       document.head.appendChild(s);
     }
