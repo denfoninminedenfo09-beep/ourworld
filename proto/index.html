@@ -129,8 +129,8 @@ function createWorld(scene) {
 
   for (const [name,x,z,w,dp,color] of PLACES) {
     if (OPEN.includes(name)) continue;
-    if (name !== 'Наш дом' && name !== 'Павильон') { solid(x,z,w+.3,dp+.3,h); continue; }
     const h = name==='Отель' ? 8 : 3.6;
+    if (name !== 'Наш дом' && name !== 'Павильон') { solid(x,z,w+.3,dp+.3,h); continue; }
     if (name==='Наш дом') {
       for (const s of [-1,1]) { put('box',color,x+s*(w/2-.15),h/2,z,.3,h,dp); solid(x+s*(w/2-.15),z,.3,dp,h);
         put('box',color,x+s*3.1,h/2,z-dp/2,3.8,h,.3); solid(x+s*3.1,z-dp/2,3.8,.3,h); }
