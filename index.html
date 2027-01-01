@@ -2615,6 +2615,7 @@ function buildRoom(sc) {
  */
 
 function renderOutdoorWorld() {
+  if (owOn('newworld')) { location.href = '/proto/'; return; }
   if (typeof THREE === 'undefined' || !hasGL()) {
     $('#view').innerHTML = `
       <div style="min-height:75vh;border-radius:22px;padding:24px;color:#fff;text-align:center;
@@ -3020,7 +3021,6 @@ function renderOutdoorWorld() {
     if(h>7&&h<17)sun.position.set(-Math.cos(p)*28,8+Math.sin(p)*22,14);else sun.position.set(-12,26,12);
     winMats.forEach(m=>m.emissiveIntensity=.08+.85*night);homeLamp.intensity=.3+1.3*night;bigGlow.intensity=.3+1.1*night;
   };
-  if(window.owSquare&&owOn('square26')){try{owSquare({scene,solids,solidRects,solidCircles});}catch(e){console.error(e);}}
   firs.forEach(f=>solids.push(f.g.parent===scene?f.g:f.g.parent));
   scene.updateMatrixWorld(true);
   const occ=solids.map(o=>{
@@ -3369,7 +3369,7 @@ function setSit(g, on) {
 }
 
 /* ---------- v7: games, wheel, themes, character v2, chat tools, update ---------- */
-const APP_VER = '2027-01-01-square';
+const APP_VER = '2027-01-02-world';
 RELEASES.push({ v: APP_VER, f: 'liquid-glass', items: ['🫧 Полный Liquid Glass: прозрачные панели, кнопки, нижняя навигация, слайдеры и стеклянные окна во всех разделах'] });
 RELEASES.push({ v: APP_VER, f: 'telegram-chat', items: ['💬 Чаты переработаны под Telegram: список диалогов, поиск, фильтры, полноэкранный чат, пузыри сообщений и нижний composer'] });
 RELEASES.push({ v: APP_VER, f: 'updates-install', items: ['🔄 Обновление можно проверить и установить из Лаборатории обновлений без ручной очистки кеша'] });
@@ -9520,6 +9520,6 @@ const sync=()=>{
 new MutationObserver(sync).observe(view,{childList:true,subtree:true});sync();
 })();
 </script>
-<script src="square.js?v=1"></script>
+<script>OW_FEATURES.push({ id: 'newworld', title: 'Новый открытый мир', desc: 'Дверь на улицу открывает новый 3D-мир', def: 'test', re: /^$^/ }); RELEASES.push({ v: '2027-01-02-world', t: 'Новый открытый мир', f: 'newworld', items: ['🌍 Новый зимний городок на новом движке'] });</script>
 </body>
 </html>
