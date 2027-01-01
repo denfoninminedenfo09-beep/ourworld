@@ -11,12 +11,20 @@ canvas{display:block;touch-action:none;user-select:none;-webkit-user-select:none
 .hud{position:fixed;z-index:2}
 #info{left:12px;top:calc(10px + env(safe-area-inset-top));text-shadow:0 1px 3px #000;pointer-events:none}
 button{font:inherit;border:2px solid #fff;background:#5b3fd1cc;color:#fff;border-radius:30px;padding:10px 14px}
-#q{right:12px;top:calc(10px + env(safe-area-inset-top))}
 #run{right:20px;bottom:calc(40px + env(safe-area-inset-bottom));width:76px;height:76px;border-radius:50%}
 #run.on{background:#ffb02e;color:#2b1b00}
 #joy{left:24px;bottom:calc(30px + env(safe-area-inset-bottom));width:124px;height:124px;border-radius:50%;background:#fff3;border:2px solid #fff8;touch-action:none}
 #map{right:10px;top:calc(62px + env(safe-area-inset-top));width:112px;height:112px;border-radius:50%;border:3px solid #fff;object-fit:cover}
 #map.big{right:auto;left:50%;top:50%;transform:translate(-50%,-50%);width:min(92vw,58vh);height:auto;border-radius:18px;z-index:5;object-fit:fill}
+#run{right:calc(20px + env(safe-area-inset-right))!important}
+#joy{left:calc(24px + env(safe-area-inset-left))!important}
+#info{left:calc(12px + env(safe-area-inset-left))!important}
+#map:not(.big){right:calc(10px + env(safe-area-inset-right));top:calc(10px + env(safe-area-inset-top))}
+.emo{width:56px;height:56px;padding:0;border-radius:50%;font-size:26px;bottom:calc(50px + env(safe-area-inset-bottom));touch-action:manipulation}
+#wave{right:calc(112px + env(safe-area-inset-right))}
+#dance{right:calc(184px + env(safe-area-inset-right))}
+#act{right:calc(112px + env(safe-area-inset-right));bottom:calc(122px + env(safe-area-inset-bottom));background:#ffb02e;color:#2b1b00;min-height:48px}
+@media (orientation:portrait){#wave,#dance{right:calc(30px + env(safe-area-inset-right))}#wave{bottom:calc(132px + env(safe-area-inset-bottom))}#dance{bottom:calc(204px + env(safe-area-inset-bottom))}#act{right:calc(20px + env(safe-area-inset-right));bottom:calc(276px + env(safe-area-inset-bottom))}}
 #knob{position:absolute;left:36px;top:36px;width:52px;height:52px;border-radius:50%;background:#fff;pointer-events:none}
 </style>
 </head>
@@ -24,7 +32,6 @@ button{font:inherit;border:2px solid #fff;background:#5b3fd1cc;color:#fff;border
 <div id="game"></div>
 <a href="/" class="hud" style="left:12px;top:calc(36px + env(safe-area-inset-top));color:#fff;background:#5b3fd1cc;border:2px solid #fff;border-radius:30px;padding:8px 14px;text-decoration:none">✕ Выйти</a>
 <div id="info" class="hud">Загрузка…</div>
-<button id="q" class="hud">Качество: авто</button>
 <div id="joy" class="hud"><div id="knob"></div></div>
 <button id="run" class="hud">Бег</button>
 <canvas id="map" class="hud" width="620" height="880"></canvas>
@@ -35,7 +42,7 @@ addEventListener('unhandledrejection',function(e){say('Ошибка: '+((e.reaso
 setTimeout(function(){if(document.getElementById('info').textContent==='Загрузка…')say('Не запустилось за 15 секунд: проверьте интернет или обновите браузер')},15000);
 </script>
 <script src="/proto/square.js?v=4"></script>
-<script src="/proto/life.js?v=1"></script>
+<script src="/proto/life.js?v=2"></script>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js"}}</script>
 <script type="module">
 const $ = s => document.querySelector(s);
@@ -108,8 +115,8 @@ function createCharacter(a) {
   if (a.bottom === 'skirt') mesh(new THREE.CylinderGeometry(.24, .4, .36, 18), a.pants, hips, 0, -.1);
   let phase = 0, time = 0;
   function update(dt, speed) {
-    time += dt; phase += speed * dt * 2.6;
-    const w = Math.min(speed / 2.4, 1), run = Math.max(0, Math.min((speed - 2.4) / 3, 1));
+    time += dt; phase += speed * dt * (2.1 - .5 * Math.max(0, Math.min((speed - 4.2) / 3.5, 1)));
+    const w = Math.min(speed / 4, 1), run = Math.max(0, Math.min((speed - 4.2) / 3.5, 1));
     for (const l of limbs) {
       const swing = Math.sin(phase + (l.s > 0 ? Math.PI : 0));
       l.leg.rotation.x = swing * (.6 + run * .35) * w;
@@ -295,20 +302,11 @@ async function mountWorld(container, services) {
   on(window, 'blur', () => { keys.clear(); endJoy(); });
   on($('#run'), 'click', () => { run = !run; $('#run').classList.toggle('on', run); });
 
-  const levels = [['низкое', 1, 0], ['среднее', 1.25, 1024], ['высокое', 1.6, 1536]];
-  let level = 1, auto = true;
-  function setQuality(i) {
-    level = i; const [, ratio, shadow] = levels[i];
-    renderer.setPixelRatio(Math.min(devicePixelRatio, ratio));
-    sun.castShadow = shadow > 0;
-    if (shadow) { sun.shadow.mapSize.set(shadow, shadow); sun.shadow.map?.dispose(); sun.shadow.map = null; }
-    $('#q').textContent = 'Качество: ' + (auto ? 'авто, ' : '') + levels[i][0];
-    resize();
-  }
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048);
   function resize() { const w = container.clientWidth, h = container.clientHeight; renderer.setSize(w, h); camera.aspect = w / h; camera.updateProjectionMatrix(); }
   on(window, 'resize', resize);
-  on($('#q'), 'click', () => { if (auto) { auto = false; setQuality(0); } else if (level < 2) setQuality(level + 1); else { auto = true; setQuality(1); } });
-  setQuality(1);
+  resize();
 
   const map = $('#map'), m = map.getContext('2d'), P = (x,z) => [(x+62)*5, (z+110)*5];
   on(map, 'click', () => { map.classList.toggle('big'); drawMap(); });
@@ -337,14 +335,14 @@ async function mountWorld(container, services) {
     let x = jx + k('KeyD') + k('ArrowRight') - k('KeyA') - k('ArrowLeft');
     let z = jy + k('KeyS') + k('ArrowDown') - k('KeyW') - k('ArrowUp');
     const len = Math.hypot(x, z), power = Math.min(len, 1);
-    const goal = power > .12 ? power * (run || k('ShiftLeft') ? 5.6 : 2.6) : 0;
+    const goal = power > .12 ? power * (run || k('ShiftLeft') ? 8.5 : 4.2) : 0;
     speed += (goal - speed) * Math.min(1, dt * 10);
     const p = hero.root.position, ox = p.x, oz = p.z;
     if (goal) {
       const mx = (x * Math.cos(yaw) + z * Math.sin(yaw)) / len, mz = (z * Math.cos(yaw) - x * Math.sin(yaw)) / len;
       const diff = Math.atan2(Math.sin(Math.atan2(mx, mz) - hero.root.rotation.y), Math.cos(Math.atan2(mx, mz) - hero.root.rotation.y));
       hero.root.rotation.y += diff * Math.min(1, dt * 12);
-      p.x += mx * speed * dt; p.z += mz * speed * dt; world.collide(p);
+      for (let i = 0; i < 2; i++) { p.x += mx * speed * dt / 2; p.z += mz * speed * dt / 2; world.collide(p); }
     }
     hero.update(dt, dt ? Math.hypot(p.x - ox, p.z - oz) / dt : 0);
     life?.update(dt, now);
@@ -361,7 +359,6 @@ async function mountWorld(container, services) {
     if (now - since > 2000) {
       const fps = Math.round(frames * 1000 / (now - since)); frames = 0; since = now;
       $('#info').textContent = `${fps} FPS · ${renderer.info.render.calls} вызовов`;
-      if (auto && fps < 28 && level > 0) setQuality(level - 1);
     }
   });
   return { unmount() { renderer.setAnimationLoop(null); ctl.abort(); scene.traverse(o => { o.geometry?.dispose(); o.material?.dispose(); }); mats.clear(); renderer.dispose(); cv.remove(); } };

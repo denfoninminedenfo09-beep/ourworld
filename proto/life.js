@@ -1,13 +1,14 @@
 /* OUR WORLD: жизнь города — жители, животные, друзья онлайн, эмоции, двери, снег, день и ночь */
 window.owLife = ({ THREE: T, scene, hero, createCharacter }) => {
+  const $ = q => document.querySelector(q);
   const H = hero.root.position, ui = (css, html, tag = 'button') => { const e = document.createElement(tag); e.className = 'hud'; e.style.cssText = css; e.innerHTML = html; document.body.append(e); return e; };
   const toast = ui('left:50%;transform:translateX(-50%);bottom:170px;background:#2b2050ee;border-radius:18px;padding:12px 18px;max-width:78vw;text-align:center', '', 'div'); toast.hidden = true;
   let timer; const say = t => { toast.textContent = t; toast.hidden = false; clearTimeout(timer); timer = setTimeout(() => toast.hidden = true, 4500); };
-  const act = ui('right:108px;bottom:46px;background:#ffb02e;color:#2b1b00', ''); act.hidden = true;
+  const act = ui('', ''); act.id = 'act'; act.hidden = true;
   let emote = null, emoteEnd = 0, seat = false, near = null;
   const play = (e, sec) => { emote = e; emoteEnd = performance.now() + sec * 1000; };
-  ui('right:20px;bottom:128px', '👋').onclick = () => play('wave', 2.5);
-  ui('right:82px;bottom:128px', '💃').onclick = () => play('dance', 6);
+  Object.assign(ui('', '👋'), { id: 'wave', className: 'hud emo', ariaLabel: 'Помахать', onclick: () => play('wave', 2.5) });
+  Object.assign(ui('', '💃'), { id: 'dance', className: 'hud emo', ariaLabel: 'Танцевать', onclick: () => play('dance', 6) });
   const mat = c => new T.MeshStandardMaterial({ color: c, roughness: .8 });
   const add = (geo, m, x, y, z, p = scene) => { const o = new T.Mesh(geo, m); o.position.set(x, y, z); o.castShadow = o.receiveShadow = true; p.add(o); return o; };
   const box = (w, h, d, c, x, y, z, p) => add(new T.BoxGeometry(w, h, d), mat(c), x, y, z, p);
@@ -87,7 +88,7 @@ window.owLife = ({ THREE: T, scene, hero, createCharacter }) => {
     for (const [id, o] of Object.entries(peers)) { const g = o.c.root, p = o.p, k = Math.min(1, dt * 10); g.position.x += (p.x - g.position.x) * k; g.position.z += (p.z - g.position.z) * k; g.rotation.y = p.r; o.c.update(dt, now - o.at < 300 ? p.v : 0);
       if (p.e === 'wave' || p.e === 'dance') o.c.limbs[1].arm.rotation.z = 2.5 + Math.sin(now / 110) * .35; else o.c.limbs[1].arm.rotation.z = .1;
       if (now - o.at > 7000) { scene.remove(g); delete peers[id]; } }
-    if (ch && now - sent > (moved ? 120 : emote ? 400 : 2500)) { sent = now; ch.send({ type: 'broadcast', event: 'pos', payload: { id: me.id, n: me.name, look: me.look, x: H.x, z: H.z, r: hero.root.rotation.y, v: moved ? 2.6 : 0, e: emote } }); }
+    if (ch && now - sent > (moved ? 120 : emote ? 400 : 2500)) { sent = now; ch.send({ type: 'broadcast', event: 'pos', payload: { id: me.id, n: me.name, look: me.look, x: H.x, z: H.z, r: hero.root.rotation.y, v: moved ? ($('#run')?.classList.contains('on') ? 8.5 : 4.2) : 0, e: emote } }); }
     for (const g of [...crowd, ...animals.map(a => a.g)]) g.visible = Math.hypot(g.position.x - H.x, g.position.z - H.z) < 24;
     for (let i = 1; i < flakes.length; i += 3) flakes[i] = (flakes[i] - dt * 1.3 + 12) % 12;
     sg.attributes.position.needsUpdate = true; snow.position.set(H.x, 0, H.z); snow.visible = H.x < 150;
