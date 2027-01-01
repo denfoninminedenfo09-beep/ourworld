@@ -35,6 +35,7 @@ addEventListener('unhandledrejection',function(e){say('Ошибка: '+((e.reaso
 setTimeout(function(){if(document.getElementById('info').textContent==='Загрузка…')say('Не запустилось за 15 секунд: проверьте интернет или обновите браузер')},15000);
 </script>
 <script src="/proto/square.js?v=4"></script>
+<script src="/proto/life.js?v=1"></script>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js"}}</script>
 <script type="module">
 const $ = s => document.querySelector(s);
@@ -51,8 +52,9 @@ const localServices = {
       const { createClient } = await import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/+esm');
       const sb = createClient('https://ipsjqltiioszdqbtelcw.supabase.co', 'sb_publishable_y_fifckKopytDf7y3WMmTg_nMXzCpAn');
       const { data: { session } } = await sb.auth.getSession(); if (!session) return base;
-      const { data } = await sb.from('profiles').select('look').eq('id', session.user.id).single();
-      const l = typeof data?.look === 'string' ? JSON.parse(data.look) : data?.look; if (!l) return base;
+      const { data } = await sb.from('profiles').select('look,display_name,hide_seen').eq('id', session.user.id).single();
+      const l = typeof data?.look === 'string' ? JSON.parse(data.look) : data?.look; window.OW_SB = sb; window.OW_ME = { id: session.user.id, name: data?.display_name || 'Друг', hidden: data?.hide_seen, look: l || {} };
+      if (!l) return base;
       return { ...base, ...l, top: l.shirt || base.top, boots: l.bootColor || base.boots, scarf: l.neckColor || l.shirt || base.scarf };
     } catch (e) { console.warn(e); return base; }
   },
@@ -118,7 +120,7 @@ function createCharacter(a) {
     torso.rotation.x = run * .22;
     hips.position.y = .82 + Math.abs(Math.cos(phase)) * .07 * w + Math.sin(time * 2) * .008 * (1 - w);
   }
-  return { root, update };
+  return { root, update, limbs };
 }
 
 /* ---------- карта (данные из index.html) ---------- */
@@ -202,6 +204,7 @@ function createWorld(scene) {
 
   const R = .34;
   function collide(p) {
+    if (p.x > 150) { const c = p.x > 215 ? 230 : 200; p.x = Math.max(c-4.5, Math.min(c+4.5, p.x)); p.z = Math.max(-3.9, Math.min(4, p.z)); return; }
     for (const b of boxes) {
       const cx = Math.max(b.x0, Math.min(p.x, b.x1)), cz = Math.max(b.z0, Math.min(p.z, b.z1));
       const dx = p.x - cx, dz = p.z - cz, d = Math.hypot(dx, dz);
@@ -324,6 +327,8 @@ async function mountWorld(container, services) {
   }
   let mapAt = 0;
 
+  const life = window.owLife?.({ THREE, scene, hero, createCharacter });
+
   const target = new THREE.Vector3(), want = new THREE.Vector3(), probe = new THREE.Vector3();
   let last = performance.now(), frames = 0, since = last, sent = 0;
   renderer.setAnimationLoop(now => {
@@ -342,6 +347,7 @@ async function mountWorld(container, services) {
       p.x += mx * speed * dt; p.z += mz * speed * dt; world.collide(p);
     }
     hero.update(dt, dt ? Math.hypot(p.x - ox, p.z - oz) / dt : 0);
+    life?.update(dt, now);
     target.set(p.x, 1.35, p.z);
     want.set(Math.sin(yaw) * Math.cos(pitch), Math.sin(pitch), Math.cos(yaw) * Math.cos(pitch));
     let free = .8;
