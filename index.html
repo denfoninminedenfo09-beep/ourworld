@@ -1349,10 +1349,9 @@ function showAuth() {
     <div class="logo">OUR WORLD</div>
     <div class="sub">Your people. Your memories. Your world.</div>
     <div class="card">
-      <input type="email" id="email" placeholder="Электронная почта" autocomplete="email" autocapitalize="none" autocorrect="off">
-      <input type="text" id="name" placeholder="Имя" autocomplete="name" autocapitalize="words">
-      <input type="password" id="pass" placeholder="Пароль (минимум 6 символов)" autocomplete="new-password">
-      <input type="text" id="invite" placeholder="Код регистрации" inputmode="numeric" maxlength="4" autocomplete="off">
+      <input type="text" id="name" placeholder="Имя" autocomplete="username" autocapitalize="none" autocorrect="off">
+      <input type="password" id="pass" placeholder="Пароль (минимум 6 символов)" autocomplete="current-password">
+      <input type="text" id="invite" placeholder="Код приглашения (только при регистрации)" inputmode="numeric" maxlength="4" autocomplete="off">
       <div id="amsg" class="msg"></div>
       <div class="row" style="gap:10px">
         <button class="btn" id="login">Войти</button>
@@ -1363,44 +1362,40 @@ function showAuth() {
   const say = (t, ok) => { const m = $('#amsg'); m.textContent = t; m.className = 'msg' + (ok ? ' ok' : ''); };
   const authText = e => {
     const m = e?.message || '';
-    if (/invalid login credentials/i.test(m)) return 'Неверная почта или пароль';
-    if (/not confirmed/i.test(m)) return 'Для этого аккаунта ещё требуется отключить подтверждение почты в настройках сервера OUR WORLD';
+    if (/invalid login credentials/i.test(m)) return 'Неверное имя или пароль';
+    if (/not confirmed/i.test(m)) return 'Почта ещё не подтверждена. Напишите хозяину OUR WORLD';
+    if (/not authorized|error sending|email rate limit/i.test(m)) return 'Сервер не смог отправить письмо подтверждения. Напишите хозяину OUR WORLD';
     if (/rate limit|too many/i.test(m)) return 'Слишком много попыток. Подождите несколько минут';
     if (/fetch|network|load failed/i.test(m)) return 'Нет связи с сервером. Проверьте интернет или VPN';
     return m;
   };
+  // Почты нет: из имени делаем служебный адрес. Старые аккаунты входят, вписав почту в поле «Имя».
+  const loginEmail = v => v.includes('@') ? v : 'u' + [...new TextEncoder().encode(v.toLowerCase().normalize('NFC').replace(/\s+/g, ' '))].map(b => b.toString(16).padStart(2, '0')).join('') + '@ourworld-amber.vercel.app';
   $('#login').onclick = async () => {
-    const email = $('#email').value.trim().toLowerCase(), pass = $('#pass').value;
-    if (!email) return say('Введите почту');
-    if (!pass) return say('Введите пароль');
-    const { error } = await sb.auth.signInWithPassword({ email, password: pass });
+    const { error } = await sb.auth.signInWithPassword({ email: loginEmail($('#name').value.trim()), password: $('#pass').value });
     if (error) return say(authText(error));
     location.reload();
   };
   $('#signup').onclick = async () => {
-    const email = $('#email').value.trim().toLowerCase();
-    const name = $('#name').value.trim(), pass = $('#pass').value;
-    const code = $('#invite').value.trim();
-    if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return say('Введите корректную почту');
+    const name = $('#name').value.trim(), email = loginEmail(name), pass = $('#pass').value;
     if (!name) return say('Введите имя');
+    if (name.includes('@')) return say('Введите имя, а не почту');
+    if (email.indexOf('@') > 64) return say('Имя слишком длинное, сделайте покороче');
     if (pass.length < 6) return say('Пароль должен быть не короче 6 символов');
-    if (code !== '2771') return say('Неверный код регистрации');
+    const code = $('#invite').value.trim();
+    if (code !== '2771') return say('Неверный код приглашения');
     const { data, error } = await sb.auth.signUp({
       email, password: pass, options: { data: { display_name: name, invite_code: code } }
     });
     if (error) {
       const message = error.message || '';
-      if (/already registered|already exists/i.test(message)) return say('Аккаунт с этой почтой уже существует. Нажмите «Войти»');
+      if (/already registered|already exists/i.test(message)) return say('Это имя уже занято. Попробуйте войти');
+      if (/email/i.test(message) && /invalid/i.test(message)) return say('Сервер не принял это имя. Напишите хозяину OUR WORLD');
       return say(authText(error));
     }
-    if (data.user && data.user.identities && !data.user.identities.length) return say('Аккаунт с этой почтой уже существует. Нажмите «Войти»');
-    if (data.session) {
-      location.reload();
-    } else {
-      // Supabase must have email confirmations disabled for signUp to return a session.
-      // If confirmations are enabled, the client cannot bypass the server-side requirement.
-      say('Аккаунт создан, но сервер всё ещё требует подтверждение почты. Отключите Confirm email в Supabase → Authentication → Providers → Email, затем регистрация будет сразу открывать приложение.');
-    }
+    if (data.user && data.user.identities && !data.user.identities.length) return say('Это имя уже занято. Нажмите «Войти» или выберите другое');
+    if (data.session) location.reload();
+    else say('Регистрация создана. Проверьте почту и подтвердите адрес, затем войдите.', true);
   };
 }
 
@@ -4692,7 +4687,7 @@ function owDsSync() {
     const on = window.owDsWanted = owDsOn();
     if (window.owDS) window.owDS.apply(on);
     else if (on && !document.getElementById('ow-ds-js')) {
-      const s = document.createElement('script'); s.id = 'ow-ds-js'; s.src = '/ds/theme.js?v=6';
+      const s = document.createElement('script'); s.id = 'ow-ds-js'; s.src = '/ds/theme.js?v=7';
       s.onerror = () => s.remove();
       document.head.appendChild(s);
     }
