@@ -1,7 +1,7 @@
 /* OUR WORLD DS 2.0 — Theme Provider, этапы 2–3.
    Старые настройки темы, шрифта и акцента не читает и не меняет. */
 (() => {
-  const V = '5', KEY = 'ow-ds2-theme';
+  const V = '6', KEY = 'ow-ds2-theme';
   const THEMES = [['milk', 'Молочная'], ['stone', 'Серый камень'], ['wood', 'Тёплое дерево']];
   const root = document.documentElement;
   let links = [], observer = null, oldColor = null;
