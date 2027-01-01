@@ -1,0 +1,22 @@
+html[data-ds="2"]:not(#_):not(#__) body[data-active-tab="home"]{background:var(--ds-bg)!important}
+html[data-ds="2"]:not(#_):not(#__) body[data-active-tab="home"]::before,
+html[data-ds="2"]:not(#_):not(#__) body[data-active-tab="home"]::after,
+html[data-ds="2"]:not(#_):not(#__) body[data-active-tab="home"] #snow{display:none!important}
+html[data-ds="2"]:not(#_):not(#__) body[data-active-tab="home"] #view{background:transparent!important}
+html[data-ds="2"]:not(#_):not(#__) #view>.owpl5:has(+.ds-home){display:none!important}
+html[data-ds="2"] .ds-home{max-width:560px;margin:0 auto;padding:calc(var(--ds-space-3) + env(safe-area-inset-top)) var(--ds-space-3) var(--ds-space-3);color:var(--ds-text);font-family:var(--ds-font)}
+html[data-ds="2"] .ds-top{display:flex;gap:var(--ds-space-2)}
+html[data-ds="2"]:not(#_):not(#__) .ds-top>.ds-who{flex:1;padding:var(--ds-space-1) var(--ds-space-3)}
+html[data-ds="2"]:not(#_):not(#__) .ds-top>.ds-btn{padding:0 var(--ds-space-3)!important}
+html[data-ds="2"] .ds-home svg{width:20px;height:20px}
+html[data-ds="2"]:not(#_):not(#__) .ds-home h1{margin:var(--ds-space-4) 0 var(--ds-space-2);font:800 var(--ds-text-xl) var(--ds-font)!important;color:var(--ds-text)!important;text-shadow:none}
+html[data-ds="2"] .ds-hero{display:block;width:100%;height:auto;aspect-ratio:941/416;border-radius:var(--ds-radius-l);margin-bottom:var(--ds-space-3)}
+html[data-ds="2"]:not(#_):not(#__) .ds-home button.ds-card{display:flex;flex-direction:column;align-items:flex-start;margin:0;width:100%;color:var(--ds-text)!important;font-family:var(--ds-font);text-align:left;cursor:pointer}
+html[data-ds="2"] .ds-tile img{display:block;width:100%;height:92px;object-fit:contain;margin-bottom:var(--ds-space-2)}
+html[data-ds="2"] .ds-wide img{height:140px}
+html[data-ds="2"] .ds-home b{font-size:var(--ds-text-m)}
+html[data-ds="2"] .ds-home small{color:var(--ds-text-muted);font-size:var(--ds-text-s)}
+html[data-ds="2"] .ds-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--ds-space-3);margin:var(--ds-space-3) 0}
+html[data-ds="2"]:not(#_):not(#__) .ds-home button.ds-who{display:grid;grid-template-columns:auto 1fr;column-gap:var(--ds-space-2);align-content:center}
+html[data-ds="2"] .ds-who img{grid-row:span 2;width:40px;height:40px;border-radius:50%;object-fit:cover}
+html[data-ds="2"] .ds-who:not(:has(img)){grid-template-columns:1fr}

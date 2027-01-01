@@ -1,7 +1,7 @@
 /* OUR WORLD DS 2.0 — Theme Provider, этапы 2–3.
    Старые настройки темы, шрифта и акцента не читает и не меняет. */
 (() => {
-  const V = '3', KEY = 'ow-ds2-theme';
+  const V = '5', KEY = 'ow-ds2-theme';
   const THEMES = [['milk', 'Молочная'], ['stone', 'Серый камень'], ['wood', 'Тёплое дерево']];
   const root = document.documentElement;
   let links = [], observer = null, oldColor = null;
@@ -81,12 +81,20 @@
     box.appendChild(kit);
     head.appendChild(box);
   }
-  function refresh() { picker(); systemBar(); }
+  function refresh() { picker(); window.owDSHome?.sync(); systemBar(); }
+  function loadHome() {
+    if (document.getElementById('ow-ds-home')) return refresh();
+    const s = document.createElement('script');
+    s.id = 'ow-ds-home';
+    s.src = `/ds/home.js?v=${V}`;
+    s.onerror = () => s.remove();
+    document.head.appendChild(s);
+  }
 
   window.owDS = {
     apply(on) {
       if (on) {
-        if (!links.length) links = ['tokens', 'themes', 'components'].map(name => {
+        if (!links.length) links = ['tokens', 'themes', 'components', 'home'].map(name => {
           const l = document.createElement('link');
           l.rel = 'stylesheet';
           l.href = `/ds/${name}.css?v=${V}`;
@@ -102,10 +110,11 @@
           observer.observe(document.body, { childList: true, subtree: true });
           if (meta()) observer.observe(meta(), { attributes: true });
         }
-        refresh();
+        loadHome();
       } else {
         if (observer) { observer.disconnect(); observer = null; }
         closeDemo();
+        window.owDSHome?.remove();
         delete root.dataset.ds;
         delete root.dataset.dsTheme;
         links.forEach(l => l.disabled = true);
