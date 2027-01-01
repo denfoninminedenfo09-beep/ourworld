@@ -3751,6 +3751,7 @@ async function loadProfiles() {
   hiddenF = new Set((h.data || []).map(x => x.friend_id)); profiles = {}; allProfiles = {};
   (a.data || []).forEach(p => { allProfiles[p.id] = p; if (!hiddenF.has(p.id)) profiles[p.id] = p; });
   await sign(Object.values(allProfiles).map(p => p.avatar_url));
+  owDsSync();
 }
 function renderFriends() {
   const P = Object.values(profiles), H = [...hiddenF].map(id => allProfiles[id]).filter(Boolean);
@@ -4668,8 +4669,31 @@ const OW_OWNER = 2575227059; // метка аккаунта владельца (
 const owHash = v => [...String(v || '').toLowerCase()].reduce((a, c) => (Math.imul(a, 31) + c.charCodeAt(0)) >>> 0, 7);
 const owAdmin = () => profiles[me?.id]?.role === 'admin' || owHash(me?.email) === OW_OWNER;
 const owShared = key => Object.values(profiles).filter(p => p.role === 'admin' || p.look?.owOwner === OW_OWNER).map(p => p.look?.[key]).filter(Boolean);
-const owState = id => Object.assign({}, ...owShared('owFlags'))[id] || OW_FEATURES.find(f => f.id === id)?.def || 'test';
-const owOn = id => { if (id === 'upd0103') return true; if (id === 'park2') return true; if (id === 'chat2' || id === 'chat3') return true; const s = owState(id); return s === 'live' || s === 'done' || (s === 'test' && owAdmin()); };
+const owState = id => id === 'ds2' ? (profiles[me?.id]?.look?.owFlags?.ds2 || 'off') : Object.assign({}, ...owShared('owFlags'))[id] || OW_FEATURES.find(f => f.id === id)?.def || 'test';
+/* ---------- DS 2.0: этап 1, только владелец ---------- */
+function owDsOn() {
+  try {
+    const q = new URLSearchParams(location.search).get('ds2');
+    if (q === 'off') localStorage.setItem('ow-ds2-off', '1');
+    if (q === 'on') localStorage.removeItem('ow-ds2-off');
+    if (localStorage.getItem('ow-ds2-off')) return false;
+  } catch (e) {}
+  return owHash(me?.email) === OW_OWNER && ['test', 'live'].includes(owState('ds2'));
+}
+function owDsSync() {
+  try {
+    if (owHash(me?.email) === OW_OWNER && !OW_FEATURES.some(f => f.id === 'ds2'))
+      OW_FEATURES.push({ id: 'ds2', title: 'Дизайн-система 2.0', desc: 'Этап 1: только токены, экраны пока не меняются', def: 'off', re: /^$^/ });
+    const on = window.owDsWanted = owDsOn();
+    if (window.owDS) window.owDS.apply(on);
+    else if (on && !document.getElementById('ow-ds-js')) {
+      const s = document.createElement('script'); s.id = 'ow-ds-js'; s.src = '/ds/theme.js?v=1';
+      s.onerror = () => s.remove();
+      document.head.appendChild(s);
+    }
+  } catch (e) { console.warn('DS 2.0', e); }
+}
+const owOn = id => { if (id === 'ds2') return owDsOn(); if (id === 'upd0103') return true; if (id === 'park2') return true; if (id === 'chat2' || id === 'chat3') return true; const s = owState(id); return s === 'live' || s === 'done' || (s === 'test' && owAdmin()); };
 const owNotes = () => [].concat(...owShared('owNotes'));
 function owNewsFilter() {
   RELEASES.forEach(r => {
