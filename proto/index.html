@@ -22,6 +22,7 @@ button{font:inherit;border:2px solid #fff;background:#5b3fd1cc;color:#fff;border
 </head>
 <body>
 <div id="game"></div>
+<a href="/" class="hud" style="left:12px;top:calc(36px + env(safe-area-inset-top));color:#fff;background:#5b3fd1cc;border:2px solid #fff;border-radius:30px;padding:8px 14px;text-decoration:none">✕ Выйти</a>
 <div id="info" class="hud">Загрузка…</div>
 <button id="q" class="hud">Качество: авто</button>
 <div id="joy" class="hud"><div id="knob"></div></div>
@@ -33,10 +34,13 @@ addEventListener('error',function(e){say('Ошибка: '+(e.message||'не за
 addEventListener('unhandledrejection',function(e){say('Ошибка: '+((e.reason&&e.reason.message)||e.reason))});
 setTimeout(function(){if(document.getElementById('info').textContent==='Загрузка…')say('Не запустилось за 15 секунд: проверьте интернет или обновите браузер')},15000);
 </script>
+<script src="/proto/square.js?v=3"></script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js"}}</script>
 <script type="module">
 const $ = s => document.querySelector(s);
 let THREE;
-try { THREE = await import('https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js'); }
+let merge;
+try { THREE = await import('three'); merge = (await import('https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/utils/BufferGeometryUtils.js')).mergeGeometries; }
 catch (e) { $('#info').textContent = 'Не загрузился Three.js. Проверьте интернет.'; throw e; }
 
 /* ---------- services: сюда позже подключается Supabase ---------- */
@@ -104,11 +108,12 @@ function createCharacter(a) {
 
 /* ---------- карта (данные из index.html) ---------- */
 const DATA={"roads":[[0,0,9,58],[0,-3,19,19],[-10.5,0,11,3.4],[-15.5,-7,3.4,18],[22,-8,33,3.4],[0,-39,74,4],[28,-24,3.4,32],[26,-42,7,6],[-8,12.6,9,2.4],[8,13.4,9,2.4],[-8.5,-8.4,10,2.4],[5.8,-22.7,3,2.6],[16,25.2,25,2.6],[-25,9.8,3.2,3.4],[-25,21,3,22],[-16,21,21,3],[31.4,25.2,7,2.6],[34,27.4,3,4.6],[12,27.6,2.6,4.6],[9,-21,9,2.4],[22,-12.6,2.4,9],[13,-9,3,3],[-31,-22,14,8],[-19.5,-22,10,2.8],[-15.5,-19,3.4,8],[-18,-24.8,3,5.8],[0,-26,6,28],[0,-72,3,26],[42,-49,3,24],[42,-72,3,26],[0,-84,75,3],[0,22,9,40],[0,-39,118,4],[0,-3,118,3.4],[0,44,118,3.4],[-45,2,3,85],[45,2,3,85],[-33,-31,3,40],[-33,-62,3,16],[-31,-22,16,10],[-19,-19,14,2.6],[4,-43,3,10],[-13,-43,2.6,7],[-5,21,5,3]],"map":[["Отель",12.5,-13,10,8,"#d98b7a"],["Магазин",-10,-13,7,6,"#e0b07a"],["Кафе",-11,8,7,6,"#7fb0d0"],["Домик",11,9,7,6,"#b79bd8"],["Мастерская",26,-46,6,4.5,"#a9977c"],["Ратуша",27,20,8,6,"#e8d29a"],["Хранилище",12.5,-23.8,9,6.5,"#9a6a48"],["Старая мастерская",34,30,5,4,"#8a6a50"],["Павильон",12,31,5,5,"#bfe6ff"],["Горка",-26,-15,14,2,"#e8548a"],["Беседка",22,-17,5,5,"#c9c0e8"],["Фонтан",-25,21,5,5,"#8fd8f5"]],"lamps":[[-12,-2.5],[-17.9,-4],[-17.9,-13],[20,-5.6],[31,-5.6],[37.5,-10.4],[-32,-36.4],[-20,-36.4],[-10,-36.4],[10,-36.4],[20,-36.4],[34,-41.6],[30.4,-17],[30.4,-30],[-12,14.4],[11.5,15.3],[-12,-10.2],[18,27.1],[23,23.2],[32,23.2],[35.9,28],[10,27.6],[-27.2,14],[-27.2,29],[-19,23.1],[24,-13]]};
+DATA.roads = [[0,-3,22,22],[0,28,6,40],[0,-36,6,44],[0,-84,4,44],[23,-3,24,4.5],[-18,-3,14,4.5],[-6,8,6,2.4],[6,9,6,2.4],[-10,-8.5,2.4,4],[12.5,-8,2.4,4],[16,1.5,2.4,6],[-18,-13,2.4,16],[-9,-24,18,3],[14,-18.5,24,2.6],[24,8,3,22],[0,21,44,3],[-16,10,3,22],[-25,21,14,3],[0,-45,30,3],[15,-45,26,3],[-33,-36,3,40],[-17,-18,32,2.4],[42,-36,3,40],[0,-72,84,3]];
 const BRIDGES = [[-33, -52.5], [0, -60], [42, -60]];
 const riverPts = (() => { const k=[[-64,-52.5],[-27,-52.5],[-23,-54.5],[-20,-58.5],[-17,-60],[64,-60]], o=[];
   for (let i=0;i<k.length-1;i++) { const [ax,az]=k[i],[bx,bz]=k[i+1], n=Math.round(Math.hypot(bx-ax,bz-az)/1.2); for (let j=0;j<n;j++) o.push([ax+(bx-ax)*j/n, az+(bz-az)*j/n]); }
   o.push(k[k.length-1]); return o; })();
-const PLACES = [...DATA.map, ['Наш дом',0,30,10,8,'#e8b98c'], ['Библиотека',-18,-32,14,8,'#a9645c'], ['Дом Ивана',-12,-50,10,6,'#7a5236'], ['Тайная комната',4,-50,9,7,'#6f6b88']];
+const PLACES = [['Отель',12.5,-13,9,7,'#b9705a'],['Магазин',-10,-13,7,6,'#a95a45'],['Кафе',-11,8,6,7,'#b0754a'],['Пекарня',11,9,6,7,'#d9b7c9'],['Подарки',19.5,1.5,4.4,4.6,'#9dc2b4'],['Книги',-21.5,-13,4.4,4.6,'#c49a62'],['Наш дом',0,30,10,8,'#e8b98c'],['Библиотека',-18,-32,12,8,'#8f5560'],['Дом Ивана',-12,-50,9,6,'#8a6040'],['Тайная комната',4,-50,8,6,'#7d799c'],['Ратуша',27,20,8,6,'#e3cd96'],['Мастерская',26,-46,6,4.5,'#a9906a'],['Склад',12.5,-23.8,9,6,'#94653f'],['Сарай',34,30,5,4,'#806048'],...DATA.map.filter(m => ['Павильон','Горка','Беседка','Фонтан'].includes(m[0]))];
 const OPEN = ['Горка','Фонтан','Беседка'];
 
 function createWorld(scene) {
@@ -124,6 +129,7 @@ function createWorld(scene) {
 
   for (const [name,x,z,w,dp,color] of PLACES) {
     if (OPEN.includes(name)) continue;
+    if (name !== 'Наш дом' && name !== 'Павильон') { solid(x,z,w+.3,dp+.3,h); continue; }
     const h = name==='Отель' ? 8 : 3.6;
     if (name==='Наш дом') {
       for (const s of [-1,1]) { put('box',color,x+s*(w/2-.15),h/2,z,.3,h,dp); solid(x+s*(w/2-.15),z,.3,dp,h);
@@ -154,14 +160,10 @@ function createWorld(scene) {
   for (const [x,z] of [[-5.45,3],[5.45,3],[-5.45,16],[5.45,16],[-29.5,19],[-29.5,23],[-20.5,19],[-20.5,23]]) { put('box','#a86a40',x,.55,z,.7,.1,2.1); put('box','#a86a40',x+(x<-25||(x<0&&x>-10)?-.35:.35),1,z,.1,.6,2.1); solid(x,z,.8,2.1,1.1); }
 
   const fir = (x,z,s=1) => { put('cyl','#6e4b39',x,.6*s,z,.4*s,1.2*s,.4*s); [[2.5,1.7,1.8,'#2f7a62'],[1.9,1.5,2.6,'#3c9276'],[1.2,1.1,3.35,'#eef6ff']].forEach(([w,h,y,c]) => put('cone',c,x,y*s,z,w*s,h*s,w*s)); round(x,z,.35*s); };
-  fir(-7,-17,.9); fir(7,-17,.9); fir(8,4,.85);
+  
   for (let z=-24;z<=33;z+=2.4) { fir(59.5,z); fir(-59.5,z); }
   for (let x=-57;x<=57;x+=2.6) fir(x,-102-(Math.abs(x)%2));
   for (let x=9;x<=38;x+=3.4) for (let z=-49;z<=-29;z+=3.4) if (!((x>19&&x<33&&z<-38) || DATA.roads.some(([rx,rz,w,dp]) => Math.abs(x-rx)<w/2+1.4 && Math.abs(z-rz)<dp/2+1.4))) fir(x+(z%1),z,.9);
-
-  fir(0,-3,2.6); round(0,-3,2.5);
-  for (let i=0;i<60;i++) { const a=i*.7, y=2+i*.12, r=3.3*(1-(y-2)/8); put('ball',['#ffd257','#ff5a6e','#6fd6ff'][i%3],Math.sin(a)*r,y,-3+Math.cos(a)*r,.22,.22,.22); }
-  [[.62,1.24],[1.55,.9],[2.2,.65]].forEach(([y,s]) => put('ball','#f4f9ff',5.8,y,14,s,s,s)); put('cone','#ef7d22',5.8,2.2,14.45,.15,.4,.15); round(5.8,14,.7);
 
   put('box','#bfe9ff',-25,.03,0,12,.04,14);
   for (const s of [-1,1]) { put('box','#8a5333',-25+s*6,.5,0,.15,1,14); solid(-25+s*6,0,.15,14,1); }
@@ -198,7 +200,28 @@ function createWorld(scene) {
     p.x = Math.max(-60, Math.min(60, p.x)); p.z = Math.max(-100, Math.min(55, p.z));
   }
   const hidden = v => boxes.some(b => v.x > b.x0 - .3 && v.x < b.x1 + .3 && v.z > b.z0 - .3 && v.z < b.z1 + .3 && v.y < b.h + .3);
-  return { collide, hidden };
+  return { collide, hidden, circles };
+}
+
+/* ---------- площадь и здания + склейка мешей по материалам ---------- */
+function addTown(scene, circles) {
+  window.THREE = THREE;
+  const before = scene.children.length;
+  window.owSquare({ scene, solids: [], solidRects: [], solidCircles: circles });
+  scene.updateMatrixWorld(true);
+  const groups = new Map(), used = [];
+  for (const top of scene.children.slice(before)) top.traverse(m => {
+    if (!m.isMesh || Object.hasOwn(m, 'onBeforeRender')) return;
+    const mt = m.material, g = m.geometry.index ? m.geometry.toNonIndexed() : m.geometry.clone();
+    for (const n of Object.keys(g.attributes)) if (!(n === 'position' || n === 'normal' || (n === 'uv' && mt.map) || (n === 'color' && mt.vertexColors))) g.deleteAttribute(n);
+    if (mt.vertexColors) { const c = g.attributes.color, f = new Float32Array(c.count * 3); for (let i = 0; i < c.count; i++) f.set([c.getX(i) ** 2.2, c.getY(i) ** 2.2, c.getZ(i) ** 2.2], i * 3); g.setAttribute('color', new THREE.BufferAttribute(f, 3)); }
+    if (mt.map) mt.map.colorSpace = THREE.SRGBColorSpace;
+    g.clearGroups(); g.applyMatrix4(m.matrixWorld);
+    if (!groups.has(mt)) groups.set(mt, []); groups.get(mt).push(g); used.push(m);
+  });
+  used.forEach(m => m.removeFromParent());
+  for (const [mt, list] of groups) { const o = new THREE.Mesh(merge(list), mt); o.castShadow = !(mt.emissiveIntensity > .5 && mt.emissive?.getHex()); o.receiveShadow = true; scene.add(o); }
+  scene.traverse(o => { if (o.isPointLight) o.intensity = 30; });
 }
 
 /* ---------- запуск ---------- */
@@ -216,6 +239,7 @@ async function mountWorld(container, services) {
   sun.shadow.camera.updateProjectionMatrix(); sun.shadow.bias = -.0004; sun.shadow.normalBias = .03;
   scene.add(sun, sun.target);
   const world = createWorld(scene);
+  addTown(scene, world.circles);
   const hero = createCharacter(await services.loadAppearance());
   hero.root.position.set(0, 0, 4); hero.root.rotation.y = Math.PI; scene.add(hero.root);
 
@@ -250,7 +274,7 @@ async function mountWorld(container, services) {
   on(window, 'blur', () => { keys.clear(); endJoy(); });
   on($('#run'), 'click', () => { run = !run; $('#run').classList.toggle('on', run); });
 
-  const levels = [['низкое', 1, 0], ['среднее', 1.25, 1024], ['высокое', 2, 2048]];
+  const levels = [['низкое', 1, 0], ['среднее', 1.25, 1024], ['высокое', 1.6, 1536]];
   let level = 1, auto = true;
   function setQuality(i) {
     level = i; const [, ratio, shadow] = levels[i];
