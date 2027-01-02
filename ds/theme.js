@@ -1,7 +1,7 @@
 /* OUR WORLD DS 2.0 — Theme Provider, этапы 2–3.
    Старые настройки темы, шрифта и акцента не читает и не меняет. */
 (() => {
-  const V = '9', KEY = 'ow-ds2-theme';
+  const V = '10', KEY = 'ow-ds2-theme';
   const THEMES = [['milk', 'Молочная'], ['stone', 'Серый камень'], ['wood', 'Тёплое дерево']];
   const root = document.documentElement;
   let links = [], observer = null, oldColor = null;
@@ -107,10 +107,11 @@
         root.dataset.ds = '2';
         root.dataset.dsTheme = saved();
         if (!observer) {
-          observer = new MutationObserver(refresh);
+          let queued = 0;
+          observer = new MutationObserver(() => { if (!queued) queued = setTimeout(() => { queued = 0; if (document.documentElement.dataset.ds) { picker(); window.owDSHome?.sync(); } }, 120); });
           observer.observe(document.body, { childList: true, subtree: true });
-          observer.observe(root, { attributes: true, attributeFilter: ['data-theme'] });
-          if (meta()) observer.observe(meta(), { attributes: true });
+          new MutationObserver(() => root.dataset.ds && systemBar()).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
+          
         }
         loadHome();
       } else {

@@ -47,3 +47,9 @@ html[data-ds="2"]:not(#_):not(#__) .ds-home .ds-menu-list b{flex:1;font-weight:5
 html[data-ds="2"]:not(#_):not(#__) .ds-home em{font-style:normal;color:var(--ds-text-muted)}
 @keyframes ds-wag{to{transform:rotate(9deg)}}@keyframes ds-blink{0%,95%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}@keyframes ds-jump{40%{transform:translateY(-34px) scale(1.04)}}@keyframes ds-fly{to{transform:translateY(-90px);opacity:0}}@keyframes ds-pan{to{transform:translateX(calc(-100% + min(100vw - 24px,560px)))}}
 html[data-ds="2"]:not(#_):not(#__) .ds-home{padding:0 14px 16px!important}
+/* панорама без растяжения и размытого верха; розовые картинки перекрашены */
+html[data-ds="2"]:not(#_):not(#__) .ds-home .ds-pano{height:200px}
+html[data-ds="2"]:not(#_):not(#__) .ds-home .ds-pano img{position:absolute;left:0;bottom:0;height:236px}
+html[data-ds="2"]:not(#_):not(#__) body:not([data-active-tab="world"],[data-active-tab="game"]) #view .a2 :is(.row,.title,.soon) img,
+html[data-ds="2"]:not(#_):not(#__) .ds-home .ds-scene>img[src^="data:"]:not(:first-child),
+html[data-ds="2"]:not(#_):not(#__) .ds-home .ds-grid>.ds-scene:nth-last-child(-n+2)>img{filter:hue-rotate(-135deg) saturate(.85)}
