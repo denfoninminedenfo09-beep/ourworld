@@ -48,3 +48,35 @@ html[data-ds="2"]:not(#a#b#c#d) body .ds-home .ow-head h1,html[data-ds="2"]:not(
 html[data-ds="2"]:not(#a#b#c#d) body #view .r3-rib{background:var(--ds-accent)!important;color:#fff!important;border-radius:99px!important;box-shadow:0 8px 22px rgba(30,40,110,.28)!important}
 html[data-ds="2"]:not(#a#b#c#d) body #view .r3-rib :is(b,span,h2,h3){color:#fff!important}
 html[data-ds="2"]:not(#a#b#c#d) body #view [class^="r3-"]:not(.r3-rib):is(div,button){background-color:var(--ds-surface)!important;background-image:none!important;border-color:var(--ds-border)!important}
+
+/* живой остров */
+html[data-ds="2"]:not(#a#b#c#d) body .ds-home .ow-world{transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .35s ease-out}
+html[data-ds="2"]:not(#a#b#c#d) body .ds-home .ow-orb{animation:ow-bob 3.4s ease-in-out infinite alternate}
+html[data-ds="2"]:not(#a#b#c#d) body .ds-home .ow-fox{position:absolute;height:auto;padding:0!important;overflow:visible;transform-origin:50% 100%;animation:ow-breathe 2.6s ease-in-out infinite;filter:drop-shadow(0 6px 6px rgba(60,40,80,.3))}
+html[data-ds="2"]:not(#a#b#c#d) body .ds-home .ow-fox.hop{animation:ow-hop .7s}
+html[data-ds="2"]:not(#a#b#c#d) body .ow-fox img{display:block;width:100%}
+html[data-ds="2"]:not(#a#b#c#d) body .ow-fox i{position:absolute;width:15%;height:16%;translate:-50% -50%;border-radius:50%;background:#F08A34;border-bottom:2px solid #3A1D12;transform:scaleY(0);animation:ow-blink 4.2s infinite}
+html[data-ds="2"]:not(#a#b#c#d) body .ow-world s{position:absolute;pointer-events:none;border-radius:50%;text-decoration:none}
+html[data-ds="2"]:not(#a#b#c#d) body .ow-smoke{left:39.5%;top:26%;width:22px;height:22px;background:rgba(255,255,255,.85);filter:blur(4px);animation:ow-smoke 3s infinite}
+html[data-ds="2"]:not(#a#b#c#d) body .ow-snow{top:0;width:5px;height:5px;background:#fff;box-shadow:0 0 6px #fff;animation:ow-snow linear infinite}
+html[data-ds="2"]:not(#a#b#c#d) body .ow-lamp{left:74%;top:42.5%;width:60px;height:60px;translate:-50% -50%;background:radial-gradient(#ffd27a,transparent 65%);mix-blend-mode:screen;animation:ow-glow 2s ease-in-out infinite alternate}
+html[data-ds="2"]:not(#a#b#c#d) body .ow-world u svg{width:30px;height:30px;fill:#FF3B5C;stroke:#fff;stroke-width:1.5}
+html[data-ds="2"]:not(#a#b#c#d) body .ds-home svg.lucide{width:24px;height:24px;color:var(--ds-text)}html[data-ds="2"]:not(#a#b#c#d) body .ow-stats svg.lucide-star{fill:#FFC62E;color:#C78A00}
+html[data-ds="2"]:not(#a#b#c#d) body .ow-apps i,html[data-ds="2"]:not(#a#b#c#d) body .ow-apps svg{width:32px;height:32px;display:block}
+/* старые картинки временно убраны; списки стали плитками */
+html[data-ds="2"]:not(#a#b#c#d) body:not([data-active-tab="world"],[data-active-tab="game"]):not([data-active-tab="wardrobe"],[data-active-tab="clothing_shop"]) #view img[src^="data:"]{display:none!important}
+html[data-ds="2"]:not(#a#b#c#d) body:not([data-active-tab="world"],[data-active-tab="game"]) #view .lab-h{background-image:none!important}
+html[data-ds="2"]:not(#a#b#c#d) body:not([data-active-tab="world"],[data-active-tab="game"]) #view .ow-tiles{display:grid!important;grid-template-columns:1fr 1fr!important;gap:12px!important;width:100%!important;max-width:520px!important;margin:12px auto!important;padding:0 14px!important;position:static!important;transform:none!important}
+html[data-ds="2"]:not(#a#b#c#d) body:not([data-active-tab="world"],[data-active-tab="game"]) #view .ow-tiles>:not(.row):not(.soon){grid-column:1/-1}
+html[data-ds="2"]:not(#a#b#c#d) body:not([data-active-tab="world"],[data-active-tab="game"]) #view .ow-tiles>:is(.row,.soon){display:flex!important;flex-direction:column!important;align-items:flex-start!important;justify-content:flex-start!important;gap:8px!important;position:static!important;width:auto!important;height:auto!important;min-height:132px!important;margin:0!important;padding:16px!important;text-align:left!important;white-space:normal!important}
+html[data-ds="2"]:not(#a#b#c#d) body:not([data-active-tab="world"],[data-active-tab="game"]) #view .ow-tiles>:is(.row,.soon)>:not(.ow-ic){position:static!important;margin:0!important;max-width:100%!important;width:auto!important;transform:none!important}
+html[data-ds="2"]:not(#a#b#c#d) body:not([data-active-tab="world"],[data-active-tab="game"]) #view .ow-tiles>.row>:is(svg,i,em):not(.ow-ic){display:none!important}
+html[data-ds="2"]:not(#a#b#c#d) body:not([data-active-tab="world"],[data-active-tab="game"]) #view .a2 .title{display:flex!important;align-items:center;gap:12px;position:static!important;width:auto!important;margin:8px 14px!important}
+html[data-ds="2"]:not(#a#b#c#d) body:not([data-active-tab="world"],[data-active-tab="game"]) #view .ow-ic{display:grid;place-items:center;flex:none;width:46px;height:46px;border-radius:16px;background:linear-gradient(145deg,#6E9BFF,#3657C9);box-shadow:0 8px 16px rgba(50,80,190,.35)}
+html[data-ds="2"]:not(#a#b#c#d) body:not([data-active-tab="world"],[data-active-tab="game"]) #view .ow-ic svg{width:25px;height:25px;color:#fff!important}
+@keyframes ow-breathe{50%{transform:scale(1.025,1.045)}}@keyframes ow-hop{25%{transform:scale(1.1,.86)}55%{transform:translateY(-34px) scale(.94,1.1)}80%{transform:scale(1.07,.92)}}
+@keyframes ow-blink{0%,93%,100%{transform:scaleY(0)}95%,97%{transform:scaleY(1)}}@keyframes ow-smoke{0%{opacity:0;transform:translate(0,0) scale(.5)}30%{opacity:.9}100%{opacity:0;transform:translate(26px,-70px) scale(1.8)}}
+@keyframes ow-snow{from{translate:0 0;opacity:0}15%{opacity:1}to{translate:24px 520px;opacity:0}}@keyframes ow-glow{from{opacity:.45}to{opacity:1}}
+html[data-ds="2"]:not(#a#b#c#d#e) body #view .ow-tiles{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;box-sizing:border-box!important}
+html[data-ds="2"]:not(#a#b#c#d#e) body #view .ow-tiles>*{box-sizing:border-box!important;min-width:0!important;overflow-wrap:anywhere}
+html[data-ds="2"]:not(#a#b#c#d#e) body #view .ow-tiles b{font-size:14px}
