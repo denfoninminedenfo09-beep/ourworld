@@ -2,8 +2,11 @@
 window.owLife = ({ THREE: T, scene, hero, createCharacter }) => {
   const $ = q => document.querySelector(q);
   const H = hero.root.position, ui = (css, html, tag = 'button') => { const e = document.createElement(tag); e.className = 'hud'; e.style.cssText = css; e.innerHTML = html; document.body.append(e); return e; };
-  const toast = ui('left:50%;transform:translateX(-50%);bottom:170px;background:#2b2050ee;border-radius:18px;padding:12px 18px;max-width:78vw;text-align:center', '', 'div'); toast.hidden = true;
-  let timer; const say = t => { toast.textContent = t; toast.hidden = false; clearTimeout(timer); timer = setTimeout(() => toast.hidden = true, 4500); };
+  const panel = ui('', '<b></b><p></p><button></button>', 'div'); panel.id = 'dlg'; panel.hidden = true;
+  const [who, line, next] = ['b', 'p', 'button'].map(t => panel.querySelector(t)); let pages = [];
+  const page = () => { if (!pages.length) { panel.hidden = true; return; } line.textContent = pages.shift(); next.textContent = pages.length ? 'Дальше' : 'Понятно'; };
+  const say = (t, name = '') => { who.textContent = name; who.hidden = !name; pages = t.match(/[^.!?]+[.!?…❤️]*/g) || [t]; panel.hidden = false; page(); };
+  next.onclick = page;
   const act = ui('', ''); act.id = 'act'; act.hidden = true;
   let emote = null, emoteEnd = 0, seat = false, near = null;
   const play = (e, sec) => { emote = e; emoteEnd = performance.now() + sec * 1000; };
@@ -28,7 +31,7 @@ window.owLife = ({ THREE: T, scene, hero, createCharacter }) => {
     ['Дядя Серёжа', 7.5, -76, { hair: '#c9cbd0', shirt: '#7a5a44' }, 'Если что сломается, неси в мастерскую.'],
     ['Хозяин гостиницы', 10, -12, { hair: '#6b6b73', shirt: '#3b4a6b', pants: '#22283a' }, 'Добро пожаловать в «Снежный»!'],
     ['Хранитель архива', -9.5, -38, { hair: '#cfd2da', shirt: '#3f5a4a' }, 'В библиотеке хранится немало тайн.']];
-  for (const [n, x, z, look, text] of NPC) { person(n, look, x, z); things.push({ x, z, r: 2, label: 'Поговорить', go: () => say(n + ': ' + text) }); }
+  for (const [n, x, z, look, text] of NPC) { person(n, look, x, z); things.push({ x, z, r: 2, label: 'Поговорить', go: () => say(text, n) }); }
   const walkers = [['Раиса Михайловна', { hair: '#d8d8de', hairStyle: 'bun', shirt: '#6b4a6f' }, 3, 36], ['Ксюша', { hair: '#e0a84a', hairStyle: 'ponytail', shirt: '#4a8fd6' }, 4.2, 36]]
     .map(([n, look, x, z]) => ({ c: person(n, look, x, z), x, z }));
 
@@ -48,13 +51,11 @@ window.owLife = ({ THREE: T, scene, hero, createCharacter }) => {
   const room = (cx, floor, wall) => { box(10, .1, 9, floor, cx, 0, 0); box(10, 3.2, .2, wall, cx, 1.6, -4.5); for (const q of [-5, 5]) box(.2, 3.2, 9, wall, cx + q, 1.6, 0);
     const l = new T.PointLight(0xffc27a, 25, 14); l.position.set(cx, 3, 0); scene.add(l); };
   const go = (x, z, t) => { H.set(x, 0, z); if (t) say(t); };
-  room(200, '#a8754c', '#e6c79a'); room(230, '#8a5a3b', '#d9b99a');
+  room(200, '#a8754c', '#e6c79a');
   box(4, 1.1, .8, '#6b3a2e', 199, .55, -2.6); box(4.2, .1, .9, '#f7ead6', 199, 1.15, -2.6); person('Бариста', { hair: '#6b3a22', hairStyle: 'bun', shirt: '#5a9a6a' }, 199, -3.6);
   for (const [x, z] of [[197, .5], [203, .5], [203, -2]]) { add(new T.CylinderGeometry(.65, .65, .08, 20), mat('#e8c9a0'), x, .8, z); box(.12, .8, .12, '#5a3b26', x, .4, z); add(new T.CylinderGeometry(.1, .08, .18, 12), mat('#ffffff'), x + .2, .93, z); }
-  box(3.2, .5, 1.1, '#c8374f', 227.5, .3, -3.6); box(3.2, .8, .3, '#c8374f', 227.5, .9, -4.1); box(2.2, 2, .6, '#8b8a95', 232, 1, -4.1); const fire = add(new T.ConeGeometry(.35, .8, 10), new T.MeshBasicMaterial({ color: '#ff8a2a' }), 232, .55, -3.75);
-  box(2, .45, 3, '#f7f1e6', 233.6, .3, 1); box(2, .2, 2, '#6a78c8', 233.6, .6, 1.4); add(new T.CylinderGeometry(2, 2, .03, 32), mat('#a8324a'), 229, .08, -.5);
-  things.push({ x: -10.8, z: 6, r: 2, label: 'Войти в кафе', go: () => go(200, 2.5, 'Кафе «Снежинка»') }, { x: 200, z: 3.6, r: 1.8, label: 'Выйти', go: () => go(-10.5, 6) },
-    { x: 0, z: 26, r: 2.4, label: 'Войти домой', go: () => go(230, 2.5, 'Дом, милый дом') }, { x: 230, z: 3.6, r: 1.8, label: 'Выйти', go: () => go(0, 23.5) });
+  const fire = { scale: {} };
+  things.push({ x: -10.8, z: 6, r: 2, label: 'Войти в кафе', go: () => go(200, 2.5, 'Кафе «Снежинка»') }, { x: 200, z: 3.6, r: 1.8, label: 'Выйти', go: () => go(-10.5, 6) });
 
   // снег, день и ночь
   const flakes = new Float32Array(1800).map((_, i) => Math.random() * (i % 3 === 1 ? 12 : 44) - (i % 3 === 1 ? 0 : 22));
