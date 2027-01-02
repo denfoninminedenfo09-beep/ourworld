@@ -3369,7 +3369,7 @@ function setSit(g, on) {
 }
 
 /* ---------- v7: games, wheel, themes, character v2, chat tools, update ---------- */
-const APP_VER = '2027-01-02-direct';
+const APP_VER = '2027-01-02-people';
 RELEASES.push({ v: APP_VER, f: 'liquid-glass', items: ['🫧 Полный Liquid Glass: прозрачные панели, кнопки, нижняя навигация, слайдеры и стеклянные окна во всех разделах'] });
 RELEASES.push({ v: APP_VER, f: 'telegram-chat', items: ['💬 Чаты переработаны под Telegram: список диалогов, поиск, фильтры, полноэкранный чат, пузыри сообщений и нижний composer'] });
 RELEASES.push({ v: APP_VER, f: 'updates-install', items: ['🔄 Обновление можно проверить и установить из Лаборатории обновлений без ручной очистки кеша'] });
@@ -9529,5 +9529,6 @@ new MutationObserver(sync).observe(view,{childList:true,subtree:true});sync();
 { const owRoom = renderWorld; renderWorld = function () { if (owOn('newworld')) { location.href = '/proto/'; return; } return owRoom.apply(this, arguments); }; }
 OW_FEATURES.push({ id: 'newworld-v9', title: 'Новый мир без старой комнаты', desc: 'Справка: вход в 3D ведёт сразу в городок', def: 'test', re: /^$^/ }); RELEASES.push({ v: '2027-01-02-direct', t: 'Сразу в городок', f: 'newworld', items: ['🚪 Вход в 3D-мир ведёт сразу в новый городок', '⛸ Коньки, качели и турник', '📍 Искорки за открытые места'] });
 </script>
+<script>OW_FEATURES.push({ id: 'newworld-v10', title: 'Новый мир: персонажи и фасады', desc: 'Справка об изменениях нового мира', def: 'test', re: /^$^/ }); RELEASES.push({ v: '2027-01-02-people', t: 'Новые персонажи', f: 'newworld', items: ['🧍 Новая модель персонажей и одежды', '🏠 Ровные фасады и новая беседка', '🐦 Прохожие, дым из труб и птицы'] });</script>
 </body>
 </html>
