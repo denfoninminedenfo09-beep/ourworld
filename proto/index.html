@@ -47,7 +47,8 @@ addEventListener('unhandledrejection',function(e){say('Ошибка: '+((e.reaso
 setTimeout(function(){if(document.getElementById('info').textContent==='Загрузка…')say('Не запустилось за 15 секунд: проверьте интернет или обновите браузер')},15000);
 </script>
 <script src="/proto/square.js?v=10"></script>
-<script src="/proto/life.js?v=10"></script>
+<script src="/proto/life.js?v=12"></script>
+<script src="/proto/real.js?v=12"></script>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js"}}</script>
 <script type="module">
 const $ = s => document.querySelector(s);
@@ -324,7 +325,8 @@ async function mountWorld(container, services) {
   scene.add(sun, sun.target);
   const world = createWorld(scene);
   addTown(scene, world.circles); addNature(scene); window.OW_COLLIDE = world.collide;
-  const hero = createCharacter(await services.loadAppearance());
+  const looks = await services.loadAppearance();
+  let hero; try { hero = await window.owReal(THREE, looks); } catch (e) { console.warn(e); hero = createCharacter(looks); }
   hero.root.position.set(0, 0, 4); hero.root.rotation.y = Math.PI; scene.add(hero.root);
 
   const ctl = new AbortController(), on = (el, ev, fn) => el.addEventListener(ev, fn, { signal: ctl.signal });
@@ -396,6 +398,7 @@ async function mountWorld(container, services) {
     else { px = (h.x+62)*6; py = (h.z+110)*6; m.translate(150-px,150-py); m.drawImage(base,0,0); }
     const k = big ? dpr : 1.6; m.translate(px,py); m.rotate(Math.PI - hero.root.rotation.y - (turned ? Math.PI/2 : 0));
     m.fillStyle = '#ff2d55'; m.strokeStyle = '#fff'; m.lineWidth = 3*k; m.beginPath(); m.moveTo(0,-13*k); m.lineTo(9*k,10*k); m.lineTo(0,5*k); m.lineTo(-9*k,10*k); m.closePath(); m.stroke(); m.fill(); m.restore();
+    if (big) { m.fillStyle = '#2b2050'; m.font = `600 ${11*dpr}px system-ui`; m.textAlign = 'left'; m.fillText('Модели персонажей: vinish.dev, CC BY 4.0', 10*dpr, H2 - 10*dpr); }
   }
   let mapAt = 0;
 
@@ -420,7 +423,7 @@ async function mountWorld(container, services) {
     }
     for (let i = 0; i < 2 && speed; i++) { p.x += Math.sin(hero.root.rotation.y) * speed * dt / 2; p.z += Math.cos(hero.root.rotation.y) * speed * dt / 2; world.collide(p); }
     hero.update(dt, dt ? Math.hypot(p.x - ox, p.z - oz) / dt : 0);
-    life?.update(dt, now);
+    life?.update(dt, now); hero.pose?.();
     if (p.x > 150) { yaw = Math.max(-.5, Math.min(.5, yaw)); dist = Math.min(dist, 6.5); }
     target.set(p.x, 1.35, p.z);
     want.set(Math.sin(yaw) * Math.cos(pitch), Math.sin(pitch), Math.cos(yaw) * Math.cos(pitch));

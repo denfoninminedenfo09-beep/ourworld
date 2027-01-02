@@ -17,8 +17,9 @@ window.owLife = ({ THREE: T, scene, hero, createCharacter, circles }) => {
   const box = (w, h, d, c, x, y, z, p) => add(new T.BoxGeometry(w, h, d), mat(c), x, y, z, p);
   const label = (text, p, y) => { const c = document.createElement('canvas'); c.width = 384; c.height = 72; const q = c.getContext('2d'); q.font = '700 36px system-ui'; q.textAlign = 'center'; q.lineWidth = 7; q.strokeStyle = '#2b2050'; q.strokeText(text, 192, 48); q.fillStyle = '#fff'; q.fillText(text, 192, 48);
     const t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; const s = new T.Sprite(new T.SpriteMaterial({ map: t })); s.position.y = y; s.scale.set(2.2, .41, 1); p.add(s); };
-  const person = (name, look, x, z) => { const c = createCharacter({ skin: '#f4c7a1', hair: '#5a3322', pants: '#39445f', boots: '#3a2a22', ...look, top: look.shirt, scarf: look.scarf || look.shirt }); c.root.position.set(x, 0, z); label(name, c.root, 2.15); scene.add(c.root); crowd.push(c.root); return c; };
-  const crowd = [];
+  const person = (name, look, x, z) => { const full = { skin: '#f4c7a1', hair: '#5a3322', pants: '#39445f', boots: '#3a2a22', ...look, top: look.shirt || look.top || '#7a4a8f', scarf: look.scarf || look.shirt || '#ffd257' }, c = createCharacter(full);
+    window.owReal?.(T, full, true).then(m => { for (const o of [...c.root.children]) if (!o.isSprite) c.root.remove(o); c.root.add(m.root); c.update = m.update; c.limbs = m.limbs; m.update(.05, 0); }).catch(e => console.warn(e)); c.root.position.set(x, 0, z); label(name, c.root, 2.15); scene.add(c.root); crowd.push(c.root); return c; };
+  const crowd = [], still = [];
   const things = [];
 
   // жители
@@ -31,7 +32,7 @@ window.owLife = ({ THREE: T, scene, hero, createCharacter, circles }) => {
     ['Дядя Серёжа', 7.5, -76, { hair: '#c9cbd0', shirt: '#7a5a44' }, 'Если что сломается, неси в мастерскую.'],
     ['Хозяин гостиницы', 10, -12, { hair: '#6b6b73', shirt: '#3b4a6b', pants: '#22283a' }, 'Добро пожаловать в «Снежный»!'],
     ['Хранитель архива', -9.5, -38, { hair: '#cfd2da', shirt: '#3f5a4a' }, 'В библиотеке хранится немало тайн.']];
-  for (const [n, x, z, look, text] of NPC) { person(n, look, x, z); circles.push({ x, z, r: .3 }); things.push({ x, z, r: 2, label: 'Поговорить', go: () => say(text, n) }); }
+  for (const [n, x, z, look, text] of NPC) { still.push(person(n, look, x, z)); circles.push({ x, z, r: .3 }); things.push({ x, z, r: 2, label: 'Поговорить', go: () => say(text, n) }); }
   const walkers = [['Раиса Михайловна', { hair: '#d8d8de', hairStyle: 'bun', shirt: '#6b4a6f' }, 1.2, 36], ['Ксюша', { hair: '#e0a84a', hairStyle: 'ponytail', shirt: '#4a8fd6' }, 2.4, 36]]
     .map(([n, look, x, z]) => ({ c: person(n, look, x, z), x, z }));
 
@@ -56,7 +57,7 @@ window.owLife = ({ THREE: T, scene, hero, createCharacter, circles }) => {
     for (const s of [-3.2, 3.2]) { box(1.8, 1.4, .08, '#f7ead6', cx + s, 2.1, -4.36); box(1.55, 1.15, .1, '#27406b', cx + s, 2.1, -4.34); box(.08, 1.15, .12, '#f7ead6', cx + s, 2.1, -4.32); }
     box(4, 1.1, .8, '#6b3a2e', cx - 1, .55, -2.6); box(4.2, .1, .9, '#f7ead6', cx - 1, 1.15, -2.6); for (let x = -3; x <= 1; x += .6) solid(cx + x, -2.6, .45);
     for (const [k, c] of ['#f2a0b5', '#c98a3c', '#8a4b2a', '#f7e3a0'].entries()) { add(new T.CylinderGeometry(.18, .2, .18, 14), mat(c), cx - 2.4 + k * .55, 1.3, -2.55); box(2.4, .08, .35, '#6b3a2e', cx - 1, 2.6, -4.2); add(new T.CylinderGeometry(.11, .11, .28, 10), mat(c), cx - 1.8 + k * .5, 2.8, -4.2); }
-    person('Бариста', { hair: '#6b3a22', hairStyle: 'bun', shirt: '#5a9a6a' }, cx - 1, -3.5);
+    still.push(person('Бариста', { hair: '#6b3a22', hairStyle: 'bun', shirt: '#5a9a6a' }, cx - 1, -3.5));
     for (const [x, z] of [[-3, .6], [3, .6], [3, -2]]) { add(new T.CylinderGeometry(.65, .65, .08, 20), mat('#e8c9a0'), cx + x, .8, z); box(.12, .8, .12, '#5a3b26', cx + x, .4, z); add(new T.CylinderGeometry(.1, .08, .18, 12), mat('#ffffff'), cx + x + .2, .93, z); solid(cx + x, z, .6);
       for (const s of [-1, 1]) { box(.5, .1, .5, '#8a3a44', cx + x + s * .95, .5, z); box(.08, .65, .5, '#8a3a44', cx + x + s * 1.2, .85, z); box(.1, .5, .1, '#5a3b26', cx + x + s * .95, .25, z); solid(cx + x + s * .95, z, .22); }
       add(new T.SphereGeometry(.22, 10, 8), new T.MeshBasicMaterial({ color: '#ffd98a' }), cx + x, 2.7, z); }
@@ -138,6 +139,7 @@ window.owLife = ({ THREE: T, scene, hero, createCharacter, circles }) => {
       p.c.root.position.x = a[0] + (b[0] - a[0]) * k; p.c.root.position.z = a[1] + (b[1] - a[1]) * k; p.c.root.rotation.y = Math.atan2((b[0] - a[0]) * dir, (b[1] - a[1]) * dir); p.c.update(dt, 1.3); }
     for (const p of puffs) { const k = (now / 3500 + p.i / 4) % 1; p.o.position.set(p.x + k * .9, p.y + k * 2.4, p.z); p.o.scale.setScalar(.6 + k * 1.6); p.o.visible = k < .85; }
     for (const b of birds) { const t = now / 5000 + b.i * .35; b.g.position.set(Math.sin(t) * (24 + b.i), 13 + Math.sin(t * 3 + b.i) + b.i * .3, -8 + Math.cos(t) * 24); b.g.rotation.y = t + Math.PI / 2; b.g.children.forEach((w, j) => w.rotation.z = (j ? -1 : 1) * Math.sin(now / 130 + b.i) * .5); }
+    for (const c of still) if (c.root.visible) c.update(dt, 0);
     walkers.forEach((w, i) => { const z = w.z + Math.sin(now / 7000) * 8; w.c.root.rotation.y = Math.cos(now / 7000) > 0 ? 0 : Math.PI; w.c.root.position.z = z; w.c.update(dt, Math.abs(Math.cos(now / 7000)) * 1.1); });
     for (const a of animals) { const t = now / 4000 + a.i * 2, x = a.x + Math.sin(t) * 2.5, z = a.z + Math.cos(t * .7) * 2.5; a.g.rotation.y = Math.atan2(x - a.g.position.x, z - a.g.position.z); a.g.position.set(x, Math.abs(Math.sin(now / 180 + a.i)) * .05, z); a.t.x = x; a.t.z = z; }
     for (const [id, o] of Object.entries(peers)) { const g = o.c.root, p = o.p, k = Math.min(1, dt * 10); g.position.x += (p.x - g.position.x) * k; g.position.z += (p.z - g.position.z) * k; g.rotation.y = p.r; o.c.update(dt, now - o.at < 300 ? p.v : 0);
