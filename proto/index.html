@@ -28,6 +28,8 @@ button{font:inherit;border:2px solid #fff;background:#5b3fd1cc;color:#fff;border
 #dlg{left:calc(164px + env(safe-area-inset-left));right:calc(250px + env(safe-area-inset-right));bottom:calc(8px + env(safe-area-inset-bottom));max-height:38vh;overflow:auto;background:#231a42ee;border:2px solid #b9a5ff;border-radius:16px;padding:8px 12px;z-index:4}
 #dlg b{color:#ffd36b}#dlg p{margin:4px 0 6px;line-height:1.35;overflow-wrap:anywhere}#dlg button{display:block;margin-left:auto;padding:6px 16px}
 @media (max-width:700px){#dlg{left:10px;right:90px;bottom:calc(188px + env(safe-area-inset-bottom))}}
+#skate{right:calc(256px + env(safe-area-inset-right))}
+@media (orientation:portrait){#skate{right:calc(30px + env(safe-area-inset-right));bottom:calc(340px + env(safe-area-inset-bottom))}}
 #knob{position:absolute;left:36px;top:36px;width:52px;height:52px;border-radius:50%;background:#fff;pointer-events:none}
 </style>
 </head>
@@ -45,7 +47,7 @@ addEventListener('unhandledrejection',function(e){say('Ошибка: '+((e.reaso
 setTimeout(function(){if(document.getElementById('info').textContent==='Загрузка…')say('Не запустилось за 15 секунд: проверьте интернет или обновите браузер')},15000);
 </script>
 <script src="/proto/square.js?v=7"></script>
-<script src="/proto/life.js?v=7"></script>
+<script src="/proto/life.js?v=9"></script>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js"}}</script>
 <script type="module">
 const $ = s => document.querySelector(s);
@@ -388,8 +390,8 @@ async function mountWorld(container, services) {
     let x = jx + k('KeyD') + k('ArrowRight') - k('KeyA') - k('ArrowLeft');
     let z = jy + k('KeyS') + k('ArrowDown') - k('KeyW') - k('ArrowUp');
     const len = Math.hypot(x, z), power = Math.min(len, 1);
-    const goal = power > .12 ? power * (run || k('ShiftLeft') ? 7.3 : 3.7) : 0;
-    speed += (goal - speed) * Math.min(1, dt * (goal > speed ? 7 : 11)); if (speed < .05) speed = 0;
+    const goal = power > .12 ? power * (run || k('ShiftLeft') ? 7.3 : 3.7) * (window.OW_SKATE ? 1.35 : 1) : 0;
+    speed += (goal - speed) * Math.min(1, dt * (window.OW_SKATE ? 1.6 : goal > speed ? 7 : 11)); if (speed < .05) speed = 0;
     const p = hero.root.position, ox = p.x, oz = p.z;
     if (goal) {
       const h = Math.atan2(x * Math.cos(yaw) + z * Math.sin(yaw), z * Math.cos(yaw) - x * Math.sin(yaw)), r = hero.root.rotation.y;

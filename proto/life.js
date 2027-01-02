@@ -87,15 +87,45 @@ window.owLife = ({ THREE: T, scene, hero, createCharacter, circles }) => {
     }).subscribe();
   }
 
+  // упражнения на площадке: выход — просто пойти
+  let sport = null;
+  for (const [kind, x, z, text] of [['swing', -34, -15.2, 'Покачаться'], ['swing', -31, -15.2, 'Покачаться'], ['bar', -27.2, -17, 'Подтянуться']])
+    things.push({ x, z, r: 1.4, label: text, go: () => { sport = kind; H.x = x; H.z = kind === 'swing' ? -16 : z; hero.root.rotation.y = 0; } });
+  // коньки
+  const onIce = () => Math.abs(H.x + 30) < 5.6 && Math.abs(H.z - 13) < 6.6;
+  const skate = Object.assign(ui('', '⛸'), { id: 'skate', className: 'hud emo', ariaLabel: 'Коньки' }); skate.hidden = true;
+  skate.onclick = () => { window.OW_SKATE = !window.OW_SKATE; say(window.OW_SKATE ? 'Коньки надеты!' : 'Коньки сняты.'); };
+  // открытие мест: те же идентификаторы и награда, что в старом мире
+  const PLACES = [['square', 'Главная площадь', 0, -3, 7], ['cafe', 'Кафе', -10.5, 6, 3], ['shop', 'Магазин', 23, -5, 3.5], ['hotel', 'Отель «Снежный»', 10, -13, 3], ['workshop', 'Мастерская дяди Серёжи', 8.5, -76, 3.5], ['house', 'Мой дом', 0, 43, 4], ['ice', 'Ледяной городок', -23, 13, 4]];
+  let found = null; const key = me && 'ow-places-' + me.id;
+  if (sb && me) { let local = []; try { local = JSON.parse(localStorage.getItem(key)) || []; } catch (e) {}
+    sb.auth.getUser().then(({ data }) => found = new Set([...local, ...(data?.user?.user_metadata?.ow_places || [])])).catch(() => found = new Set(local)); }
+  async function discover(id, name) {
+    found.add(id);
+    const { error } = await sb.rpc('claim_place_reward', { place: id });
+    say('📍 ' + name + (error ? ' — искорки начислим позже' : ' — +5 искорок ✨'), 'Открыто новое место');
+    if (error) return;
+    let list = []; try { list = JSON.parse(localStorage.getItem(key)) || []; } catch (e) {}
+    list = [...new Set([...list, id])]; try { localStorage.setItem(key, JSON.stringify(list)); } catch (e) {}
+    sb.auth.updateUser({ data: { ow_places: [...found] } });
+  }
+
   act.onclick = () => near && near.go();
   return { update(dt, now) {
     const moved = Math.hypot(H.x - lx, H.z - lz) > .02; lx = H.x; lz = H.z;
     if (moved && seat) seat = false;
+    if (moved && sport) { sport = null; hero.root.rotation.x = 0; }
+    skate.hidden = !onIce(); if (skate.hidden) window.OW_SKATE = false;
+    if (found) for (const [id, name, x, z, r] of PLACES) if (!found.has(id) && Math.hypot(H.x - x, H.z - z) < r) discover(id, name);
     if (emote && (now > emoteEnd || moved)) emote = null;
     const [l, r] = hero.limbs;
     hero.root.position.y = emote === 'dance' ? Math.abs(Math.sin(now / 160)) * .15 : seat ? -.15 : 0;
     if (emote === 'wave') { r.arm.rotation.z = 2.5 + Math.sin(now / 110) * .35; } else if (emote === 'dance') { l.arm.rotation.z = -2.2 - Math.sin(now / 200) * .5; r.arm.rotation.z = 2.2 - Math.sin(now / 200) * .5; hero.root.rotation.y += dt * 3; } else { l.arm.rotation.z = -.1; r.arm.rotation.z = .1; }
     if (seat) for (const q of hero.limbs) { q.leg.rotation.x = -1.5; q.knee.rotation.x = 1.5; }
+    hero.root.rotation.x = sport === 'swing' ? Math.sin(now / 450) * .45 : 0;
+    if (sport === 'swing') { hero.root.position.y = .35; for (const q of hero.limbs) { q.leg.rotation.x = -1.4; q.knee.rotation.x = .9; q.arm.rotation.x = -.9; } }
+    if (sport === 'bar') { hero.root.position.y = .35 + Math.max(0, Math.sin(now / 420)) * .45; for (const q of hero.limbs) { q.arm.rotation.z = q.s * 2.95; q.arm.rotation.x = 0; q.elbow.rotation.x = -Math.max(0, Math.sin(now / 420)); } }
+    if (window.OW_SKATE && moved) { for (const q of hero.limbs) { q.leg.rotation.x = Math.sin(now / 220) * .25 * q.s; q.knee.rotation.x = .25; q.arm.rotation.z = q.s * .9; } }
     walkers.forEach((w, i) => { const z = w.z + Math.sin(now / 7000) * 8; w.c.root.rotation.y = Math.cos(now / 7000) > 0 ? 0 : Math.PI; w.c.root.position.z = z; w.c.update(dt, Math.abs(Math.cos(now / 7000)) * 1.1); });
     for (const a of animals) { const t = now / 4000 + a.i * 2, x = a.x + Math.sin(t) * 2.5, z = a.z + Math.cos(t * .7) * 2.5; a.g.rotation.y = Math.atan2(x - a.g.position.x, z - a.g.position.z); a.g.position.set(x, Math.abs(Math.sin(now / 180 + a.i)) * .05, z); a.t.x = x; a.t.z = z; }
     for (const [id, o] of Object.entries(peers)) { const g = o.c.root, p = o.p, k = Math.min(1, dt * 10); g.position.x += (p.x - g.position.x) * k; g.position.z += (p.z - g.position.z) * k; g.rotation.y = p.r; o.c.update(dt, now - o.at < 300 ? p.v : 0);
@@ -106,6 +136,6 @@ window.owLife = ({ THREE: T, scene, hero, createCharacter, circles }) => {
     for (let i = 1; i < flakes.length; i += 3) flakes[i] = (flakes[i] - dt * 1.3 + 12) % 12;
     sg.attributes.position.needsUpdate = true; snow.position.set(H.x, 0, H.z); snow.visible = H.x < 150;
     fire.scale.y = 1 + Math.sin(now / 90) * .15;
-    near = things.find(t => Math.hypot(H.x - t.x, H.z - t.z) < t.r) || null; act.hidden = !near || seat; if (near) act.textContent = near.label;
+    near = things.find(t => Math.hypot(H.x - t.x, H.z - t.z) < t.r) || null; act.hidden = !near || seat || !!sport; if (near) act.textContent = near.label;
   } };
 };
