@@ -44,8 +44,8 @@ addEventListener('error',function(e){say('Ошибка: '+(e.message||'не за
 addEventListener('unhandledrejection',function(e){say('Ошибка: '+((e.reason&&e.reason.message)||e.reason))});
 setTimeout(function(){if(document.getElementById('info').textContent==='Загрузка…')say('Не запустилось за 15 секунд: проверьте интернет или обновите браузер')},15000);
 </script>
-<script src="/proto/square.js?v=6"></script>
-<script src="/proto/life.js?v=6"></script>
+<script src="/proto/square.js?v=7"></script>
+<script src="/proto/life.js?v=7"></script>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js"}}</script>
 <script type="module">
 const $ = s => document.querySelector(s);
@@ -135,14 +135,16 @@ function createCharacter(a) {
 
 /* ---------- карта (данные из index.html) ---------- */
 const DATA={"roads":[[0,0,9,58],[0,-3,19,19],[-10.5,0,11,3.4],[-15.5,-7,3.4,18],[22,-8,33,3.4],[0,-39,74,4],[28,-24,3.4,32],[26,-42,7,6],[-8,12.6,9,2.4],[8,13.4,9,2.4],[-8.5,-8.4,10,2.4],[5.8,-22.7,3,2.6],[16,25.2,25,2.6],[-25,9.8,3.2,3.4],[-25,21,3,22],[-16,21,21,3],[31.4,25.2,7,2.6],[34,27.4,3,4.6],[12,27.6,2.6,4.6],[9,-21,9,2.4],[22,-12.6,2.4,9],[13,-9,3,3],[-31,-22,14,8],[-19.5,-22,10,2.8],[-15.5,-19,3.4,8],[-18,-24.8,3,5.8],[0,-26,6,28],[0,-72,3,26],[42,-49,3,24],[42,-72,3,26],[0,-84,75,3],[0,22,9,40],[0,-39,118,4],[0,-3,118,3.4],[0,44,118,3.4],[-45,2,3,85],[45,2,3,85],[-33,-31,3,40],[-33,-62,3,16],[-31,-22,16,10],[-19,-19,14,2.6],[4,-43,3,10],[-13,-43,2.6,7],[-5,21,5,3]],"map":[["Отель",12.5,-13,10,8,"#d98b7a"],["Магазин",-10,-13,7,6,"#e0b07a"],["Кафе",-11,8,7,6,"#7fb0d0"],["Домик",11,9,7,6,"#b79bd8"],["Мастерская",26,-46,6,4.5,"#a9977c"],["Ратуша",27,20,8,6,"#e8d29a"],["Хранилище",12.5,-23.8,9,6.5,"#9a6a48"],["Старая мастерская",34,30,5,4,"#8a6a50"],["Павильон",12,31,5,5,"#bfe6ff"],["Горка",-26,-15,14,2,"#e8548a"],["Беседка",22,-17,5,5,"#c9c0e8"],["Фонтан",-25,21,5,5,"#8fd8f5"]],"lamps":[[-12,-2.5],[-17.9,-4],[-17.9,-13],[20,-5.6],[31,-5.6],[37.5,-10.4],[-32,-36.4],[-20,-36.4],[-10,-36.4],[10,-36.4],[20,-36.4],[34,-41.6],[30.4,-17],[30.4,-30],[-12,14.4],[11.5,15.3],[-12,-10.2],[18,27.1],[23,23.2],[32,23.2],[35.9,28],[10,27.6],[-27.2,14],[-27.2,29],[-19,23.1],[24,-13]]};
-DATA.roads = [[0,-3,22,22],[0,28,6,40],[0,34,20,3],[0,-58,5,92],[28,-3,34,5],[-15,-3,8,3.6],[0,-38,18,3],[5,-50,10,3],[0,-76,16,3],[5,-90,10,3],[-25,10,3,22],[-36,-3,6,3],[-33,-13,3,20]];
-const BRIDGES = [[-33, -52.5], [0, -60], [42, -60]];
+DATA.roads = [[0,-3,22,22],[0,26,6,36],[0,45,3,4],[0,-52,5,80],[27,-3,32,5],[-27,-3,32,4],[0,-38,22,3],[5.5,-50,11,3],[.25,-76,18.5,3],[5,-90,10,3],[-22,13,3,34],[-23.5,13,1.5,3.6],[-28.75,30,13.5,2.4],[-30,-8.5,3,7],[-6,28,6,2.4],[-6,40,6,2.4],[6,28,6,2.4],[6,40,6,2.4],[23,-6.25,2.4,1.6],[32,-6.5,2.4,2],[23,.25,2.4,1.6],[32,.5,2.4,2],[-11.5,-13,1.2,2.4]];
+DATA.lamps = [[-3.8,13],[3.8,22],[-3.8,34],[3.8,46],[15,-6.2],[27.5,.2],[40,-6.2],[-15,-.4],[-36,-5.6],[-24,3],[-20,24],[-34,28],[3.2,-32],[-3.2,-45],[3.2,-68],[-3.2,-84]];
+window.OW_BENCHES = [[-5.45,3,1],[5.45,3,-1],[-4.4,20,1],[4.4,34,-1],[-19.4,6,-1],[-19.4,21,-1],[-26.5,-7,1],[-41,0,1]];
+const BRIDGES = [[0, -60]];
 const riverPts = (() => { const k=[[-64,-52.5],[-27,-52.5],[-23,-54.5],[-20,-58.5],[-17,-60],[64,-60]], o=[];
   for (let i=0;i<k.length-1;i++) { const [ax,az]=k[i],[bx,bz]=k[i+1], n=Math.round(Math.hypot(bx-ax,bz-az)/1.2); for (let j=0;j<n;j++) o.push([ax+(bx-ax)*j/n, az+(bz-az)*j/n]); }
   o.push(k[k.length-1]); return o; })();
 window.OW_TOWN = [["Кафе «Снежинка»",-15,6,7,6,4.4,1.5708,"wood","#b0754a"],["Отель «Снежный»",15,-13,9,7,7.2,-1.5708,"brick","#b9705a"],["Ратуша",-15,-13,8,6,5,1.5708,"plaster","#e3cd96"],["Магазин",23,-10,7,6,4.6,0,"brick","#a95a45"],["Подарки",32,-10,6,5,4.2,0,"plaster","#9dc2b4"],["Пекарня",23,4,7,6,5,3.1416,"plaster","#d9b7c9"],["Книги",32,4,6,5,4.2,3.1416,"brick","#c49a62"],["Дом с рябиной",-12,28,6,5,4,1.5708,"wood","#a8683f"],["Синий дом",-12,40,6,5,4.4,1.5708,"plaster","#8fb0d0"],["Мятный дом",12,28,6,5,4.2,-1.5708,"plaster","#a8cdb4"],["Тёплый дом",12,40,6,5,3.8,-1.5708,"brick","#b96a50"],["Библиотека",-15,-38,12,8,5.2,1.5708,"brick","#8f5560"],["Тайная комната",14,-38,8,6,4,-1.5708,"plaster","#7d799c"],["Дом Ивана",14,-50,9,6,4.2,-1.5708,"wood","#8a6040"],["Мастерская",12,-76,6,5,3.8,-1.5708,"wood","#a9906a"],["Склад",-12,-76,9,6,3.8,1.5708,"wood","#94653f"],["Сарай",12,-90,5,4,3.4,-1.5708,"wood","#806048"],["Мой дом",0,50,10,7,5,3.1416,"wood","#b9784c"]];
 const DISTRICTS = [["Площадь",0,8],["Торговая улица",28,-3],["Жилой квартал",0,46],["Книжный квартал",0,-44],["Мастерские",0,-83],["Зимний парк",-34,8]];
-const PLACES = [...OW_TOWN.map(([n,x,z,w,d,,ry,,c]) => { const side = Math.abs(Math.sin(ry)) > .5; return [n,x,z,side?d:w,side?w:d,c]; }), ...DATA.map.filter(m => ['Павильон','Горка','Беседка','Фонтан'].includes(m[0])).map(m => m[0]==='Павильон' ? ['Павильон',-38,30,5,5,m[5]] : m[0]==='Беседка' ? ['Беседка',-42,8,5,5,m[5]] : m)];
+const PLACES = [...OW_TOWN.map(([n,x,z,w,d,,ry,,c]) => { const side = Math.abs(Math.sin(ry)) > .5; return [n,x,z,side?d:w,side?w:d,c]; }), ['Павильон',-38,30,5,5,'#bfe6ff'], ['Горка',-45.5,-15,14,2,'#e8548a'], ['Беседка',-45.5,-3,5,5,'#c9c0e8'], ['Фонтан',-27,25,5,5,'#8fd8f5']];
 const inside = (x,z,pad) => PLACES.some(([,px,pz,w,d]) => Math.abs(x-px)<w/2+pad && Math.abs(z-pz)<d/2+pad);
 const OPEN = ['Горка','Фонтан','Беседка'];
 
@@ -154,7 +156,7 @@ function createWorld(scene) {
   const solid = (x,z,w,dp,h=3) => boxes.push({ x0:x-w/2, x1:x+w/2, z0:z-dp/2, z1:z+dp/2, h });
   const round = (x,z,r) => circles.push({x,z,r});
 
-  put('box','#dfe8f8',0,-.25,-26,130,.5,180);
+  put('box','#dfe8f8',0,-.25,-26,460,.5,460);
   window.OW_ROADS = DATA.roads;
 
   for (const [name,x,z,w,dp,color] of PLACES) {
@@ -184,24 +186,23 @@ function createWorld(scene) {
   scene.add(new THREE.Mesh(river, new THREE.MeshStandardMaterial({ color:'#2f7fb5', roughness:.2, metalness:.3, side:THREE.DoubleSide })));
   for (const [x,z] of BRIDGES) { put('box','#9a6a45',x,.07,z,3.4,.1,5.6); for (const s of [-1,1]) { put('box','#6e4b39',x+s*1.75,.8,z,.14,.14,5.6); for (let k=-2.6;k<=2.6;k+=1.3) put('box','#6e4b39',x+s*1.75,.4,z+k,.16,.8,.16); solid(x+s*1.75,z,.16,5.6,1); } }
 
-  const lamp = (x,z) => { if (inside(x,z,1)) return; put('cyl','#2b2f3d',x,.2,z,.46,.4,.46); put('cyl','#2b2f3d',x,1.5,z,.13,2.6,.13); put('box','#ffe3a0',x,2.95,z,.34,.4,.34); put('roof','#2b2f3d',x,3.28,z,.6,.28,.6); put('ball','#f2f7ff',x,3.45,z,.22,.14,.22); round(x,z,.22); };
+  const lamp = (x,z) => { if (inside(x,z,.6)) return; put('cyl','#2b2f3d',x,.2,z,.46,.4,.46); put('cyl','#2b2f3d',x,1.5,z,.13,2.6,.13); put('box','#ffe3a0',x,2.95,z,.34,.4,.34); put('roof','#2b2f3d',x,3.28,z,.6,.28,.6); put('ball','#f2f7ff',x,3.45,z,.22,.14,.22); round(x,z,.22); };
   DATA.lamps.forEach(([x,z]) => lamp(x,z));
-  for (const x of [-5.8,5.8]) for (const z of [-19,-10,0,10,19]) lamp(x,z);
-  for (const [x,z] of [[-5.45,3],[5.45,3],[-5.45,16],[5.45,16],[-29.5,19],[-29.5,23],[-20.5,19],[-20.5,23]]) { const q = x<-25||(x<0&&x>-10) ? -1 : 1;
+  for (const [x,z,q] of OW_BENCHES) {
     for (const o of [-.24,0,.24]) put('box','#a86a40',x+o,.55,z,.2,.07,2.1); for (const y of [.86,1.12]) put('box','#8a5333',x+q*.4,y,z,.07,.18,2.1);
     for (const e of [-.9,.9]) { put('box','#2b2f3d',x,.27,z+e,.7,.54,.09); put('box','#2b2f3d',x+q*.4,.65,z+e,.09,1.2,.09); } solid(x,z,.8,2.1,1.1); }
-  const fir = (x,z,s=1) => { if (inside(x,z,2) || (Math.abs(x)<5 && z>-105 && z<50)) return; put('cyl','#6e4b39',x,.6*s,z,.4*s,1.2*s,.4*s); [[2.5,1.7,1.8,'#2f7a62'],[1.9,1.5,2.6,'#3c9276'],[1.2,1.1,3.35,'#eef6ff']].forEach(([w,h,y,c]) => put('cone',c,x,y*s,z,w*s,h*s,w*s)); round(x,z,.35*s); };
+  const fir = (x,z,s=1) => { if (inside(x,z,2) || DATA.roads.some(([a,b,w,d]) => Math.abs(x-a)<w/2+1.2 && Math.abs(z-b)<d/2+1.2) || (x>-50 && x<-11 && z>-24 && z<33) || (Math.abs(x)<5 && z>-105 && z<50)) return; put('cyl','#6e4b39',x,.6*s,z,.4*s,1.2*s,.4*s); [[2.5,1.7,1.8,'#2f7a62'],[1.9,1.5,2.6,'#3c9276'],[1.2,1.1,3.35,'#eef6ff']].forEach(([w,h,y,c]) => put('cone',c,x,y*s,z,w*s,h*s,w*s)); round(x,z,.35*s); };
   
   for (let z=-24;z<=33;z+=2.4) { fir(59.5,z); fir(-59.5,z); }
   for (let x=-57;x<=57;x+=2.6) fir(x,-102-(Math.abs(x)%2));
   for (let x=9;x<=38;x+=3.4) for (let z=-49;z<=-29;z+=3.4) if (!((x>19&&x<33&&z<-38) || DATA.roads.some(([rx,rz,w,dp]) => Math.abs(x-rx)<w/2+1.4 && Math.abs(z-rz)<dp/2+1.4))) fir(x+(z%1),z,.9);
 
-  put('cyl','#b9b4cc',-25,.35,21,4.4,.7,4.4); put('cyl','#5fb4d6',-25,.72,21,3.8,.08,3.8); put('cyl','#b9b4cc',-25,1.3,21,.6,1.4,.6); round(-25,21,2.3);
-  put('cyl','#d8d2ea',-42,.1,8,5,.2,5); for (let i=0;i<6;i++) { const x=-42+Math.cos(i*1.047)*2.2, z=8+Math.sin(i*1.047)*2.2; put('cyl','#f7f1e6',x,1.5,z,.22,3,.22); round(x,z,.15); } put('cone','#6b5a9e',-42,3.8,8,5.8,1.6,5.8);
-  for (let i=0;i<14;i++) put('box','#e8548a',-32+i,2.4-i*.16,-15,1.05,.2,1.6); solid(-26,-15,14,1.8,2.6);
-  put('box','#c9a27a',-31,.015,-22,14,.03,8);
-  for (const x of [-34,-31]) { put('box','#d9554f',x,2.4,-22,2.4,.16,.16); for (const s of [-1,1]) { put('box','#d9554f',x+s*1.2,1.2,-22,.16,2.4,.16); round(x+s*1.2,-22,.15); } put('box','#ffd257',x,.6,-22,.8,.1,.4); for (const s of [-.35,.35]) put('box','#445',x+s,1.5,-22,.04,1.8,.04); }
-  for (const x of [-28,-26.4]) { put('cyl','#3f6fb0',x,1.1,-23,.12,2.2,.12); round(x,-23,.12); } put('box','#c9cbd0',-27.2,2.2,-23,1.7,.08,.08);
+  put('cyl','#b9b4cc',-27,.35,25,4.4,.7,4.4); put('cyl','#5fb4d6',-27,.72,25,3.8,.08,3.8); put('cyl','#b9b4cc',-27,1.3,25,.6,1.4,.6); round(-27,25,2.3);
+  put('cyl','#d8d2ea',-45.5,.1,-3,5,.2,5); for (let i=0;i<6;i++) { const x=-45.5+Math.cos(i*1.047)*2.2, z=-3+Math.sin(i*1.047)*2.2; put('cyl','#f7f1e6',x,1.5,z,.22,3,.22); round(x,z,.15); } put('cone','#6b5a9e',-45.5,3.8,-3,5.8,1.6,5.8);
+  for (let i=0;i<14;i++) put('box','#e8548a',-52+i,2.4-i*.16,-15,1.05,.2,1.6); solid(-45.5,-15,14,1.8,2.6);
+  put('box','#c9a27a',-31,.015,-16,14,.03,8);
+  for (const x of [-34,-31]) { put('box','#d9554f',x,2.4,-16,2.4,.16,.16); for (const s of [-1,1]) { put('box','#d9554f',x+s*1.2,1.2,-16,.16,2.4,.16); round(x+s*1.2,-16,.15); } put('box','#ffd257',x,.6,-16,.8,.1,.4); for (const s of [-.35,.35]) put('box','#445',x+s,1.5,-16,.04,1.8,.04); }
+  for (const x of [-28,-26.4]) { put('cyl','#3f6fb0',x,1.1,-17,.12,2.2,.12); round(x,-17,.12); } put('box','#c9cbd0',-27.2,2.2,-17,1.7,.08,.08);
 
   for (const z of [-108,57]) { for (let x=-61;x<=61;x+=2.6) put('box','#a87a5a',x,.5,z,.18,1,.18); put('box','#a87a5a',0,.75,z,122,.1,.1); }
   for (const x of [-61,61]) { for (let z=-108;z<=57;z+=2.6) put('box','#a87a5a',x,.5,z,.18,1,.18); put('box','#a87a5a',x,.75,-25.5,.1,.1,165); }
@@ -213,7 +214,7 @@ function createWorld(scene) {
 
   const R = .34;
   function collide(p) {
-    if (p.x > 150) { const c = p.x > 215 ? 230 : 200; p.x = Math.max(c-4.5, Math.min(c+4.5, p.x)); p.z = Math.max(-3.9, Math.min(4, p.z)); return; }
+    if (p.x > 150) { const c = p.x > 215 ? 230 : 200; p.x = Math.max(c-4.5, Math.min(c+4.5, p.x)); p.z = Math.max(-3.9, Math.min(4, p.z)); for (const o of circles) { const dx = p.x-o.x, dz = p.z-o.z, e = Math.hypot(dx,dz); if (e < R+o.r && e > 0) { p.x = o.x+dx/e*(R+o.r); p.z = o.z+dz/e*(R+o.r); } } return; }
     for (const b of boxes) {
       const cx = Math.max(b.x0, Math.min(p.x, b.x1)), cz = Math.max(b.z0, Math.min(p.z, b.z1));
       const dx = p.x - cx, dz = p.z - cz, d = Math.hypot(dx, dz);
@@ -254,6 +255,22 @@ function addTown(scene, circles) {
   scene.traverse(o => { if (o.isPointLight) o.intensity = 30; });
 }
 
+function addNature(scene) {
+  const d = new THREE.Object3D(); let seed = 11; const r = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+  const many = (geo, color, list, fog = true) => { const im = new THREE.InstancedMesh(geo, new THREE.MeshStandardMaterial({ color, roughness: .9, flatShading: true, fog }), list.length);
+    list.forEach(([x, y, z, sx, sy, sz, ry = 0], i) => { d.position.set(x, y, z); d.scale.set(sx, sy, sz); d.rotation.set(0, ry, 0); d.updateMatrix(); im.setMatrixAt(i, d.matrix); }); im.frustumCulled = false; scene.add(im); };
+  const peaks = [], caps = [];
+  for (let i = 0; i < 30; i++) { const a = i / 30 * 6.283, R = 150 + r() * 40, h = 35 + r() * 40, w = 32 + r() * 22, x = Math.cos(a) * R, z = -26 + Math.sin(a) * R, t = r() * 6; peaks.push([x, h / 2, z, w, h, w, t]); caps.push([x, h * .82, z, w * .37, h * .36, w * .37, t]); }
+  const cone = new THREE.ConeGeometry(1, 1, 7); many(cone, '#6f7fa8', peaks, false); many(cone, '#eef3ff', caps, false);
+  const outside = () => { for (;;) { const x = r() * 220 - 110, z = r() * 240 - 150; if (Math.abs(x) > 63 || z < -111 || z > 60) return [x, z]; } };
+  const trunk = [], low = [], top = [], hills = [], rocks = [];
+  for (let i = 0; i < 520; i++) { const [x, z] = outside(), s = .8 + r() * 1.4; trunk.push([x, .6 * s, z, s, s, s]); low.push([x, 2.1 * s, z, 1.4 * s, 2.6 * s, 1.4 * s, r() * 6]); top.push([x, 3.5 * s, z, .9 * s, 1.9 * s, .9 * s]); }
+  for (let i = 0; i < 40; i++) { const [x, z] = outside(); hills.push([x * 1.15, -1, z * 1.1, 7 + r() * 9, 3 + r() * 4, 7 + r() * 9]); }
+  for (let i = 0; i < 70; i++) { const [x, z] = outside(), s = .7 + r() * 2.2; rocks.push([x, s * .3, z, s, s * .8, s, r() * 6]); }
+  many(new THREE.CylinderGeometry(.18, .26, 1.2, 6), '#5d4334', trunk); many(cone, '#25594a', low); many(cone, '#d9e9ee', top);
+  many(new THREE.SphereGeometry(1, 12, 8), '#e6eefb', hills); many(new THREE.DodecahedronGeometry(1, 0), '#737b8c', rocks);
+}
+
 /* ---------- запуск ---------- */
 async function mountWorld(container, services) {
   const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
@@ -261,15 +278,15 @@ async function mountWorld(container, services) {
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   container.append(renderer.domElement);
   const scene = new THREE.Scene();
-  scene.background = new THREE.Color('#8fa8d8'); scene.fog = new THREE.Fog('#8fa8d8', 40, 120);
-  const camera = new THREE.PerspectiveCamera(52, 1, .1, 220);
+  scene.background = new THREE.Color('#8fa8d8'); scene.fog = new THREE.Fog('#8fa8d8', 50, 190);
+  const camera = new THREE.PerspectiveCamera(52, 1, .1, 420);
   scene.add(new THREE.HemisphereLight('#cfe0ff', '#7a6a70', 1.5));
   const sun = new THREE.DirectionalLight('#ffd3a1', 2.4);
   Object.assign(sun.shadow.camera, { left: -14, right: 14, top: 14, bottom: -14, far: 50 });
   sun.shadow.camera.updateProjectionMatrix(); sun.shadow.bias = -.0004; sun.shadow.normalBias = .03;
   scene.add(sun, sun.target);
   const world = createWorld(scene);
-  addTown(scene, world.circles);
+  addTown(scene, world.circles); addNature(scene); window.OW_COLLIDE = world.collide;
   const hero = createCharacter(await services.loadAppearance());
   hero.root.position.set(0, 0, 4); hero.root.rotation.y = Math.PI; scene.add(hero.root);
 
@@ -312,7 +329,7 @@ async function mountWorld(container, services) {
   resize();
 
   const map = $('#map'), m = map.getContext('2d');
-  const STREETS = [['Главная аллея',0,20,1],['Северная улица',0,-64,1],['Торговая улица',38,-3,0],['Книжная улица',0,-38,0],['Мастеровая улица',0,-76,0],['Парковая',-25,14,1]];
+  const STREETS = [['Главная аллея',0,20,1],['Северная улица',0,-64,1],['Торговая улица',38,-3,0],['Книжная улица',0,-38,0],['Мастеровая улица',0,-76,0],['Парковая',-22,16,1]];
   function paint(c, S, turned, names) {
     const P = (x,z) => turned ? [(z+102)*S, (44-x)*S] : [(x+62)*S, (z+110)*S];
     const rect = (x,z,w,d,col,edge) => { const [a,b2] = P(x-w/2,z-d/2), [e,f] = P(x+w/2,z+d/2), X = Math.min(a,e), Y = Math.min(b2,f); c.fillStyle = col; c.fillRect(X,Y,Math.abs(e-a),Math.abs(f-b2)); if (edge) { c.strokeStyle = edge; c.lineWidth = S*.25; c.strokeRect(X,Y,Math.abs(e-a),Math.abs(f-b2)); } };
@@ -322,13 +339,13 @@ async function mountWorld(container, services) {
     for (const r of DATA.roads) rect(...r,'#fbfaf6');
     c.strokeStyle = '#4b9ed0'; c.lineWidth = 3.6*S; c.beginPath(); riverPts.forEach(([x,z]) => c.lineTo(...P(x,z))); c.stroke();
     BRIDGES.forEach(([x,z]) => rect(x,z,3.4,5.6,'#a8744c','#5d3d28'));
-    rect(-25,0,12,14,'#a9ddf5','#3f7fa8');
+    rect(-30,13,12,14,'#a9ddf5','#3f7fa8');
     for (const [n,x,z,w,d,col] of PLACES) { rect(x,z,w,d,col,'#3a2c3f'); if (n === 'Мой дом') { c.fillStyle = '#ffcf33'; c.font = `900 ${S*6}px system-ui`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('★',...P(x,z)); } }
     if (!names) return;
     const text = (t,x,z,size,col,vert) => { c.save(); c.translate(...P(x,z)); if (vert !== undefined && Boolean(vert) !== turned) c.rotate(-Math.PI/2); c.font = `700 ${size}px system-ui`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.lineWidth = size/3.5; c.strokeStyle = '#fff'; c.strokeText(t,0,0); c.fillStyle = col; c.fillText(t,0,0); c.restore(); };
     const f = Math.max(10, S*2.1);
     for (const [t,x,z,v] of STREETS) text(t,x,z,f*.9,'#5a5f7d',v);
-    for (const [n,x,z] of [...PLACES, ['Ёлка',0,-3], ['Каток',-25,0], ['Площадка',-31,-22]]) text(n.replace(/ «.*/,''),x,z,f,'#2b2050');
+    for (const [n,x,z] of [...PLACES, ['Ёлка',0,-3], ['Каток',-30,13], ['Площадка',-30,-16]]) text(n.replace(/ «.*/,''),x,z,f,'#2b2050');
     for (const [t,x,z] of DISTRICTS) text(t.toUpperCase(),x,z+(t==='Площадь'?7:5),f*1.1,'#7a4aa8');
   }
   const base = document.createElement('canvas'); base.width = 124*6; base.height = 184*6; paint(base.getContext('2d'), 6, false, false);
@@ -345,7 +362,7 @@ async function mountWorld(container, services) {
   }
   let mapAt = 0;
 
-  const life = window.owLife?.({ THREE, scene, hero, createCharacter });
+  const life = window.owLife?.({ THREE, scene, hero, createCharacter, circles: world.circles });
 
   const target = new THREE.Vector3(), want = new THREE.Vector3(), probe = new THREE.Vector3();
   let camD = 6.5; const look = new THREE.Vector3(0, 1.35, 4);
@@ -366,6 +383,7 @@ async function mountWorld(container, services) {
     for (let i = 0; i < 2 && speed; i++) { p.x += Math.sin(hero.root.rotation.y) * speed * dt / 2; p.z += Math.cos(hero.root.rotation.y) * speed * dt / 2; world.collide(p); }
     hero.update(dt, dt ? Math.hypot(p.x - ox, p.z - oz) / dt : 0);
     life?.update(dt, now);
+    if (p.x > 150) { yaw = Math.max(-.5, Math.min(.5, yaw)); dist = Math.min(dist, 6.5); }
     target.set(p.x, 1.35, p.z);
     want.set(Math.sin(yaw) * Math.cos(pitch), Math.sin(pitch), Math.cos(yaw) * Math.cos(pitch));
     let free = .8;

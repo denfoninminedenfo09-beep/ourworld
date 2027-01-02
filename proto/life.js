@@ -1,5 +1,5 @@
 /* OUR WORLD: жизнь города — жители, животные, друзья онлайн, эмоции, двери, снег, день и ночь */
-window.owLife = ({ THREE: T, scene, hero, createCharacter }) => {
+window.owLife = ({ THREE: T, scene, hero, createCharacter, circles }) => {
   const $ = q => document.querySelector(q);
   const H = hero.root.position, ui = (css, html, tag = 'button') => { const e = document.createElement(tag); e.className = 'hud'; e.style.cssText = css; e.innerHTML = html; document.body.append(e); return e; };
   const panel = ui('', '<b></b><p></p><button></button>', 'div'); panel.id = 'dlg'; panel.hidden = true;
@@ -31,12 +31,12 @@ window.owLife = ({ THREE: T, scene, hero, createCharacter }) => {
     ['Дядя Серёжа', 7.5, -76, { hair: '#c9cbd0', shirt: '#7a5a44' }, 'Если что сломается, неси в мастерскую.'],
     ['Хозяин гостиницы', 10, -12, { hair: '#6b6b73', shirt: '#3b4a6b', pants: '#22283a' }, 'Добро пожаловать в «Снежный»!'],
     ['Хранитель архива', -9.5, -38, { hair: '#cfd2da', shirt: '#3f5a4a' }, 'В библиотеке хранится немало тайн.']];
-  for (const [n, x, z, look, text] of NPC) { person(n, look, x, z); things.push({ x, z, r: 2, label: 'Поговорить', go: () => say(text, n) }); }
-  const walkers = [['Раиса Михайловна', { hair: '#d8d8de', hairStyle: 'bun', shirt: '#6b4a6f' }, 3, 36], ['Ксюша', { hair: '#e0a84a', hairStyle: 'ponytail', shirt: '#4a8fd6' }, 4.2, 36]]
+  for (const [n, x, z, look, text] of NPC) { person(n, look, x, z); circles.push({ x, z, r: .3 }); things.push({ x, z, r: 2, label: 'Поговорить', go: () => say(text, n) }); }
+  const walkers = [['Раиса Михайловна', { hair: '#d8d8de', hairStyle: 'bun', shirt: '#6b4a6f' }, 1.2, 36], ['Ксюша', { hair: '#e0a84a', hairStyle: 'ponytail', shirt: '#4a8fd6' }, 2.4, 36]]
     .map(([n, look, x, z]) => ({ c: person(n, look, x, z), x, z }));
 
   // животные
-  const animals = [['Лисёнок', '#e0702a', .9, .22, 18, -20], ['Оленёнок', '#b98255', 1.4, .18, 24, 16], ['Волк', '#8b93a1', 1.15, .16, -40, -20], ['Зайчик', '#f1ece6', .65, .5, -8, 18], ['Ёжик', '#6d5543', .5, .09, 8, 18], ['Кошка', '#3d3a44', .6, .14, -10, 35], ['Белка', '#b5552a', .5, .3, 20, -45]]
+  const animals = [['Лисёнок', '#e0702a', .9, .22, 18, -20], ['Оленёнок', '#b98255', 1.4, .18, 24, 16], ['Волк', '#8b93a1', 1.15, .16, -44, -24], ['Зайчик', '#f1ece6', .65, .5, -8, 18], ['Ёжик', '#6d5543', .5, .09, 8, 18], ['Кошка', '#3d3a44', .6, .14, -7, 34], ['Белка', '#b5552a', .5, .3, 20, -45]]
     .map(([n, col, s, ears, x, z], i) => { const g = new T.Group(), ball = (r, c, px, py, pz, sx = 1, sy = 1, sz = 1) => add(new T.SphereGeometry(r, 12, 9), mat(c), px, py, pz, g).scale.set(sx, sy, sz);
       ball(.3, col, 0, .45, 0, 1, .9, 1.5); ball(.24, col, 0, .72, .45); ball(.06, '#221a1a', 0, .68, .69);
       for (const q of [-1, 1]) { ball(.035, '#111111', q * .1, .78, .66); add(new T.ConeGeometry(.08, ears + .1, 8), mat(col), q * .13, .93 + ears / 2, .42, g); for (const f of [-.25, .25]) box(.09, .35, .09, col, q * .15, .18, f, g); }
@@ -44,18 +44,30 @@ window.owLife = ({ THREE: T, scene, hero, createCharacter }) => {
       const a = { g, x, z, n, i }; things.push(a.t = { x, z, r: 1.6, label: 'Погладить', go: () => say(n + ' рад тебя видеть ❤️') }); return a; });
 
   // лавки
-  for (const [x, z, r] of [[-5.45, 3, 1], [5.45, 3, -1], [-5.45, 16, 1], [5.45, 16, -1], [-29.5, 19, 1], [-29.5, 23, 1], [-20.5, 19, -1], [-20.5, 23, -1]])
+  for (const [x, z, r] of window.OW_BENCHES)
     things.push({ x, z, r: 1.7, label: 'Сесть', go: () => { seat = true; H.set(x, 0, z); hero.root.rotation.y = r * Math.PI / 2; } });
 
   // кафе и дом внутри
-  const room = (cx, floor, wall) => { box(10, .1, 9, floor, cx, 0, 0); box(10, 3.2, .2, wall, cx, 1.6, -4.5); for (const q of [-5, 5]) box(.2, 3.2, 9, wall, cx + q, 1.6, 0);
-    const l = new T.PointLight(0xffc27a, 25, 14); l.position.set(cx, 3, 0); scene.add(l); };
+  // интерьеры: новое здание = одна запись в INTERIORS (комната, дверь снаружи, обстановка)
+  const solid = (x, z, r) => circles.push({ x, z, r });
+  const INTERIORS = [{ title: 'Кафе «Снежинка»', cx: 200, door: [-10.6, 6], floor: '#a8754c', wall: '#e6c79a', build(cx) {
+    for (let i = -4; i <= 4; i++) box(.04, .01, 9, '#7d5536', cx + i * 1.1, .06, 0);
+    box(10, 1, .06, '#8a4f3a', cx, .5, -4.37);
+    for (const s of [-3.2, 3.2]) { box(1.8, 1.4, .08, '#f7ead6', cx + s, 2.1, -4.36); box(1.55, 1.15, .1, '#27406b', cx + s, 2.1, -4.34); box(.08, 1.15, .12, '#f7ead6', cx + s, 2.1, -4.32); }
+    box(4, 1.1, .8, '#6b3a2e', cx - 1, .55, -2.6); box(4.2, .1, .9, '#f7ead6', cx - 1, 1.15, -2.6); for (let x = -3; x <= 1; x += .6) solid(cx + x, -2.6, .45);
+    for (const [k, c] of ['#f2a0b5', '#c98a3c', '#8a4b2a', '#f7e3a0'].entries()) { add(new T.CylinderGeometry(.18, .2, .18, 14), mat(c), cx - 2.4 + k * .55, 1.3, -2.55); box(2.4, .08, .35, '#6b3a2e', cx - 1, 2.6, -4.2); add(new T.CylinderGeometry(.11, .11, .28, 10), mat(c), cx - 1.8 + k * .5, 2.8, -4.2); }
+    person('Бариста', { hair: '#6b3a22', hairStyle: 'bun', shirt: '#5a9a6a' }, cx - 1, -3.5);
+    for (const [x, z] of [[-3, .6], [3, .6], [3, -2]]) { add(new T.CylinderGeometry(.65, .65, .08, 20), mat('#e8c9a0'), cx + x, .8, z); box(.12, .8, .12, '#5a3b26', cx + x, .4, z); add(new T.CylinderGeometry(.1, .08, .18, 12), mat('#ffffff'), cx + x + .2, .93, z); solid(cx + x, z, .6);
+      for (const s of [-1, 1]) { box(.5, .1, .5, '#8a3a44', cx + x + s * .95, .5, z); box(.08, .65, .5, '#8a3a44', cx + x + s * 1.2, .85, z); box(.1, .5, .1, '#5a3b26', cx + x + s * .95, .25, z); solid(cx + x + s * .95, z, .22); }
+      add(new T.SphereGeometry(.22, 10, 8), new T.MeshBasicMaterial({ color: '#ffd98a' }), cx + x, 2.7, z); }
+    add(new T.CylinderGeometry(.35, .28, .6, 12), mat('#9a5a3a'), cx - 4.3, .3, 3); add(new T.ConeGeometry(.6, 1.4, 10), mat('#2f7a52'), cx - 4.3, 1.3, 3); solid(cx - 4.3, 3, .45);
+  } }];
   const go = (x, z, t) => { H.set(x, 0, z); if (t) say(t); };
-  room(200, '#a8754c', '#e6c79a');
-  box(4, 1.1, .8, '#6b3a2e', 199, .55, -2.6); box(4.2, .1, .9, '#f7ead6', 199, 1.15, -2.6); person('Бариста', { hair: '#6b3a22', hairStyle: 'bun', shirt: '#5a9a6a' }, 199, -3.6);
-  for (const [x, z] of [[197, .5], [203, .5], [203, -2]]) { add(new T.CylinderGeometry(.65, .65, .08, 20), mat('#e8c9a0'), x, .8, z); box(.12, .8, .12, '#5a3b26', x, .4, z); add(new T.CylinderGeometry(.1, .08, .18, 12), mat('#ffffff'), x + .2, .93, z); }
+  for (const r of INTERIORS) { const { cx } = r; box(10, .1, 9, r.floor, cx, 0, 0); box(10, 3.2, .2, r.wall, cx, 1.6, -4.5); for (const s of [-5, 5]) box(.2, 3.2, 9, r.wall, cx + s, 1.6, 0);
+    const lamp = new T.PointLight(0xffc27a, 25, 14); lamp.position.set(cx, 3, 0); scene.add(lamp); r.build(cx);
+    things.push({ x: r.door[0], z: r.door[1], r: 2, label: 'Войти в кафе', go: () => go(cx, 2.8, r.title) }, { x: cx, z: 3.8, r: 1.8, label: 'Выйти', go: () => go(...r.door) }); }
   const fire = { scale: {} };
-  things.push({ x: -10.8, z: 6, r: 2, label: 'Войти в кафе', go: () => go(200, 2.5, 'Кафе «Снежинка»') }, { x: 200, z: 3.6, r: 1.8, label: 'Выйти', go: () => go(-10.5, 6) });
+  window.OW_THINGS = things;
 
   // снег, день и ночь
   const flakes = new Float32Array(1800).map((_, i) => Math.random() * (i % 3 === 1 ? 12 : 44) - (i % 3 === 1 ? 0 : 22));

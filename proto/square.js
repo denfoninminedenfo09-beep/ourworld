@@ -67,7 +67,7 @@ window.owSquare = ({ scene, solids, solidRects, solidCircles }) => {
   const shape = new T.Shape(); for (let i = 0; i < 10; i++) { const a = i * Math.PI / 5, r = i % 2 ? .3 : .75; shape[i ? 'lineTo' : 'moveTo'](Math.sin(a) * r, Math.cos(a) * r); }
   add(new T.ExtrudeGeometry(shape, { depth: .16, bevelSize: .06, bevelThickness: .06 }), gold, 0, 9.5, -.08, tree);
   const glow = new T.PointLight(0xffcf80, 1.2, 18, 2); glow.position.set(0, 4, 4); tree.add(glow);
-  round(0, -3, 2.6);
+  round(0, -3, 3.3);
   for (let i = 0; i < 24; i++) { const a = i * .262, r = 2.9 + (i % 3) * .45;
     kit(['present-a-cube', 'present-b-round', 'present-a-rectangle'][i % 3], Math.sin(a) * r, -3 + Math.cos(a) * r, .4 + rnd() * .45, rnd() * 6); }
 
@@ -75,8 +75,8 @@ window.owSquare = ({ scene, solids, solidRects, solidCircles }) => {
   for (const [x, z] of [[-7, 4], [7, 4], [-8, -9], [8, -9]]) { kit('tree-decorated-snow', x, z, 2.8); drift(x + .9, z, .6); kit('rocks-small', x - .9, z + .5, .45); round(x, z, .7); }
   for (const [x, z, r] of [[-9, 0, .4], [9, -2, -.5], [6, -11.2, 0]]) { kit('snowman-hat', x, z, 1.7, r); round(x, z, .5); }
   for (const [x, z] of [[-5.3, -10], [5.3, -10], [-5.3, 7], [5.3, 7]]) { kit('lantern', x, z, 1.5); round(x, z, .35); }
-  kit('nutcracker', -3.2, -10.8, 1.8); kit('nutcracker', 3.2, -10.8, 1.8); kit('sled', -8.2, 2.3, .6, .8);
-  for (let i = 0; i < 22; i++) { const a = i * .286; const x = Math.sin(a) * 10.6, z = -3 + Math.cos(a) * 10.6; if (Math.abs(x) > 5.2 && Math.abs(z + 3) > 2.5) { drift(x, z, .5 + rnd() * .4); if (i % 2) kit('tree-snow-a', x, z, 1.1 + rnd() * .6); } }
+  kit('nutcracker', -3.2, -10.8, 1.8); kit('nutcracker', 3.2, -10.8, 1.8); kit('sled', -8.2, 2.3, .6, .8); round(-8.2, 2.3, .6); round(-3.2, -10.8, .3); round(3.2, -10.8, .3); for (const s of [-3.9, 3.9]) for (const e of [8.5, -13.5]) round(s, e, .2);
+  for (let i = 0; i < 22; i++) { const a = i * .286; const x = Math.sin(a) * 10.6, z = -3 + Math.cos(a) * 10.6; if (Math.abs(x) > 5.2 && Math.abs(z + 3) > 2.5) { drift(x, z, .5 + rnd() * .4); if (i % 2) { kit('tree-snow-a', x, z, 1.1 + rnd() * .6); round(x, z, .4); } } }
   for (const z of [8.5, -13.5]) { for (const s of [-1, 1]) { cyl(.16, .2, 3.6, TM('wood', '#7a4a32'), s * 4.6, 1.8, z); round(s * 4.6, z, .3); kit('candy-cane-red', s * 3.9, z, 1.3); }
     const pts = [...Array(13)].map((_, i) => new T.Vector3(-4.6 + i * 9.2 / 12, 3.6 + Math.sin(i / 12 * Math.PI) * 1.1, z));
     add(new T.TubeGeometry(new T.CatmullRomCurve3(pts), 40, .17, 8), needles[0], 0, 0, 0); wire(28, k => [-4.6 + k * 9.2, 3.45 + Math.sin(k * Math.PI) * 1.1, z + .18]); }
@@ -91,30 +91,48 @@ window.owSquare = ({ scene, solids, solidRects, solidCircles }) => {
     const wall = TM(o.kind, o.wall, w / 3, h / 3), roofM = TM('tile', o.roof, .45, .45), f = d / 2, rise = o.rise;
     const glass = M('#ffd58a', { emissive: '#ffad42', emissiveIntensity: .7, metalness: .3, roughness: .15 }); glows.push(glass);
     box(w + .2, .6, d + .2, TM('stone', '#8b8a95', 3, .5), 0, .3, 0, g); box(w, h, d, wall, 0, h / 2, 0, g);
-    const prism = (pw, ph, depth, m, y) => { const s = new T.Shape(); s.moveTo(-pw / 2, 0); s.lineTo(pw / 2, 0); s.lineTo(0, ph); add(new T.ExtrudeGeometry(s, { depth, bevelEnabled: false }), m, 0, y, -depth / 2, g); };
-    prism(w, rise, d, wall, h);
-    const slope = Math.atan2(rise, w / 2), len = Math.hypot(w / 2, rise) + .45;
-    for (const s of [-1, 1]) { const px = s * (w / 4 + .1), py = h + rise / 2;
-      box(len, .18, d + .7, roofM, px, py + .05, 0, g).rotation.z = -s * slope;
-      box(len * .72, .2, d + .75, snow, s * (w / 4 - w * .06), py + rise * .16 + .16, 0, g).rotation.z = -s * slope; }
-    box(.65, 1.7, .65, TM('brick', '#9c5444'), w * .27, h + rise * .7, -d * .2, g); box(.8, .2, .8, snow, w * .27, h + rise * .7 + .95, -d * .2, g);
+    const type = o.name.startsWith('Отель') ? 'flat' : ['Ратуша', 'Пекарня', 'Тайная комната', 'Синий дом', 'Склад'].includes(o.name) ? 'hip' : 'gable';
+    if (type === 'gable') { const sh = new T.Shape(); sh.moveTo(-w / 2, 0); sh.lineTo(w / 2, 0); sh.lineTo(0, rise); add(new T.ExtrudeGeometry(sh, { depth: d, bevelEnabled: false }), wall, 0, h, -d / 2, g);
+      const slope = Math.atan2(rise, w / 2), len = Math.hypot(w / 2, rise) + .45;
+      for (const s of [-1, 1]) { box(len, .18, d + .7, roofM, s * (w / 4 + .1), h + rise / 2 + .05, 0, g).rotation.z = -s * slope; box(len * .72, .2, d + .75, snow, s * w * .19, h + rise * .66 + .16, 0, g).rotation.z = -s * slope; } }
+    if (type === 'hip') for (const [k, y, m] of [[1, 0, roofM], [.45, rise * .62, snow]]) { const c = add(new T.ConeGeometry(.74, 1, 4).rotateY(Math.PI / 4), m, 0, h + y + rise * .75 * k, 0, g); c.scale.set((w + .6) * k, rise * 1.5 * k, (d + .6) * k); }
+    if (type === 'flat') { box(w + .4, .3, d + .4, trim, 0, h + .15, 0, g); box(w, .14, d, snow, 0, h + .36, 0, g); for (const s of [-1, 1]) { box(w + .4, .6, .2, wall, 0, h + .55, s * (d / 2 + .1), g); box(.2, .6, d, wall, s * (w / 2 + .1), h + .55, 0, g); box(1.2, 1.6, 1.2, wall, s * w * .36, h + 1, f * .6, g); add(new T.ConeGeometry(1, 1.4, 4).rotateY(Math.PI / 4), roofM, s * w * .36, h + 2.5, f * .6, g); } }
+    if (o.name === 'Ратуша') { box(2, 2.4, 2, wall, 0, h + rise + .4, 0, g); add(new T.ConeGeometry(1.7, 1.8, 4).rotateY(Math.PI / 4), roofM, 0, h + rise + 2.5, 0, g); add(new T.CircleGeometry(.6, 20), lit('#fff1c4'), 0, h + rise + .7, 1.02, g); box(.07, .45, .04, iron, 0, h + rise + .9, 1.05, g); box(.35, .07, .04, iron, .15, h + rise + .7, 1.05, g); }
+    if (type !== 'flat') box(.65, 1.7, .65, TM('brick', '#9c5444'), w * .3, h + rise * .6, -d * .2, g);
     const win = (px, py, pz, ry, ww = 1.1, wh = 1.3) => { const q = new T.Group(); q.position.set(px, py, pz); q.rotation.y = ry; g.add(q);
       box(ww + .22, wh + .22, .1, trim, 0, 0, 0, q); box(ww, wh, .12, glass, 0, 0, .03, q); box(.07, wh, .06, trim, 0, 0, .11, q); box(ww, .07, .06, trim, 0, .1, .11, q);
       box(ww + .35, .12, .34, trim, 0, -wh / 2 - .14, .12, q); box(ww + .25, .11, .3, snow, 0, -wh / 2 - .03, .13, q); };
-    for (const px of [-w * .31, w * .31]) { win(px, 1.65, f + .04, 0, o.cafe ? 1.9 : 1.2, o.cafe ? 1.9 : 1.3); win(px, h - .9, f + .04, 0); win(px, h - .9, -f - .04, Math.PI); }
-    for (const s of [-1, 1]) for (const pz of [-d * .22, d * .22]) { win(s * (w / 2 + .04), 1.7, pz, s * Math.PI / 2, o.cafe ? 1.7 : 1, 1.4); win(s * (w / 2 + .04), h - .9, pz, s * Math.PI / 2); }
+    const v = Math.max(0, OW_TOWN.findIndex(t => t[1] === x && t[2] === z)) % 4;
+    const round = (px, py, pz, ry, rr) => { const p = new T.Group(); p.position.set(px, py, pz); p.rotation.y = ry; g.add(p); add(new T.CircleGeometry(rr, 20), glass, 0, 0, .05, p); add(new T.TorusGeometry(rr, .08, 6, 20), trim, 0, 0, .07, p); };
+    const arch = (px, py, pz, ry) => { win(px, py - .15, pz, ry, .9, 1); const a = add(new T.CircleGeometry(.45, 14, 0, Math.PI), glass, px, py + .46, pz + (ry ? -.1 : .1), g); a.rotation.y = ry; };
+    // первый этаж: витрина, эркер, круглые или арочные окна
+    if (o.cafe || ['Магазин', 'Подарки', 'Пекарня', 'Книги'].includes(o.name)) { for (const px of [-w * .31, w * .31]) win(px, 1.5, f + .04, 0, w * .3, 2); box(w, .3, .25, trim, 0, 2.75, f + .1, g); }
+    else if (v === 0) { box(1.9, 2, .7, wall, -w * .3, 1.5, f + .3, g); win(-w * .3, 1.6, f + .68, 0, 1.4, 1.3); box(2.1, .2, .95, roofM, -w * .3, 2.6, f + .35, g); win(w * .31, 1.65, f + .04, 0); }
+    else if (v === 1) for (const px of [-w * .33, w * .33]) round(px, 1.75, f + .04, 0, .62);
+    else if (v === 2) for (const px of [-w * .31, w * .31]) arch(px, 1.7, f + .04, 0);
+    else for (const px of [-w * .36, -w * .22, w * .22, w * .36]) win(px, 1.65, f + .04, 0, .6, 1.5);
+    // верхние этажи
+    for (let y = h - .9, floor = 0; y > 2.9 && floor < 2; y -= 2.1, floor++) {
+      if (v === 0) for (const px of [-w * .28, w * .28]) win(px, y, f + .04, 0, 1.4, 1.1);
+      else if (v === 1) for (const px of [-w * .3, 0, w * .3]) win(px, y, f + .04, 0, .7, 1.25);
+      else if (v === 2) { win(0, y, f + .04, 0, w * .42, 1.15); for (const s of [-1, 1]) round(s * w * .37, y, f + .04, 0, .38); }
+      else for (const px of [-w * .3, w * .3]) arch(px, y, f + .04, 0); }
+    // боковые и задняя стены
+    for (const s of [-1, 1]) { const sx = s * (w / 2 + .04), ry = s * Math.PI / 2; if (v % 2) { round(sx, h * .62, 0, ry, .55); win(sx, 1.6, s * d * .24, ry, .8, 1.1); } else { win(sx, 1.7, -d * .18 * s, ry, 1.5, 1.2); if (h > 4) win(sx, h - .9, d * .2 * s, ry, .8, 1); } }
+    if (v < 2) win(w * .2, h - 1, -f - .04, Math.PI); else round(-w * .2, h * .6, -f - .04, Math.PI, .5);
     box(1.5, 2.45, .1, trim, 0, 1.22, f + .05, g); box(1.2, 2.25, .14, TM('wood', o.door), 0, 1.13, f + .08, g); add(new T.SphereGeometry(.09, 8, 8), gold, .4, 1.1, f + .2, g);
     kit('wreath-decorated', 0, f + .26, .7, 0, g).position.y += 1.4;
     for (let i = 0; i < 12; i++) box(.24, .09, 1.05, i % 2 ? snow : M(o.awning), -1.32 + i * .24, 2.72, f + .5, g).rotation.x = .38;
     if (o.balcony) { box(w * .8, .14, .8, trim, 0, h - 1.75, f + .4, g); box(w * .8, .09, .09, iron, 0, h - 1, f + .76, g); for (let i = 0; i <= 14; i++) box(.06, .75, .06, iron, -w * .4 + i * w * .8 / 14, h - 1.36, f + .76, g); }
+    const a = o.ry || 0, world = (lx, lz) => [x + lx * Math.cos(a) + lz * Math.sin(a), z - lx * Math.sin(a) + lz * Math.cos(a)];
+    for (const s of [-1.2, 1.2]) { const [cx, cz] = world(s, f + .45); solidCircles.push({ x: cx, z: cz, r: .22 }); }
     sign(o.name, Math.min(w * .62, 4), 0, h + .42, f + .12, g);
     const n = OW_TOWN.findIndex(t => t[1] === x && t[2] === z), paint = M(['#2f6b4f', '#8c3444', '#33526e', '#b98a3a'][Math.max(n, 0) % 4]);
-    if (n % 2 === 0) for (const px of [-w * .31, w * .31]) for (const s of [-1, 1]) box(.26, 1.4, .08, paint, px + s * .82, h - .9, f + .08, g);
-    if (n % 3 === 1) for (const px of [-w * .31, w * .31]) { box(1.4, .22, .3, paint, px, h - 1.72, f + .28, g); for (let i = -2; i <= 2; i++) add(new T.SphereGeometry(.12, 7, 5), M(i % 2 ? '#d7263d' : '#2f8a55'), px + i * .25, h - 1.52, f + .3, g); }
-    if (n % 3 === 0) { box(1.3, 1, 1.2, wall, -w * .24, h + rise * .55, f * .45, g); box(1.55, .16, 1.45, snow, -w * .24, h + rise * .55 + .56, f * .45, g); box(.7, .55, .08, glass, -w * .24, h + rise * .55, f * .45 + .62, g); }
+    if (n % 4 === 0) for (const px of [-w * .31, w * .31]) for (const s of [-1, 1]) box(.26, 1.4, .08, paint, px + s * .82, h - .9, f + .08, g);
+    if (n % 4 === 3) for (const px of [-w * .31, w * .31]) { box(1.4, .22, .3, paint, px, h - 1.72, f + .28, g); for (let i = -2; i <= 2; i++) add(new T.SphereGeometry(.12, 7, 5), M(i % 2 ? '#d7263d' : '#2f8a55'), px + i * .25, h - 1.52, f + .3, g); }
+    if (n % 4 === 1 && o.name !== 'Отель «Снежный»') { box(1.3, 1, 1.2, wall, -w * .24, h + rise * .55, f * .45, g); box(1.55, .16, 1.45, snow, -w * .24, h + rise * .55 + .56, f * .45, g); box(.7, .55, .08, glass, -w * .24, h + rise * .55, f * .45 + .62, g); }
     if (o.name === 'Ратуша' || o.name === 'Библиотека') for (const px of [-w * .46, -w * .17, w * .17, w * .46]) cyl(.17, .2, h, trim, px, h / 2, f + .45, g);
-    add(new T.TorusGeometry(.34, .07, 8, 20), trim, 0, h + rise * .5 + .25, f + .06, g);
-    wire(22, k => [-w / 2 + k * w, h - .08 - Math.abs(Math.sin(k * 14)) * .15, f + .18], g);
+        wire(22, k => [-w / 2 + k * w, h - .08 - Math.abs(Math.sin(k * 14)) * .15, f + .18], g);
     for (const s of [-1, 1]) { cyl(.3, .24, .5, TM('wood', '#8a5a35'), s * 1.2, .25, f + .45, g); kit('tree-snow-a', s * 1.2, f + .45, .85, 0, g).position.y += .45; }
     return g;
   };
@@ -129,18 +147,19 @@ window.owSquare = ({ scene, solids, solidRects, solidCircles }) => {
     for (const s of [-1, 1]) { for (let t = .5; t < w; t++) if (free(x - w / 2 + t, z + s * d / 2)) box(1, .12, .18, curb, x - w / 2 + t, .06, z + s * d / 2);
       for (let t = .5; t < d; t++) if (free(x + s * w / 2, z - d / 2 + t)) box(.18, .12, 1, curb, x + s * w / 2, .06, z - d / 2 + t); } });
   // каток
+  { const n0 = root.children.length, c0 = solidCircles.length;
   const ic = document.createElement('canvas'); ic.width = ic.height = 512; const ix = ic.getContext('2d'); const gr = ix.createLinearGradient(0, 0, 512, 512); gr.addColorStop(0, '#d8f4ff'); gr.addColorStop(.5, '#9fd6f2'); gr.addColorStop(1, '#c9ecfc'); ix.fillStyle = gr; ix.fillRect(0, 0, 512, 512);
   for (let i = 0; i < 160; i++) { ix.strokeStyle = `rgba(255,255,255,${.2 + rnd() * .5})`; ix.beginPath(); ix.arc(rnd() * 512, rnd() * 512, 20 + rnd() * 90, rnd() * 6, rnd() * 6 + 1); ix.stroke(); }
   const ice = new T.Shape(); ice.moveTo(-3, -7); for (const [cx, cy, a] of [[3, -4, -1], [3, 4, 0], [-3, 4, 1], [-3, -4, 2]]) ice.absarc(cx, cy, 3, a * Math.PI / 2, (a + 1) * Math.PI / 2);
   const ig = new T.ShapeGeometry(ice, 10), iu = ig.attributes.uv; for (let k = 0; k < iu.count; k++) iu.setXY(k, (iu.getX(k) + 6) / 12, (iu.getY(k) + 7) / 14);
   add(ig, M('#ffffff', { map: new T.CanvasTexture(ic), metalness: .35, roughness: .08 }), -25, .06, 0).rotation.x = -Math.PI / 2;
   const rim = ice.getSpacedPoints(64), wood = TM('wood', '#8a5333');
-  rim.slice(0, -1).forEach((a, i) => { const x = -25 + a.x, z = -a.y; if (x > -20 && Math.abs(z) < 1.8) return; box(.16, .95, .16, wood, x, .47, z); const b = rim[i + 1], len = Math.hypot(b.x - a.x, b.y - a.y), ry = Math.atan2(b.y - a.y, b.x - a.x);
+  rim.slice(0, -1).forEach((a, i) => { const x = -25 + a.x, z = -a.y; if (x > -20 && Math.abs(z) < 2) return; box(.16, .95, .16, wood, x, .47, z); const b = rim[i + 1], len = Math.hypot(b.x - a.x, b.y - a.y), ry = Math.atan2(b.y - a.y, b.x - a.x);
     for (const [y, h, mt] of [[.55, .28, wood], [.98, .08, snow]]) box(len, h, .12, mt, (x - 25 + b.x) / 2, y, (z - b.y) / 2).rotation.y = ry; if (i % 5 === 0) round(x, z, .5); else round(x, z, .35); });
   for (const [x, z] of [[-31.5, -7.5], [-18.5, -7.5], [-31.5, 7.5], [-18.5, 7.5]]) { cyl(.09, .13, 3.4, iron, x, 1.7, z); add(new T.SphereGeometry(.28, 10, 8), lit('#ffe3a0'), x, 3.55, z); kit('tree-decorated-snow', x, z + (z > 0 ? 1.2 : -1.2), 1.8); round(x, z, .25); }
   for (const z of [-7.5, 7.5]) wire(30, k => [-31.5 + 13 * k, 3.35 - Math.sin(k * Math.PI) * .7, z]);
-  for (const z of [-4, 4]) { for (const o of [-.22, .02, .26]) box(.2, .07, 2, wood, -17.2 + o, .55, z); box(.08, .5, 2, wood, -16.75, 1, z); for (const e of [-.85, .85]) box(.6, .55, .08, iron, -17.2, .27, z + e); drift(-16.4, z + 1.6, .45); round(-17.1, z, .7); }
   
+  for (const o of root.children.slice(n0)) { o.position.x -= 5; o.position.z += 13; } for (const o of solidCircles.slice(c0)) { o.x -= 5; o.z += 13; } }
   // дом игрока: крыльцо и участок
   const stone = TM('stone', '#8b8a95'), planks = TM('wood', '#a8683f');
   box(4.4, .22, 1.8, planks, 0, .11, 45.6); box(2.4, .12, .6, stone, 0, .06, 44.5); box(4.6, .16, 2.1, snow, 0, 3.05, 45.5).rotation.x = -.12;
