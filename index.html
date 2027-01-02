@@ -4688,7 +4688,7 @@ function owDsSync() {
     const on = window.owDsWanted = owDsOn();
     if (window.owDS) window.owDS.apply(on);
     else if (on && !document.getElementById('ow-ds-js')) {
-      const s = document.createElement('script'); s.id = 'ow-ds-js'; s.src = '/ds/theme.js?v=11';
+      const s = document.createElement('script'); s.id = 'ow-ds-js'; s.src = '/ds/theme.js?v=12';
       s.onerror = () => s.remove();
       document.head.appendChild(s);
     }
