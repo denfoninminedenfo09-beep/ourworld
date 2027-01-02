@@ -36,3 +36,31 @@ html[data-ds="2"] .lab-h::after{
   border-radius:var(--ds-radius-pill);
   font:600 var(--ds-text-s) var(--ds-font);
 }
+
+/* Spatial Living: семантика, типографика, материалы, движение */
+html:root[data-ds="2"]{
+  --ds-accent-town:#2F6F68; --ds-accent-wardrobe:#1F6674; --ds-accent-journal:#2F5F96;
+  --ds-accent-game:#9A5B12; --ds-success:#3F6B39; --ds-warning:#8A5A00; --ds-danger:#A8322A; --ds-info:#2F5F96; --ds-star:#FFC62E;
+  --ds-leading-tight:1.2; --ds-leading:1.45; --ds-weight-body:500; --ds-weight-strong:700;
+  --ds-glass:color-mix(in srgb,var(--ds-surface) 82%,transparent); --ds-blur:16px;
+  --ds-edge:color-mix(in srgb,var(--ds-border) 70%,#fff);
+  --ds-shadow-1:0 1px 2px rgba(45,35,25,.10),0 6px 18px rgba(45,35,25,.08);
+  --ds-shadow-2:0 18px 44px rgba(45,35,25,.18); --ds-glow:0 0 0 transparent;
+  --ds-fast:.14s; --ds-slow:.32s; --ds-ease:cubic-bezier(.2,.8,.2,1); --ds-press:.97;
+  --ds-z-home:5; --ds-z-modal:3000;
+}
+/* Тёмная тема следует старой настройке (dark, nydark): второго переключателя нет */
+html:root[data-ds="2"][data-theme$="dark"]{
+  --ds-bg:#12161F; --ds-surface:#1C2230; --ds-surface-2:#252D3E;
+  --ds-text:#F2F0EB; --ds-text-muted:#B4BAC8; --ds-border:#343E54; --ds-wood:#6F7890;
+  --ds-edge:#3E4963; --ds-on-accent:#11151D;
+  --ds-accent-home:#E49374; --ds-accent-town:#7CC4BA; --ds-accent-wardrobe:#72C0D0; --ds-accent-journal:#8DB4EA; --ds-accent-game:#E5B567;
+  --ds-shadow-1:0 8px 22px rgba(0,0,0,.40); --ds-shadow-2:0 20px 50px rgba(0,0,0,.55);
+  --ds-glow:0 0 18px color-mix(in srgb,var(--ds-accent) 28%,transparent);
+  color-scheme:dark;
+}
+
+/* Apple-стиль для всего приложения */
+html:root[data-ds="2"]{--ds-bg:#F2F2F7;--ds-surface:#fff;--ds-surface-2:#E9E9EF;--ds-text:#000;--ds-text-muted:#5B5B62;--ds-border:#D4D4DA;--ds-edge:transparent;--ds-glass:var(--ds-surface);
+--ds-accent-home:#007AFF;--ds-accent-town:#007AFF;--ds-accent-wardrobe:#007AFF;--ds-accent-journal:#007AFF;--ds-on-accent:#fff;--ds-font:-apple-system,BlinkMacSystemFont,"SF Pro Display",system-ui,sans-serif}
+html:root[data-ds="2"][data-theme$="dark"]{--ds-bg:#000;--ds-surface:#1C1C1E;--ds-surface-2:#2C2C2E;--ds-text:#fff;--ds-text-muted:#AEAEB2;--ds-border:#38383A;--ds-accent-home:#0A84FF;--ds-accent-town:#0A84FF;--ds-accent-wardrobe:#0A84FF;--ds-accent-journal:#0A84FF;--ds-on-accent:#fff}

@@ -1,7 +1,7 @@
 /* OUR WORLD DS 2.0 — Theme Provider, этапы 2–3.
    Старые настройки темы, шрифта и акцента не читает и не меняет. */
 (() => {
-  const V = '7', KEY = 'ow-ds2-theme';
+  const V = '9', KEY = 'ow-ds2-theme';
   const THEMES = [['milk', 'Молочная'], ['stone', 'Серый камень'], ['wood', 'Тёплое дерево']];
   const root = document.documentElement;
   let links = [], observer = null, oldColor = null;
@@ -36,6 +36,7 @@
     <section class="ds-card"><h2>Список и прогресс</h2>
       <div class="ds-item"><i data-lucide="house"></i><span>Дом</span><i data-lucide="chevron-right"></i></div>
       <div class="ds-item"><i data-lucide="gift"></i><span>Подарки</span><span class="ds-badge" style="flex:none">скоро</span></div>
+      <div class="ds-segment"><button type="button" class="ds-tab" aria-selected="true">День</button><button type="button" class="ds-tab" aria-selected="false">Неделя</button></div><div class="ds-row"><span class="ds-avatar"></span><span class="ds-spinner"></span></div><div class="ds-skeleton"></div><div class="ds-empty">Здесь пока пусто</div>
       <progress class="ds-progress" max="100" value="60" aria-label="Пример прогресса"></progress></section>`;
 
   const closeDemo = () => document.querySelector('.ds-screen')?.remove();
@@ -108,6 +109,7 @@
         if (!observer) {
           observer = new MutationObserver(refresh);
           observer.observe(document.body, { childList: true, subtree: true });
+          observer.observe(root, { attributes: true, attributeFilter: ['data-theme'] });
           if (meta()) observer.observe(meta(), { attributes: true });
         }
         loadHome();
