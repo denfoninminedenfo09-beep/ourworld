@@ -9530,5 +9530,29 @@ new MutationObserver(sync).observe(view,{childList:true,subtree:true});sync();
 OW_FEATURES.push({ id: 'newworld-v9', title: 'Новый мир без старой комнаты', desc: 'Справка: вход в 3D ведёт сразу в городок', def: 'test', re: /^$^/ }); RELEASES.push({ v: '2027-01-02-direct', t: 'Сразу в городок', f: 'newworld', items: ['🚪 Вход в 3D-мир ведёт сразу в новый городок', '⛸ Коньки, качели и турник', '📍 Искорки за открытые места'] });
 </script>
 <script>OW_FEATURES.push({ id: 'newworld-v10', title: 'Новый мир: персонажи и фасады', desc: 'Справка об изменениях нового мира', def: 'test', re: /^$^/ }); RELEASES.push({ v: '2027-01-02-people', t: 'Новые персонажи', f: 'newworld', items: ['🧍 Новая модель персонажей и одежды', '🏠 Ровные фасады и новая беседка', '🐦 Прохожие, дым из труб и птицы'] });</script>
+<script id="ow-closed">
+/* Техническое обслуживание. Открыть для всех: заменить true на false. */
+(() => {
+  const CLOSED = true;
+  if (!CLOSED) return;
+  let login = false;
+  const box = document.createElement('div');
+  box.style.cssText = 'position:fixed;inset:0;z-index:2147483647;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:32px;text-align:center;color:#fff;font:500 16px/1.5 system-ui;background:linear-gradient(180deg,#102a6e,#5a78c8 60%,#e4bfd6)';
+  box.innerHTML = '<svg width="150" height="130" viewBox="0 0 150 130"><path d="M15 55l25 42 22 8 14 22 14-22 24-10 21-40z" fill="#6d5a72"/><ellipse cx="75" cy="55" rx="62" ry="17" fill="#f4f8ff"/><path d="M55 55V32l18-16 18 16v23z" fill="#c9775a"/><rect x="67" y="38" width="12" height="17" rx="4" fill="#ffd977"/></svg><h1 style="margin:22px 0 8px;font-size:30px">OUR WORLD обновляется</h1><p style="margin:0 0 18px">Технические работы. Скоро вернёмся!</p><button type="button" style="padding:13px 22px;border:0;border-radius:99px;background:#fff;color:#15204a;font:700 15px system-ui"></button>';
+  const btn = box.querySelector('button');
+  document.documentElement.append(box);
+  const user = () => { try { return typeof me !== 'undefined' && me?.email ? me : null; } catch (e) { return null; } };
+  btn.onclick = async () => {
+    if (user()) { await sb.auth.signOut(); location.reload(); }
+    else { login = true; box.style.display = 'none'; }
+  };
+  setInterval(() => {
+    const u = user();
+    const owner = u && owHash(u.email) === OW_OWNER;
+    box.style.display = owner || (login && !u) ? 'none' : 'flex';
+    btn.textContent = u ? 'Выйти из аккаунта' : 'Вход для владельца';
+  }, 300);
+})();
+</script>
 </body>
 </html>
