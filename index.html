@@ -3369,7 +3369,7 @@ function setSit(g, on) {
 }
 
 /* ---------- v7: games, wheel, themes, character v2, chat tools, update ---------- */
-const APP_VER = '2027-01-02-town';
+const APP_VER = '2027-01-02-mountains';
 RELEASES.push({ v: APP_VER, f: 'liquid-glass', items: ['🫧 Полный Liquid Glass: прозрачные панели, кнопки, нижняя навигация, слайдеры и стеклянные окна во всех разделах'] });
 RELEASES.push({ v: APP_VER, f: 'telegram-chat', items: ['💬 Чаты переработаны под Telegram: список диалогов, поиск, фильтры, полноэкранный чат, пузыри сообщений и нижний composer'] });
 RELEASES.push({ v: APP_VER, f: 'updates-install', items: ['🔄 Обновление можно проверить и установить из Лаборатории обновлений без ручной очистки кеша'] });
@@ -9523,5 +9523,6 @@ new MutationObserver(sync).observe(view,{childList:true,subtree:true});sync();
 <script>OW_FEATURES.push({ id: 'newworld', title: 'Новый открытый мир', desc: 'Дверь на улицу открывает новый 3D-мир', def: 'test', re: /^$^/ }); RELEASES.push({ v: '2027-01-02-world', t: 'Новый открытый мир', f: 'newworld', items: ['🌍 Новый зимний городок на новом движке'] });</script>
 <script>OW_FEATURES.push({ id: 'newworld-controls', title: 'Новый мир: управление и графика', desc: 'Разведены кнопки, быстрее ходьба и бег, всегда высокое качество', def: 'test', re: /^$^/ }); RELEASES.push({ v: '2027-01-02-controls', t: 'Управление в новом мире', f: 'newworld', items: ['🏃 Ходьба и бег стали быстрее', '👋 Удобные кнопки танца и приветствия', '✨ Всегда высокое качество графики'] });</script>
 <script>OW_FEATURES.push({ id: 'newworld-v6', title: 'Новый мир: дом, каток и карты', desc: 'Справка об изменениях нового мира', def: 'test', re: /^$^/ }); RELEASES.push({ v: '2027-01-02-town', t: 'Городок стал красивее', f: 'newworld', items: ['🏡 Новый дом в конце жилой улицы и обновлённый каток', '🗺 Подробные карта и мини-карта', '💬 Диалоги внизу экрана, плавнее движение и камера'] });</script>
+<script>OW_FEATURES.push({ id: 'newworld-v7', title: 'Новый мир: дороги, горы, кафе', desc: 'Справка об изменениях нового мира', def: 'test', re: /^$^/ }); RELEASES.push({ v: '2027-01-02-mountains', t: 'Горы и новые улицы', f: 'newworld', items: ['🏔 Горы и леса вокруг городка', '🛣 Новые дорожки, парк и разные фасады', '☕ Обновлённое кафе внутри'] });</script>
 </body>
 </html>
