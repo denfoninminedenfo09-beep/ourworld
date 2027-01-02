@@ -191,11 +191,12 @@ function createWorld(scene) {
   for (const [x,z,q] of OW_BENCHES) {
     for (const o of [-.24,0,.24]) put('box','#a86a40',x+o,.55,z,.2,.07,2.1); for (const y of [.86,1.12]) put('box','#8a5333',x+q*.4,y,z,.07,.18,2.1);
     for (const e of [-.9,.9]) { put('box','#2b2f3d',x,.27,z+e,.7,.54,.09); put('box','#2b2f3d',x+q*.4,.65,z+e,.09,1.2,.09); } solid(x,z,.8,2.1,1.1); }
-  const fir = (x,z,s=1) => { if (inside(x,z,2) || DATA.roads.some(([a,b,w,d]) => Math.abs(x-a)<w/2+1.2 && Math.abs(z-b)<d/2+1.2) || (x>-50 && x<-11 && z>-24 && z<33) || (Math.abs(x)<5 && z>-105 && z<50)) return; put('cyl','#6e4b39',x,.6*s,z,.4*s,1.2*s,.4*s); [[2.5,1.7,1.8,'#2f7a62'],[1.9,1.5,2.6,'#3c9276'],[1.2,1.1,3.35,'#eef6ff']].forEach(([w,h,y,c]) => put('cone',c,x,y*s,z,w*s,h*s,w*s)); round(x,z,.35*s); };
+  const fir = (x,z,s=1) => { if (inside(x,z,2) || DATA.roads.some(([a,b,w,d]) => Math.abs(x-a)<w/2+1.2 && Math.abs(z-b)<d/2+1.2) || (x>-50 && x<-11 && z>-24 && z<33) || (Math.abs(x)<5 && z>-105 && z<50)) return; put('cyl','#6e4b39',x,.6*s,z,.4*s,1.2*s,.4*s); [[2.5,1.7,1.8,'#2f7a62'],[1.9,1.5,2.6,'#3c9276'],[1.2,1.1,3.35,'#eef6ff']].forEach(([w,h,y,c]) => put('cone',c,x,y*s,z,w*s,h*s,w*s)); circles.push({ x, z, r: .35*s, cr: 1.2*s, top: 4*s }); };
   
-  for (let z=-24;z<=33;z+=2.4) { fir(59.5,z); fir(-59.5,z); }
-  for (let x=-57;x<=57;x+=2.6) fir(x,-102-(Math.abs(x)%2));
-  for (let x=9;x<=38;x+=3.4) for (let z=-49;z<=-29;z+=3.4) if (!((x>19&&x<33&&z<-38) || DATA.roads.some(([rx,rz,w,dp]) => Math.abs(x-rx)<w/2+1.4 && Math.abs(z-rz)<dp/2+1.4))) fir(x+(z%1),z,.9);
+  { let n = 5; const r = () => (n = n * 16807 % 2147483647) / 2147483647, keep = [[18,-20],[24,16],[20,-45],[-44,-24]];
+    for (const [x0,x1,z0,z1,count] of [[16,45,-95,-56,34],[-55,-18,-95,-56,40],[18,45,12,53,30],[-55,-24,37,54,20],[20,45,-48,-18,18]]) {
+      const got = []; for (let i = 0; i < count * 6 && got.length < count; i++) { const x = x0 + r()*(x1-x0), z = z0 + r()*(z1-z0);
+        if (got.some(([a,c]) => Math.hypot(a-x,c-z) < 2.8) || keep.some(([a,c]) => Math.hypot(a-x,c-z) < 3.5)) continue; got.push([x,z]); fir(x,z,.55+r()*.5); } } }
 
   put('cyl','#b9b4cc',-27,.35,25,4.4,.7,4.4); put('cyl','#5fb4d6',-27,.72,25,3.8,.08,3.8); put('cyl','#b9b4cc',-27,1.3,25,.6,1.4,.6); round(-27,25,2.3);
   put('cyl','#d8d2ea',-45.5,.1,-3,5,.2,5); for (let i=0;i<6;i++) { const x=-45.5+Math.cos(i*1.047)*2.2, z=-3+Math.sin(i*1.047)*2.2; put('cyl','#f7f1e6',x,1.5,z,.22,3,.22); round(x,z,.15); } put('cone','#6b5a9e',-45.5,3.8,-3,5.8,1.6,5.8);
@@ -204,8 +205,6 @@ function createWorld(scene) {
   for (const x of [-34,-31]) { put('box','#d9554f',x,2.4,-16,2.4,.16,.16); for (const s of [-1,1]) { put('box','#d9554f',x+s*1.2,1.2,-16,.16,2.4,.16); round(x+s*1.2,-16,.15); } put('box','#ffd257',x,.6,-16,.8,.1,.4); for (const s of [-.35,.35]) put('box','#445',x+s,1.5,-16,.04,1.8,.04); }
   for (const x of [-28,-26.4]) { put('cyl','#3f6fb0',x,1.1,-17,.12,2.2,.12); round(x,-17,.12); } put('box','#c9cbd0',-27.2,2.2,-17,1.7,.08,.08);
 
-  for (const z of [-108,57]) { for (let x=-61;x<=61;x+=2.6) put('box','#a87a5a',x,.5,z,.18,1,.18); put('box','#a87a5a',0,.75,z,122,.1,.1); }
-  for (const x of [-61,61]) { for (let z=-108;z<=57;z+=2.6) put('box','#a87a5a',x,.5,z,.18,1,.18); put('box','#a87a5a',x,.75,-25.5,.1,.1,165); }
 
   for (const { kind, color, list } of batches.values()) {
     const im = new THREE.InstancedMesh(geos[kind], mat(color), list.length);
@@ -228,19 +227,21 @@ function createWorld(scene) {
       const dx = p.x - c.x, dz = p.z - c.z, d = Math.hypot(dx, dz), min = R + c.r;
       if (d < min && d > 0) { p.x = c.x + dx / d * min; p.z = c.z + dz / d * min; }
     }
-    p.x = Math.max(-60, Math.min(60, p.x)); p.z = Math.max(-100, Math.min(55, p.z));
+    p.x = Math.max(-56, Math.min(46, p.x)); p.z = Math.max(-96, Math.min(55, p.z));
   }
-  const hidden = v => boxes.some(b => v.x > b.x0 - .3 && v.x < b.x1 + .3 && v.z > b.z0 - .3 && v.z < b.z1 + .3 && v.y < b.h + 2);
+  const hidden = v => circles.some(c => c.top && v.y < c.top && Math.hypot(v.x - c.x, v.z - c.z) < c.cr);
   return { collide, hidden, circles };
 }
 
 /* ---------- площадь и здания + склейка мешей по материалам ---------- */
+const occluders = [];
 function addTown(scene, circles) {
+  const solids = [];
   window.THREE = THREE;
   const before = scene.children.length;
-  window.owSquare({ scene, solids: [], solidRects: [], solidCircles: circles });
+  window.owSquare({ scene, solids, solidRects: [], solidCircles: circles });
   scene.updateMatrixWorld(true);
-  const groups = new Map(), used = [];
+  const groups = new Map(), used = [], owned = new Map(solids.map(o => [o, new Map()]));
   for (const top of scene.children.slice(before)) top.traverse(m => {
     if (!m.isMesh || Object.hasOwn(m, 'onBeforeRender')) return;
     const mt = m.material, g = m.geometry.index ? m.geometry.toNonIndexed() : m.geometry.clone();
@@ -248,27 +249,40 @@ function addTown(scene, circles) {
     if (mt.vertexColors) { const c = g.attributes.color, f = new Float32Array(c.count * 3); for (let i = 0; i < c.count; i++) f.set([c.getX(i) ** 2.2, c.getY(i) ** 2.2, c.getZ(i) ** 2.2], i * 3); g.setAttribute('color', new THREE.BufferAttribute(f, 3)); }
     if (mt.map) mt.map.colorSpace = THREE.SRGBColorSpace;
     g.clearGroups(); g.applyMatrix4(m.matrixWorld);
-    if (!groups.has(mt)) groups.set(mt, []); groups.get(mt).push(g); used.push(m);
+    const into = owned.get(top) || groups;
+    if (!into.has(mt)) into.set(mt, []); into.get(mt).push(g); used.push(m);
   });
   used.forEach(m => m.removeFromParent());
   for (const [mt, list] of groups) { const o = new THREE.Mesh(merge(list), mt); o.castShadow = !(mt.emissiveIntensity > .5 && mt.emissive?.getHex()); o.receiveShadow = true; scene.add(o); }
+  for (const map of owned.values()) { const box = new THREE.Box3(), mats = [];
+    for (const [mt, list] of map) { const glows = mt.emissiveIntensity > .5 && mt.emissive?.getHex(), own = glows ? mt : mt.clone(), o = new THREE.Mesh(merge(list), own);
+      o.castShadow = !glows; o.receiveShadow = true; scene.add(o); o.geometry.computeBoundingBox?.(); box.union(o.geometry.boundingBox); if (!glows) mats.push(own); }
+    occluders.push({ box, mats, a: 1 }); }
   scene.traverse(o => { if (o.isPointLight) o.intensity = 30; });
 }
 
 function addNature(scene) {
   const d = new THREE.Object3D(); let seed = 11; const r = () => (seed = seed * 16807 % 2147483647) / 2147483647;
-  const many = (geo, color, list, fog = true) => { const im = new THREE.InstancedMesh(geo, new THREE.MeshStandardMaterial({ color, roughness: .9, flatShading: true, fog }), list.length);
+  const many = (geo, color, list) => { const im = new THREE.InstancedMesh(geo, new THREE.MeshStandardMaterial({ color, roughness: .95, flatShading: true }), list.length);
     list.forEach(([x, y, z, sx, sy, sz, ry = 0], i) => { d.position.set(x, y, z); d.scale.set(sx, sy, sz); d.rotation.set(0, ry, 0); d.updateMatrix(); im.setMatrixAt(i, d.matrix); }); im.frustumCulled = false; scene.add(im); };
-  const peaks = [], caps = [];
-  for (let i = 0; i < 30; i++) { const a = i / 30 * 6.283, R = 150 + r() * 40, h = 35 + r() * 40, w = 32 + r() * 22, x = Math.cos(a) * R, z = -26 + Math.sin(a) * R, t = r() * 6; peaks.push([x, h / 2, z, w, h, w, t]); caps.push([x, h * .82, z, w * .37, h * .36, w * .37, t]); }
-  const cone = new THREE.ConeGeometry(1, 1, 7); many(cone, '#6f7fa8', peaks, false); many(cone, '#eef3ff', caps, false);
-  const outside = () => { for (;;) { const x = r() * 220 - 110, z = r() * 240 - 150; if (Math.abs(x) > 63 || z < -111 || z > 60) return [x, z]; } };
-  const trunk = [], low = [], top = [], hills = [], rocks = [];
-  for (let i = 0; i < 520; i++) { const [x, z] = outside(), s = .8 + r() * 1.4; trunk.push([x, .6 * s, z, s, s, s]); low.push([x, 2.1 * s, z, 1.4 * s, 2.6 * s, 1.4 * s, r() * 6]); top.push([x, 3.5 * s, z, .9 * s, 1.9 * s, .9 * s]); }
-  for (let i = 0; i < 40; i++) { const [x, z] = outside(); hills.push([x * 1.15, -1, z * 1.1, 7 + r() * 9, 3 + r() * 4, 7 + r() * 9]); }
-  for (let i = 0; i < 70; i++) { const [x, z] = outside(), s = .7 + r() * 2.2; rocks.push([x, s * .3, z, s, s * .8, s, r() * 6]); }
-  many(new THREE.CylinderGeometry(.18, .26, 1.2, 6), '#5d4334', trunk); many(cone, '#25594a', low); many(cone, '#d9e9ee', top);
-  many(new THREE.SphereGeometry(1, 12, 8), '#e6eefb', hills); many(new THREE.DodecahedronGeometry(1, 0), '#737b8c', rocks);
+  const N = (x, z) => { const i = Math.floor(x), j = Math.floor(z), f = x - i, g = z - j, h = (a, b) => { const v = Math.sin(a * 127.1 + b * 311.7) * 43758.5; return v - Math.floor(v); }, u = f*f*(3-2*f), w = g*g*(3-2*g);
+    return (h(i,j)*(1-u) + h(i+1,j)*u)*(1-w) + (h(i,j+1)*(1-u) + h(i+1,j+1)*u)*w; };
+  const A = 128, B = 20, pos = [], col = [], idx = [], c = new THREE.Color();
+  for (let j = 0; j <= B; j++) for (let i = 0; i <= A; i++) { const a = (i % A) / A * 6.2832, k = j / B, R = 82 + k * 190, x = Math.cos(a) * R * .92, z = -21 + Math.sin(a) * R * 1.12;
+    const ramp = Math.min(1, Math.max(0, (k - .12) / .45)), ridge = N(x/46, z/46) ** 2 * 62 + N(x/19, z/19) * 13 + N(x/7, z/7) * 4;
+    const y = ramp * ramp * ridge * (k > .9 ? (1 - k) * 10 : 1) - .4; pos.push(x, y, z);
+    c.set(y > 24 + N(x/9, z/9) * 12 ? '#f3f6ff' : y > 11 + N(x/6, z/6) * 8 ? '#77809a' : y > 3 ? '#b9c7d8' : '#dfe8f8'); col.push(c.r, c.g, c.b);
+    if (i < A && j < B) { const q = j * (A+1) + i; idx.push(q, q+A+1, q+1, q+1, q+A+1, q+A+2); } }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3)); g.setIndex(idx); g.computeVertexNormals();
+  scene.add(new THREE.Mesh(g, new THREE.MeshStandardMaterial({ vertexColors: true, flatShading: true, roughness: 1, side: THREE.DoubleSide })));
+  const trunk = [], low = [], top = [], rocks = [];
+  const spot = () => { for (;;) { const x = r() * 180 - 95, z = r() * 220 - 140; if (x < -58 || x > 48 || z < -99 || z > 58) return [x, z]; } };
+  for (let i = 0; i < 90; i++) { const [cx, cz] = spot(), n = 3 + Math.floor(r() * 9);
+    for (let k = 0; k < n; k++) { const x = cx + (r() - .5) * 11, z = cz + (r() - .5) * 11; if (x > -58 && x < 48 && z > -99 && z < 58) continue; const s = .5 + r() * r() * .9, w = .8 + r() * .5;
+      trunk.push([x, .6*s, z, s, s, s]); low.push([x, 2.1*s, z, 1.3*s*w, 2.6*s, 1.3*s*w, r()*6]); top.push([x, 3.4*s, z, .85*s*w, 1.8*s, .85*s*w, r()*6]); } }
+  for (let i = 0; i < 40; i++) { const [x, z] = spot(), s = .4 + r() * 1.3; rocks.push([x, s*.2, z, s, s*.7, s*1.3, r()*6]); }
+  const cone = new THREE.ConeGeometry(1, 1, 8);
+  many(new THREE.CylinderGeometry(.18, .26, 1.2, 6), '#5d4334', trunk); many(cone, '#2c5d4f', low); many(cone, '#cfe2e6', top); many(new THREE.DodecahedronGeometry(1, 0), '#737b8c', rocks);
 }
 
 /* ---------- запуск ---------- */
@@ -278,7 +292,7 @@ async function mountWorld(container, services) {
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   container.append(renderer.domElement);
   const scene = new THREE.Scene();
-  scene.background = new THREE.Color('#8fa8d8'); scene.fog = new THREE.Fog('#8fa8d8', 50, 190);
+  scene.background = new THREE.Color('#8fa8d8'); scene.fog = new THREE.Fog('#8fa8d8', 60, 270);
   const camera = new THREE.PerspectiveCamera(52, 1, .1, 420);
   scene.add(new THREE.HemisphereLight('#cfe0ff', '#7a6a70', 1.5));
   const sun = new THREE.DirectionalLight('#ffd3a1', 2.4);
@@ -365,6 +379,7 @@ async function mountWorld(container, services) {
   const life = window.owLife?.({ THREE, scene, hero, createCharacter, circles: world.circles });
 
   const target = new THREE.Vector3(), want = new THREE.Vector3(), probe = new THREE.Vector3();
+  const ray = new THREE.Ray(), hit = new THREE.Vector3();
   let camD = 6.5; const look = new THREE.Vector3(0, 1.35, 4);
   let last = performance.now(), frames = 0, since = last, sent = 0;
   renderer.setAnimationLoop(now => {
@@ -390,6 +405,9 @@ async function mountWorld(container, services) {
     while (free < dist && !world.hidden(probe.copy(target).addScaledVector(want, free + .2))) free += .2;
     const goalD = Math.min(free, dist); camD += (goalD - camD) * Math.min(1, dt * (goalD < camD ? 18 : 3));
     look.lerp(target, look.distanceTo(target) > 8 ? 1 : Math.min(1, dt * 14)); camera.position.copy(look).addScaledVector(want, camD); camera.lookAt(look);
+    ray.origin.copy(camera.position); ray.direction.copy(look).sub(camera.position).normalize(); const far = camera.position.distanceTo(look);
+    for (const o of occluders) { const blocks = p.x < 150 && ray.intersectBox(o.box, hit) && camera.position.distanceTo(hit) < far - .4, a = o.a + ((blocks ? .22 : 1) - o.a) * Math.min(1, dt * 7);
+      if (Math.abs(a - o.a) < .001) continue; o.a = a; for (const m of o.mats) { m.transparent = a < .98; m.opacity = a; m.depthWrite = a > .6; } }
     sun.position.set(p.x - 9, 15, p.z + 7); sun.target.position.copy(p);
     if (now - sent > 100 && goal) { sent = now; services.sendState({ x: p.x, z: p.z, r: hero.root.rotation.y, v: speed }); }
     renderer.render(scene, camera);
