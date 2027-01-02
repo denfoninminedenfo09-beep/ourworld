@@ -46,8 +46,8 @@ addEventListener('error',function(e){say('Ошибка: '+(e.message||'не за
 addEventListener('unhandledrejection',function(e){say('Ошибка: '+((e.reason&&e.reason.message)||e.reason))});
 setTimeout(function(){if(document.getElementById('info').textContent==='Загрузка…')say('Не запустилось за 15 секунд: проверьте интернет или обновите браузер')},15000);
 </script>
-<script src="/proto/square.js?v=7"></script>
-<script src="/proto/life.js?v=9"></script>
+<script src="/proto/square.js?v=10"></script>
+<script src="/proto/life.js?v=10"></script>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js"}}</script>
 <script type="module">
 const $ = s => document.querySelector(s);
@@ -85,52 +85,71 @@ const ball = r => new THREE.SphereGeometry(r, 24, 18);
 const joint = (parent, x, y, z = 0) => { const g = new THREE.Group(); g.position.set(x, y, z); parent.add(g); return g; };
 
 function createCharacter(a) {
-  const root = new THREE.Group(), hips = joint(root, 0, .82);
-  const torso = joint(hips, 0, 0);
-  mesh(capsule(.25, .28), a.top, torso, 0, .3).scale.z = .78;
-  mesh(new THREE.TorusGeometry(.16, .065, 10, 24), a.scarf, torso, 0, .62).rotation.x = Math.PI / 2;
-  const head = joint(torso, 0, .93);
-  mesh(ball(.31), a.skin, head);
-  const hair = mesh(new THREE.SphereGeometry(.335, 24, 16, 0, Math.PI * 2, 0, Math.PI * .56), a.hair, head, 0, .02, -.02);
-  hair.rotation.x = -.35;
+  const root = new THREE.Group(), hips = joint(root, 0, .92), torso = joint(hips, 0, 0);
+  const dark = c => '#' + new THREE.Color(c).multiplyScalar(.7).getHexString();
+  const tube = (pts, color, parent, sz = 1) => { const m = mesh(new THREE.LatheGeometry(pts.map(([r, y]) => new THREE.Vector2(r, y)), 20), color, parent); m.scale.z = sz; return m; };
+  const box = (w, h, d, c, p, x, y, z) => mesh(new THREE.BoxGeometry(w, h, d), c, p, x, y, z);
+  const hoodie = '#e8e2d8';
+  // торс: худи, куртка с прострочкой, капюшон
+  tube([[0, -.04], [.17, -.02], [.165, .14], [.2, .34], [.215, .46], [.14, .56], [.07, .6], [0, .6]], a.top, torso, .68);
+  for (const y of [.12, .25, .38]) { const t = mesh(new THREE.TorusGeometry(y < .2 ? .168 : .19, .016, 6, 28), dark(a.top), torso, 0, y); t.rotation.x = Math.PI / 2; t.scale.y = .68; }
+  box(.11, .5, .03, hoodie, torso, 0, .28, .132); box(.012, .48, .012, '#8a8a8a', torso, 0, .28, .152);
+  mesh(ball(.13), hoodie, torso, 0, .54, -.11).scale.set(1.25, .75, .8);
+  mesh(new THREE.TorusGeometry(.085, .035, 8, 20), hoodie, torso, 0, .59).rotation.x = Math.PI / 2;
+  mesh(new THREE.CylinderGeometry(.055, .065, .11, 12), a.skin, torso, 0, .65);
+  // голова и лицо
+  const head = joint(torso, 0, .82);
+  mesh(ball(.165), a.skin, head).scale.set(.92, 1.08, .95);
+  mesh(ball(.1), a.skin, head, 0, -.07, .045).scale.set(1.05, .85, .95);
+  mesh(new THREE.ConeGeometry(.022, .07, 8), a.skin, head, 0, -.015, .162).rotation.x = .25;
+  mesh(capsule(.009, .045), '#a8545a', head, 0, -.08, .138).rotation.z = Math.PI / 2;
   for (const s of [-1, 1]) {
-    mesh(ball(.052), '#ffffff', head, s * .11, 0, .275).scale.z = .5;
-    mesh(ball(.031), '#2a1a14', head, s * .11, 0, .305).scale.z = .5;
-    mesh(ball(.045), '#f29b93', head, s * .18, -.09, .24).scale.z = .35;
+    mesh(ball(.022), '#f7f4f0', head, s * .055, .022, .142).scale.set(1.2, .75, .5);
+    mesh(ball(.011), '#3a2a20', head, s * .055, .022, .155);
+    box(.062, .012, .012, dark(a.hair), head, s * .056, .062, .154).rotation.z = -s * .08;
+    mesh(ball(.035), a.skin, head, s * .155, 0, 0).scale.set(.5, 1, .7);
   }
-  const smile = mesh(new THREE.TorusGeometry(.065, .012, 8, 16, Math.PI), '#9c3d45', head, 0, -.1, .29);
-  smile.rotation.z = Math.PI;
+  mesh(new THREE.SphereGeometry(.178, 24, 16, 0, Math.PI * 2, 0, Math.PI * .5), a.hair, head, 0, .025, -.012).rotation.x = -.45;
+  for (let i = 0; i < 34; i++) { const u = i * 2.4, k = i / 34, y = .17 - k * .09, r = .045 + k * .11, z = Math.cos(u) * r;
+    const lock = mesh(capsule(.028, .05), i % 3 ? a.hair : dark(a.hair), head, Math.sin(u) * r, y - (z < 0 ? k * .09 : 0), z - .01); lock.rotation.set(Math.cos(u) * 1.1, 0, -Math.sin(u) * 1.1); }
+  const style = a.hairStyle || '';
+  if (style === 'long') { mesh(capsule(.13, .24), a.hair, head, 0, -.13, -.09).scale.z = .55; for (const s of [-1, 1]) mesh(capsule(.045, .22), a.hair, head, s * .14, -.12, -.02); }
+  if (style === 'ponytail') mesh(capsule(.06, .24), a.hair, head, 0, -.08, -.21).rotation.x = .45;
+  if (style === 'bun') mesh(ball(.085), a.hair, head, 0, .19, -.07);
+  // ноги: брюки с карманами и кроссовки
+  tube([[0, -.1], [.15, -.08], [.17, .02], [0, .04]], a.pants, hips, .7);
+  if (a.bottom === 'skirt') tube([[.28, -.3], [.17, 0]], a.pants, hips, .8);
   const limbs = [-1, 1].map(s => {
-    const arm = joint(torso, s * .33, .5); arm.rotation.z = s * .1;
-    mesh(capsule(.085, .16), a.top, arm, 0, -.13);
-    const elbow = joint(arm, 0, -.28);
-    mesh(capsule(.072, .14), a.top, elbow, 0, -.1);
-    mesh(ball(.078), a.skin, elbow, 0, -.25);
-    const leg = joint(hips, s * .13, 0);
-    mesh(capsule(.11, .2), a.pants, leg, 0, -.19);
-    const knee = joint(leg, 0, -.39);
-    mesh(capsule(.092, .18), a.pants, knee, 0, -.16);
-    mesh(capsule(.1, .11), a.boots, knee, 0, -.34, .06).rotation.x = Math.PI / 2;
+    const arm = joint(torso, s * .245, .47); arm.rotation.z = s * .1;
+    mesh(capsule(.068, .17), a.top, arm, 0, -.12);
+    const elbow = joint(arm, 0, -.27);
+    mesh(capsule(.058, .16), a.top, elbow, 0, -.1);
+    mesh(new THREE.CylinderGeometry(.052, .052, .05, 12), dark(a.top), elbow, 0, -.22);
+    mesh(ball(.042), a.skin, elbow, 0, -.28).scale.set(.8, 1.25, .65);
+    const leg = joint(hips, s * .095, -.04), skirt = a.bottom === 'skirt', cloth = skirt ? a.skin : a.pants;
+    mesh(capsule(skirt ? .065 : .095, .26), cloth, leg, 0, -.2);
+    if (!skirt) box(.05, .13, .12, dark(a.pants), leg, s * .085, -.24, 0);
+    const knee = joint(leg, 0, -.42);
+    mesh(capsule(skirt ? .058 : .088, .24), cloth, knee, 0, -.18);
+    if (!skirt) mesh(new THREE.CylinderGeometry(.088, .1, .07, 14), dark(a.pants), knee, 0, -.33);
+    mesh(capsule(.075, .11), a.boots, knee, 0, -.39, .045).rotation.x = Math.PI / 2;
+    box(.16, .04, .28, '#f4f1ea', knee, 0, -.44, .045); box(.012, .04, .12, dark(a.pants), knee, s * .075, -.39, .06);
     return { s, arm, elbow, leg, knee };
   });
-  const style = a.hairStyle || '';
-  if (style === 'long') mesh(capsule(.2, .3), a.hair, head, 0, -.18, -.18).scale.z = .55;
-  if (style === 'ponytail') mesh(capsule(.09, .34), a.hair, head, 0, -.14, -.36).rotation.x = .45;
-  if (style === 'bun') mesh(ball(.14), a.hair, head, 0, .3, -.14);
-  if (a.bottom === 'skirt') mesh(new THREE.CylinderGeometry(.24, .4, .36, 18), a.pants, hips, 0, -.1);
   let phase = 0, time = 0;
   function update(dt, speed) {
     time += dt; phase += speed * dt * (3.3 - 1.3 * Math.max(0, Math.min((speed - 3.7) / 3.6, 1)));
     const w = Math.min(speed / 3, 1), run = Math.max(0, Math.min((speed - 3.7) / 3.6, 1));
     for (const l of limbs) {
-      const swing = Math.sin(phase + (l.s > 0 ? Math.PI : 0));
-      l.leg.rotation.x = swing * (.6 + run * .35) * w;
-      l.knee.rotation.x = Math.max(0, Math.cos(phase + (l.s > 0 ? Math.PI : 0) + Math.PI)) * (.7 + run * .7) * w;
-      l.arm.rotation.x = -swing * (.5 + run * .5) * w;
-      l.elbow.rotation.x = -(.15 + run * 1.1);
+      const o = phase + (l.s > 0 ? Math.PI : 0), swing = Math.sin(o);
+      l.leg.rotation.x = -swing * (.55 + run * .4) * w;
+      l.knee.rotation.x = Math.max(0, -Math.cos(o)) * (.8 + run * .9) * w;
+      l.arm.rotation.x = swing * (.4 + run * .6) * w;
+      l.elbow.rotation.x = -(.12 + run * 1.2);
     }
-    torso.rotation.x = run * .22;
-    hips.position.y = .82 + Math.abs(Math.cos(phase)) * .07 * w + Math.sin(time * 2) * .008 * (1 - w);
+    torso.rotation.x = run * .22; torso.rotation.y = Math.sin(phase) * .07 * w;
+    hips.position.y = .92 + Math.abs(Math.cos(phase)) * .05 * w + Math.sin(time * 2) * .006 * (1 - w);
+    head.rotation.y = Math.sin(time * .6) * .12 * (1 - w);
   }
   return { root, update, limbs };
 }
@@ -201,7 +220,6 @@ function createWorld(scene) {
         if (got.some(([a,c]) => Math.hypot(a-x,c-z) < 2.8) || keep.some(([a,c]) => Math.hypot(a-x,c-z) < 3.5)) continue; got.push([x,z]); fir(x,z,.55+r()*.5); } } }
 
   put('cyl','#b9b4cc',-27,.35,25,4.4,.7,4.4); put('cyl','#5fb4d6',-27,.72,25,3.8,.08,3.8); put('cyl','#b9b4cc',-27,1.3,25,.6,1.4,.6); round(-27,25,2.3);
-  put('cyl','#d8d2ea',-45.5,.1,-3,5,.2,5); for (let i=0;i<6;i++) { const x=-45.5+Math.cos(i*1.047)*2.2, z=-3+Math.sin(i*1.047)*2.2; put('cyl','#f7f1e6',x,1.5,z,.22,3,.22); round(x,z,.15); } put('cone','#6b5a9e',-45.5,3.8,-3,5.8,1.6,5.8);
   for (let i=0;i<14;i++) put('box','#e8548a',-52+i,2.4-i*.16,-15,1.05,.2,1.6); solid(-45.5,-15,14,1.8,2.6);
   put('box','#c9a27a',-31,.015,-16,14,.03,8);
   for (const x of [-34,-31]) { put('box','#d9554f',x,2.4,-16,2.4,.16,.16); for (const s of [-1,1]) { put('box','#d9554f',x+s*1.2,1.2,-16,.16,2.4,.16); round(x+s*1.2,-16,.15); } put('box','#ffd257',x,.6,-16,.8,.1,.4); for (const s of [-.35,.35]) put('box','#445',x+s,1.5,-16,.04,1.8,.04); }
@@ -251,6 +269,9 @@ function addTown(scene, circles) {
     if (mt.vertexColors) { const c = g.attributes.color, f = new Float32Array(c.count * 3); for (let i = 0; i < c.count; i++) f.set([c.getX(i) ** 2.2, c.getY(i) ** 2.2, c.getZ(i) ** 2.2], i * 3); g.setAttribute('color', new THREE.BufferAttribute(f, 3)); }
     if (mt.map) mt.map.colorSpace = THREE.SRGBColorSpace;
     g.clearGroups(); g.applyMatrix4(m.matrixWorld);
+    if (mt.map && mt.isMeshStandardMaterial && !mt.userData.keepUV) { const P = g.attributes.position, N = g.attributes.normal, uv = g.attributes.uv;
+      for (let i = 0; i < P.count; i++) { const ax = Math.abs(N.getX(i)), ay = Math.abs(N.getY(i)), az = Math.abs(N.getZ(i));
+        if (ay > .55) uv.setXY(i, P.getX(i) / 2.6, P.getZ(i) / 2.6); else uv.setXY(i, (ax > az ? P.getZ(i) : P.getX(i)) / 2.6, P.getY(i) / 2.6); } }
     const into = owned.get(top) || groups;
     if (!into.has(mt)) into.set(mt, []); into.get(mt).push(g); used.push(m);
   });
@@ -295,7 +316,7 @@ async function mountWorld(container, services) {
   container.append(renderer.domElement);
   const scene = new THREE.Scene();
   scene.background = new THREE.Color('#8fa8d8'); scene.fog = new THREE.Fog('#8fa8d8', 60, 270);
-  const camera = new THREE.PerspectiveCamera(52, 1, .1, 420);
+  const camera = new THREE.PerspectiveCamera(52, 1, .35, 420);
   scene.add(new THREE.HemisphereLight('#cfe0ff', '#7a6a70', 1.5));
   const sun = new THREE.DirectionalLight('#ffd3a1', 2.4);
   Object.assign(sun.shadow.camera, { left: -14, right: 14, top: 14, bottom: -14, far: 50 });

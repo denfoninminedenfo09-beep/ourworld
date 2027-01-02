@@ -110,6 +110,14 @@ window.owLife = ({ THREE: T, scene, hero, createCharacter, circles }) => {
     sb.auth.updateUser({ data: { ow_places: [...found] } });
   }
 
+  const townsfolk = [['Лиза', { hair: '#d9a35a', hairStyle: 'long', shirt: '#d96f8f' }, [[-1.6, 8], [-1.6, 40]]], ['Максим', { hair: '#241a16', shirt: '#2b2b33' }, [[13, -2], [38, -2]]],
+    ['Даша', { hair: '#6a3b24', hairStyle: 'bun', shirt: '#e8e0d0', pants: '#4a6a90' }, [[1.5, -16], [1.5, -70]]], ['Илья', { hair: '#8a5a30', shirt: '#3f6b4f' }, [[-13, -3], [-40, -3]]]]
+    .map(([n, look, path], i) => ({ c: person(n, look, ...path[0]), path, t: i * 5 }));
+  const puffs = []; const smoke = new T.MeshBasicMaterial({ color: '#e9edf5', transparent: true, opacity: .45, depthWrite: false });
+  for (const [, x, z, w, d, h, ry] of OW_TOWN) for (let i = 0; i < 4; i++) { const o = add(new T.SphereGeometry(.22, 7, 5), smoke, 0, 0, 0); o.castShadow = false;
+    const lx = w * .3, lz = -d * .2; puffs.push({ o, x: x + lx * Math.cos(ry) + lz * Math.sin(ry), z: z - lx * Math.sin(ry) + lz * Math.cos(ry), y: h + 2.4, i }); }
+  const birds = [...Array(7)].map((_, i) => { const g = new T.Group(); for (const s of [-1, 1]) box(.5, .04, .16, '#2d2d38', s * .25, 0, 0, g); scene.add(g); return { g, i }; });
+
   act.onclick = () => near && near.go();
   return { update(dt, now) {
     const moved = Math.hypot(H.x - lx, H.z - lz) > .02; lx = H.x; lz = H.z;
@@ -126,6 +134,10 @@ window.owLife = ({ THREE: T, scene, hero, createCharacter, circles }) => {
     if (sport === 'swing') { hero.root.position.y = .35; for (const q of hero.limbs) { q.leg.rotation.x = -1.4; q.knee.rotation.x = .9; q.arm.rotation.x = -.9; } }
     if (sport === 'bar') { hero.root.position.y = .35 + Math.max(0, Math.sin(now / 420)) * .45; for (const q of hero.limbs) { q.arm.rotation.z = q.s * 2.95; q.arm.rotation.x = 0; q.elbow.rotation.x = -Math.max(0, Math.sin(now / 420)); } }
     if (window.OW_SKATE && moved) { for (const q of hero.limbs) { q.leg.rotation.x = Math.sin(now / 220) * .25 * q.s; q.knee.rotation.x = .25; q.arm.rotation.z = q.s * .9; } }
+    for (const p of townsfolk) { p.t += dt; const [a, b] = p.path, len = Math.hypot(b[0] - a[0], b[1] - a[1]), u = (p.t * 1.3 / len) % 2, k = u < 1 ? u : 2 - u, dir = u < 1 ? 1 : -1;
+      p.c.root.position.x = a[0] + (b[0] - a[0]) * k; p.c.root.position.z = a[1] + (b[1] - a[1]) * k; p.c.root.rotation.y = Math.atan2((b[0] - a[0]) * dir, (b[1] - a[1]) * dir); p.c.update(dt, 1.3); }
+    for (const p of puffs) { const k = (now / 3500 + p.i / 4) % 1; p.o.position.set(p.x + k * .9, p.y + k * 2.4, p.z); p.o.scale.setScalar(.6 + k * 1.6); p.o.visible = k < .85; }
+    for (const b of birds) { const t = now / 5000 + b.i * .35; b.g.position.set(Math.sin(t) * (24 + b.i), 13 + Math.sin(t * 3 + b.i) + b.i * .3, -8 + Math.cos(t) * 24); b.g.rotation.y = t + Math.PI / 2; b.g.children.forEach((w, j) => w.rotation.z = (j ? -1 : 1) * Math.sin(now / 130 + b.i) * .5); }
     walkers.forEach((w, i) => { const z = w.z + Math.sin(now / 7000) * 8; w.c.root.rotation.y = Math.cos(now / 7000) > 0 ? 0 : Math.PI; w.c.root.position.z = z; w.c.update(dt, Math.abs(Math.cos(now / 7000)) * 1.1); });
     for (const a of animals) { const t = now / 4000 + a.i * 2, x = a.x + Math.sin(t) * 2.5, z = a.z + Math.cos(t * .7) * 2.5; a.g.rotation.y = Math.atan2(x - a.g.position.x, z - a.g.position.z); a.g.position.set(x, Math.abs(Math.sin(now / 180 + a.i)) * .05, z); a.t.x = x; a.t.z = z; }
     for (const [id, o] of Object.entries(peers)) { const g = o.c.root, p = o.p, k = Math.min(1, dt * 10); g.position.x += (p.x - g.position.x) * k; g.position.z += (p.z - g.position.z) * k; g.rotation.y = p.r; o.c.update(dt, now - o.at < 300 ? p.v : 0);
